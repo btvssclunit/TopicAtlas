@@ -21,7 +21,7 @@ Updated October 31, 2026 by HOD/MTL Mdm Chun Kai Xin
 
 - `docs/content/20261031_早报校园资源简介_待审.md`: all 163 abstracts with title, column, access, date and topics, the new interface labels, the preview-image question and the per-topic counts.
 - Whether the `school` label is right: if student accounts do not in fact open subscriber pages, change those records to `subscription` (label 需订阅) or drop them.
-- Whether to keep publisher photographs as previews; removing them is a matter of deleting the files and the `img` fields.
+- Preview images: decided on November 7 2026. The owner keeps only the 8world title cards, so every ZBSchools preview file and `img` field was removed and these cards show text only.
 
 ## Validation
 
