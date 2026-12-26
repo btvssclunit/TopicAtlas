@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261945';
-import * as P from './people.js?v=12261945';
-import { initPoints } from './points.js?v=12261945'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12261945';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261950';
+import * as P from './people.js?v=12261950';
+import { initPoints } from './points.js?v=12261950'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12261950';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -62,6 +62,7 @@ function stageOn() {
   const up = () => { if (drag === null || !cur) return; drag = null; cur.drag = false; if (held < 6) cur.hello(); else cur.want = cur.yaw + clamp(spin * 9, -1.5, 1.5); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('keydown', e => { if (!cur) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { cur.want += e.key === 'ArrowLeft' ? -.6 : .6; e.preventDefault(); } if (e.key === 'Enter' || e.key === ' ') { cur.hello(); e.preventDefault(); } });
 }
+P.whenFigures?.(() => { pics.clear(); if (cur?.me) { const s = cur.me.squash; cur.build(); if (cur.me) { cur.me.squash = s; cur.me.wave = 1.2; } } });
 function stageOff() { stand.geometry.dispose(); stand.material.dispose(); cv.remove(); R.dispose(); R.forceContextLoss(); R = cv = scene = cam = stand = null; }
 const apart = f => { const o = [U.bend.value, U.night.value, U.wind.value], c = U.focus.value.clone(), z = U.air?.value.z; if (U.air) U.air.value.z = 0; U.bend.value = 0; U.night.value = 0; U.focus.value.set(0, 0, 0); try { f(); } finally { [U.bend.value, U.night.value, U.wind.value] = o; U.focus.value.copy(c); if (U.air) U.air.value.z = z; } }; // the world outside keeps its own settings
 const aim = (y, h, asp) => { cam.aspect = asp; const d = h / 2 / Math.tan(cam.fov * Math.PI / 360) / Math.min(1, asp * 1.25); cam.position.set(0, y + d * .1, d); cam.lookAt(0, y, 0); cam.updateProjectionMatrix(); };
@@ -168,5 +169,7 @@ export function mountPreview(el, ctx = {}) {
   wardrobe.after = () => gone ? null : () => { at = find(); ring(); if (at < 0) mine = clone(wardrobe.avatar); view.start('happy'); };
   function dispose() { if (gone) return; gone = true; wardrobe.after = null; view.stop(); el.innerHTML = ''; }
   view.start('wave');
+  // the start card shows the present figure at once; the sculpted shapes are fetched only after it has been drawn, then the figure changes over with a wave
+  requestAnimationFrame(() => setTimeout(() => P.loadFigures?.().catch(e => console.warn('present figures kept:', e.message)), 60));
   return { wardrobe, dispose, refresh: () => { if (!gone && cur === view) view.build(); }, attach(c) { sounds = c.sfx || sounds; wardrobe.bind(c); return wardrobe; } };
 }

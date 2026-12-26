@@ -4,7 +4,8 @@ export { T };
 
 export const WORLD = { x0: -140, z0: -105, w: 280, d: 210 };
 export const U = {
-  time: { value: 0 }, focus: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, bend: { value: .0013 },
+  time: { value: 0 }, focus: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, bend: { value: .0013 }, peek: { value: 0 }, // peek 1: a narrow view hole, for places where the camera already keeps clear of walls
+ 
   paint: { value: null }, field: { value: null }, ground: { value: null }, night: { value: 0 }, wind: { value: 1 },
   tint: { value: new T.Color(1, 1, 1) },
   // moving air, driven by atmosphere.js: gust strength, gust travel, cloud shadow strength, cloud drift. All zero = still air, no clouds.
@@ -72,7 +73,7 @@ export function patch(m, opt) {
   const lit = !m.isMeshBasicMaterial && !opt.disc && !opt.face;
   m.customProgramCacheKey = () => JSON.stringify(opt);
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air, uField: U.field });
+    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air, uField: U.field, uPeek: U.peek });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;${opt.see ? '\nattribute vec2 aTall; varying float vHide;' : ''}`)
       .replace('#include <project_vertex>', `
         vec4 wp = vec4(transformed, 1.);
@@ -89,11 +90,11 @@ export function patch(m, opt) {
         #endif` : ''}
         ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.see ? '\nvarying float vHide;' : ''}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.see ? '\nvarying float vHide; uniform float uPeek;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
           float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
-          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float w_ = mix(6., 1.9, smoothstep(0., .6, t_)), f_ = min(smoothstep(w_ * .62, w_, r_), smoothstep(1.5, 2.6, length(vWp - a_)) + step(.0, -t_)); f_ = max(f_, 1. - smoothstep(.12, .45, vWp.y - uFocus.y));
+          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float w_ = mix(mix(6., 1.9, smoothstep(0., .6, t_)), mix(.28, .85, smoothstep(.05, .7, t_)), uPeek), f_ = min(smoothstep(w_ * .62, w_, r_), smoothstep(mix(1.5, .3, uPeek), mix(2.6, .7, uPeek), length(vWp - a_)) + step(.0, -t_)); f_ = max(f_, 1. - smoothstep(.12, .45, vWp.y - uFocus.y));
           if (f_ < n_) discard; } }` : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${!opt.plain && !opt.leaf && !opt.board && lit ? `{ float value_ = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));

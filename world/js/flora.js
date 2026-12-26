@@ -1,7 +1,7 @@
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from './core.js?v=12261945';
-import { G, Paint } from './singapore.js?v=12261945';
+import { T, clamp, smooth, lerp } from './core.js?v=12261950';
+import { G, Paint } from './singapore.js?v=12261950';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');
@@ -51,6 +51,7 @@ export const nestFern = (p, x, y, z, s = 1, n = 9) => scatter(n, (i, a) => blade
 
 /* ---------- the plants ---------- */
 const make = f => () => { const p = new Paint(); f(p); return p; };
+export const PARTS = { make, mass, onTop, tri }; // for the school hedges in bvss.js
 export const FLORA = {
   // 雨树: low forking, limbs like an umbrella's ribs, a wide flat crown, ferns living on the branches
   rain: make(p => { const bark = '#7d5f48'; trunk(p, [[.7, 0], [.42, .35], [.34, 1.4], [.42, 2.1], [0, 2.3]], bark, 9);

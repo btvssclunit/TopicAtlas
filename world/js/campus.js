@@ -1,9 +1,9 @@
-// The school in the 校园 region: a stylised Bukit View Secondary School, seen from its parade square.
+// The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12261945';
-import { groundAt } from './world.js?v=12261945';
-import { circles, boxes, movers as shared } from './props.js?v=12261945';
+import { T, G, Paint, MAT, soft } from './core.js?v=12261950';
+import { groundAt } from './world.js?v=12261950';
+import { circles, boxes, movers as shared } from './props.js?v=12261950';
 
 const K = { white: '#eef2f4', shade: '#d3d9da', green: '#1f6b52', leaf: '#5b9c55', leaf2: '#7ab963', court: '#6fa98c', blue: '#5b7fc0', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
@@ -29,14 +29,6 @@ function signTexture() {
 export function buildCampus(scene) {
   const group = new T.Group(), movers = [], p = new Paint(), g = new Paint(), f = new Paint(), fl = new Paint(); group.name = 'campus';
   const Y = groundAt(-18, -12) - .05, S = 2.75, solid = (a, b, c, d) => boxes.push([a, b, c, d]), post = (x, z, r) => circles.push([x, z, r]);
-
-  /* ---------- parade square: green hard court, blue edge, red keys ---------- */
-  const cx = -23, cz = 7.2, hw = 7.6, hd = 5.9;
-  drape(fl, K.blue, cx - hw, cx + hw, cz - hd, cz + hd, .03); drape(fl, K.court, cx - hw + .9, cx + hw - .9, cz - hd + .9, cz + hd - .9, .045);
-  for (const s of [-1, 1]) { const e = cx + s * (hw - .9); drape(fl, K.red, Math.min(e, e - s * 2.4), Math.max(e, e - s * 2.4), cz - 1.5, cz + 1.5, .105); ring(fl, K.white, e - s * 2.4, cz, 1.5, .09, .125, s > 0 ? PI / 2 : -PI / 2, s > 0 ? PI * 1.5 : PI / 2); }
-  for (const z of [cz - hd + .95, cz + hd - 1.04]) drape(fl, K.white, cx - hw + .95, cx + hw - .95, z, z + .09, .12);
-  for (const x of [cx - hw + .95, cx - .045, cx + hw - 1.04]) drape(fl, K.white, x, x + .09, cz - hd + .95, cz + hd - .95, .12);
-  ring(fl, K.white, cx, cz, 1.3, .09, .125);
 
   /* ---------- main block: ground floor plus three ---------- */
   const X0 = -32.8, X1 = -3.4, L = X1 - X0, mx = (X0 + X1) / 2, face = -14.4;
@@ -100,16 +92,14 @@ export function buildCampus(scene) {
     const y = groundAt(x, z); p.o = f.o = [x, y, z]; p.add(G.lathe([[.3, 0], [.21, .4], [.17, h * .5], [.15, h], [0, h]], 9), '#b5ad9b', [0, 0, 0], { grad: [.8, 1.05] }); for (let i = 1; i < 7; i++) p.cyl('#958d7c', 0, i * h / 7.5, 0, .185, .185, .05, {}, 9);
     p.cyl(K.leaf2, 0, h - .1, 0, .17, .11, 1, {}, 9); for (let i = 0; i < 9; i++) { const a = r + i * .698, up = i % 3 ? .12 : .5; for (let k = 0; k < 4; k++) { const d = .45 + k * .62, yy = h + .85 + up * d - d * d * .24; f.add(G.ball(0), i % 2 ? K.leaf : K.leaf2, [cos(a) * d, yy, sin(a) * d], { s: [.5, .055, .4 - k * .07], r: [0, -a, up * .8 - d * .42], grad: [.8, 1.15] }); } }
     p.o = f.o = [0, Y, 0]; post(x, z, .34); };
-  f.o = [0, Y, 0]; [[-21.2, -8.9, 5.2], [-23.4, -9.1, 5], [-9.9, -8.7, 5], [-3.6, -8.6, 5.9], [-31, -2.6, 5.2], [-13.6, 7.6, 5.4], [-31.7, 2.4, 5.9], [-14.4, 11.6, 5.1], [-41.9, -3.9, 4.8]].forEach(([x, z, h], i) => palm(x, z, h, i * .9));
+  f.o = [0, Y, 0]; [[-21.2, -8.9, 5.2], [-23.4, -9.1, 5], [-9.9, -8.7, 5], [-3.6, -8.6, 5.9], [-31, -2.6, 5.2], [-13.2, 1.4, 5.4], [-30.4, 1.6, 5.9], [-23, 1.4, 5.1], [-6, 1.2, 5.3], [-41.9, -3.9, 4.8]].forEach(([x, z, h], i) => palm(x, z, h, i * .9));
 
-  /* ---------- eco garden: pavilion, log tables, drum stools, vines, stones ---------- */
-  { const x = -20.4, z = 17.1, y = groundAt(x, z); p.o = f.o = [x, y, z]; drape(fl, '#cfcabd', x - 2.5, x + 2.5, z - 2, z + 2, .07);
-    for (const a of [-2.2, 2.2]) for (const b of [-1.7, 1.7]) { box(p, '#7a4d37', a, 0, b, .18, 2.6, .18); post(x + a, z + b, .2); }
-    for (const s of [-1, 1]) p.add(unit, s < 0 ? K.green : '#2a7a5e', [0, 3.05, s * 1.08], { s: [5.4, .12, 2.5], r: [s * .36, 0, 0] }); box(p, K.dark, 0, 2.55, 0, 4.6, .1, .1); box(p, '#5b3a2b', -1.3, 2.2, 2.05, 1.5, .4, .08);
-    for (const a of [-1.15, 1.2]) { p.cyl(K.log, a, 0, 0, .36, .42, .66, {}, 12).cyl(K.log2, a, .66, 0, .66, .66, .1, {}, 14); post(x + a, z, .75); for (let i = 0; i < 4; i++) { const q = i * 1.571 + .78, u = a + cos(q) * 1.02, v = sin(q) * 1.02; p.cyl(i % 2 ? '#e9e7df' : K.log, u, 0, v, .2, .2, .4, {}, 10).cyl(i % 2 ? K.dark : K.log2, u, .4, v, .22, .22, .06, {}, 10); } }
-    const t = -6.8; p.o = f.o = [x + t, y, z]; for (const a of [-1.8, 0, 1.8]) for (const b of [-.9, .9]) { box(p, '#7a4d37', a, 0, b, .14, 2.4, .14); post(x + t + a, z + b, .16); } for (let i = 0; i < 9; i++) box(p, '#8d5b41', -2 + i * .5, 2.4, 0, .1, .1, 2.4); for (let i = 0; i < 26; i++) f.ball(i % 3 ? K.leaf : K.leaf2, -2.1 + (i % 9) * .52, 2.55 + (i % 4) * .07, -1 + (i / 9 | 0) * .95, [.42, .22, .42], { grad: [.72, 1.2] }, 1); for (let i = 0; i < 8; i++) f.ball(K.leaf2, -2 + i * .57, 2.05 - (i % 3) * .18, i % 2 ? 1.1 : -1.1, [.14, .42, .14], {}, 0);
-    for (const s of [-1, 1]) box(p, K.log, s * 1.05, .36, -.1, 1.3, .1, .42);
-    p.o = f.o = [x - 3.9, y, z]; [[0, 0, .5], [.55, .5, .32], [-.5, .45, .36], [.15, -.65, .34]].forEach(([a, b, r]) => p.ball('#b8b4a8', a, r * .4, b, [r, r * .75, r], { grad: [.75, 1.1] }, 1)); for (let i = 0; i < 7; i++) f.ball([K.leaf, K.leaf2, '#c78be0'][i % 3], cos(i * .9) * .85, .28, sin(i * .9) * .85, [.24, .32, .24], {}, 1); post(x - 3.9, z, .8); p.o = f.o = [0, Y, 0]; }
+  /* ---------- the front of the school: a low fence, an open gate, a paved way to the porch. The full campus is behind it (js/bvss.js) ---------- */
+  p.o = f.o = [0, 0, 0]; const fz = 5.4, ga = -21, gb = -15; drape(fl, K.tile, ga + .4, gb - .4, fz, 9, .06); drape(fl, K.tile, -19.4, -16.6, -9.2, fz, .06); drape(fl, K.tile, -31, -4.6, -9.6, -7.4, .055);
+  for (const [a, b] of [[-41.6, -34], [-30.2, ga], [gb, -3]]) { // the gap at -32 is the town footpath
+    const n = Math.round((b - a) / 2.2), w = (b - a) / n; for (let i = 0; i < n; i++) { const x0 = a + i * w, xm = x0 + w / 2, y = groundAt(xm, fz); p.box(K.white, x0, y - .3, fz, .26, 1.9, .26, .03); box(p, '#cfc8b8', xm, y - .3, fz, w, .75, .18); for (const h of [.7, 1.4]) box(p, K.green, xm, y + h, fz, w, .06, .06); for (let k = 0; k < 5; k++) box(p, K.green, x0 + (k + .5) * w / 5, y + .45, fz, .05, .95, .05); for (const q of [-.55, .55]) f.ball(K.hedge, xm + q, y + .34, fz - .75, [.68, .5, .48], { grad: [.7, 1.2] }, 1); } solid(a, b, fz - .2, fz + .2); }
+  for (const x of [ga, gb]) { const y = groundAt(x, fz); p.box(K.white, x, y - .3, fz, .95, 3.7, .95, .06).box(K.green, x, y + 3.4, fz, 1.15, .2, 1.15, .04); post(x, fz, .55); } { const y = groundAt(-18, fz) + 3.05; p.box(K.white, -18, y, fz, 6.4, 1.15, .5, .05); const w = new T.PlaneGeometry(4.6, .98).toNonIndexed(); w.setAttribute('color', new T.Float32BufferAttribute(new Array(w.attributes.position.count * 3).fill(1), 3)); const t = signTexture(); t.repeat.set(1, .43); t.offset.set(0, .27); const m = new T.Mesh(w, soft({ see: 1 }, { map: t })); m.position.set(-18, y + .58, fz + .27); group.add(m); }
+  p.o = f.o = g.o = [0, Y, 0];
 
   for (const [q, m, sh] of [[p, MAT.solid, true], [g, MAT.glow, false], [f, MAT.leaf, true], [fl, soft({}), false]]) { const o = q.mesh(m, sh); o.userData.campus = 1; group.add(o); }
   scene.add(group); shared.push(...movers); return { group, movers };

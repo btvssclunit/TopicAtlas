@@ -1,6 +1,8 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12261945';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12261950';
+import * as sculpted from './figure.js?v=12261950';
+export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady;
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 
@@ -296,6 +298,8 @@ const HELD = {
   lantern: p => { p.add(pill(.009, .34, 6), '#8a5f3e', [0, -.33, .06], { r: [.5, 0, 0] }).add(pill(.0025, .09, 4), '#4a352c', [0, -.485, .095], { r: [Math.PI / 2, 0, 0] }).add(orb(14, 10), '#e2604d', [0, -.485, -.035], { s: [.085, .085, .075], grad: [.95, 1.1] }); for (const z of [.035, -.105]) p.add(ring(.03, .012, 6, 12), '#dcae45', [0, -.485, z]); for (let i = 0; i < 3; i++) p.add(ring(.0835, .0025, 4, 18), '#f0a94f', [0, -.485, -.035], { r: [Math.PI / 2, i * 1.047, 0], s: [1, .9, 1] }); p.add(pill(.008, .06, 6), '#dcae45', [0, -.485, -.15], { r: [Math.PI / 2, 0, 0] }); }
 };
 export function makePerson(o) {
+  // the sculpted figure, once its shapes have arrived; the figure below is what people see until then, or if they cannot be loaded
+  if (sculpted.ready() && !o.plain) { const s0 = seedNow(), a = { ...legacy(o, hash(o.kin || o.name || 'x')), ...(o.avatar || {}) }; if (o.avatar && !o.adult) a.hat = 'none'; try { return sculpted.build(o, a, { hash, col, HELD }); } catch (e) { console.warn('figure', e); } finally { reseed(s0); } }
   if (!faceMat) faces(); const seed0 = seedNow();
   const h = hash(o.kin || o.name || 'x'), old = o.g === 'om' || o.g === 'of', kid = o.g === 'c', a = { ...legacy(o, h), ...(o.avatar || {}) }, hi = !!o.fine || o.name === '我' || (!!o.avatar && !o.g && !o.name); if (o.avatar && !o.adult) a.hat = 'none'; // students wear no headgear
   if (!LIST.hair.some(q => q[0] === a.hair)) a.hair = 'crop'; const sock = col(a.sockC ?? 0, 'cloth'), girth = (a.girth || [.88, .94, 1, 1.09, 1.19][a.build ?? 2] || 1) * 1.06, broad = a.broad || lerp(1, girth, .5);

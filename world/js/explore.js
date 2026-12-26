@@ -1,6 +1,6 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a petal trail to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12261945';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12261950';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -35,7 +35,7 @@ function parts(list) {
 }
 
 export function initExplore(ctx) {
-  const { scene, cam, pos, vel, W, reach, rk, blocked, npcs, goal, mode, toast, sfx, puff, burst, tier, calm } = ctx;
+  const { scene, cam, pos, vel, W, reach, rk, blocked, npcs, goal, mode, toast, sfx, puff, burst, tier, calm } = ctx, placeOf = id => ctx.aim?.(id) || W.SPOT[id];
   const low = tier === 'low', hi = tier === 'high', root = new T.Group(); scene.add(root);
   const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(0, 0, 0, 'YXZ'), p3 = new T.Vector3(), s3 = new T.Vector3(), col = new T.Color();
   const water = (x, z) => W.groundAt(x, z) < -.75 && W.deckAt(x, z) < -50;
@@ -181,7 +181,7 @@ export function initExplore(ctx) {
   const GX = 281, GZ = 211, walk = new Uint8Array(GX * GZ), from = new Int32Array(GX * GZ), queue = new Int32Array(GX * GZ), px = new Float32Array(400), pz = new Float32Array(400), STEP = [1, 0, -1, 0, 0, 1, 0, -1, 1, 1, 1, -1, -1, 1, -1, -1];
   for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) if (reach.has(rk(i - 140, j - 105))) walk[j * GX + i] = 1;
   let find = 0, qh = 0, qt = 0, gx = 0, gz = 0, plen = 0, show = 0, lost = 0, best = 1e9, aim = null, told = false;
-  const seek = id => { const s = W.SPOT[id]; gx = s[0]; gz = s[1] + 5; from.fill(-1); qh = qt = 0; const x = Math.round(pos.x) + 140, z = Math.round(pos.z) + 105; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const X = x + a, Z = z + b; if (X < 0 || Z < 0 || X >= GX || Z >= GZ) continue; const k = Z * GX + X; if (walk[k]) { from[k] = k; queue[qt++] = k; } } find = 1; };
+  const seek = id => { const s = placeOf(id); gx = s[0]; gz = s[1] + 5; from.fill(-1); qh = qt = 0; const x = Math.round(pos.x) + 140, z = Math.round(pos.z) + 105; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const X = x + a, Z = z + b; if (X < 0 || Z < 0 || X >= GX || Z >= GZ) continue; const k = Z * GX + X; if (walk[k]) { from[k] = k; queue[qt++] = k; } } find = 1; };
   const search = () => {
     for (let n = low ? 900 : 1600; n && qh < qt; n--) { const k = queue[qh++], x = k % GX, z = (k / GX) | 0;
       if (Math.abs(x - 140 - gx) < 3 && Math.abs(z - 105 - gz) < 3) { let c = k, l = 1; while (from[c] !== c) { c = from[c]; l++; } let i = l - 1; c = k; for (; i >= 0; i--) { if (i < 400) { px[i] = c % GX - 140; pz[i] = ((c / GX) | 0) - 105; } c = from[c]; } plen = Math.min(l, 34); for (let r = 0; r < 5; r++) for (let j = 1; j < plen - 1; j++) { px[j] = (px[j - 1] + px[j] * 2 + px[j + 1]) / 4; pz[j] = (pz[j - 1] + pz[j] * 2 + pz[j + 1]) / 4; } find = 0; if (plen > 5) { show = 11; if (!told) { told = true; toast('跟着花瓣走', '', 3000); } } return; }
@@ -190,7 +190,7 @@ export function initExplore(ctx) {
   };
   function updateTrail(dt, t, play) {
     if (find) search();
-    if (play) { const g = goal(); if (g !== aim) { aim = g; best = 1e9; lost = 0; } if (g) { const s = W.SPOT[g], d = Math.hypot(s[0] - pos.x, s[1] - pos.z); if (d < best - 5) { best = d; lost = Math.min(lost, 0); } if (d < 13) { lost = 0; show = Math.min(show, 1); } else if (view.on < 0 && (lost += dt) > 20 && !find) { lost = -14; best = d; seek(g); } } } else lost = 0;
+    if (play) { const g = goal(); if (g !== aim) { aim = g; best = 1e9; lost = 0; } if (g) { const s = placeOf(g), d = Math.hypot(s[0] - pos.x, s[1] - pos.z); if (d < best - 5) { best = d; lost = Math.min(lost, 0); } if (d < 13) { lost = 0; show = Math.min(show, 1); } else if (view.on < 0 && (lost += dt) > 20 && !find) { lost = -14; best = d; seek(g); } } } else lost = 0;
     if (show <= 0) { trail.visible = false; return; } show -= dt; trail.visible = true; const L = plen - 1, f = Math.min(1, show, (11 - show) * 1.2), a = tA.array;
     const C = 6, A = L + C, ang = Math.atan2(px[Math.min(3, L)] - px[0], pz[Math.min(3, L)] - pz[0]); // one turn around the walker first, so the petals are seen whichever way the camera faces
     for (let i = 0; i < TN; i++) { const r = (i / TN * A + (calm ? 0 : (11 - show) * 3.6)) % A, o = i * 4, s = Math.max(0, r - C), k = Math.min(L - 1, s | 0), u = s - k, w = Math.sin(r * .9 + i * 2.4) * .5, h = Math.sin(r * .6 + i * 1.9) * .35; let x, y, z;
@@ -223,7 +223,7 @@ export function initExplore(ctx) {
     const play = mode() === 'play'; dn = 0;
     updateSpirits(dt, t, play); updateFlies(dt, t); updateBirds(dt, t); updateFish(dt); updateTrail(dt, t, play); updateView(dt, t, play);
     dg.instanceCount = dn; marks.visible = dn > 0; if (dn) dA.needsUpdate = dB.needsUpdate = true;
-    if (drift) { if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
+    if (drift) { drift.visible = pos.x > -900; if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
   }
   function dispose() { EV.forEach(n => removeEventListener(n, stop, { capture: true })); chip.remove(); look.remove(); scene.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); o.dispose?.(); }); }
   return { update, dispose, root, spirits: list, views: vs, hint: () => { const g = goal(); if (g) { show = 0; seek(g); } } };
