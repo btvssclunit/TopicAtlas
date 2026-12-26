@@ -1,9 +1,9 @@
 // The school in the 校园 region: a stylised Bukit View Secondary School, seen from its parade square.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12261126';
-import { groundAt } from './world.js?v=12261126';
-import { circles, boxes, movers as shared } from './props.js?v=12261126';
+import { T, G, Paint, MAT, soft } from './core.js?v=12261135';
+import { groundAt } from './world.js?v=12261135';
+import { circles, boxes, movers as shared } from './props.js?v=12261135';
 
 const K = { white: '#eef2f4', shade: '#d3d9da', green: '#1f6b52', leaf: '#5b9c55', leaf2: '#7ab963', court: '#6fa98c', blue: '#5b7fc0', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
@@ -32,7 +32,7 @@ export function buildCampus(scene) {
 
   /* ---------- parade square: green hard court, blue edge, red keys ---------- */
   const cx = -23, cz = 7.2, hw = 7.6, hd = 5.9;
-  drape(fl, K.blue, cx - hw, cx + hw, cz - hd, cz + hd, .07); drape(fl, K.court, cx - hw + .9, cx + hw - .9, cz - hd + .9, cz + hd - .9, .09);
+  drape(fl, K.blue, cx - hw, cx + hw, cz - hd, cz + hd, .03); drape(fl, K.court, cx - hw + .9, cx + hw - .9, cz - hd + .9, cz + hd - .9, .045);
   for (const s of [-1, 1]) { const e = cx + s * (hw - .9); drape(fl, K.red, Math.min(e, e - s * 2.4), Math.max(e, e - s * 2.4), cz - 1.5, cz + 1.5, .105); ring(fl, K.white, e - s * 2.4, cz, 1.5, .09, .125, s > 0 ? PI / 2 : -PI / 2, s > 0 ? PI * 1.5 : PI / 2); }
   for (const z of [cz - hd + .95, cz + hd - 1.04]) drape(fl, K.white, cx - hw + .95, cx + hw - .95, z, z + .09, .12);
   for (const x of [cx - hw + .95, cx - .045, cx + hw - 1.04]) drape(fl, K.white, x, x + .09, cz - hd + .95, cz + hd - .95, .12);

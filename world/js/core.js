@@ -85,7 +85,7 @@ export function patch(m, opt) {
           float g_ = gustAt(wp.xz); wp.xz += k_ * g_ * vec2(.93, .37) * (1.5 + .35 * sin(uTime * 5. + wp.x)); wp.y -= k_ * g_ * .3; }` : ''}
         vWp = wp.xyz; ${opt.see ? `vHide = 0.;
         #ifdef USE_INSTANCING
-        if (aTall.x > 0.) { float sc_ = length(instanceMatrix[0].xyz), R_ = aTall.x * sc_ * .8; vec2 o_ = instanceMatrix[3].xz, e_ = uEye.xz, h_ = uFocus.xz - e_; float k_ = clamp(dot(o_ - e_, h_) / max(dot(h_, h_), .01), 0., .82); vHide = 1. - smoothstep(R_, R_ + .7, length(o_ - e_ - h_ * k_)); }
+        if (aTall.x > 0.) { float sc_ = length(instanceMatrix[0].xyz), R_ = aTall.x * sc_ * .8; vec2 o_ = instanceMatrix[3].xz, e_ = uEye.xz, h_ = uFocus.xz - e_; float k_ = clamp(dot(o_ - e_, h_) / max(dot(h_, h_), .01), 0., .82); float top_ = instanceMatrix[3].y + aTall.y * sc_, sight_ = mix(uEye.y, uFocus.y + 1., k_); vHide = max((1. - smoothstep(R_, R_ + .7, length(o_ - e_ - h_ * k_))) * step(sight_ - .5, top_), (1. - smoothstep(R_ + 3.2, R_ + 4.2, length(o_ - e_))) * step(uEye.y - 2.2, top_)); }
         #endif` : ''}
         ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
@@ -93,7 +93,7 @@ export function patch(m, opt) {
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
           float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
-          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = min(smoothstep(.85, 1.3, r_), smoothstep(.9, 1.5, length(vWp - a_)) + step(.0, -t_));
+          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float w_ = mix(6., 1.9, smoothstep(0., .6, t_)), f_ = min(smoothstep(w_ * .62, w_, r_), smoothstep(1.5, 2.6, length(vWp - a_)) + step(.0, -t_)); f_ = max(f_, 1. - smoothstep(.12, .45, vWp.y - uFocus.y));
           if (f_ < n_) discard; } }` : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${!opt.plain && !opt.leaf && !opt.board && lit ? `{ float value_ = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
@@ -168,9 +168,9 @@ export class Paint {
 }
 export const MAT = {};
 export function initMaterials() {
-  MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.leaf = soft({ see: 1, leaf: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
-  MAT.flag = soft({ wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }); MAT.glow = soft({ glow: 1 });
-  MAT.reed = soft({ wind: 'position.y * position.y * .035' });
+  MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.pass = soft({ plain: 1, see: 1 }); MAT.leaf = soft({ see: 1, leaf: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
+  MAT.flag = soft({ see: 1, wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }); MAT.glow = soft({ see: 1, glow: 1 });
+  MAT.reed = soft({ see: 1, wind: 'position.y * position.y * .035' });
 }
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };

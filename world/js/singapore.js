@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261126';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261126';
-import { circles, boxes, movers } from './props.js?v=12261126'; import { onRoad } from './solid.js?v=12261126';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261135';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261135';
+import { circles, boxes, movers } from './props.js?v=12261135'; import { onRoad } from './solid.js?v=12261135';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -244,7 +244,7 @@ export const FIXTURES = [
 /* ---------- everything inside, except the school (js/campus.js) ---------- */
 export const DOORS = { istana: [66, -17.6], club: [54, 28.8], gym: [-84, 71.8] };
 export function buildSingapore(scene) {
-  if (!MAT.far) { MAT.far = soft({ plain: 1, far: 1 }); const before = MAT.far.onBeforeCompile; // distant towns keep their colour: haze stops at two thirds
+  if (!MAT.far) { MAT.far = soft({ plain: 1, far: 1, see: 1 }); const before = MAT.far.onBeforeCompile; // distant towns keep their colour: haze stops at two thirds
     MAT.far.onBeforeCompile = s => { before(s); s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, min(smoothstep(fogNear, fogFar, vFogDepth) * .8, .56));'); }; }
   reseed(808);
   /* 个人: gym, playground, park connector, community garden */

@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261126';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261135';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -62,7 +62,13 @@ const bil = (A, x, z) => {
   const fx = clamp(x - WORLD.x0, 0, NX - 1.001), fz = clamp(z - WORLD.z0, 0, NZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * NX + i;
   return lerp(lerp(A[k], A[k + 1], u), lerp(A[k + NX], A[k + NX + 1], u), v);
 };
-export const groundAt = (x, z) => bil(HGT, x, z);
+// heights exactly as the land is drawn (triangles of STEP), so feet, benches and wheels meet the picture and not a smoother sum
+const STEP = 1.25, MX = Math.ceil(WORLD.w / STEP) + 2, MZ = Math.ceil(WORLD.d / STEP) + 2, LANDH = new Float32Array(MX * MZ); let landed = false; const land = () => { landed = true; for (let j = 0; j < MZ; j++) for (let i = 0; i < MX; i++) LANDH[j * MX + i] = bil(HGT, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); };
+export const groundAt = (x, z) => {
+  if (!landed) land();
+  const fx = clamp((x - WORLD.x0) / STEP, 0, MX - 1.001), fz = clamp((z - WORLD.z0) / STEP, 0, MZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * MX + i, b = LANDH[k + 1], c = LANDH[k + MX];
+  if (u + v < 1) { const a = LANDH[k]; return a + (b - a) * u + (c - a) * v; } const d = LANDH[k + MX + 1]; return d + (c - d) * (1 - u) + (b - d) * (1 - v);
+};
 export const pathAt = (x, z) => bil(PTH, x, z);
 // bridges and platforms: {x, z, w, d, y, arch, turn}
 export const DECKS = [
@@ -80,8 +86,9 @@ export function deckAt(x, z) {
 // one structure: { x, z, r, w: [[ax, az, bx, bz, half width, height at a, height at b]], k: [[ax, az, bx, bz, height at a, height at b]] }; k are handrails
 export const WALKS = [];
 const along = (x, z, q) => { const u = q[2] - q[0], v = q[3] - q[1], t = ((x - q[0]) * u + (z - q[1]) * v) / (u * u + v * v); return [t, Math.abs((x - q[0]) * v - (z - q[1]) * u) / Math.hypot(u, v)]; };
+export const PAD = { at: null }; // solid.js tells how high thin things lie on the land: mats, paving, courts
 export const floorAt = (x, z, y = 99) => {
-  const g = groundAt(x, z), d = deckAt(x, z); let best = d > g && d < y + .9 ? d : g;
+  const g = groundAt(x, z) + (PAD.at ? PAD.at(x, z) : 0), d = deckAt(x, z); let best = d > g && d < y + .9 ? d : g;
   for (const S of WALKS) { if ((x - S.x) ** 2 + (z - S.z) ** 2 > S.r * S.r) continue;
     for (const q of S.w) { const [t, o] = along(x, z, q); if (t < 0 || t > 1 || o > q[4]) continue; const h = q[5] + (q[6] - q[5]) * t; if (h > best && (h < y + .9 || h - g < 2.6)) best = h; } // low undersides count as a wall
     if (y < 90) for (const q of S.k) { const [t, o] = along(x, z, q); if (t < -.02 || t > 1.02 || o > .3) continue; const h = q[4] + (q[5] - q[4]) * t; if (y > h - .8 && y < h + .95) best = Math.max(best, h + 1.05); } }
@@ -178,7 +185,7 @@ export function buildLand(scene, ramp) {
         if (d_ < .3) { vec3 tr_ = cTrack; float l_ = abs(fract(z_ - .5) - .5); tr_ = mix(tr_, cKerb, 1. - smoothstep(.045 - w_, .045 + w_, l_) ); tr_ = mix(tr_, cKerb, smoothstep(-.12 - w_, -.12 + w_, d_)); c_ = mix(c_, tr_, smoothstep(w_, -w_, d_) * dry_); }
         diffuseColor.rgb = c_; }`);
   };
-  const step = 1.25, tile = 35;
+  const step = STEP, tile = 35;
   for (let tz = WORLD.z0; tz < WORLD.z0 + WORLD.d; tz += tile) for (let tx = WORLD.x0; tx < WORLD.x0 + WORLD.w; tx += tile) {
     const n = tile / step, pos = [], uv = [], nor = [], idx = []; let top = -9;
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {

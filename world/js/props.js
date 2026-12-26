@@ -1,8 +1,8 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261126';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261126';
-import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261126';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261126';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261135';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261135';
+import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261135';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261135';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -39,7 +39,7 @@ export function plantTrees(scene, dens) {
   for (let i = 0; i < 700 * dens; i++) { const x = WORLD.x0 + rnd() * WORLD.w, z = WORLD.z0 + rnd() * WORLD.d; if (groundAt(x, z) > 1.1 && clear(x, z, 7)) put(south(z) ? underKind(x, z, rnd()) : rnd() < .7 ? 'bushW' : 'berry', x, z, .7 + rnd() * .6); }
   const m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
   for (const k in bank) { geos[k] = TREES[k]().geometry(); for (const c in bank[k]) {
-    const L = bank[k][c]; if (!geos[k].attributes.aTall) { const g = geos[k]; g.computeBoundingBox(); const b = g.boundingBox, n = g.attributes.position.count, r = b.max.y > 2.2 && k !== 'rock' ? Math.min(5.2, (b.max.x - b.min.x + b.max.z - b.min.z) / 4) : 0, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = r; a[i * 2 + 1] = b.max.y; } g.setAttribute('aTall', new T.BufferAttribute(a, 2)); } const im = new T.InstancedMesh(geos[k], k === 'rock' ? MAT.solid : MAT.leaf, L.length); L.forEach((t, i) => im.setMatrixAt(i, m4.compose(new T.Vector3(t[0], t[1], t[2]), q.setFromAxisAngle(up, t[4]), new T.Vector3(t[3], t[3], t[3]))));
+    const L = bank[k][c]; if (!geos[k].attributes.aTall) { const g = geos[k]; g.computeBoundingBox(); const b = g.boundingBox, n = g.attributes.position.count, r = b.max.y > .9 && k !== 'rock' ? Math.min(5.2, Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2) : 0, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = r; a[i * 2 + 1] = b.max.y; } g.setAttribute('aTall', new T.BufferAttribute(a, 2)); } const im = new T.InstancedMesh(geos[k], k === 'rock' ? MAT.solid : MAT.leaf, L.length); L.forEach((t, i) => im.setMatrixAt(i, m4.compose(new T.Vector3(t[0], t[1], t[2]), q.setFromAxisAngle(up, t[4]), new T.Vector3(t[3], t[3], t[3]))));
     im.receiveShadow = true; im.castShadow = !low(k) && k !== 'rock'; im.computeBoundingSphere(); im.boundingSphere.radius += 9; scene.add(im); } }
 }
 
