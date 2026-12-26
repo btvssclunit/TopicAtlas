@@ -1,5 +1,5 @@
 // 相约狮城: places in Sec 1 Unit 3 that no other module builds. Each is built on entering and thrown away on leaving. Text: data/chapter3.json.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270557';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270608';
 
 const KEY = 'topicatlas3d.chapter3.v1', OX = -900, OZ = 640, FY = 1, { PI, sin, cos, hypot, abs, min, max } = Math;
 const K = { white: '#fffaf0', cream: '#fff3d9', coral: '#e2604d', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', glass: '#a9d8e4', green: '#7dbb63', green2: '#5fa35d', stone: '#e6ddcb', slate: '#74879a', ink: '#4a3a33', roof: '#d9764f', steel: '#c9d3d6', sand: '#f3dfae' };
@@ -166,7 +166,7 @@ export function initChapter3(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('c3-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('c3-talk'), card = mk('c3-card'), pad = mk('c3-pad'), veil = mk('c3-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) sheet(); };
-  const ready = fetch('data/chapter3.json?v=12270557').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('chapter3.json', e); });
+  const ready = fetch('data/chapter3.json?v=12270608').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('chapter3.json', e); });
   async function curtain(id, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', LOOK[id][0]); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
   /* ---------- going in and out ---------- */

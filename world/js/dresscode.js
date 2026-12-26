@@ -19,18 +19,19 @@ export function bottomFor(who, top, bottom) { const L = bottomsFor(who, top); if
 // To show one, take its name out of this table; nothing else needs to change. Townspeople may still wear them.
 // A student who had paid for a hidden thing gets the coins back and wears the nearest shown one (NEAR below).
 export const HIDDEN = {
-  outfit: 'raglan sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
+  outfit: 'hoodie dress baju kurta melayu tang saree qipao raglan sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
   shoes: 'boot', bag: 'basket drum', hold: 'book umbrella football basketball racket brush fan lantern',
-  hair: 'short fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
+  hair: 'swept curly hipony pony short fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
 };
 export const hidden = (slot, v) => !!HIDDEN[slot] && HIDDEN[slot].split(' ').includes(v);
-const NEAR = { outfit: { raglan: 'stripe', sports: 'tee', national: 'tee', football: 'tee', basket: 'tee', shuttle: 'tee', cheong: 'polo', camp: 'polo', batik: 'polo', chef: 'polo', garden: 'polo', nurse: 'polo', engineer: 'polo', pilot: 'polo', station: 'polo', raincoat: 'hoodie', coat: 'hoodie', explorer: 'hoodie', ink: 'hoodie', kebaya: 'baju', dance: 'dress' }, shoes: { boot: 'sneaker' }, bag: { basket: 'pack', drum: 'sling' } };
+const NEAR = { outfit: { hoodie: 'tee', dress: 'tee', baju: 'polo', kurta: 'polo', melayu: 'polo', tang: 'polo', saree: 'polo', qipao: 'polo', raglan: 'stripe', sports: 'tee', national: 'tee', football: 'tee', basket: 'tee', shuttle: 'tee', cheong: 'polo', camp: 'polo', batik: 'polo', chef: 'polo', garden: 'polo', nurse: 'polo', engineer: 'polo', pilot: 'polo', station: 'polo', raincoat: 'tee', coat: 'tee', explorer: 'tee', ink: 'tee', kebaya: 'polo', dance: 'tee' }, shoes: { boot: 'sneaker' }, bag: { basket: 'pack', drum: 'sling' } };
 export const nearest = o => { const a = { ...o }; for (const k in HIDDEN) if (hidden(k, a[k]) && k !== 'hair') a[k] = NEAR[k]?.[a[k]] || 'none'; return a; };
 // hair that keeps the school rules. Boys: short fringe with bare forehead above the eyebrows, short sides and back, off the ears and the collar. Girls: off the face, long hair tied, nothing hanging before the ears. Anything else becomes the nearest of these
 const SAFE = { b: ['crop', 'swept', 'curly', 'short', 'neat'], g: ['bob', 'hipony', 'pony', 'plait', 'braid', 'bun'] }; // the first is the usual one: boys the short crop, girls the short bob (owner's choice, 27 Dec 2026)
+const TOWN = { b: ['crop', 'swept', 'curly'], g: ['bob', 'hipony', 'pony'] };
 export const HAIR_OK = { b: SAFE.b.filter(h => !hidden('hair', h)), g: SAFE.g.filter(h => !hidden('hair', h)) };
 const NEAREST = { b: { curtain: 'swept', wavyshort: 'curly', coily: 'curly', afro: 'curly' }, g: { bun: 'hipony', halfup: 'hipony', twin: 'hipony', layer: 'pony', long: 'pony', wavy: 'pony', plait: 'pony', braid: 'pony', rows: 'pony', short: 'bob', crop: 'bob', neat: 'bob' } }; // all others: the first of the list
-export const schoolHair = (who, hair) => HAIR_OK[who].includes(hair) ? hair : NEAREST[who][hair] || HAIR_OK[who][0];
+export const schoolHair = (who, hair) => HAIR_OK[who].includes(hair) ? hair : HAIR_OK[who].includes(NEAREST[who][hair]) ? NEAREST[who][hair] : HAIR_OK[who][0];
 // returns the same avatar, made legal. The top decides; school things keep their own colours
 export function fix(a, has) {
   const who = a.who === 'g' ? 'g' : 'b', t = swapTop(who, a.outfit, has); a.outfit = t; const b = bottomFor(who, t, a.bottom); if (b !== a.bottom) { if (BROWN.includes(a.bottom) || a.bottom === 'peshorts' || a.lowC === 18) a.lowC = 14; a.bottom = b; }
@@ -38,5 +39,5 @@ export function fix(a, has) {
 // townspeople: the same tops for the same people, the school uniform with its brown bottoms, no skirts on boys and men
 export function fixPerson(a, fem, h = 0) {
   const who = a.who || (fem == null ? null : fem ? 'g' : 'b'); if (who && !topOk(who, a.outfit)) { const t = a.outfit === 'baju' ? 'melayu' : swapTop(who, a.outfit); if (t === 'melayu') a.lowC = a.topC; if (t === 'kurta') a.bottom = 'trousers'; a.outfit = t; }
-  if (a.outfit === 'uniform' || a.outfit === 'pe') { if (who) a.hair = schoolHair(who, a.hair); const g = who ? who === 'g' : a.bottom === 'skirt'; if (a.outfit === 'pe') { if (!BROWN.includes(a.bottom) || (who && !SCHOOL[who].includes(a.bottom))) a.bottom = 'peshorts'; } else a.bottom = g ? 'culottes' : a.bottom === 'shorts' || (a.bottom !== 'slacks' && h % 5 < 2) ? 'bermudas' : a.bottom === 'bermudas' ? 'bermudas' : 'slacks'; }
+  if (a.outfit === 'uniform' || a.outfit === 'pe') { if (who) a.hair = TOWN[who].includes(a.hair) ? a.hair : NEAREST[who][a.hair] || TOWN[who][0]; /* schoolmates keep all their hairstyles */ const g = who ? who === 'g' : a.bottom === 'skirt'; if (a.outfit === 'pe') { if (!BROWN.includes(a.bottom) || (who && !SCHOOL[who].includes(a.bottom))) a.bottom = 'peshorts'; } else a.bottom = g ? 'culottes' : a.bottom === 'shorts' || (a.bottom !== 'slacks' && h % 5 < 2) ? 'bermudas' : a.bottom === 'bermudas' ? 'bermudas' : 'slacks'; }
   else if (who === 'b' && /^(skirt|long|culottes)$/.test(a.bottom)) a.bottom = 'trousers'; return a; }

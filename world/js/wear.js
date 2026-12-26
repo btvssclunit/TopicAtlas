@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12270557';
+import { T, lerp, clamp } from './core.js?v=12270608';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -83,7 +83,7 @@ vec3 pattern_(vec3 c) {
   else if (k > 40.5) m = on_(max(abs(ax - .100) - .0012, -z), w) * step(y, .60) * .8;                                                            // pressed line of the long trousers
   else if (k > 39.5) { float an = abs(atan(vCl.y, z + .006)), e = .136 + .046 * pow(clamp(1. - abs(an - .50) / .36, 0., 1.), .85) - length(vCl.yzw - vec3(0., 1.075, -.006)); m = on_(abs(e - .006) - .0022, w); }   // PE collar: a thin white line along the edge
   else if (k > 38.5) { vec2 t = vec2(vCl.y, z); return vCl.y < 0. ? crest_(c, vec2((a + 1.06) * .200, y - .560), .040, vec2(dFdx(vCl.y) * .5 - dFdx(z) * .9, px_.y), vec2(dFdy(vCl.y) * .5 - dFdy(z) * .9, py_.y)) : c; }   // culottes: on the right hip
-  else if (k > 37.5) return z > 0. ? crest_(c, vCl.yz - vec2(.071, .992), .030, px_, py_) : c;                                                               // shirt: on the left tip of the collar
+  else if (k > 37.5) { return z > 0. ? crest_(c, vCl.yz - vec2(.071, .992), .030, px_, py_) : c; }                                                                // shirt: on the left tip of the collar
   else if (k > 36.5) { float r_ = on_(vCl.y + .098 + .03 * exp(-pow((y - .86) / .16, 2.)), w), h_ = on_(mix(.192, .152, smoothstep(.850, .905, y)) - ax, w); m = max(r_, h_); c = mix(c, s, clamp(m, 0., 1.)); return z > 0. && !arm ? crest_(c, vCl.yz - vec2(.088, .920), .058, px_, py_) : c; }   // PE: white sleeves, white panel on the right side, crest on the left chest
   else if (k > 35.5) { vec2 v = vec2(z > 0. ? vCl.y : -vCl.y, y - .855); float ring = abs(length(vec2(max(abs(v.x - .030) - .006, 0.), max(abs(v.y) - .026, 0.))) - .022) - .0085, one = max(abs(v.x + .040) - .0095, abs(v.y) - .0565); m = max(on_(abs(abs(a) - 1.571) * .16 - .050, w), on_(min(ring, one), w)); }          // basketball: wide side panels and a number
   else if (k < 9.5) m = arm ? on_(abs(u - .135) - .009, w) : ax > .155 ? 0. : on_(abs(fract(vCl.y / .062) - .5) * .062 - .0145, w);     // broad stripes
