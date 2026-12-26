@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261135'; import { aside } from './solid.js?v=12261135';
-import { makePerson, RIG } from './people.js?v=12261135'; import { dressAs } from './include.js?v=12261135';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261139'; import { aside } from './solid.js?v=12261139';
+import { makePerson, RIG } from './people.js?v=12261139'; import { dressAs } from './include.js?v=12261139';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -107,7 +107,7 @@ const cast = (name, g, av = {}) => ({ name, g, av });
 const stu = (name, g, skin, hair, bag = 'pack', extra) => cast(name, g, { skin, hair, outfit: 'uniform', topC: 0, bottom: g === 'f' ? 'skirt' : 'trousers', lowC: 13, shoes: 'school', shoeC: 0, bag, bagC: [1, 6, 8, 3][skin % 4], hat: 'none', stache: false, ...extra });
 
 /* ---------- one scene as one skinned mesh ---------- */
-const V = new T.Vector3(); let bodyMat, facesMat, discs, discN = 0;
+const V = new T.Vector3(); let ctxTier = 'high', bodyMat, facesMat, discs, discN = 0;
 const copyMat = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; };
 // far version: points that are close together become one, so a person costs about a quarter
 function thin(src, cell) {
@@ -130,7 +130,7 @@ class Troupe {
     const n = this.jobs.reduce((s, j) => s + j.g.attributes.position.count, 0), P = new Float32Array(n * 3), Nn = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Uint16Array(n * 4), W = new Float32Array(n * 4); let o = 0;
     for (const j of this.jobs) { const g = j.g, c = g.attributes.position.count; P.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); C.set(g.attributes.color.array, o * 3); if (j.one) for (let i = 0; i < c; i++) { S[(o + i) * 4] = j.at; W[(o + i) * 4] = 1; } else { const a = g.attributes.skinIndex.array, w = g.attributes.skinWeight.array; for (let i = 0; i < c * 4; i++) S[o * 4 + i] = w[i] ? a[i] + j.at : j.at; W.set(w, o * 4); } o += c; g.dispose(); }
     const heads = new Set(this.actors.map(a => a.headBone)), src = { P, N: Nn, C, S, W, n, fine: b => heads.has(b) ? 0 : 1 }, skel = this.skel = new T.Skeleton(this.bones, this.inv), I = new T.Matrix4(), mk = g => { const m = new T.SkinnedMesh(g, bodyMat); m.bind(skel, I); m.boundingSphere = this.sphere; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; this.root.add(m); return m; };
-    this.far = mk(thin(src, .1)); this.near = mk(geom(P, Nn, C, S, W)); this.near.visible = false; this.tris = [n / 3, this.far.geometry.index.count / 3];
+    this.far = mk(thin(src, ctxTier === 'high' ? .1 : .15)); this.near = mk(geom(P, Nn, C, S, W)); this.near.visible = false; this.tris = [n / 3, this.far.geometry.index.count / 3];
     const F = this.actors.filter(a => a.p); if (F.length) { const P2 = [], N2 = [], C2 = [], S2 = [], W2 = [], I2 = []; let v = 0; const uv = []; for (const a of F) { const g = a.p.face.geometry; a.uvAt = v; for (const [k, l] of [['position', P2], ['normal', N2], ['color', C2], ['uv', uv]]) for (const x of g.attributes[k].array) l.push(x); const c = g.attributes.position.count, b = F.indexOf(a); for (let i = 0; i < c; i++) { S2.push(b, 0, 0, 0); W2.push(1, 0, 0, 0); } for (const i of g.index.array) I2.push(i + v); v += c; } const g = geom(P2, N2, C2, S2, W2, I2); this.uv = new T.BufferAttribute(new Float32Array(uv), 2).setUsage(T.DynamicDrawUsage); g.setAttribute('uv', this.uv); const m = this.faces = new T.SkinnedMesh(g, facesMat); m.bind(this.faceSkel = new T.Skeleton(F.map(a => a.p.head), F.map(() => new T.Matrix4())), I); m.boundingSphere = this.sphere; m.receiveShadow = true; m.matrixAutoUpdate = false; m.renderOrder = 1; this.root.add(m); }
     this.jobs = []; this.ready = true;
   }
@@ -263,9 +263,9 @@ const SCENES = [
 
 export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
+  ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12261135').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12261139').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -339,11 +339,11 @@ export function initLife(ctx) {
     frame++; const day = U.day.value < 0 ? .12 : U.day.value, now = periodOf(day), rate = last >= 0 && dt > 0 ? abs(wrap((day - last) * 6.2832)) / 6.2832 / dt : 0; if (rate > .008) fast = 1; else fast = Math.max(0, fast - dt * 4); if (hyp(pos.x - was[0], pos.z - was[1]) > 5) landed = 1; else landed = Math.max(0, landed - dt); was[0] = pos.x; was[1] = pos.z; const jump = fast > 0; last = day; const changed = now !== period; period = now; const on = alive(); world.visible = on; if (!on) return;
     if (!discOk) { const src = npcs.find(n => n.p?.disc) || null, any = live.find(L => L.S?.actors[0])?.S.actors[0]; const m = src?.p.disc.material || any?.p.disc.material; if (m) { discMesh.material = copyMat(m); discOk = true; } }
     // topic characters
-    let near = 0; for (const id in trios) { const q = trios[id]; if (!q.S) { if (q.L.every(n => n.p) && !(frame % 2)) { joinTrio(id); } continue; } let dd = 1e9; for (const n of q.L) dd = Math.min(dd, hyp(n.x - pos.x, n.z - pos.z)); q.S.root.visible = dd < SEE; if (dd >= SEE) continue; if (dd < 32) near += 3; for (const a of q.S.actors) if (!a.n && dd < 32) { a.p.look = 0; a.p.update(dt, t); pose(a, t, dt); } if (q.S.lamp) q.S.lamp.scale.setScalar(U.night.value > .2 ? 1 : .001); q.S.after(dd < 34); q.S.detail(dd < (tier === 'high' ? 9 : 6)); }
+    let near = 0; for (const id in trios) { const q = trios[id]; if (!q.S) { if (q.L.every(n => n.p) && !(frame % 2)) { joinTrio(id); } continue; } let dd = 1e9; for (const n of q.L) dd = Math.min(dd, hyp(n.x - pos.x, n.z - pos.z)); q.S.root.visible = dd < SEE; if (dd >= SEE) continue; if (dd < 32) near += 3; for (const a of q.S.actors) if (!a.n && dd < 32) { a.p.look = 0; a.p.update(dt, t); pose(a, t, dt); } if (q.S.lamp) q.S.lamp.scale.setScalar(U.night.value > .2 ? 1 : .001); q.S.after(dd < 34); q.S.detail(dd < (tier === 'high' ? 8 : 4)); }
     // which scenes belong to this hour and this place
     let grow = null; for (const L of live) { if (L.dead) continue; let d = 1e9; if (L.S?.actors.length) for (const a of L.S.actors) d = Math.min(d, hyp(a.x - pos.x, a.z - pos.z)); else if (L.route) for (let i = 0; i < L.route.p.length; i += 6) d = Math.min(d, hyp(L.route.p[i][0] - pos.x, L.route.p[i][1] - pos.z)); else for (const p of L.pts) d = Math.min(d, hyp(p[0] - pos.x, p[1] - pos.z)); L.dist = d; const w = wanted(L.d); if (!L.S) { if (w && d < SEE + 4 && !(rate > .008) && (jump || landed > 0 || changed || d > 20 || !inView(L) || L.first === undefined || (L.wait = (L.wait || 0) + dt) > 12)) { L.first = 1; L.wait = 0; if (!grow) { start(L); grow = L; } } } else { if (!w) { L.bye = (L.bye || 0) + dt; if (jump || d > 24 || !inView(L) || L.bye > 25) { stop(L); L.bye = 0; } } else { L.bye = 0; if (d > SEE + 14) stop(L); } } }
     shown = live.filter(L => L.S).sort((a, b) => a.dist - b.dist); const un = shown.find(L => !L.S.ready); if (un) growOne(un); used = Math.min(near, 6); let dn = 0;
-    for (const L of shown) { const S = L.S; if (!S.ready) continue; const n = S.actors.length, full = used + n <= FULL || (L === shown[0] && L.dist < 12), still = !full && used + n <= FULL + STILL; S.root.visible = L.dist < SEE && (full || still); if (!S.root.visible) { if (S.d.way) S.s += S.d.v * dt; continue; } used += n; S.clock += dt; if (full || (frame + n) % 5 === 0) { animate(L, full ? dt : Math.min(.05, S.clock), t, true); S.clock = 0; } S.detail(L.dist < (tier === 'high' ? 8 : 5)); if (S.near) S.near.castShadow = S.far.castShadow = L.dist < 17 && tier !== 'low'; for (const a of S.actors) if (!a.free) dn = shade(dn, a.x, a.y, a.z); }
+    for (const L of shown) { const S = L.S; if (!S.ready) continue; const n = S.actors.length, full = used + n <= FULL || (L === shown[0] && L.dist < 12), still = !full && used + n <= FULL + STILL; S.root.visible = L.dist < SEE && (full || still); if (!S.root.visible) { if (S.d.way) S.s += S.d.v * dt; continue; } used += n; S.clock += dt; if (full || (frame + n) % 5 === 0) { animate(L, full ? dt : Math.min(.05, S.clock), t, true); S.clock = 0; } S.detail(L === shown[0] && L.dist < (tier === 'high' ? 8 : n > 6 ? 0 : 4)); if (S.near) S.near.castShadow = S.far.castShadow = L.dist < 13 && tier === 'high'; for (const a of S.actors) if (!a.free) dn = shade(dn, a.x, a.y, a.z); }
     for (const id in trios) if (trios[id].S?.root.visible) { const S = trios[id].S; S.near.castShadow = S.far.castShadow = hyp(S.sphere.center.x - pos.x, S.sphere.center.z - pos.z) < 17; for (const a of S.actors) dn = shade(dn, a.p.root.position.x, a.p.root.position.y, a.p.root.position.z); } discMesh.count = discOk ? dn : 0; discMesh.instanceMatrix.needsUpdate = true;
     if (looking && (looking.L.dist > 9 || !looking.L.S)) shut();
   }

@@ -127,8 +127,8 @@ export const G = {
   rbox(w, h, d, r = .08) { // box with rounded edges
     r = Math.min(r, w / 2.01, h / 2.01, d / 2.01);
     return keep(`r${[w, h, d, r].map(v => v.toFixed(2))}`, () => {
-      const g = new T.BoxGeometry(1, 1, 1, 5, 5, 5), p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3();
-      const H = [w / 2, h / 2, d / 2], m = (t, a) => { const i = Math.round((t + .5) * 5), s = H[a]; return [-s, -s + r * .3, -s + r, s - r, s - r * .3, s][i]; };
+      const g = new T.BoxGeometry(1, 1, 1, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3();
+      const H = [w / 2, h / 2, d / 2], m = (t, a) => { const i = Math.round((t + .5) * 3), s = H[a]; return [-s, -s + r, s - r, s][i]; };
       for (let i = 0; i < p.count; i++) {
         v.set(m(p.getX(i), 0), m(p.getY(i), 1), m(p.getZ(i), 2));
         c.set(Math.max(-H[0] + r, Math.min(H[0] - r, v.x)), Math.max(-H[1] + r, Math.min(H[1] - r, v.y)), Math.max(-H[2] + r, Math.min(H[2] - r, v.z)));

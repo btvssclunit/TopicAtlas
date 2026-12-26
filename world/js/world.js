@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261135';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261139';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -13,12 +13,16 @@ export const SPOT = {
 };
 export const REGION = { geren: [-78, 52, 40], jiating: [-90, -10, 24], xiaoyuan: [-22, 5, 26], shequ: [22, 32, 28], guojia: [86, 5, 34], shijie: [40, -56, 60] };
 export const SPAWN = [-74, 61];
-const DISC = [[-80, 54, 40], [-48, 55, 22], [-90, -9, 25], [-24, 3, 26], [22, 31, 28], [54, 16, 16], [84, 3, 36], [-54, -4, 18], [-18, -30, 18], [-22, -62, 24], [18, -60, 25], [56, -55, 25], [92, -52, 22], [92, -30, 14]];
+const DISC = [[-80, 54, 40], [-48, 55, 22], [-90, -9, 25], [-24, 3, 26], [22, 31, 28], [54, 16, 16], [84, 3, 36], [-54, -4, 18], [-18, -30, 18], [-22, -62, 24], [18, -60, 25], [56, -55, 25], [92, -52, 22], [92, -30, 14],
+  [-80, -52, 24], [-110, -50, 22], [-58, -66, 16], [-80, -77, 20], [-106, -77, 20], [-122, -72, 15], [-123, -85, 13], [-66, -85, 13], [-64, -26, 8],
+  [8, 70, 17], [30, 72, 20], [54, 68, 20], [78, 60, 22], [102, 62, 22], [118, 60, 18], [10, 90, 14], [34, 90, 15], [58, 90, 16], [82, 88, 17], [106, 86, 18], [122, 80, 16], [122, -24, 14]];
 const RIVER = [[-62, -52], [-59, -30], [-55, -5], [-49, 18], [-33, 33], [-22, 55], [-16, 104]];
 const POND = [[-98, 45, 6.5], [-59, 79, 6], [83, 20, 12], [-24, -45, 5]];
 export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
-  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70, 14], [83, 34]]
+  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70, 14], [83, 34]],
+  [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
+  [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
 ];
 const LINES = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b]));
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return [Math.hypot(x - a - u * t, z - b - v * t), a + u * t, b + v * t]; };
@@ -122,7 +126,7 @@ export function buildTextures() {
     if (h > .3) {
       for (const q of FLAT) { if (SOFT(q)) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
         let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.hypot(a + 1, b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || (z % 1.5 + 1.5) % 1.5 < .09) ? joint : (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; c = mix(c, t, e); }
-      if (z > -34) { // paved footpath: slabs, a coloured edge strip and a pale kerb
+      if (z > -34 || x < -46) { // paved footpath: slabs, a coloured edge strip and a pale kerb
         const q = p < 2.8 ? nearD(x, z) : p, gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1, sl = gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8)));
         c = mix(c, kerb, smooth(1.95, 1.8, q)); c = mix(c, canal2, smooth(1.74, 1.68, q)); c = mix(c, pcn, smooth(1.66, 1.6, q)); c = mix(c, sl, smooth(1.24, 1.18, q));
       } else {
@@ -177,7 +181,7 @@ export function buildLand(scene, ramp) {
         // plot kerbs, left out where a path runs in
         c_ = mix(c_, cKerb, band(e_.g, .06, .42, w_) * smoothstep(1.5 - w_, 1.5 + w_, q_) * dry_);
         // footpath: pale kerb, drain line, coloured strip, concrete slabs. Not on the parade square, not in the world region
-        vec2 cq_ = abs(g_ - vec2(-19.5, 5.5)) - vec2(21.5, 14.5); float on_ = dry_ * step(-34., g_.y) * smoothstep(-1.2, .1, max(cq_.x, cq_.y)), out_ = smoothstep(.0, .1 + w_, e_.g);
+        vec2 cq_ = abs(g_ - vec2(-19.5, 5.5)) - vec2(21.5, 14.5); float on_ = dry_ * max(step(-34., g_.y), step(g_.x, -46.)) * smoothstep(-1.2, .1, max(cq_.x, cq_.y)), out_ = smoothstep(.0, .1 + w_, e_.g);
         c_ = mix(c_, cKerb, band(q_, 1.7, 2.02, w_) * on_ * out_); c_ = mix(c_, cDrain, band(q_, 1.62, 1.72, w_) * on_ * out_); c_ = mix(c_, cStrip, band(q_, 1.22, 1.63, w_) * on_ * out_);
         c_ = mix(c_, sl_, smoothstep(1.24 + w_, 1.24 - w_, q_) * on_);
         // running track: red rubber, rounded ends, four white lanes
@@ -199,7 +203,7 @@ export function buildLand(scene, ramp) {
   }
 
   // sea, river and ponds share one painted sheet
-  const wg = new T.PlaneGeometry(460, 390, 92, 78).rotateX(-Math.PI / 2);
+  const wg = new T.PlaneGeometry(460, 390, 46, 39).rotateX(-Math.PI / 2);
   const water = new T.Mesh(wg, new T.ShaderMaterial({
     fog: true, uniforms: { ...uni(), ...FOG },
     vertexShader: `${GLSL.uni} varying vec3 vWp; varying float vFogDepth; void main(){ vec4 wp = modelMatrix * vec4(position, 1.); wp.y += .018 * sin(uTime * .65 + wp.x * .22) ; vWp = wp.xyz; ${GLSL.bend} vec4 mv = viewMatrix * wp; vFogDepth = -mv.z; gl_Position = projectionMatrix * mv; }`,

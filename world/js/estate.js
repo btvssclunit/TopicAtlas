@@ -1,8 +1,9 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12261135';
-import { groundAt, FLAT, PATHS } from './world.js?v=12261135';
-import { circles, boxes } from './props.js?v=12261135';
+import { T, G, MAT, Paint, clamp } from './core.js?v=12261139';
+import { groundAt, FLAT, PATHS } from './world.js?v=12261139';
+import { circles, boxes, movers } from './props.js?v=12261139';
+import { initLod, plain } from './lod.js?v=12261139';
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -390,6 +391,7 @@ function collection(ctx, sites, away) {
 
 /* ---------- build: call before the trees are planted, so they keep clear ---------- */
 export function buildEstate({ scene, tier = 'high' }) {
+  const lod = new URLSearchParams(globalThis.location?.search).has('nolod') ? null : initLod({ scene, tier, movers });
   const list = [], clusters = {}, signs = [], most = tier === 'high' ? 5 : tier === 'mid' ? 3 : 2, reachR = tier === 'high' ? 46 : tier === 'mid' ? 36 : 26;
   for (const s of SITES) {
     const k = new Kit({ lo: 1 }), ry = s.ry || 0, c = cos(ry), n = sin(ry), y = s.y ?? groundAt(s.x, s.z) - .03, out = (X, Z) => [s.x + X * c + Z * n, s.z - X * n + Z * c]; TYPES[s.type || s.id](k, { ...s.o }); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
@@ -400,17 +402,23 @@ export function buildEstate({ scene, tier = 'high' }) {
     for (const q of k.signs) { const [X, Z] = out(q.x, q.z); signs.push({ ...q, x: X, y: q.y + y, z: Z, ry: q.ry + ry }); }
     const site = { ...s, y, ry, x0, x1, z0, z1, near: null }, K = clusters[s.c] ||= { sites: [], pen: [new Pen(), new Pen()] }; site.range = [k.far, k.farLit].map((pen, i) => { const D = K.pen[i], at = D.p.length / 3; for (let j = 0; j < pen.p.length; j += 3) { const [X, Z] = out(pen.p[j], pen.p[j + 2]); D.p.push(X, pen.p[j + 1] + y, Z); D.n.push(pen.n[j] * c + pen.n[j + 2] * n, pen.n[j + 1], -pen.n[j] * n + pen.n[j + 2] * c); D.c.push(pen.c[j], pen.c[j + 1], pen.c[j + 2]); } return [at, D.p.length / 3]; }); K.sites.push(site); list.push(site);
   }
-  for (const K of Object.values(clusters)) K.mesh = K.pen.map((pen, i) => { if (!pen.p.length) return null; const geo = pen.geometry(), n = pen.p.length / 3; geo.setIndex(new T.BufferAttribute(new Uint32Array(n), 1)); const m = new T.Mesh(geo, i ? MAT.glow : MAT.solid); m.geometry.boundingSphere.radius += 25; m.receiveShadow = !i; m.castShadow = !i; scene.add(m); return m; });
-  let board_ = null; const refill = K => K.mesh.forEach((m, i) => { if (!m) return; const a = m.geometry.index; let n = 0; for (const s of K.sites) if (!s.near?.on) for (let j = s.range[i][0]; j < s.range[i][1]; j++) a.array[n++] = j; a.needsUpdate = true; m.geometry.setDrawRange(0, n); m.visible = n > 0; });
+  // each building also has a still plainer copy for when it is a skyline: no small parts, nothing facing down
+  for (const K of Object.values(clusters)) K.pen.forEach((D, i) => { for (const s of K.sites) { const [a, b] = s.range[i], sub = k => new Float32Array(D[k].slice(a * 3, b * 3)), at = D.p.length / 3; if (b > a) { const f = plain({ attributes: { position: { array: sub('p'), count: b - a }, normal: { array: sub('n') }, color: { array: sub('c'), itemSize: 3 } } }, { speck: .95, step: 4 }); for (const k of 'pnc') for (const v of f[k]) D[k].push(v); } s.range[i + 2] = [at, D.p.length / 3]; } });
+  // js/solid.js reads every shape once, right after this. It gets the lowest 10 m with long strips cut short (a second faster); the real walls take over at the first update
+  const low = (pen, L) => { const out = [], P = pen.p, cut = (a, b, c, top, n) => { if (Math.min(a[1], b[1], c[1]) > top) return; const e = [[a, b, c], [b, c, a], [c, a, b]].map(([u, v, w]) => [Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]), u, v, w]).sort((u, v) => v[0] - u[0])[0]; if (e[0] < 3 || n > 14) { out.push(...a, ...b, ...c); return; } const m = e[1].map((v, i) => (v + e[2][i]) / 2); cut(e[1], m, e[3], top, n + 1); cut(m, e[2], e[3], top, n + 1); };
+    for (const s of L) for (let j = s.range[0][0]; j < s.range[0][1]; j += 3) cut(P.slice(j * 3, j * 3 + 3), P.slice(j * 3 + 3, j * 3 + 6), P.slice(j * 3 + 6, j * 3 + 9), s.y + 10, 0); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(out.length ? out : [0, 0, 0, 0, 0, 0, 0, 0, 0], 3)); return g; };
+  let read = false; const walls = () => { read = true; for (const K of Object.values(clusters)) for (const m of K.mesh) if (m) { m.geometry.dispose(); m.geometry = m.userData.real; } };
+  for (const K of Object.values(clusters)) K.mesh = K.pen.map((pen, i) => { if (!pen.p.length) return null; const geo = pen.geometry(), n = pen.p.length / 3; geo.setIndex(new T.BufferAttribute(new Uint32Array(n), 1)); const m = new T.Mesh(geo, i ? MAT.glow : MAT.solid); geo.boundingSphere.radius += 25; m.receiveShadow = !i; m.castShadow = false; m.userData.own = 1; m.userData.real = geo; m.geometry = low(pen, i ? [] : K.sites); scene.add(m); return m; });
+  let board_ = null; const refill = K => K.mesh.forEach((m, i) => { if (!m) return; const a = m.userData.real.index; let n = 0; for (const s of K.sites) if (!s.near?.on) { const q = s.range[s.sky ? i + 2 : i]; for (let j = q[0]; j < q[1]; j++) a.array[n++] = j; } a.needsUpdate = true; m.userData.real.setDrawRange(0, n); m.visible = !read || n > 0; });
   if (signs.length) { const m = signMesh([signs]); m.geometry.boundingSphere.radius += 30; scene.add(m); board_ = m; }
   Object.values(clusters).forEach(refill);
   const away = (s, x, z) => { const a = x - s.x, b = z - s.z, c = cos(s.ry), n = sin(s.ry), X = a * c - b * n, Z = a * n + b * c; return Math.hypot(Math.max(s.x0 - X, 0, X - s.x1), Math.max(s.z0 - Z, 0, Z - s.z1)); };
-  const show = (s, on) => { if (on && !s.near) { const k = new Kit(); TYPES[s.type || s.id](k, { ...s.o }); const g = new T.Group(); g.position.set(s.x, s.y, s.z); g.rotation.y = s.ry; for (const [pen, mat, sh] of [[k.near, MAT.solid, 1], [k.lit, MAT.glow, 0]]) if (pen.p.length) { const m = new T.Mesh(pen.geometry(), mat); m.geometry.boundingSphere.radius += 6; m.castShadow = !!sh; m.receiveShadow = !!sh; g.add(m); } scene.add(g); g.updateMatrixWorld(true); s.near = { g }; } if (s.near) { s.near.on = on; s.near.g.visible = on; } };
+  const show = (s, on) => { if (on && !s.near) { const k = new Kit(); TYPES[s.type || s.id](k, { ...s.o }); const g = new T.Group(); g.position.set(s.x, s.y, s.z); g.rotation.y = s.ry; for (const [pen, mat, sh] of [[k.near, MAT.solid, 1], [k.lit, MAT.glow, 0]]) if (pen.p.length) { const m = new T.Mesh(pen.geometry(), mat); m.geometry.boundingSphere.radius += 6; m.castShadow = !!sh; m.receiveShadow = !!sh; m.userData.own = 1; g.add(m); } scene.add(g); g.updateMatrixWorld(true); s.near = { g }; } if (s.near) { s.near.on = on; s.near.g.visible = on; } };
   const drop = s => { if (!s.near) return; scene.remove(s.near.g); s.near.g.traverse(o => o.geometry?.dispose()); s.near = null; };
   let wait = 0, px = 1e9, pz = 1e9;
   const settle = (x, z) => { const d = list.map(s => [away(s, x, z) - (s.near?.on ? 5 : 0), s]).sort((a, b) => a[0] - b[0]), want = new Set(d.slice(0, most).filter(q => q[0] < reachR).map(q => q[1])), dirty = new Set(); let made = 0;
-    for (const s of list) { const on = want.has(s); if (on !== !!s.near?.on) { if (on && !s.near && made++ > 1) { px = 1e9; continue; } show(s, on); dirty.add(clusters[s.c]); } else if (!on && s.near && away(s, x, z) > 95) drop(s); } dirty.forEach(refill); };
+    for (const s of list) { const on = want.has(s); if (on !== !!s.near?.on) { if (on && !s.near && made++ > 1) { px = 1e9; continue; } show(s, on); dirty.add(clusters[s.c]); } else if (!on && s.near && away(s, x, z) > 95) drop(s); const sky = away(s, x, z) > (tier === 'high' ? 60 : 28) - (s.sky ? 4 : 0); if (sky !== !!s.sky) { s.sky = sky; dirty.add(clusters[s.c]); } } dirty.forEach(refill); };
   let book = null;
-  return { meshes: () => [board_, ...Object.values(clusters).flatMap(K => K.mesh), ...list.map(q => q.near?.g)].filter(Boolean), sites: list, clusters, away, settle, attach(ctx) { return book ||= collection(ctx, list, away); }, near: () => book?.near() || null, list: () => book?.list(), get book() { return book; }, update(dt, time, pos) { if ((wait -= dt) > 0 || Math.hypot(pos.x - px, pos.z - pz) < 2) return; wait = .25; px = pos.x; pz = pos.z; settle(px, pz); } };
+  return { lod, meshes: () => [board_, ...Object.values(clusters).flatMap(K => K.mesh), ...list.map(q => q.near?.g)].filter(Boolean), sites: list, clusters, away, settle, attach(ctx) { return book ||= collection(ctx, list, away); }, near: () => book?.near() || null, list: () => book?.list(), get book() { return book; }, update(dt, time, pos) { if (!read) walls(); lod?.update(dt, pos); if ((wait -= dt) > 0 || Math.hypot(pos.x - px, pos.z - pz) < 2) return; wait = .25; px = pos.x; pz = pos.z; settle(px, pz); } };
 }
 export { CARDS, Kit, TYPES, K0, FH, VD, run, core, window_ };
