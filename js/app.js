@@ -14,7 +14,7 @@ function inRegion(t,rid){return t.region===rid||(t.also||[]).indexOf(rid)>=0;}
 function getJSON(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(url+" "+r.status);return r.json();});}
 
 /* ---------- state ---------- */
-var S={view:"world",region:null,topic:null,door:null,tab:"intro",mine:{s:null,lv:null},gloss:false,catS:null};
+var S={view:"cat",region:null,topic:null,door:null,tab:"intro",mine:{s:null,lv:null},gloss:false,catS:null};
 try{var saved=JSON.parse(localStorage.getItem("topicatlas-mine")||"null");if(saved&&typeof saved==="object")S.mine={s:saved.s||null,lv:saved.lv||null};}catch(e){}
 function saveMine(){try{localStorage.setItem("topicatlas-mine",JSON.stringify(S.mine));}catch(e){}}
 var LVNAME={s1:"中一",s2:"中二",s3:"中三",s4:"中四"};
@@ -31,7 +31,7 @@ function top(crumbs,here){
   var c=crumbs.length>1?'<nav class="crumbs" aria-label="位置">'+crumbs.map(function(x,i){return i<crumbs.length-1?'<button data-go="'+x[1]+'">'+x[0]+'</button><span aria-hidden="true">›</span>':'<span>'+x[0]+'</span>';}).join("")+'</nav>':"";
   function nb(id,label){return '<button data-go="'+id+'"'+(here===id?' aria-current="page"':'')+'>'+label+'</button>';}
   return '<header class="top"><div class="brand"><span class="brand-lockup"><img src="assets/atlas/title-calligraphy.webp" width="224" height="81" alt="谈天说地"><span class="en">Topic Atlas</span></span><span class="tag">示范版 · 内容待审</span></div>'+
-   '<nav class="nav" aria-label="主菜单">'+nb("world","话题地图")+nb("cat","课本目录")+'<a href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a></nav></header>'+c;
+   '<nav class="nav" aria-label="主菜单">'+'<a href="./">进入谈天说地</a>'+nb("cat","课本目录")+'<a href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a></nav></header>'+c;
 }
 function picker(){
   var s=ALL.map(function(x){return '<button data-ms="'+x+'" aria-pressed="'+(S.mine.s===x)+'">'+x+'</button>';}).join("");
@@ -187,7 +187,7 @@ function world(){
   var panelId=openPanel?openPanel.id:null;
   var focused=document.activeElement;
   var pickerFocus=focused&&focused.matches('[data-ms],[data-ml]')?{key:focused.hasAttribute('data-ms')?'data-ms':'data-ml',value:focused.getAttribute(focused.hasAttribute('data-ms')?'data-ms':'data-ml')}:null;
-  app.innerHTML='<div class="view atlas-home">'+top([["话题地图","world"]],"world")+
+  app.innerHTML='<div class="view atlas-home">'+top([["课本目录","cat"]],"world")+
    '<h1 class="atlas-heading">华文话题地图</h1><div class="atlas-tools"><button data-panel="atlas-intro">华文话题地图</button><button data-panel="atlas-picker">我的课本</button></div>'+
    atlasMap()+
    '<dialog class="atlas-panel" id="atlas-intro" aria-labelledby="atlas-heading"><button class="panel-close" data-close aria-label="Close">×</button>'+
@@ -228,7 +228,7 @@ function regionView(rid){
   }else body='<div class="grid">'+list.map(lmCard).join("")+'</div>';
   if(linked.length)body+='<section class="district"><h2>也连接到这里的话题</h2><div class="grid">'+linked.map(lmCard).join("")+'</div></section>';
   if(rid==="geren")body+=expressionBank();
-  app.innerHTML='<div class="view">'+top([["话题地图","world"],[r.name,""]],"")+
+  app.innerHTML='<div class="view">'+top([["课本目录","cat"],[r.name,""]],"")+
    '<section class="isle-head"><h1>'+r.name+(r.motto?'<span class="motto-h">'+r.motto+'</span>':'')+'</h1><p>'+r.blurb+'每张卡片列出这个话题在哪个年级、哪个单元，以及哪些源流学它。</p></section>'+picker()+body+foot()+'</div>';
 }
 
@@ -246,7 +246,7 @@ function catView(){
       return '<li>'+(topicReady(x.t)?'<button class="crow" data-topic="'+x.t.id+'" data-pref="'+s+'">'+inner+'</button>':'<div class="crow off">'+inner+'</div>')+'</li>';}).join("")+'</ol></section>';
   }).join("");
   app.innerHTML='<div class="view">'+top([["课本目录",""]],"cat")+
-   '<section class="isle-head"><h1>课本目录</h1><p>按课本的单元顺序，列出一个源流四年的话题。地图上的同一个话题，在这里会出现在它所属的单元。</p></section>'+seg+body+foot()+'</div>';
+   '<section class="isle-head"><h1>课本目录</h1><p>按课本的单元顺序，列出一个源流四年的话题，还有每个话题的文章、视频和练习。</p></section>'+seg+body+foot()+'</div>';
 }
 
 /* ---------- topic ---------- */
@@ -294,9 +294,9 @@ function panel(t,c,s){
 function topicView(id){
   var t=topic(id),c=C[id];
   if(!c&&!t.active){c={};C[id]=c;}
-  if(!c){app.innerHTML='<div class="view">'+top([["话题地图","world"]],"")+'<p>正在载入……</p></div>';
+  if(!c){app.innerHTML='<div class="view">'+top([["课本目录","cat"]],"")+'<p>正在载入……</p></div>';
     getJSON("data/content/"+id+".json").then(function(j){C[id]=j;if(S.view==="topic"&&S.topic===id)render();})
-    .catch(function(){app.innerHTML='<div class="view">'+top([["话题地图","world"]],"")+'<p>这个话题载入失败，请检查网络后再试。</p></div>';});
+    .catch(function(){app.innerHTML='<div class="view">'+top([["课本目录","cat"]],"")+'<p>这个话题载入失败，请检查网络后再试。</p></div>';});
     return;}
   var avail=t.doors.map(function(x){return x.s;});
   if(!S.door||avail.indexOf(S.door)<0){S.door=(S.mine.s&&avail.indexOf(S.mine.s)>=0)?S.mine.s:avail[0];}
@@ -306,7 +306,7 @@ function topicView(id){
     var dd=t.doors.filter(function(y){return y.s===x;})[0];
     return '<button class="door s-'+x+'" data-door="'+x+'" aria-pressed="'+(x===s)+'"><span class="s">'+x+'</span><span class="u">'+SHORT[x]+' · '+dd.lv+' '+dd.u+'</span><span class="knob"></span></button>';}).join("");
   var r=region(t.region),sub=r.subs&&t.sub?r.subs.filter(function(x){return x[0]===t.sub;})[0][1]:"";
-  var crumb=[["话题地图","world"],[r.name,"reg:"+r.id],[t.name,""]];
+  var crumb=[["课本目录","cat"],[r.name,"reg:"+r.id],[t.name,""]];
   var shownTabs=availableTabs(t,c,s);
   if(!shownTabs.some(function(x){return x[0]===S.tab;})){var firstTab=shownTabs.filter(function(x){return x[0]!=="vocab";})[0]||shownTabs[0];S.tab=firstTab[0];}
   var tabs=shownTabs.map(function(x){return '<button role="tab" id="topic-tab-'+x[0]+'" aria-controls="topic-panel" tabindex="'+(S.tab===x[0]?'0':'-1')+'" data-tab="'+x[0]+'" aria-selected="'+(S.tab===x[0])+'">'+x[1]+'<span class="gl">'+x[2]+'</span></button>';}).join("");

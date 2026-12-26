@@ -1,18 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>谈天说地 · Topic Atlas（示范版）</title>
-<meta name="description" content="谈天说地 · Topic Atlas｜百德中学华文组：按话题整理的中学华文自主学习网站（示范版，内容待审）。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><base href="world/"><meta name="robots" content="noindex">
+<title>谈天说地 · Topic Atlas</title>
+<meta name="claude:search" content="谈天说地 Topic Atlas as a 3D world to explore, for secondary school Chinese learners. Students walk through six regions and 37 topics, listen to three views at each place, collect words, complete sentences and then give their own spoken view. Prototype: all Chinese content is awaiting vetting.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js">
+<link rel="stylesheet" href="css/style.css?v=12262111">
+<link rel="stylesheet" href="css/explore.css?v=12262111">
+<link rel="stylesheet" href="css/travel.css?v=12262111">
+<link rel="stylesheet" href="css/wardrobe.css?v=12262111">
+<link rel="stylesheet" href="css/interiors.css?v=12262111">
+<link rel="stylesheet" href="css/chapter3.css?v=12262111">
+<link rel="stylesheet" href="css/heritage.css?v=12262111">
+<link rel="stylesheet" href="css/ubin.css?v=12262111">
+<link rel="stylesheet" href="css/abroad.css?v=12262111">
+<link rel="stylesheet" href="css/journeys.css?v=12262111">
+<link rel="stylesheet" href="css/seasons.css?v=12262111">
+<link rel="stylesheet" href="css/rides.css?v=12262111">
+<link rel="stylesheet" href="css/city.css?v=12262111">
+<link rel="stylesheet" href="css/plantbook.css?v=12262111">
+<link rel="stylesheet" href="css/quests.css?v=12262111">
+<link rel="stylesheet" href="css/include.css?v=12262111">
+<link rel="stylesheet" href="css/menu.css?v=12262111">
+<link rel="stylesheet" href="css/dialogue.css?v=12262111">
+<link rel="stylesheet" href="css/feedback.css?v=12262111">
 </head>
 <body>
-<div class="wrap" id="app"><p>正在载入……</p></div>
-<script src="js/app.js"></script>
+<canvas id="view" aria-label="可以走动探索的立体世界"></canvas>
+<div id="hud" hidden>
+  <div id="place"><b id="pname"></b><i id="punit"></i><span id="pstate"></span></div>
+  <div id="zoom" role="group" aria-label="看远看近"><button id="zin" aria-label="看近一点">＋</button><button id="zout" aria-label="看远一点">－</button></div><div id="tools"><button id="blook" aria-label="环顾四周">环顾</button><button id="bmap" aria-label="地图">地图</button><button id="bmenu" aria-label="菜单">菜单</button></div>
+  <div id="stick" role="img" aria-label="拖动箭头走路"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.4 19.6 12 15.9 4.6 19.6Z"/></svg></i></div><button id="jump" aria-label="跳跃，按住可以滑翔">跳</button><button id="act"></button>
+  <div id="note">原型 · 内容待审</div>
+</div>
+<div id="toast" role="status"></div>
+<div id="talk" hidden><div class="who"></div><div class="ask"></div><p></p><div class="row"><button class="say">朗读</button><button class="next">继续</button></div></div>
+<div id="panel" hidden role="dialog" aria-modal="true"></div>
+<div id="intro"><div class="card">
+  <img src="art/title.webp" alt="谈天说地"><h1>走出家门，看看世界</h1><p>你是云帆，住在组屋区的中学生。出门走走，问一问，找一找，看你能走多远。</p>
+    <div class="label">我是云帆</div><div id="look"></div>
+  <button id="go" disabled>正在画世界……</button><small>原型 · 中文内容待老师审核</small><a class="plain" href="https://btvssclunit.github.io/TopicAtlas/topics.html">只看话题资源（文章、视频和练习）</a>
+</div></div>
+<script type="module" src="js/carry.js?v=12262111"></script>
+<script type="module">import { mountPreview } from './js/wardrobe.js?v=12262111'; try { window.__look = mountPreview(document.querySelector('#look')); } catch (e) { console.warn(e); }</script>
+<script type="module" src="js/main.js?v=12262111"></script>
 </body>
 </html>

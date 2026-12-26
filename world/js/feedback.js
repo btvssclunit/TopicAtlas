@@ -27,8 +27,8 @@ export function personal(text) {
 const post = async (url, body, head = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...head }, body: JSON.stringify(body), signal: c.signal, credentials: 'omit' }); let j = {}; try { j = await r.json(); } catch { } return { s: r.status, j }; } finally { clearTimeout(t); } };
 const fire = v => typeof v === 'number' ? Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v } : { stringValue: String(v) };
 export const inboxDoc = (item, uid, day, school) => { // the shape the present Vocab Summit inbox accepts and shows
-  const { text, kind, pic, ...rest } = item, ctx = ['彩墨世界', item.place, item.who && `${item.who}：${flat(item.line, 60)}`].filter(Boolean).join(' · ').slice(0, 160);
-  const d = { uid, day, status: 'new', type: { wrong: 'bug', chinese: 'content', idea: 'idea' }[kind] || 'other', text: `【${NAME[kind]}】${text}`, ctx, page: '彩墨世界', stream: 'atlas3d', appV: 'atlas3d-' + item.game, ua: JSON.stringify({ kind, ...rest }) }; if (school) d.school = school; return d;
+  const { text, kind, pic, ...rest } = item, ctx = ['谈天说地', item.place, item.who && `${item.who}：${flat(item.line, 60)}`].filter(Boolean).join(' · ').slice(0, 160);
+  const d = { uid, day, status: 'new', type: { wrong: 'bug', chinese: 'content', idea: 'idea' }[kind] || 'other', text: `【${NAME[kind]}】${text}`, ctx, page: '谈天说地', stream: 'atlas3d', appV: 'atlas3d-' + item.game, ua: JSON.stringify({ kind, ...rest }) }; if (school) d.school = school; return d;
 };
 export const ADAPTERS = {
   // the feedback inbox of Vocab Summit, over plain web requests, with its own random sign-in made only when the first item is sent
@@ -124,7 +124,7 @@ export function initFeedback(ctx) {
       box = load(); const $ = page(`<h2>还没送出的意见</h2><p class="fb-big" role="status">${waiting() ? `这台设备上有 ${waiting()} 条。${CONFIG.live ? '连上网络后会自动送出。' : '可以复制，或者存成文件交给老师。收件箱开通以后，这些意见会自动送出；不想送出的，可以删掉。'}` : '这里没有意见了。'}</p><ul>${box.out.map((i, n) => `<li><b>${NAME[i.kind]}</b><span>${esc(i.text || '（没有写字）')}<small>${esc(i.when)}　${esc(i.place)}${i.pic ? '　有图片' : ''}</small></span><button type="button" data-n="${n}" aria-label="删掉第 ${n + 1} 条">删掉</button></li>`).join('')}</ul><div class="fb-row">${waiting() ? '<button type="button" class="fb-copy">复制</button><button type="button" class="fb-file">存成文件</button>' : ''}<button type="button" class="fb-go">返回</button></div>`), say = $('.fb-big');
       host.querySelectorAll('[data-n]').forEach(b => { b.onclick = () => { tap(); const i = box.out[+b.dataset.n]; box = load(); box.out = box.out.filter(q => q.id !== i.id); keep(box); tell(); saved(); }; }); $('.fb-go').onclick = () => { tap(); write(); };
       $('.fb-copy')?.addEventListener('click', async () => { tap(); const t = pack(false); try { await navigator.clipboard.writeText(t); say.textContent = '复制好了，可以交给老师。图片要存成文件才有。'; } catch { const a = mk('textarea', 'fb-code', ''); a.value = t; a.readOnly = true; host.querySelector('ul').replaceWith(a); a.select(); say.textContent = '请全选以后复制。'; } });
-      $('.fb-file')?.addEventListener('click', () => { tap(); const u = URL.createObjectURL(new Blob([pack(true)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `彩墨世界意见_${today().replace(/-/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 20000); say.textContent = '文件存好了，可以交给老师。'; }); $('.fb-go').focus({ preventScroll: true });
+      $('.fb-file')?.addEventListener('click', () => { tap(); const u = URL.createObjectURL(new Blob([pack(true)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `谈天说地意见_${today().replace(/-/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 20000); say.textContent = '文件存好了，可以交给老师。'; }); $('.fb-go').focus({ preventScroll: true });
     }
     write();
   }
