@@ -1,0 +1,101 @@
+// 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
+// Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
+const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
+export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
+const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
+const today = () => new Date().toDateString(), GONE = new Set(['stranger', 'visitor', 'strangerchild', 'transport']);
+const FEEL = { 开玩笑: 'happy', 做一做: 'happy', 分享经历: 'happy', 回应: 'happy', 表示不同意: 'think', 提出疑问: 'surprise', 追问: 'think', 请对方解释: 'think', 举例: 'happy', 语气: 'surprise' };
+
+export function initDialogue({ data, relations: R, A, stream, topics = {}, calm = () => false, onEnd = () => { }, onWarm = () => { }, onReact = () => { }, onWord = () => { }, onLine = null, say = null, root = document.body }) {
+  const T = data?.topics || {}, PP = R?.people || {}, TY = R?.types || {}, V = data?.vocab || {}, IN = data?.where || {}, LEVEL = data?.level || {};
+  const speak = (...a) => say ? say(...a) : A.say(...a); let mem = { v: 1, p: {}, words: {}, marks: true }; try { const m = JSON.parse(localStorage.getItem(KEY)); if (isO(m)) mem = { v: 1, p: isO(m.p) ? m.p : {}, words: isO(m.words) ? m.words : {}, marks: m.marks !== false }; } catch { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { } };
+  const rec = n => Object.hasOwn(mem.p, n) && isO(mem.p[n]) ? mem.p[n] : null, need = n => rec(n) || (mem.p[n] = { n: 0, pts: 0, met: Date.now() });
+  const lift = pts => { let k = 0; while (k < 4 && pts >= NEED[k + 1]) k++; return k; };
+  const warmth = n => Math.min(4, (PP[n]?.warmth || 0) + lift(+rec(n)?.pts || 0)), ladder = n => R.stages[TY[PP[n]?.type]?.[1]] || R.stages.default, stageName = n => ladder(n)[warmth(n)];
+  function warm(n, k) { if (!PP[n]) return 0; if (!(k > 0)) return warmth(n); const a = warmth(n), r = need(n); r.pts = Math.min(20, (+r.pts || 0) + k); save(); const b = warmth(n); if (b > a) onWarm(n, b, stageName(n)); return b; }
+
+  /* ---- syllabus words: longest first, only words in this student's own list ---- */
+  let lists = {}; const wordsFor = s => lists[s] ||= Object.keys(IN).filter(w => IN[w][s]).sort((a, b) => b.length - a.length);
+  function split(text, id) { // [text, word, strong]
+    const s = stream(), L = mem.marks ? wordsFor(s) : [], now = LEVEL[id]?.[s] ?? LEVEL[id]?.any ?? 9, hits = [], used = Array(text.length).fill(0), bad = data.avoid || [];
+    for (const w of L) for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) {
+      if (used.slice(i, i + w.length).some(Boolean)) continue; if (bad.some(([b, ctx]) => b === w && ctx.split('|').some(c => { const k = text.indexOf(c); return k >= 0 && k <= i && k + c.length >= i + w.length; }))) continue;
+      const at = IN[w][s], strong = at.includes(id); if (!strong && !at.some(t => (LEVEL[t]?.[s] ?? 9) <= now)) continue; for (let k = 0; k < w.length; k++) used[i + k] = 1; hits.push({ i, w, strong });
+    }
+    let a = 0, b = 0; const keep = hits.sort((x, y) => x.i - y.i).filter(h => h.strong ? ++a <= 3 : ++b <= 1), out = []; let c = 0; for (const h of keep) { if (h.i > c) out.push([text.slice(c, h.i)]); out.push([h.w, h.w, h.strong]); c = h.i + h.w.length; } if (c < text.length) out.push([text.slice(c)]); return out;
+  }
+  const paint = (seg, n = 1e9, live) => { let h = '', c = 0; for (const [t, w, s] of seg) { if (c >= n) break; const x = esc(t.slice(0, n - c)); h += w ? `<span class="w${s ? '' : ' lite'}"${live ? ` role="button" tabindex="0" data-w="${esc(w)}"` : ''}>${x}</span>` : x; c += t.length; } return h; };
+
+  /* ---- the panel ---- */
+  const box = document.createElement('section'); box.id = 'dlg'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '对话');
+  box.innerHTML = '<div class="who"></div><div class="mine" hidden></div><p class="now"></p><div class="sr" aria-live="polite"></div><div class="tip" role="status" hidden></div><div class="lead" hidden></div><div class="picks"></div><ol class="log" hidden tabindex="0" aria-label="刚才说过的话"></ol><div class="row"><button class="skip" type="button">先告辞</button><button class="back" type="button" aria-expanded="false">回看</button><button class="say" type="button">朗读</button><button class="next" type="button">继续</button></div><div class="card" role="dialog" aria-label="词语" hidden></div>';
+  root.append(box); const $ = q => box.querySelector(q), E = {}; for (const k of ['who', 'mine', 'now', 'sr', 'tip', 'lead', 'picks', 'log', 'skip', 'back', 'say', 'next', 'card']) E[k] = $('.' + k);
+  let S = null, from = null; const high = () => /G3|HCL/.test(stream());
+  const show = () => { const end = S.i >= S.text.length; E.now.innerHTML = paint(S.seg, S.i, end); };
+  function type(t) { S.text = t; S.seg = split(t, S.id); S.i = calm() ? t.length : 0; S.k = 0; S.key = `${S.id}-${S.name}-${hash(t)}`; S.voiced = A.hasClip(S.key) && A.voiceOn() && !A.muted(); if (onLine) onLine(S.name, t); else E.sr.textContent = S.name + '：' + t; E.now.classList.toggle('long', t.length > 30); show(); E.say.hidden = !A.canSpeak() && !A.hasClip(S.key); if (S.voiced) speak(t, S.g, S.key); else A.hush(); S.log.push([S.name, t]); }
+  const focus = b => b?.focus({ preventScroll: true });
+  function step() {
+    const q = S.q.shift(); if (!q) return finish(); unCard(); E.tip.hidden = true; E.picks.innerHTML = ''; E.lead.hidden = true; E.next.hidden = false; S.pick = null; if (q.pick) return choose(q.pick);
+    if (!q.after) E.mine.hidden = true; S.tip = q.tip || null; type(q.say); E.next.textContent = S.q.length ? '继续' : '再见'; if (E.log.hidden) focus(E.next); if (S.i >= S.text.length) shown();
+  }
+  function shown() { show(); if (S.tip) { E.tip.textContent = '语气小提示：' + S.tip; E.tip.hidden = false; S.tip = null; return; } if (S.q[0]?.pick) choose(S.q.shift().pick); }
+  function choose(o) {
+    S.pick = o; E.next.hidden = true; E.lead.hidden = false; E.lead.textContent = '你会怎么说？先大声说，再选。';
+    E.picks.innerHTML = o.map((x, i) => `<button type="button"${x.k === '做一做' ? ' class="do"' : ''}><i>${i + 1}</i><span>${paint(split(x.r, S.id))}</span>${x.k ? `<small>${esc(x.tip ? '回应' : x.k)}</small>` : ''}</button>`).join(''); [...E.picks.children].forEach((b, i) => b.onclick = () => answer(i)); if (E.log.hidden) focus(E.picks.firstChild);
+  }
+  function answer(i) {
+    const o = S.pick?.[i]; if (!o) return; S.pick = null; S.chosen++; unCard(); toggleLog(false); A.sfx?.tap?.(); S.log.push(['我', o.k === '做一做' ? `（${o.r}）` : o.r]); E.mine.innerHTML = o.k === '做一做' ? `（${paint(split(o.r, S.id), 1e9, 1)}）` : paint(split(o.r, S.id), 1e9, 1); E.mine.hidden = false; E.picks.innerHTML = ''; E.lead.hidden = true;
+    onReact(S.n, o.m || FEEL[o.k] || 'happy', o); if (o.mem) S.mem = o.mem; if (o.go) { S.q = o.go(); return step(); }
+    S.q.unshift(...o.a.map((t, k) => ({ say: t, after: 1, tip: k === o.a.length - 1 ? o.tip : null }))); step();
+  }
+  const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
+  const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '林奶奶';
+  function start(n) {
+    const name = n.v ? n.v.name : n.name, id = n.id, d = T[id]?.[name], r = PP[name]; if (!d || S) return false;
+    const old = rec(name), v = +old?.n || 0, ty = TY[r?.type] || ['', 'default', 'kind'], who = n.v?.who || data.extra?.[name]?.who || '';
+    S = { n, id, name, r, g: n.v?.g || data.extra?.[name]?.g || 'f', d, v, ty, log: [], q: [], chosen: 0 };
+    const greet = (R.greet[ty[2]] || R.greet.kind)[warmth(name)], first = d.first.filter(t => !t.hi || high());
+    if (!v) S.q = [...turns(first), ...says(d.end)];
+    else if (v === 1) S.q = [...turns(d.again.slice(0, 1)), ...(old.mem ? says([old.mem]) : []), ...turns(d.again.slice(1)), ...says(d.end2)];
+    else { const e = elderly(r, name), a = e ? R.later.askElder : R.later.ask; S.q = [{ say: greet }, { pick: [{ r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }, { r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { r: a[2], go: () => says([R.later.bye[e ? 1 : 0]]) }] }]; }
+    E.who.innerHTML = `${esc(name)}<small>${esc(who)}</small>${r ? `<em>${esc(v || !GONE.has(r.type) ? stageName(name) : ty[0])}</em>` : ''}`;
+    E.mine.hidden = true; toggleLog(false); box.hidden = false; box.classList.toggle('calm', !!calm()); step(); return true;
+  }
+  function finish() {
+    if (!S) return; const s = S, r = need(s.name), enough = !s.left || s.chosen >= 3, fresh = r.day !== today(); A.hush(); unCard(); S = null; box.hidden = true;
+    if (enough) { r.n = (+r.n || 0) + 1; r.day = today(); } if (s.mem) r.mem = s.mem; save(); if (enough) warm(s.name, r.n <= 2 ? 2 : fresh ? 1 : 0); onEnd(s.n, { visits: r.n, heard: enough, left: !!s.left });
+  }
+  function next() { if (!S) return; if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) return; if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
+  function leave() { // a polite goodbye that suits the person; pressing it again closes at once
+    if (!S) return; if (S.left) return finish(); S.left = 1; S.pick = null; S.tip = null; toggleLog(false); const L = R.leave[S.ty[2]] || R.leave.kind; E.mine.textContent = L[0].replace('{call}', S.r?.call && !/^(你|您)$/.test(S.r.call) ? S.r.call + '，' : ''); E.mine.hidden = false; S.log.push(['我', E.mine.textContent]); onReact(S.n, 'happy', { bye: 1 }); S.q = [{ say: L[1], after: 1 }]; step();
+  }
+  function toggleLog(on = E.log.hidden) { E.log.hidden = !on; E.back.setAttribute('aria-expanded', String(on)); E.back.textContent = on ? '收起' : '回看'; box.classList.toggle('reading', on); if (on && S) { E.log.innerHTML = S.log.map(([w, t]) => `<li class="${w === '我' ? 'me' : ''}"><b>${esc(w)}</b>${esc(t)}</li>`).join(''); E.log.scrollTop = 1e6; focus(E.log); } }
+  /* ---- word card: the talk stays exactly where it was ---- */
+  function card(w, at) { const v = V[w]; if (!v || !S) return; from = at; const L = mem.words[S.id] ||= []; if (!L.includes(w)) { L.push(w); save(); onWord(S.id, w); } E.card.innerHTML = `<div><b>${esc(w)}</b><span>${esc(v[0])}</span><em>${esc(v[1])}</em></div><p>${esc(v[2])}</p><p class="en" lang="en">${esc(v[3])}</p><div class="row">${A.canSpeak() ? '<button class="hear" type="button">听读音</button>' : ''}<button class="shut" type="button">知道了</button></div>`; E.card.hidden = false; const hear = E.card.querySelector('.hear'); if (hear) hear.onclick = () => speak(w, 'f'); E.card.querySelector('.shut').onclick = () => unCard(1); focus(E.card.querySelector('.shut')); }
+  function unCard(back) { if (E.card.hidden) return; E.card.hidden = true; if (back) focus(from?.isConnected ? from : E.next.hidden ? E.picks.firstChild : E.next); from = null; }
+  box.addEventListener('click', e => { const w = e.target.closest?.('[data-w]'); if (w) card(w.dataset.w, w); });
+  E.next.onclick = next; E.skip.onclick = leave; E.back.onclick = () => toggleLog(); E.say.onclick = () => S && speak(S.text, S.g, S.key);
+  function key(e) { // true when the key was used
+    if (!S) return false; const on = document.activeElement, use = () => { e.preventDefault(); return true; };
+    if (!E.card.hidden) { if (e.code === 'Escape' || e.code === 'KeyE') { unCard(1); return use(); } return false; }
+    if (on?.dataset?.w && /^(Enter|Space)$/.test(e.code)) { card(on.dataset.w, on); return use(); }
+    const i = /^(Digit|Numpad)([1-3])$/.exec(e.code); if (i && S.pick) { answer(i[2] - 1); return use(); }
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.code) && S.pick && E.log.hidden) { const b = [...E.picks.children], k = b.indexOf(on); focus(b[(k + (/Down|Right/.test(e.code) ? 1 : -1) + b.length) % b.length]); return use(); }
+    if (e.code === 'KeyE' || (e.code === 'Space' && !box.contains(on))) { if (S.pick && b4(on)) on.click(); else next(); return use(); }
+    if (e.code === 'KeyL') { toggleLog(); return use(); } if (e.code === 'Escape') { E.log.hidden ? leave() : toggleLog(false); return use(); } return false;
+  }
+  const b4 = on => on?.parentNode === E.picks, PITCH = { m: 210, f: 330, om: 150, of: 260, c: 420 };
+  function update(dt) { if (!S || S.i >= S.text.length) return; S.k += dt * 26; const was = S.i; while (S.k > 1 && S.i < S.text.length) { S.k--; S.i++; if (S.i % 2 && !S.voiced) A.sfx?.blip?.(PITCH[S.g] || 260); } if (S.i >= S.text.length) shown(); else if (S.i !== was) show(); }
+  /* ---- everything a 关系网 page needs; pass true to include people not met yet ---- */
+  function network(all) {
+    const met = n => !!(+rec(n)?.n), names = Object.keys(PP).filter(n => all || met(n)), has = new Set(names), links = [], seen = new Set(), info = n => topics[PP[n].topic]?.voices?.find(v => v.name === n) || data.extra?.[n] || {};
+    const people = names.map(n => { const r = PP[n]; return { name: n, who: info(n).who || '', type: r.type, relation: TY[r.type]?.[0] || '', how: r.how, call: r.call, callsYou: r.callsYou, warmth: warmth(n), stage: stageName(n), stages: ladder(n), met: met(n), visits: +rec(n)?.n || 0, topic: r.topic, topicName: topics[r.topic]?.name || '', view: met(n) ? info(n).view || '' : '' }; });
+    for (const n of names) for (const k of PP[n].knows) { const id = [n, k.name].sort().join('|'); if (has.has(k.name) && !seen.has(id)) { seen.add(id); links.push({ a: n, b: k.name, how: k.how }); } }
+    return { people, links, met: names.filter(met).length, total: Object.keys(PP).length, rules: { head: R.ruleHead, rows: R.rules } };
+  }
+  return { start, next, key, update, leave, network, warmth, stageName, card, relation: n => PP[n] || null, help: (n, k = 1) => warm(n, Math.min(3, k)), talking: n => !!S && S.n === n && S.i < S.text.length, has: (id, name) => !!T[id]?.[name],
+    words: id => (id ? mem.words[id] || [] : Object.keys(mem.words).flatMap(t => mem.words[t].map(w => ({ topic: t, w })))).map(x => typeof x === 'string' ? { topic: id, w: x } : x).filter(x => V[x.w]).map(x => ({ ...x, py: V[x.w][0], pos: V[x.w][1], zh: V[x.w][2], en: V[x.w][3] })),
+    get marks() { return mem.marks; }, setMarks(v) { mem.marks = !!v; save(); if (S) { S.seg = split(S.text, S.id); show(); if (S.pick) choose(S.pick); } }, stop() { if (S) { A.hush(); unCard(); S = null; box.hidden = true; } }, get active() { return !!S; }, get now() { return S; }, split, forget() { mem = { v: 1, p: {}, words: {}, marks: mem.marks }; save(); } };
+}

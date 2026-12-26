@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261109';
-import { makePerson, RIG } from './people.js?v=12261109'; import { dressAs } from './include.js?v=12261109';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261126';
+import { makePerson, RIG } from './people.js?v=12261126'; import { dressAs } from './include.js?v=12261126';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -155,7 +155,7 @@ function pose(a, t, dt, att = 0) {
 
 /* ---------- 111 topic characters: [name, act, dx, dz, facing, held, extra]. facing: 0 = away from the landmark, PI = to it, 'c' = to the middle of the three ---------- */
 const TRIO = {
-  s1u4: [['明辉', 'sitread', -2.3, 4.2, .5, 'book'], ['诗婷', 'stretch', .3, 5.8, -.4], ['黄伯伯', 'carve', 2.9, 3.6, -.5, 'chisel']],
+  s1u4: [['明辉', 'drink', -2.3, 4.2, .5, 'bottle'], ['诗婷', 'stretch', .3, 5.8, -.4], ['黄伯伯', 'carve', 2.9, 3.6, -.5, 'chisel']],
   s2u4: [['嘉欣', 'cook', -2.8, 2.6, .5, ['wok'], { set: 'wokstand' }], ['建国叔叔', 'steady', .8, 4.6, 1.2, 0, { ride: 'kid' }], ['阿米娜', 'sitwrite', 3.4, 3.4, -.7, ['notes', 'pen']]],
   s3u2: [['拉维', 'trot', -2.4, 4.4, .2], ['雨涵', 'racket', 2.7, 5, -.6, 'racket'], ['王奶奶', 'qigong', .2, 3.9, 0]],
   s3u5: [['福来爷爷', 'tea', -1.7, 3.6, .5, 'kopi'], ['晓彤', 'sitwrite', 1.9, 4, -.6, ['notes', 'pen']], ['丹尼尔', 'listen', .3, 5.4, 'c']],
@@ -265,7 +265,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12261109').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12261126').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
