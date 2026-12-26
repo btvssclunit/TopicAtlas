@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12270732';
+import { T, lerp, clamp } from './core.js?v=12270739';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -48,7 +48,10 @@ const LONG = .30, SHORT = .13, BODY = {
   station: (A, c) => { A('shirt', c, { pat: 31, c2: '#3f4654' }); A('pcollar', '#3f4654'); A('oplacket', mix(c, .06)); A('obuttons', '#fffaf2'); A('lanyard', '#2f3850'); A('card', '#fffaf0'); }
 };
 // 云帆's own festive clothes, made for that body: which file, and what goes on in which colour. Everything else in the town keeps the shapes above
-export const OWN = {
+export const OWN = { // a 1 at the end: worn with whatever lower half the player chose
+  hoodie: ['cas', (A, c, a, k) => { A('yhood', c); A('yhoodhood', mix(c, .04)); A('yhoodband', mix(c, .13)); A('yhoodpock', mix(c, .06)); A('yhoodline', mix(c, .24)); A('yhoodlace', lum(c) > .75 ? mix(c, .45, '#6a5a4a') : CREAM); k.arm = LONG; }, 1],
+  raglan: ['cas', (A, c, a, k) => { const s = lum(c) > .8 ? '#5a9fd0' : c; A('yragbody', '#fff6e8'); A('yragsleeve', s); A('yragneck', s); A('yragseam', s); A('yragcuff', mix(s, .12)); A('yragcloud', s); k.arm = .20; }, 1],
+  dress: ['cas', (A, c, a, k) => { const w = lum(c) > .8 ? '#e9a79c' : CREAM; A('ydress', c); A('ydskirt', c); A('ydcollar', w); A('ydhem', w); A('ydbtn', w); A('ydbelt', mix(c, .16)); A('undershorts', '#24201f'); k.arm = .10; k.legTop = .39; }],
   qipao: ['cn', (A, c, a, k) => { const t = trim(c), f = lum(c) > .6 ? '#e58a86' : mix(c, .78, CREAM); A('yqipao', c); A('yqstand', c); A('yqtrim', t); A('yqknots', t); A('yqflower', f); A('yqheart', t); A('yqcuff', t); A('yqshort', mix(c, .55)); k.arm = .07; k.legTop = .30; }],
   tang: ['cn', (A, c, a, k, l) => { const t = trim(c); A('ytang', c); A('ytstand', c); A('ytpock', mix(c, .05)); A('yttrim', t); A('ytknots', t); A('ytcuff', CREAM); A('trousers', l); k.arm = LONG; }],
   baju: ['my', (A, c, a, k, l) => { const t = lum(c) > .6 ? mix(c, .35, '#8a4a3a') : mix(c, .80, CREAM); A('ybaju', c); A('ybtrim', t); A('ybbtn', GOLD); A('ybcuff', t); A('ybflower', t); A('ybheart', GOLD); A('ylskirt', l); k.arm = LONG; k.legTop = .16; }],

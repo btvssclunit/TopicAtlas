@@ -3,7 +3,7 @@
 const GIRL = ['qipao', 'saree', 'kebaya', 'baju', 'cheong', 'dress', 'dance'], BOY = ['melayu', 'kurta', 'tang']; // clothes cut for women, clothes cut for men; every other top is for both
 export const SCHOOL = { b: ['bermudas', 'slacks'], g: ['culottes'] }; // brown school bottoms, the usual one first. Girls: culottes only (owner's decision, 27 Dec 2026)
 const FIXED = { baju: 'long', kebaya: 'long', saree: 'long', qipao: 'long', dress: 'skirt', dance: 'skirt', melayu: 'trousers', football: 'shorts', basket: 'shorts' }; // these come with their own lower half
-const LONGS = ['kurta', 'tang', 'chef', 'garden', 'nurse', 'engineer', 'pilot', 'station', 'coat', 'ink'], CASUAL = { b: ['shorts', 'trousers'], g: ['shorts', 'trousers', 'skirt'] };
+const LONGS = ['kurta', 'tang', 'chef', 'garden', 'nurse', 'engineer', 'pilot', 'station', 'coat', 'ink'], CASUAL = { b: ['shorts', 'trousers', 'jogger'], g: ['shorts', 'trousers', 'jogger', 'skirt'] };
 const BROWN = ['bermudas', 'slacks', 'culottes'], SHORTISH = { shorts: 1, bermudas: 1, peshorts: 1, skirt: 1, culottes: 1 };
 export const topOk = (who, top) => !(who === 'b' ? GIRL : BOY).includes(top);
 export const bottomsFor = (who, top) => top === 'uniform' ? SCHOOL[who] : top === 'pe' ? ['peshorts', ...SCHOOL[who]] : FIXED[top] ? [FIXED[top]] : LONGS.includes(top) ? ['trousers'] : /^(camp|explorer)$/.test(top) ? ['shorts', 'trousers'] : CASUAL[who];
@@ -19,7 +19,7 @@ export function bottomFor(who, top, bottom) { const L = bottomsFor(who, top); if
 // To show one, take its name out of this table; nothing else needs to change. Townspeople may still wear them.
 // A student who had paid for a hidden thing gets the coins back and wears the nearest shown one (NEAR below).
 export const HIDDEN = {
-  outfit: 'hoodie dress raglan sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
+  outfit: 'sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
   shoes: 'boot', bag: 'basket drum', hold: 'book umbrella football basketball racket brush fan lantern',
   hair: 'swept curly hipony pony short fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
 };
