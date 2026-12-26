@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270643';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270643';
-import { circles, boxes, movers } from './props.js?v=12270643'; import { onRoad } from './solid.js?v=12270643'; import { buildRoad } from './road.js?v=12270643'; import { buildBridgeLifts } from './bridge_lift.js?v=12270643'; import { buildTownland } from './townland.js?v=12270643'; import { buildCanal, buildGreens } from './canal.js?v=12270643';
+import { reads } from './signread.js?v=12270648'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270648';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270648';
+import { circles, boxes, movers } from './props.js?v=12270648'; import { onRoad } from './solid.js?v=12270648'; import { buildRoad } from './road.js?v=12270648'; import { buildBridgeLifts } from './bridge_lift.js?v=12270648'; import { buildTownland } from './townland.js?v=12270648'; import { buildCanal, buildGreens } from './canal.js?v=12270648';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -39,7 +39,7 @@ function buildBoards(scene) {
   }
   if (cy > 2048 - R) console.error('boards: picture is full', cy);
   const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const f = (a, n) => new T.Float32BufferAttribute(a, n); set.forEach(({ P, N, Q }, i) => { if (!P.length) return; const geo = new T.BufferGeometry(); geo.setAttribute('position', f(P, 3)); geo.setAttribute('normal', f(N, 3)); geo.setAttribute('uv', f(Q, 2));
-  const m = new T.Mesh(geo, soft({ board: 1, see: 1, ...(i ? { city: 1 } : {}) }, { vertexColors: false, map: t, polygonOffset: true, polygonOffsetFactor: -2 })); m.frustumCulled = false; scene.add(m); });
+  const m = new T.Mesh(geo, soft({ board: 1, see: 1, ...(i ? { city: 1 } : {}) }, { vertexColors: false, map: t, polygonOffset: true, polygonOffsetFactor: -2 })); m.frustumCulled = false; scene.add(m); reads(m, words.filter(b => !!b.city === !!i)); });
 }
 
 /* ---------- a place: its own group, so it is skipped when off screen ---------- */

@@ -1,6 +1,6 @@
 // The people who happen to be at the places by the bay (js/farstage.js). They are scenes of js/life.js, so they sit, talk, take photos and leave with the hour and the rain like the people of the town.
 // They stand in the picture only: nothing here is a conversation, a word or a task.
-import { T } from './core.js?v=12270643'; import { STAGES } from './farstage.js?v=12270643';
+import { T } from './core.js?v=12270648'; import { STAGES } from './farstage.js?v=12270648';
 const PI = Math.PI, FY = 1;
 export const bayLife = ({ stu, cast }) => {
   const old = (n, g, o) => cast(n, g === 'm' ? 'om' : 'of', o), kid = (n, skin, hair, topC, o) => cast(n, 'c', { skin, hair, topC, outfit: 'tee', bottom: 'shorts', bag: 'none', ...o }), tee = (n, g, skin, hair, topC, o) => cast(n, g, { skin, hair, topC, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker', ...o });

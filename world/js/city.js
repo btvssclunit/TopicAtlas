@@ -1,8 +1,8 @@
 // Singapore places to travel to: 地铁站, 星耀樟宜, 植物园, 滨海湾花园, 东海岸公园, and the train ride that takes you there.
 // Each place is built when entered and thrown away on leaving. All text is in data/city.json.
-import { cityHall } from './transit_cityhall.js?v=12270643'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270643';
-import { G, Paint, C } from './singapore.js?v=12270643';
-import { FLORA } from './flora.js?v=12270643';
+import { reads } from './signread.js?v=12270648'; import { cityHall } from './transit_cityhall.js?v=12270648'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270648';
+import { G, Paint, C } from './singapore.js?v=12270648';
+import { FLORA } from './flora.js?v=12270648';
 
 const KEY = 'topicatlas3d.city.v1', OX = 1300, OZ = 640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -60,7 +60,7 @@ class Stage {
   build() {
     for (const [p, m, sh] of [[this.p, MAT.solid, true], [this.q, MAT.glow, false], [this.f, MAT.leaf, true], [this.b, M().body, false]]) if (p.p.length) this.mesh(p, m, sh); if (this.gl.p.length) { const m = this.mesh(this.gl, M().glass, false); m.renderOrder = 4; m.receiveShadow = false; }
     if (this.boards.length) { const cell = {}, P = [], N = [], Q = [], R = 80; let cx = 0, cy = 0; const t = tex(1024, 1024, g => { for (const b of this.boards) { const rows = Array.isArray(b.t) ? b.t : [b.t], k = [rows.join('|'), b.bg, b.fg, (b.w / b.h).toFixed(1)].join(), hh = R * (rows.length > 1 ? 2 : 1), w = min(1020, Math.round(hh * b.w / b.h)); if (!cell[k]) { if (cx + w > 1024) { cx = 0; cy += R * 2 + 2; } g.fillStyle = b.bg; g.fillRect(cx, cy, w, hh); const n = max(...rows.map(r => [...r].reduce((n, c) => n + (c < 'z' ? .6 : 1), 0))), f = min(hh * .7 / rows.length, w * .88 / n); g.font = `900 ${f}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = b.fg; rows.forEach((r, i) => g.fillText(r, cx + w / 2, cy + hh * .53 + (i - (rows.length - 1) / 2) * f * 1.3)); cell[k] = [cx + 1, cy + 1, cx + w - 1, cy + hh - 1]; cx += w + 2; } const [u0, v0, u1, v1] = cell[k].map(v => v / 1024), c = cos(b.ry), s = sin(b.ry), at = (i, j) => { P.push(b.x + i * b.w / 2 * c, b.y + j * b.h / 2, b.z - i * b.w / 2 * s); N.push(s, 0, c); Q.push(i < 0 ? u0 : u1, 1 - (j < 0 ? v1 : v0)); }; at(-1, -1); at(1, -1); at(1, 1); at(-1, -1); at(1, 1); at(-1, 1); } });
-      const ge = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); ge.setAttribute('position', f(P, 3)); ge.setAttribute('normal', f(N, 3)); ge.setAttribute('uv', f(Q, 2)); this.add(new T.Mesh(ge, new T.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -2 }))); }
+      const ge = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); ge.setAttribute('position', f(P, 3)); ge.setAttribute('normal', f(N, 3)); ge.setAttribute('uv', f(Q, 2)); this.add(reads(new T.Mesh(ge, new T.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -2 })), this.boards)); }
     return this;
   }
 }
@@ -236,7 +236,7 @@ export function initCity(ctx) {
   const has = (id, i) => (store.words[id] || []).includes(i), gloss = (py, en) => S.stream === 'HCL' ? ['', ''] : ['　' + py, en], hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang + v.name));
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('city-bar', '<button class="go"></button>'), talk = mk('city-talk'), card = mk('city-card'), pad = mk('city-pad'), veil = mk('city-veil', '<i></i><i></i><b></b>');
   bar.firstChild.onclick = () => { sfx.tap?.(); here === 'ride' ? endRide() : leave(); };
-  const loaded = fetch('data/city.json?v=12270643').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
+  const loaded = fetch('data/city.json?v=12270648').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
 
   /* ---------- going in and out ---------- */
   async function curtain(col, name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); let hold; try { hold = await mid(); } catch (e) { console.error(e); } await later(hold ? 900 : calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }

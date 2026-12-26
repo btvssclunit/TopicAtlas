@@ -1,6 +1,6 @@
 // 远方的地方: eleven walkable destinations reached by plane. Each place is built when entered and thrown away on leaving.
 // All text is in data/abroad.json. Interface: { active, near, blocked, floorAt, update, enter(id), leave, list }. See docs/abroad_integration.md.
-import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth } from './core.js?v=12270643';
+import { readable } from './signread.js?v=12270648'; import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth } from './core.js?v=12270648';
 const KEY = 'topicatlas3d.abroad.v1', OX = 2100, OZ = 0, FY = 1, PI = Math.PI, sin = Math.sin, cos = Math.cos;
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = `"Kaiti SC","STKaiti","KaiTi",${FONT}`;
 const K = { white: '#fffaf0', cream: '#fff3d9', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', bark: '#6b4a34', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#cfc6b4', ink: '#4a3a33' };
@@ -75,7 +75,7 @@ class Site {
   land(w, d, draw, o = {}) { const n = o.n || 1, m = new T.Mesh(new T.PlaneGeometry(w, d, n, o.m || n).rotateX(-PI / 2), null), p = m.geometry.attributes.position, X = o.x || 0, Z = o.z || 0, s = o.px || 20; if (o.h) { for (let i = 0; i < p.count; i++) p.setY(i, o.h(p.getX(i) + X, p.getZ(i) + Z)); m.geometry.computeVertexNormals(); } const k = Math.min(1, 2048 / Math.max(w * s, d * s)) * s; m.material = soft({ plain: 1, pic: 1 }, { vertexColors: false, map: tex(w * k | 0, d * k | 0, g => { g.scale(k, k); g.translate(w / 2 - X, d / 2 - Z); draw(g); }) }); m.position.set(X, o.y || 0, Z); m.receiveShadow = true; return this.add(m); }
   sea(y = -1.1, o = {}) { const m = new T.Mesh(new T.PlaneGeometry(o.w || 520, o.d || 520).rotateX(-PI / 2), water(this.look, o.mirror)); m.position.set(o.x || 0, y, o.z || 0); if (o.mirror) m.renderOrder = 2; return this.add(m); }
   trees(kind, at, mat = 'leaf', ...a) { const p = new Paint(); TREE[kind](p, ...a); return this.add(inst(p, M()[mat], at)); }
-  sign(text, w, h, x, y, z, ry = 0, o = { bg: '#fff8ea', edge: K.coral }) { const m = new T.Mesh(new T.PlaneGeometry(w, h), picMat(board(text, w, h, o))); m.position.set(x, y, z); m.rotation.y = ry; return this.add(m); }
+  sign(text, w, h, x, y, z, ry = 0, o = { bg: '#fff8ea', edge: K.coral }) { const m = readable(new T.Mesh(new T.PlaneGeometry(w, h), picMat(board(text, w, h, o))), text); m.position.set(x, y, z); m.rotation.y = ry; return this.add(m); }
   who(id, x, z, yaw, av = {}, o = {}) { const d = this.d.people?.[id] || {}; const n = { id, d, x, z, yaw, av, reach: 2.4, ...o }; this.people.push(n); if (!o.path) this.rounds.push; return n; }
   walk(name, g, path, av, speed = 1.3) { this.people.push({ id: 'walk', d: { name, g }, x: path[0][0], z: path[0][1], yaw: 0, av, reach: 0, path, speed, i: 1 }); }
   spot(o) { this.spots.push({ r: 2.2, ...o }); return this; }
@@ -359,7 +359,7 @@ export function initAbroad(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('abr-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('abr-talk'), card = mk('abr-card'), pad = mk('abr-pad'), veil = mk('abr-veil', '<div><b></b><span></span></div>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) album(); };
-  const ready = fetch('data/abroad.json?v=12270643').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
+  const ready = fetch('data/abroad.json?v=12270648').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(c, a, b, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', c); veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.className = a ? '' : 'none'; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 400); let ok = true; try { mid(); } catch (e) { ok = false; console.error('abroad', e); } await later(calm ? 60 : 420); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); return ok; }
 

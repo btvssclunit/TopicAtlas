@@ -1,10 +1,10 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12270643';
-import { groundAt, FLAT, PATHS } from './world.js?v=12270643';
-import { circles, boxes, movers } from './props.js?v=12270643';
-import { initLod, plain } from './lod.js?v=12270643';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270643'; // every HDB front, back and end wall
+import { reads } from './signread.js?v=12270648'; import { T, G, MAT, Paint, clamp } from './core.js?v=12270648';
+import { groundAt, FLAT, PATHS } from './world.js?v=12270648';
+import { circles, boxes, movers } from './props.js?v=12270648';
+import { initLod, plain } from './lod.js?v=12270648';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270648'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -245,7 +245,7 @@ export function signMesh(lists) {
     if (!cell[k]) { if (cx + w > 1024) { cx = 0; cy += H + 2; } g.fillStyle = b.bg; g.fillRect(cx, cy, w, H); const f = Math.min(H * .78, w * .9 / [...b.t].reduce((n, c) => n + (c < 'z' ? .6 : 1), 0)); g.font = `900 ${f}px "Noto Sans SC","PingFang SC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = b.fg; g.fillText(b.t, cx + w / 2, cy + H * .54); cell[k] = [(cx + 1) / 1024, 1 - (cy + 1) / 512, (cx + w - 1) / 1024, 1 - (cy + H - 1) / 512]; cx += w + 2; }
     const [u0, v1, u1, v0] = cell[k], c = cos(b.ry), s = sin(b.ry); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { P.push(b.x + i * b.w / 2 * c + s * .02, b.y + j * b.h / 2, b.z - i * b.w / 2 * s + c * .02); N.push(s, 0, c); Q.push(i < 0 ? u0 : u1, j < 0 ? v0 : v1); } }
   const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const geo = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); geo.setAttribute('position', f(P, 3)); geo.setAttribute('normal', f(N, 3)); geo.setAttribute('uv', f(Q, 2)); geo.computeBoundingSphere();
-  return new T.Mesh(geo, signMat(t));
+  return reads(new T.Mesh(geo, signMat(t)), lists.flat());
 }
 const signMat = t => { const m = MAT.solid.clone(); m.vertexColors = false; m.map = t; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.onBeforeCompile = MAT.solid.onBeforeCompile; m.customProgramCacheKey = MAT.solid.customProgramCacheKey; return m; };
 
