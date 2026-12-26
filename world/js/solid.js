@@ -2,15 +2,16 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12262259';
-import * as LAND from './world.js?v=12262259'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12262259'; import { planted } from './flora.js?v=12262259';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12262328';
+import * as LAND from './world.js?v=12262328'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12262328'; import { planted } from './flora.js?v=12262328';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
 // The road for vehicles is LANE in js/world.js. js/rides.js drives along it; everything else keeps off it.
 const at = (x, z) => { const i = (x - WORLD.x0) * CS | 0, j = (z - WORLD.z0) * CS | 0; return i < 0 || j < 0 || i >= NX || j >= NZ ? -1 : j * NX + i; };
-const mark = (x, y, z) => { const k = at(x, z); if (k < 0) return; const h = y - base[k]; if (h > .04 && h < TOP) bits[k] |= 1 << (h / SL | 0); if (flat && h > -.1 && h < .3 && pads) { const e = y - groundAt(x, z); if (e > .02 && e < .2) pads[k] = Math.max(pads[k], e * 200 | 0); } };
+export const also = { put: null }, baseAt = (x, z) => { const k = at(x, z); return k < 0 || !base ? 0 : base[k]; }; let nowMesh = null; // walk.js listens here: the same shapes, read once
+const mark = (x, y, z) => { const k = at(x, z); if (k < 0) return; const h = y - base[k]; if (also.put) also.put(x, h, z, nowMesh); if (h > .04 && h < TOP) bits[k] |= 1 << (h / SL | 0); if (flat && h > -.1 && h < .3 && pads) { const e = y - groundAt(x, z); if (e > .02 && e < .2) pads[k] = Math.max(pads[k], e * 200 | 0); } };
 // all slices between two heights above ground, as a mask
 const band = (a, b) => { const lo = clamp(Math.floor(a / SL), 0, 32), hi = clamp(Math.ceil(b / SL), 0, 32); let m = 0; for (let i = lo; i < hi; i++) m |= 1 << i; return m; };
 
@@ -49,7 +50,7 @@ export function find(x, z, r = .5, owner, far = 6, o) { for (let d = 0; d <= far
 
 let known = new WeakSet();
 function scan(root, skip, info) { const moving = new Set([...movers.map(m => m.m), ...skip]), ok = new Set([MAT.solid, MAT.mark, MAT.body, MAT.pass, MAT.glow, MAT.flag, MAT.citySolid, MAT.cityMark, MAT.cityGlow, MAT.cityFlag]);
-  const walk = o => { if (moving.has(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && ok.has(o.material) && !known.has(o)) { known.add(o); info.meshes++; raster(o); } for (const c of o.children) walk(c); }; walk(root); }
+  const walk = o => { if (moving.has(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && ok.has(o.material) && !known.has(o)) { known.add(o); info.meshes++; nowMesh = o; raster(o); } for (const c of o.children) walk(c); }; walk(root); }
 
 /* ---------- built once, after the scenery stands and before the walker's grid is made ---------- */
 export function initSolid({ scene, fix = true, skip = [] }) {

@@ -1,9 +1,9 @@
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12262259';
-import { FLORA, PARTS } from './flora.js?v=12262259';
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12262259';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12262328';
+import { FLORA, PARTS } from './flora.js?v=12262328';
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12262328';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f3f1ea', wall: '#e9e8e1', shade: '#cfd2cf', ledge: '#f8f6f0', speck: '#dedfda', green: '#1f5f4b', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#5d9b7c', red: '#bf5a50', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
@@ -337,9 +337,10 @@ const DIRS = {}; const R = { fans: [], flag: null };
 function planting(pl, tier) {
   const T = (k, x, z, s = 1, r) => { pl.put(k, x, z, s, x * 1.7 + z); trees.push([x, z, (r || 4) * s]); post(x, z, k === 'royal' ? .32 : .42, 4); };
   for (const [x, z, s] of [[-54, 6, 1.05], [-54, 20, .95], [-54, 33, 1.05], [36.4, 10, .8], [41, 41.0 - 4.4, .7], [62, 38, .8]]) T('rain', x, z, s, 4.2); for (const [x, z, s] of [[-29, -20.5, .85], [-19, -31, .9], [-9.5, -17.5, .85], [21, -14.5, .8], [10, -33, .85], [20.5, -32, .9], [-3.2, -25, .8], [36.6, -20, .85], [36.6, -6, .85]]) T('angsana', x, z, s, 3.8); for (const [x, z] of [[-17, -19], [0, -15.4], [15, -14.4], [-12, -33]]) T('trumpet', x, z, .8, 3); for (const [x, z] of [[-20.3, 14.5], [-20.3, 21.5], [8.5, -15], [-9, -29]]) T('frangipani', x, z, .95, 2.4); for (const x of [-46, -30, -14, 14, 30, 46, 60]) T(x % 4 ? 'yflame' : 'rain', x, 61.5, .9, 4);
-  for (const x of [-44, -36, -28, -20, 40, 48, 56]) T('royal', x, 47.9 - 9, 1, 2); for (const [x, z] of [[-20.6, 11.5], [-20.4, 18]]) pl.put('bougain', x, z, .9, x); 
-  const low = [['simpoh', 9, -20.2], ['helico', 1.4, -20], ['pandan', 2, -26.4], ['fern', 8.6, -26.6], ['orchid', 10.4, -21.4], ['traveller', 18.6, -18], ['macarthur', -6.2, -20.5], ['helico', 18.8, -30], ['bush', -1, -33], ['simpoh', -9.2, -21.5], ['fern', 0.2, -22.4], ['pandan', 9.6, -24], ['bougain', 17.6, -23], ['bush', 7.6, -14.4], ['macarthur', -40, -31], ['bush', -40.5, -22], ['bush', -20.2, 16.4], ['helico', -20.4, 24.2], ['fern', -20, 13], ['orchid', -20, 19.6]]; for (const [k, x, z] of low) pl.put(k, x, z, .9, x);
-  for (let i = 0; i < 9; i++) if (Math.abs(-62 + i * 7) > 0) pl.put('bvhedge', -58 + i * 2.3, 46 - .9 + 0, 1, 0); for (let i = 0; i < 24; i++) pl.put('bvhedge', 11 + i * 2.25, 45, 1, 0); for (let i = 0; i < 12; i++) pl.put('bvhedge', -35 + i * 2.25, 45, 1, 0);
+  for (const x of [-44, -36, -28, -20, 40, 48, 56]) T('royal', x, 47.9 - 9, 1, 2); for (const [x, z] of [[-20.6, 11.5], [-20.4, 18]]) { pl.put('bougain', x, z, .9, x); post(x, z, .4, 1.2); } 
+  const hedge = (x, z) => { pl.put('bvhedge', x, z, 1, 0); solid(x - 1.2, x + 1.2, z - .3, z + .3, 0, .9, { cam: 0 }); }; // nobody walks through a hedge
+  const low = [['simpoh', 9, -20.2], ['helico', 1.4, -20], ['pandan', 2, -26.4], ['fern', 8.6, -26.6], ['orchid', 10.4, -21.4], ['traveller', 18.6, -18], ['macarthur', -6.2, -20.5], ['helico', 18.8, -30], ['bush', -1, -33], ['simpoh', -9.2, -21.5], ['fern', 0.2, -22.4], ['pandan', 9.6, -24], ['bougain', 17.6, -23], ['bush', 7.6, -14.4], ['macarthur', -40, -31], ['bush', -40.5, -22], ['bush', -20.2, 16.4], ['helico', -20.4, 24.2], ['fern', -20, 13], ['orchid', -20, 19.6]]; for (const [k, x, z] of low) { pl.put(k, x, z, .9, x); post(x, z, .34, .9); }
+  for (let i = 0; i < 9; i++) if (Math.abs(-62 + i * 7) > 0) hedge(-58 + i * 2.3, 46 - .9 + 0); for (let i = 0; i < 24; i++) hedge(11 + i * 2.25, 45); for (let i = 0; i < 12; i++) hedge(-35 + i * 2.25, 45);
 }
 
 /* ---------- build: once, before anyone is placed ---------- */

@@ -1,7 +1,7 @@
 // Near things in full, far things simple. js/estate.js starts this; no other file has to know about it.
 // It finds what stands still (landmarks, places, campus, trees), makes a plain copy of each in small steps,
 // and joins the plain copies into a few big meshes, so a far street costs a handful of draws.
-import { T, MAT } from './core.js?v=12262259';
+import { T, MAT } from './core.js?v=12262328';
 const hash32 = (x, y, z) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >>> 0, chance = i => { const q = Math.sin(i * 12.9898 + 4.1) * 43758.5; return q - Math.floor(q); };
 
 /* A plain copy: every separate piece (a box, a ball, a leaf) is pulled together onto a few points of its own.
@@ -20,7 +20,7 @@ export function pieces(geo) { // which triangles hang together
 export function plain(geo, o = {}) {
   const A = geo.attributes, P = A.position.array, N = A.normal.array, C = A.color.array, ix = geo.index?.array, cs = A.color.itemSize, at = ix ? k => ix[k] : k => k, { list, same } = o.set || pieces(geo);
   let most = 0; if (o.rel) for (const L of list) if (L.length > 4) { const i0 = at(L[0] * 3) * 3; let a = 1e9, b = -1e9; for (const t of L) { const v = P[at(t * 3) * 3]; if (v < a) a = v; if (v > b) b = v; } most = Math.max(most, b - a); }
-  const p = [], n = [], c = [], speck = Math.max(o.speck ?? .3, most * (o.rel || 0)), put = (i, x, y, z) => { p.push(x, y, z); n.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); c.push(C[i * cs], C[i * cs + 1], C[i * cs + 2]); }; let id = 0;
+  const p = [], n = [], c = [], from = [], speck = Math.max(o.speck ?? .3, most * (o.rel || 0)), put = (i, x, y, z) => { from.push(i); p.push(x, y, z); n.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); c.push(C[i * cs], C[i * cs + 1], C[i * cs + 2]); }; let id = 0;
   for (const L of o.only || list) { id++; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const t of L) for (let k = 0; k < 3; k++) { const i = at(t * 3 + k) * 3; for (let a = 0; a < 3; a++) { const v = P[i + a]; if (v < lo[a]) lo[a] = v; if (v > hi[a]) hi[a] = v; } }
     const e = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], m = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], big = Math.max(...e), mid = e[0] + e[1] + e[2] - big - Math.min(...e); if (big < (L.length <= 4 && o.rel ? .25 : speck) || mid < speck * .1) continue;
     if (L.length <= 4 && o.leaf) { if (chance(id) > (o.keep || .36)) continue; const s = o.grow || 1.6; for (const t of L) for (let k = 0; k < 3; k++) { const i = at(t * 3 + k), j = i * 3; put(i, m[0] + (P[j] - m[0]) * s, m[1] + (P[j + 1] - m[1]) * s, m[2] + (P[j + 2] - m[2]) * s); } continue; }
@@ -31,7 +31,7 @@ export function plain(geo, o = {}) {
     for (const [q, g] of cell) { g[0] /= g[3]; g[1] /= g[3]; g[2] /= g[3]; if (boxy) [q / 1681 | 0, (q / 41 | 0) % 41, q % 41].forEach((v, a) => { g[a] = v ? hi[a] : lo[a]; }); else if (!long) { const r = Math.hypot(g[0] - m[0], g[1] - m[1], g[2] - m[2]), s = r > 1e-4 ? Math.min(1.45, g[4] / g[3] / r) : 1; for (let a = 0; a < 3; a++) g[a] = m[a] + (g[a] - m[a]) * s; } }
     const done = new Set();
     for (const t of L) { const v = [0, 1, 2].map(k => at(t * 3 + k)), q = v.map(i => key(same[i] * 3)); if (q[0] === q[1] || q[1] === q[2] || q[0] === q[2]) continue; const w = [...q].sort((a, b) => a - b), id2 = w[0] * 4750104241 + w[1] * 68921 + w[2]; if (done.has(id2)) continue; done.add(id2); v.forEach((i, k) => { const g = cell.get(q[k]); put(i, g[0], g[1], g[2]); }); } }
-  return { p: new Float32Array(p), n: new Float32Array(n), c: new Float32Array(c) };
+  return { p: new Float32Array(p), n: new Float32Array(n), c: new Float32Array(c), from }; // from: which corner of the full shape each one came from
 }
 
 // full detail within, small moving parts within, smallest thing kept far away, casts a shadow within

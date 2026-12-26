@@ -1,9 +1,9 @@
 // The two lifts of the road bridge (行人天桥): glass shafts, sliding doors, a car that the student walks into, and the ride.
 // Everything about them is here. Other files only call: buildBridgeLifts (singapore.js), and initBridgeLift().step / view / near (main.js, rides.js).
 // One mesh holds all steel, one all glass, one all signs and lamps; cars and doors are moved in the shader, so both lifts cost 3 draws and 1 shadow draw.
-import { T, G, Paint, U, soft, clamp, smooth, lerp } from './core.js?v=12262259';
-import { WALKS, groundAt } from './world.js?v=12262259';
-import { circles, movers } from './props.js?v=12262259';
+import { T, G, Paint, U, soft, clamp, smooth, lerp } from './core.js?v=12262328';
+import { WALKS, groundAt } from './world.js?v=12262328';
+import { circles, movers } from './props.js?v=12262328';
 
 const PI = Math.PI, hypot = Math.hypot, abs = Math.abs, max = Math.max, min = Math.min;
 const DECK = 5.98, X0 = 39.8, X1 = 42, XD = 43.15, HZ = 1.25, HD = .66, SLIDE = .59, LW = 1, SPOT = 40.86; // back and front of the shaft, edge of the bridge deck, half widths of shaft, door leaf pair and landing, where a rider stands
@@ -142,5 +142,6 @@ export function initBridgeLift(ctx) {
   function near() { if (away() || cab) return null; const k = level(); if (k < 0) return null; for (const L of LIFTS) { if (pos.x < X1 - .1 || hypot(pos.x - X1 - .6, pos.z - L.z) > (k ? 2.5 : 1.75)) continue; if (two()) return { first: true, label: '先停车，再坐电梯', run: () => ctx.rides().stop() }; if (L.call === k || L.st === 'move' && L.to === k) return { first: true, label: '等电梯', run: () => toast('电梯来了', '请等一等。') };
       if (L.at === k && L.open > 0 && L.hold > 0) return { first: true, label: '走进电梯', run: () => { L.hold = 8; toast('门开着', '请走进电梯。'); } };
       return { first: true, label: '按电梯', run() { L.call = k; if (L.at !== k || L.st === 'move') toast('电梯来了', '请等一等。'); } }; } return null; }
-  return { step, view, late, near, get riding() { return !!cab; }, test: { LIFTS, walls, shape, inCar, pick, reopen, push, meshes: () => draw.meshes, dims: { X0, X1, XD, HZ, HD, LW, DECK } } };
+  const around = (x, z) => x > X0 - .7 && x < X1 + 1.2 && LIFTS.some(L => Math.abs(z - L.z) < 1.7); // here the lift itself decides what is solid
+  return { step, view, late, near, around, get riding() { return !!cab; }, test: { LIFTS, walls, shape, inCar, pick, reopen, push, meshes: () => draw.meshes, dims: { X0, X1, XD, HZ, HD, LW, DECK } } };
 }

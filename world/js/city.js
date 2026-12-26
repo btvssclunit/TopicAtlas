@@ -1,8 +1,8 @@
 // Singapore places to travel to: 地铁站, 星耀樟宜, 植物园, 滨海湾花园, 东海岸公园, and the train ride that takes you there.
 // Each place is built when entered and thrown away on leaving. All text is in data/city.json.
-import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12262259';
-import { G, Paint, C } from './singapore.js?v=12262259';
-import { FLORA } from './flora.js?v=12262259';
+import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12262328';
+import { G, Paint, C } from './singapore.js?v=12262328';
+import { FLORA } from './flora.js?v=12262328';
 
 const KEY = 'topicatlas3d.city.v1', OX = 1300, OZ = 640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -235,7 +235,7 @@ export function initCity(ctx) {
   const has = (id, i) => (store.words[id] || []).includes(i), gloss = (py, en) => S.stream === 'HCL' ? ['', ''] : ['　' + py, en], hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang + v.name));
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('city-bar', '<button class="go"></button>'), talk = mk('city-talk'), card = mk('city-card'), pad = mk('city-pad'), veil = mk('city-veil', '<i></i><i></i><b></b>');
   bar.firstChild.onclick = () => { sfx.tap?.(); here === 'ride' ? endRide() : leave(); };
-  const loaded = fetch('data/city.json?v=12262259').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
+  const loaded = fetch('data/city.json?v=12262328').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
 
   /* ---------- going in and out ---------- */
   async function curtain(col, name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); let hold; try { hold = await mid(); } catch (e) { console.error(e); } await later(hold ? 900 : calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -324,5 +324,5 @@ export function initCity(ctx) {
   addEventListener('pagehide', keep);
   const list = () => IDS.map(id => { const d = D?.places[id]; return { id, zh: d?.name || '', en: d?.en || '', unit: d?.unit || null, region: 'sg', by: 'mrt', got: !!store.stamps[id] }; });
   const stamps = () => D ? IDS.map(id => ({ id, name: D.places[id].stamp.name, place: D.places[id].name, got: !!store.stamps[id], words: D.places[id].words.filter((_, i) => has(id, i)).map(w => w.w), total: 3 })) : [];
-  api = { get active() { return !!here; }, near, blocked, floorAt, update, enter, leave, list, stamps, rideTo: ride, loaded }; Object.defineProperty(api, 'test', { value: { place, people, orbs, store, get room() { return room; }, get here() { return here; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, next } }); return api;
+  api = { get active() { return !!here; }, near, blocked, floorAt, peek: (x, z, y) => FY + (room?.walk(x - OX, z - OZ, (y ?? FY) - FY) ?? -99), /* the floor at any place, for walk.js; floorAt() answers for the student's own place */ update, enter, leave, list, stamps, rideTo: ride, loaded }; Object.defineProperty(api, 'test', { value: { place, people, orbs, store, get room() { return room; }, get here() { return here; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, next } }); return api;
 }

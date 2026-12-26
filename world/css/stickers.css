@@ -1,0 +1,15 @@
+/* drawn stickers with a white outline on the buttons (art/st-*.webp). Loaded last. Add one line here for a new button. */
+:is(#blook,#bmap,#bmenu,.pv-open,.wd-x,.skip,.jn-skip,button.say,button.hear,button.read,button.jn-hear)::before{content:"";flex:none;display:inline-block;width:34px;height:34px;margin:-5px 6px -5px -6px;vertical-align:middle;background:var(--st) center/contain no-repeat}
+#blook{--st:url(../art/st-look.webp)}#bmap{--st:url(../art/st-map.webp)}#bmenu{--st:url(../art/st-menu.webp)}.pv-open{--st:url(../art/st-shirt.webp)}
+button.say,button.hear,button.read,button.jn-hear{--st:url(../art/st-loud.webp)}.jn-skip{--st:url(../art/st-skip.webp)}
+#tools button,.pv-open{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}#tools button::before{width:38px;height:38px;margin:-8px 5px -8px -8px}
+#dlg .skip::before{display:none}/* leaving a talk is the red cross */
+/* one reply spoken aloud */
+#dlg .pk .ear{font-size:0!important;background:#fff3d3 url(../art/st-loud.webp) center/38px no-repeat}
+.gm-say{background:url(../art/st-loud.webp) center/32px no-repeat!important}.gm-say svg{visibility:hidden}
+/* menu tabs */
+.gm-tabs button svg{display:none}.gm-tabs button::before{content:"";width:38px;height:38px;background:var(--st) center/contain no-repeat;transition:transform .18s}.gm-tabs button[aria-selected=true]::before{transform:translateY(-4px) scale(1.18)}
+.gm-tabs [data-tab=trip]{--st:url(../art/st-map.webp)}.gm-tabs [data-tab=task]{--st:url(../art/st-task.webp)}.gm-tabs [data-tab=book]{--st:url(../art/st-album.webp)}.gm-tabs [data-tab=pass]{--st:url(../art/st-passport.webp)}.gm-tabs [data-tab=wear]{--st:url(../art/st-shirt.webp)}.gm-tabs [data-tab=set]{--st:url(../art/st-gear.webp)}.gm-tabs [data-tab=help]{--st:url(../art/st-talk.webp)}
+.gm-coin>i{width:28px!important;height:28px!important;border-radius:0!important;transform:none!important;background:url(../art/st-coin.webp) center/contain no-repeat!important}
+@media(max-width:600px){#tools button{padding:0 11px!important;font-size:15px}#tools button::before{width:30px;height:30px;margin:-6px 3px -6px -6px}.gm-tabs button::before{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.gm-tabs button::before{transition:none}}
