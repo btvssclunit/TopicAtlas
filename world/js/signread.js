@@ -1,5 +1,5 @@
 // 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
-import { T } from './core.js?v=12270651';
+import { T } from './core.js?v=12270706';
 const LIST = new Map(), P = new T.Vector3(), M4 = new T.Matrix4(), A = new T.Vector3(), B = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
 const worth = rows => /[\u4e00-\u9fff].*[\u4e00-\u9fff]/.test(rows.join('')); // a flat number or one letter needs no page of its own
 // one flat board that is a mesh. rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
@@ -11,5 +11,5 @@ export function showSign(q) { const [t, L] = q.title ? [q.title, q.rows] : [q.ro
   const s = ctx.open(`<div class="top"><div><h2>${esc(t)}</h2></div><button class="x" aria-label="关闭">×</button></div><div class="signread">${L.map(r => `<p${/[\u4e00-\u9fff]/.test(r) ? '' : ' class="en" lang="en"'}>${esc(r)}</p>`).join('')}${ctx.canSpeak?.() && zh ? '<button class="say">朗读</button>' : ''}</div>`); s?.querySelector?.('.say')?.addEventListener('click', () => ctx.say(zh, 'f')); }
 export function tapSign(ray) { if (!ctx) return false; let b = null, d = 26; const o = ray.ray.origin, r = ray.ray.direction;
   ctx.scene.traverseVisible(m => { const { read, reads } = m.userData; if (read) { const h = ray.intersectObject(m, false)[0]; if (h && h.distance < d) { d = h.distance; b = read; } } if (reads) { M4.copy(m.matrixWorld).invert(); A.copy(o).applyMatrix4(M4); B.copy(r).transformDirection(M4); for (const q of reads) { const f = B.dot(q.n); if (f > -.05) continue; const t = P.copy(q.c).sub(A).dot(q.n) / f; if (t < .5 || t >= d) continue; P.copy(B).multiplyScalar(t).add(A).sub(q.c); const U = q.u.length(), V = q.v.length(); if (Math.abs(P.dot(q.u) / U) < U + .08 && Math.abs(P.dot(q.v) / V) < V + .08) { d = t; b = q; } } } });
-  if (!b || ctx.clear && !ctx.clear(o, r, d)) return false; /* something solid stands in front of it */ showSign(b); return true; }
+  if (!b || ctx.clear && !ctx.clear(o, r, d)) return false; /* something solid stands in front of it */ if (!ctx.full?.(b.rows, o.x + r.x * d, o.z + r.z * d)) showSign(b); return true; }
 export function nearSign(pos) { let b = null, d = 2.4; for (const [m, q] of LIST) { if (!q.near || !shown(m)) continue; P.setFromMatrixPosition(m.matrixWorld); const e = Math.hypot(P.x - pos.x, P.z - pos.z); if (e < d) { d = e; b = q; } } return b && ctx ? { label: '读一读 · ' + (b.title || b.rows[0]), run: () => showSign(b) } : null; }

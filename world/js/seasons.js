@@ -1,8 +1,8 @@
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { reads } from './signread.js?v=12270651'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270651'; import { give } from './life.js?v=12270651';
-import { Paint, G, C } from './singapore.js?v=12270651';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270651';
+import { reads } from './signread.js?v=12270706'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270706'; import { give } from './life.js?v=12270706';
+import { Paint, G, C } from './singapore.js?v=12270706';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270706';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -235,7 +235,7 @@ export function initSeasons(ctx) {
   const fill = (t, got, i, html) => t.replace(/\{(\d)\}/g, (_, k) => got[k] != null ? html ? `<u>${esc(got[k].replace(/[。！？]$/, ''))}</u>` : got[k].replace(/[。！？]$/, '') : html ? `<u class="${+k === i ? 'now' : ''}">　　</u>` : '');
   const paper = (s, got, i) => s.card.kind === 'couplet' ? `<div class="ss-paper cp"><b>${esc(s.card.up)}</b><i>${esc(s.card.hp)}</i><b>${fill(s.card.down, got, i, 1)}</b></div>` : `<div class="ss-paper" style="--c:${LOOK[s.id].c[0]}">${s.card.lines.map(l => `<p>${fill(l, got, i, 1)}</p>`).join('')}</div>`;
   function finish(s, got) { const u = D.ui, text = s.card ? s.card.kind === 'couplet' ? `${s.card.up}，${fill(s.card.down, got, 9)}。` : s.card.lines.map(l => fill(l, got, 9)).join('\n') : ''; const first = !S.stamps[s.id]; S.stamps[s.id] = 1; if (text) S.cards[s.id] = text; save(); ctx.sfx?.bloom?.();
-    const v = ctx.open(top(esc(s.stamp), esc(first ? u.stamped : u.again)) + (s.card ? paper(s, got, 9) : '') + `<p class="q">${esc(s.speak)}</p><div class="ss-fact"><b>${esc(u.fact)}</b><p>${esc(s.fact)}</p><a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(u.src)}：${esc(s.srcName)}</a></div><div class="row"><button class="alt" data-s>${esc(u.model)}</button><button data-ok>${esc(u.done)}</button></div>`); v.classList.add('ss'); say(v, text || s.model, s.host.g); if (!text && !s.model) v.querySelector('[data-s]').remove(); v.querySelector('[data-ok]').onclick = () => { ctx.close(); if (live?.host?.p) live.host.p.happy = 1.2; const H = live?.host; if (H && ctx.burst) ctx.burst(H.x, H.y + 2, H.z, 40); }; }
+    const v = ctx.open(top(esc(s.stamp), esc(first ? u.stamped : u.again)) + (s.card ? paper(s, got, 9) : '') + `<div class="ss-fact"><b>${esc(u.fact)}</b><p>${esc(s.fact)}</p><a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(u.src)}：${esc(s.srcName)}</a></div><div class="row"><button class="alt" data-s>${esc(u.model)}</button><button data-ok>${esc(u.done)}</button></div>`); v.classList.add('ss'); say(v, text || s.model, s.host.g); if (!text && !s.model) v.querySelector('[data-s]').remove(); v.querySelector('[data-ok]').onclick = () => { ctx.close(); if (live?.host?.p) live.host.p.happy = 1.2; const H = live?.host; if (H && ctx.burst) ctx.burst(H.x, H.y + 2, H.z, 40); }; }
 
   /* ---------- every frame ---------- */
   const c1 = new T.Color();
@@ -246,6 +246,6 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = () => { const H = live?.host; if (!H || !root.visible) return null; return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12270651').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=12270706').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }

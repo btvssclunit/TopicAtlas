@@ -1,6 +1,6 @@
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, help } from './skip.js?v=12270651';
+import { makeReader, sign, signOf, help } from './skip.js?v=12270706';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -48,7 +48,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     rd.start(o.map((x, i) => ({ el: pk[i], t: x.r, key: x.k === '做一做' ? '' : meKey(x.r) })), { on: lead, auto: (!S.v && S.reads !== 0 || help() === 2) && A.canSpeak('c') && A.voiceOn() && !A.muted() }); if (E.log.hidden) focus(goes()[0]);
   }
   const goes = () => [...E.picks.querySelectorAll('.go')], meKey = t => `me-${hero()}-${hash(t)}`, busy = () => !!S?.wait || !!acts?.active;
-  const lead = (k, c) => { E.lead.innerHTML = c === 'echo' ? `${sign('talk')}<b>跟着说</b>` : c === 'hear' ? `${sign('loud')}听一听` : rd.auto ? `${sign('loud')}听一听` : A.canSpeak('c') ? `点${sign('loud')}听一听，再选一个。` : '选一个，大声说出来。'; E.lead.classList.toggle('echo', c === 'echo'); };
+  const lead = (k, c) => { E.lead.innerHTML = c === 'hear' ? `${sign('loud')}听一听` : rd.auto ? `${sign('loud')}听一听` : A.canSpeak('c') ? `点${sign('loud')}听一听，再选一个。` : '选一个。'; };
   function answer(i) {
     const o = S.pick?.[i]; if (!o || busy()) return; const act = o.k === '做一做'; rd.stop(); acts?.release(); S.pick = null; S.chosen++; unCard(); toggleLog(false); A.sfx?.tap?.(); S.log.push(['我', act ? `（${o.r}）` : o.r]); E.mine.innerHTML = act ? `${sign('hand')}${paint(split(o.r, S.id), 1e9, 1)}` : paint(split(o.r, S.id), 1e9, 1); E.mine.hidden = false; E.picks.innerHTML = ''; E.lead.hidden = true; E.next.hidden = false; E.next.textContent = '继续'; if (E.log.hidden) focus(E.next);
     if (o.mem) S.mem = o.mem; if (o.soft) S.q = [...o.a.map(t => ({ say: t, after: 1 })), { pick: mix(o.soft) }]; else if (o.go) S.q = o.go(); else S.q.unshift(...o.a.map((t, k) => ({ say: t, after: 1, tip: k === o.a.length - 1 ? o.tip : null }))); mine(o, act);

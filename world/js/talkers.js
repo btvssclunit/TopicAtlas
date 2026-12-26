@@ -1,6 +1,6 @@
 // Who can I talk to? A small speech bubble floats over everyone who has something to say: coral with three dots = not talked yet, small and pale = talked before.
 // The nearest one grows and gets a ring at their feet. Background people never have a bubble.
-import { T, bendAt } from './core.js?v=12270651';
+import { T, bendAt } from './core.js?v=12270706';
 const FAR = 17, POOL = 6;
 export function initTalkers({ scene, npcs, pos, W, S, calm, badge, open }) {
   const draw = (fill, dot, edge) => { const c = document.createElement('canvas'); c.width = 128; c.height = 112; const g = c.getContext('2d'); g.lineJoin = 'round'; g.beginPath(); g.roundRect ? g.roundRect(8, 8, 112, 72, 34) : g.rect(8, 8, 112, 72); g.moveTo(48, 78); g.lineTo(60, 104); g.lineTo(76, 78); g.closePath(); g.strokeStyle = edge; g.lineWidth = 8; g.stroke(); g.fillStyle = fill; g.fill(); g.fillStyle = dot; for (const x of [38, 64, 90]) { g.beginPath(); g.arc(x, 44, 8, 0, 7); g.fill(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; };
