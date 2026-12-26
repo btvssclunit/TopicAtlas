@@ -44,7 +44,7 @@ for r in CAT['resources']:
         assert '：' in r['tt'], r['id']
     # Local preview image: a small WebP copy of the publisher's own share image, never a hotlink.
     if r.get('img'):
-        assert re.fullmatch(r'assets/media/[a-z0-9-]+\.webp', r['img']), r['id']
+        assert re.fullmatch(r'assets/scenes/[a-z0-9-]+\.webp', r['img']), r['id']
         assert (ROOT / r['img']).is_file(), r['img']
 for t in TOPICS:
     assert any(t['id'] in r['topics'] for r in CAT['resources']), t['id']

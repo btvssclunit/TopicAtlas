@@ -6,3 +6,10 @@ planning_不要上传/
 *.zip
 .DS_Store
 .claude/
+# Working notes and drafts live on the department's own drive, not in the public repo
+docs/
+CLAUDE.md
+AGENTS.md
+HANDOVER*
+assets/media/
+assets/atlas/bvss-crest.png

@@ -141,8 +141,8 @@ function deptBlock(t,s,tab){
 function resourceCards(rows){
   return '<div class="res">'+rows.filter(function(r){return safeURL(r.url);}).map(function(r){
     var access={sls:"SLS 登录",subscription:"需订阅","may-subscribe":"可能需订阅",public:"公开资源",external:"外部资源"}[r.access]||"外部资源";
-    // Local copies of each publisher's own preview image, so no third-party request is made for the thumbnail.
-    var img=/^assets\/media\/[a-z0-9-]+\.webp$/.test(r.img||'')?r.img:'';
+    // Our own pictures, taken inside the 3D world: one for each region.
+    var img=/^assets\/scenes\/[a-z]+\.webp$/.test(r.img||'')?r.img:'';
     var form={lesson:"新闻视频 + 学习单",practice:r.tt.split("：")[0],article:"文章"}[r.kind]||'';
     return '<a class="rc'+(img?' has-img':'')+'" href="'+esc(safeURL(r.url))+'" target="_blank" rel="noopener noreferrer">'+
       (img?'<img class="rc-img" src="'+esc(img)+'" alt="" loading="lazy" width="480" height="270">':'')+
@@ -161,7 +161,7 @@ var ATLAS_SCENES={
  guojia:{area:'M490 211L720 185L1049 224L1389 208L1500 293L1536 363L1145 357L926 325L590 322Z',marker:[665,309]},
  shijie:{area:'M390 112L500 30L627 34L736 49L882 56L1060 68L1259 100L1320 21L1420 20L1536 132V224L1279 207L1038 188L725 203L445 222Z',marker:[1456,201]}
 };
-var SCHOOL_IDENTITY='<g id="school-identity" aria-hidden="true" pointer-events="none"><image href="assets/atlas/bvss-crest.png" x="560" y="507" width="30" height="30"/></g>';
+var SCHOOL_IDENTITY='';
 var ATLAS_BRANDING="<g aria-hidden=\"true\" pointer-events=\"none\">\n<image class=\"title-sprite\" href=\"assets/atlas/title-vertical.webp\" x=\"1375\" y=\"643\" width=\"115\" height=\"354\" preserveAspectRatio=\"xMidYMid meet\"/>\n<text transform=\"translate(1335 709) rotate(90)\" fill=\"#465248\" font-family=\"Georgia, Times New Roman, serif\" font-size=\"25\" letter-spacing=\"2\">Topic Atlas</text>\n<image href=\"assets/atlas/school-seal.webp\" x=\"1291\" y=\"892\" width=\"88\" height=\"88\" preserveAspectRatio=\"xMidYMid meet\"/>\n</g>";
 function atlasName(r){return r.id==="shijie"?"天下":r.name;}
 function atlasScene(r,i){
@@ -176,7 +176,7 @@ function playgroundFigures(){
 }
 function atlasMap(){
   return '<div class="atlas-stage"><div class="mapbox atlas-map"><svg viewBox="0 0 1536 1024" role="group" aria-label="话题地图">'+
-   '<image href="assets/atlas/watercolor-map-v42.webp" width="1536" height="1024" aria-hidden="true"/>'+
+   '<image href="assets/atlas/watercolor-map-v45.webp" width="1536" height="1024" aria-hidden="true"/>'+
    playgroundFigures()+SCHOOL_IDENTITY+REGIONS.map(atlasScene).join("")+ATLAS_BRANDING+'</svg></div></div>'+
    '<nav class="atlas-regions" aria-label="话题地图">'+REGIONS.map(function(r,i){
     return '<button data-reg="'+r.id+'" class="atlas-region'+(regionMine(r.id)?' mine':'')+'"><span class="atlas-index" aria-hidden="true">'+(i+1)+'</span><span><b>'+atlasName(r)+'</b><span class="atlas-meta">'+(r.motto?esc(r.motto)+' · ':'')+countR(r.id)+' 个话题</span></span>'+(regionMine(r.id)?'<span class="atlas-mine">我的课本</span>':'')+'</button>';
