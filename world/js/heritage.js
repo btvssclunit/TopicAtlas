@@ -1,7 +1,7 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270331';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12270331';
-import { Ground, Far, Rig, Traffic, Folk, rein } from './streets.js?v=12270331';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270343';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12270343';
+import { Ground, Far, Rig, Traffic, Folk, rein } from './streets.js?v=12270343';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
@@ -12,10 +12,12 @@ const unit = (() => { let g; return () => g ||= new T.BoxGeometry(1, 1, 1).toNon
 
 /* ---------- a building kit: everything added inside at() is moved and turned together ---------- */
 export class Kit {
-  constructor(tier) { this.tier = tier; this.g = new T.Group(); this.g.position.set(OX, FY, OZ); this.L = { p: new Paint(), b: new Paint(), q: new Paint(), l: new Paint(), w: new Paint() }; Object.assign(this, this.L); this.signs = []; this.boxes = []; this.rounds = []; this.spots = []; this.people = []; this.walkers = []; this.anim = []; this.walls = []; this.words = []; this.x0 = -29; this.x1 = 29; this.z0 = -29; this.z1 = 29; this.spawn = [0, 20]; this.face = PI; this.ground = new Ground(); this.far = new Far(tier); this.rig = new Rig(); this.cast = []; this.snd = []; }
+  constructor(tier) { this.tier = tier; this.g = new T.Group(); this.g.position.set(OX, FY, OZ); this.L = { p: new Paint(), b: new Paint(), q: new Paint(), l: new Paint(), w: new Paint() }; Object.assign(this, this.L); this.signs = []; this.boxes = []; this.rounds = []; this.spots = []; this.people = []; this.walkers = []; this.anim = []; this.walls = []; this.words = []; this.x0 = -29; this.x1 = 29; this.z0 = -29; this.z1 = 29; this.spawn = [0, 20]; this.face = PI; this.ground = new Ground(); this.far = new Far(tier); this.rig = new Rig(); this.cast = []; this.snd = []; this.road = []; this.cross = []; this.door = null; }
   // people of the place (js/streets.js). Furniture is drawn by the place itself
   folk(...L) { this.cast.push(...L); return this; }
   get cars() { return this.traffic ||= new Traffic(this); }
+  // the road rule: road and cross are lists of [x0, z0, x1, z1]. Nobody stands on a road, only on a crossing (js/road.js can read the same lists)
+  onRoad(x, z) { const on = (L, e) => L.some(q => x > q[0] - e && x < q[2] + e && z > q[1] - e && z < q[3] + e); return on(this.road, .12) && !on(this.cross, .2); }
   hits(x, z, r = .3) { for (const b of this.boxes) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; for (const c of this.rounds) if (Math.hypot(x - c[0], z - c[1]) < c[2] + r) return true; return false; }
   add(o) { this.g.add(o); return o; }
   // plain box, y is its base
@@ -146,7 +148,7 @@ export function initHeritage(ctx) {
       if (s.kind === 'fact') tryit(s.x, s.z, s.r, { label: `${D.ui.look} · ${D.ui.fact}`, run: fact }); if (s.kind === 'go' && Math.hypot(s.x - x, s.z - z) < s.r) return { label: s.label || `${D.ui.enter} · ${D.places[s.id].zh}`, run: () => enter(s.id) }; if (s.kind === 'look') tryit(s.x, s.z, s.r, { label: `${D.ui.look} · ${d.looks[s.id][0]}`, run: () => { if (s.go) s.go(time); if (s.snd) sfx.place?.(s.snd, 1); else sfx.get?.(); toast(...d.looks[s.id], 5200); } }); if (s.kind === 'stall') tryit(s.x, s.z, s.r, { label: `${D.ui.look} · ${t.stalls[s.id].name}`, run: () => stall(s.id) }); }
     if (!routing) for (const n of people) { if (run) { const q = t.needs.find(q => q.at === n.id && !act.given[q.id]); if (q && !act.last) tryit(n.x, n.z, n.reach + .3, { label: `${D.ui.giveTo} · ${q.name}`, run: () => give(q) }); continue; } if (!n.d.lines) continue; tryit(n.x, n.z, n.reach, t.by === n.id && (n.met || store.stamps[here]) ? { label: t.label, run: begin } : { label: `${D.ui.talk} · ${n.d.name}`, run: () => { n.met = 1; speakTo(n, n.d.lines, n.d.ask && n.d, t.by === n.id ? begin : null); } }); } return best; }
   const good = [0, 0]; function floorAt(x, z) { if (R && x === pos.x && z === pos.z) { const push = (cx, cz, r) => { const a = pos.x - OX - cx, b = pos.z - OZ - cz, d = Math.hypot(a, b); if (d < r && d > 1e-4) { const k = (r - d) / d; pos.x += a * k + b * k * .02; pos.z += b * k - a * k * .02; } }; for (const c of R.rounds) push(c[0], c[1], c[2] + .36); for (const n of people) push(n.x, n.z, .8); if (folk) for (const c of folk.solid) push(c[0], c[1], c[2] + .32); if (R.traffic) for (const c of R.traffic.body) push(c[0], c[1], c[2] + .34); if (blocked(pos.x, pos.z)) { pos.x = good[0]; pos.z = good[1]; } else { good[0] = pos.x; good[1] = pos.z; } } return FY + (R?.height?.(x - OX, z - OZ) || 0); }
-  function blocked(x, z, r = .36) { if (!R) return false; x -= OX; z -= OZ; const e = r + .06; if (x < R.x0 + e || x > R.x1 - e || z < R.z0 + e || z > R.z1 - e) return true; for (const b of R.boxes) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; return false; }
+  function blocked(x, z, r = .36) { if (!R) return false; x -= OX; z -= OZ; const e = r + .06; if (x < R.x0 + e || x > R.x1 - e || z < R.z0 + e || z > R.z1 - e) return true; if (R.road.length && R.onRoad(x, z) && !R.onRoad(good[0] - OX, good[1] - OZ)) return true; for (const b of R.boxes) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; return false; }
 
   const v = new T.Vector3();
   function update(dt, t) {
@@ -169,5 +171,7 @@ export function initHeritage(ctx) {
   }
   const META = { chinatown: ['s1u3', '牛车水'], civic: ['s1u5', '莱佛士坊'], gallery: ['s1u3', '政府大厦'], kampongglam: ['s1u3', '武吉士'], littleindia: ['s1u3', '小印度'], katong: ['s1u3', '马林百列'], laupasat: ['s4G23', '直落亚逸'], market: ['s1u6', '红山'] }, NAMES = { chinatown: ['牛车水', 'Chinatown'], civic: ['市政区与新加坡河', 'Civic District and Singapore River'], gallery: ['国家美术馆', 'National Gallery Singapore'], kampongglam: ['甘榜格南', 'Kampong Gelam'], littleindia: ['小印度', 'Little India'], katong: ['如切加东', 'Joo Chiat and Katong'], laupasat: ['老巴刹', 'Lau Pa Sat'], market: ['巴刹', 'Wet market'] };
   const list = () => IDS.map(id => ({ id, zh: NAMES[id][0], en: NAMES[id][1], unit: META[id][0], station: META[id][1], region: 'sg', by: 'mrt', got: !!store.stamps[id] }));
-  const api = { get active() { return !!here; }, near, blocked, floorAt, update, enter, leave, list }; Object.defineProperty(api, 'test', { enumerable: false, value: { ready, place, store, people, orbs, begin, arrive, get R() { return R; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, get here() { return here; }, get data() { return D; } } }); return api;
+  // where the pink door for the way home stands ([x, z, turn] in the world), roads and crossings in the world
+  const wide = L => L.map(q => [q[0] + OX, q[1] + OZ, q[2] + OX, q[3] + OZ]);
+  const api = { get active() { return !!here; }, get doorAt() { return R?.door && [R.door[0] + OX, R.door[1] + OZ, R.door[2]]; }, get roads() { return R ? wide(R.road) : []; }, get crossings() { return R ? wide(R.cross) : []; }, near, blocked, floorAt, update, enter, leave, list }; Object.defineProperty(api, 'test', { enumerable: false, value: { ready, place, store, people, orbs, begin, arrive, get R() { return R; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, get here() { return here; }, get data() { return D; } } }); return api;
 }
