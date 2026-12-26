@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261016';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261016';
-import { circles, boxes, movers } from './props.js?v=12261016';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261018';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261018';
+import { circles, boxes, movers } from './props.js?v=12261018';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -93,6 +93,7 @@ function moving(scene, x, z, paint, n, fn) { const m = new T.InstancedMesh(paint
 
 /* ---------- flats ---------- */
 export function hdb(p, g, o) {
+  if (/^(108|112|116|216)$/.test(o.num)) return; // these four stand in js/estate.js, each from a different decade
   const { x = 0, z = 0, w = 16, d = 4.4, F = 9, c = [C.coral, C.gold, C.teal], num = '', wall = '#fff2da', solid } = o, H = 1.6, vd = 2.9, top = vd + F * H, f = z + d / 2;
   p.q(wall, x, vd, z, w, F * H, d); p.q('#f0ddb8', x, 0, z, w + .6, .1, d + 1.6);
   const nc = Math.round(w / 3); for (let i = 0; i <= nc; i++) for (const s of [-1, 1]) { const X = x - w / 2 + .3 + i * (w - .6) / nc; p.q(C.white, X, 0, z + s * (d / 2 - .3), .5, vd, .5).q('#c0563f', X, .02, z + s * (d / 2 - .3), .54, .95, .54); if (!solid) circles.push([X, z + s * (d / 2 - .3), .34]); }

@@ -9,7 +9,7 @@
 #city-card p{margin:6px 0 0;font-size:18px;line-height:1.65}
 #city-card .hd,#city-pad .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#city-card .hd b,#city-pad .hd b{font-size:17px;color:#c14a38;font-weight:900}#city-card .hd small,#city-pad .hd small{color:#7a6557;font-size:14px}
 #city-card .say,#city-pad .say{margin-left:auto;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;font-weight:900;box-shadow:0 3px 0 var(--line)}
-#city-card .quit,#city-pad .quit{width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;font-weight:900;color:#7a6557;margin-left:auto}#city-card .say+.quit{margin-left:0}
+#city-card .quit,#city-pad .quit{width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;font-weight:900;color:#7a6557;position:absolute;right:14px;top:10px}#city-card .hd:has(.quit),#city-pad .hd:has(.quit){padding-right:50px;min-height:44px}
 #city-card .note,#city-pad .hot{font-size:16px;color:#a83f30;font-weight:700}#city-card.shake{animation:cityshake .35s}@keyframes cityshake{25%{margin-left:-8px}75%{margin-left:8px}}
 #city-card .ask1{font-size:15px;color:#6b584c}#city-card .qs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}#city-card .qs button{min-height:44px;padding:4px 16px;border-radius:99px;background:#fff;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--line)}#city-card .ans{color:#24695a}
 #city-pad{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(640px,94vw);background:var(--cream);border-radius:28px;padding:16px 22px;box-shadow:0 6px 0 rgba(120,90,60,.25)}
