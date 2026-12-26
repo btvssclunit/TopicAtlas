@@ -1,0 +1,45 @@
+// 听得见，跳得过: one ⏩ button in one place for every talk in the game, lines that speak by themselves, and choices that are read aloud.
+// Boxes only have to say what they are showing: box.dataset.t (the whole line) and box.dataset.g (whose voice). See docs/speak_integration.md.
+export const sign = k => `<img class="sg" src="art/st-${k}.webp" alt="" draggable="false">`;
+export const help = () => { try { const v = +JSON.parse(localStorage.getItem('topicatlas3d.help.v1') ?? '1'); return v >= 0 && v <= 2 ? v : 1; } catch { return 1; } }; // 0 self, 1 pinyin, 2 more help
+export const signOf = (k, t = '') => k === '做一做' ? 'hand' : /[？?]$/.test(t) || /提问|疑问|追问|解释/.test(k || '') ? 'ask' : /心情|关心|安慰|谢/.test(k || '') || /^(谢谢|对不起|辛苦)/.test(t) ? 'heart' : 'talk';
+
+// reads choices one after another and then leaves a short quiet moment to say the line along. No microphone, nothing is judged
+export function makeReader({ A, calm = false }) {
+  let L = [], i = -1, ph = '', t = 0, auto = 0, on = null; const show = (k, c) => { L.forEach((x, j) => { x.el.classList.toggle('on', j === k && c === 'hear'); x.el.classList.toggle('echo', j === k && c === 'echo'); }); on?.(k, c); };
+  const say = k => { i = k; ph = 'hear'; t = 0; A.say(L[k].t, 'c', L[k].key, 1); show(k, 'hear'); };
+  return { get on() { return !!ph; }, get auto() { return auto; }, stop(quiet) { if (ph === 'hear' && !quiet) A.hush(); ph = ''; i = -1; auto = 0; show(-1, ''); },
+    start(list, o = {}) { L = list; on = o.on; auto = o.auto ? 1 : 0; i = -1; t = 0; ph = auto ? 'wait' : ''; }, one(k) { auto = 0; if (L[k]) say(k); },
+    update(dt) { if (!ph) return; t += dt; if (ph === 'wait') { if (!A.sounding() && t > .45) { t = 0; if (i + 1 < L.length) say(i + 1); else { ph = ''; auto = 0; show(-1, 'done'); } } else if (A.sounding()) t = 0; }
+      else if (ph === 'hear') { if (t > .4 && !A.sounding() || t > 2 + L[i].t.length * .4) { ph = 'echo'; t = 0; show(i, 'echo'); } }
+      else if (ph === 'echo') { const n = L[i].t.length; if (t > (auto ? Math.min(1.5, .5 + n * .07) : Math.min(4, 1 + n * .2))) { t = 0; if (auto) { ph = 'wait'; t = .3; show(-1, ''); } else { ph = ''; show(-1, 'done'); } } } } };
+}
+
+export function initSkip({ A, dialogue, acts, me, calm, key }) {
+  const b = document.createElement('button'); b.id = 'ffwd'; b.type = 'button'; b.hidden = true; b.setAttribute('aria-label', '跳过这一句。按住，一直跳到下一个选择'); b.innerHTML = sign('skip') + '<span>跳过</span>'; document.body.append(b);
+  const BOX = ['qtalk', 'hm-talk', 'abr-talk', 'c3-talk', 'hrt-talk', 'city-talk', 'ub-talk', 'inn-talk', 'talk'], rd = makeReader({ A, calm }), vis = e => e && !e.hidden && e.getClientRects().length > 0;
+  let cur = null, mark = null, bornAt = 0, wait = .1, hold = 0, held = 0, lastTap = -9, turbo = 0, clock = 0, mouth = 0, heard = new Set(); try { heard = new Set(JSON.parse(localStorage.getItem('topicatlas3d.heard.v1') || '[]')); } catch { }
+  const opts = e => [...e.querySelectorAll('.opts button, .qo button')].filter(x => !x.classList.contains('ear') && !x.disabled), nextOf = e => [...e.querySelectorAll(e.classList.contains('tvcard') && e.querySelectorAll('[data-i]').length === 1 ? '[data-i]' : '.next, .row button')].find(x => !x.matches('.say,.alt,.ear,.back,.qx,:disabled') && vis(x));
+  const open = () => dialogue()?.active ? 'dlg' : BOX.map(i => document.getElementById(i)).find(vis) || (vis(document.querySelector('.tvcard')) && document.querySelector('.tvcard')) || null;
+  const typing = e => { const p = e.querySelector('p'), t = e.dataset.t || ''; return !!t && !!p && p.textContent.replace(/\s/g, '').length < t.replace(/\s/g, '').length - 1 && !e.id.startsWith('q'); };
+  // one step on. true when something moved
+  function step() { if (acts()?.active) return acts().skip(); const e = open(); if (!e) return false; if (e === 'dlg') return dialogue().ff(); const n = nextOf(e); if (opts(e).length && !typing(e)) return false; if (!n) { if (typing(e)) { e.querySelector('p').click(); return false; } return false; } rd.stop(); if (e.querySelector('textarea')) return false; const was = typing(e); n.click(); if (was && vis(e)) nextOf(e)?.click(); return true; }
+  const can = () => { if (acts()?.active) return true; const e = open(); if (!e) return false; if (e === 'dlg') return dialogue().canFf; return (!opts(e).length || typing(e)) && !!nextOf(e) && !e.querySelector('textarea'); };
+  const run = () => { turbo = 1; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (b.disabled) return; try { b.setPointerCapture(e.pointerId); } catch { } hold = 1; held = 0; }); const up = () => { if (!hold) return; hold = 0; if (held > .38) { turbo = 0; return; } const now = clock; if (now - lastTap < .42) { lastTap = -9; run(); } else { lastTap = now; A.sfx.tap?.(); step(); } }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => { hold = 0; turbo = 0; }); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('click', e => { if (e.detail === 0) { A.sfx.tap?.(); step(); } });
+  addEventListener('keydown', e => { if (e.code !== 'KeyB' || /TEXTAREA|INPUT/.test(e.target.tagName) || !cur && !acts()?.active) return; e.preventDefault(); if (!e.repeat) { hold = 1; held = 0; } }); addEventListener('keyup', e => { if (e.code === 'KeyB') up(); });
+  // tapping anywhere on the panel goes on; buttons, words and scrolling lists keep their own job
+  addEventListener('click', e => { const p = e.target.closest?.('#' + BOX.join(',#')); if (!p || e.target.closest('button,a,textarea,input,summary,details,[role=button],[data-w],.hm-w')) return; const n = nextOf(p); if (n && (!opts(p).length || typing(p)) && !p.querySelector('textarea')) n.click(); });
+  // a choice needs a moment before it can be pressed; then 云帆 says it and only then the other person answers
+  addEventListener('click', e => { const o = e.target.closest?.('.opts button, .qo button'), p = o?.closest('#' + BOX.join(',#')); if (!o || !p) return; const ear = e.target.closest('.ear'); if (ear) { e.stopPropagation(); e.preventDefault(); const L = opts(p); rd.one(L.indexOf(o)); return; } if (performance.now() - bornAt < 250 && e.isTrusted) { e.stopPropagation(); e.preventDefault(); return; } rd.stop(); if (/^(abr|c3|hrt|city|ub|inn)-talk$/.test(p.id) && !o.dataset.said) { e.stopPropagation(); e.preventDefault(); if (p.dataset.busy) return; p.dataset.busy = 1; o.dataset.said = 1; o.classList.add('saying'); const t = words(o); mouth = 1; A.sayThen(t, 'c', key(t), () => { mouth = 0; delete p.dataset.busy; if (o.isConnected) o.click(); }); } }, true);
+  addEventListener('click', e => { const s = e.target.closest?.('.say'), p = s?.closest('#' + BOX.join(',#')); if (p?.dataset.t && p.dataset.g) { e.stopPropagation(); A.say(p.dataset.t, p.dataset.g, p.dataset.g === 'c' && p.classList.contains('me') ? key(p.dataset.t) : p.dataset.k); } }, true);
+  const words = o => (o.dataset.words ||= o.textContent.trim());
+  function dress(e) { const L = opts(e); if (!L.length) return; for (const o of L) { if (o.querySelector('.ear')) continue; const t = words(o); o.classList.add('hasear'); o.insertAdjacentHTML('afterbegin', sign(signOf('', t))); if (A.canSpeak('c')) o.insertAdjacentHTML('beforeend', `<span class="ear" role="button" tabindex="0" aria-label="听这一句：${t.replace(/"/g, '')}">${sign('loud')}</span>`); } const id = e.id + (e.dataset.t || '').slice(0, 24), first = !heard.has(id); if (first) { heard.add(id); try { localStorage.setItem('topicatlas3d.heard.v1', JSON.stringify([...heard].slice(-400))); } catch { } } rd.start(L.map(o => ({ el: o, t: words(o), key: key(words(o)) })), { auto: (first || help() === 2) && A.canSpeak('c') && A.voiceOn() && !A.muted() }); }
+  function update(dt) {
+    clock += dt; if (hold && (held += Math.min(dt, .05)) > .38) turbo = 1; /* small steps, so that a slow frame never turns a tap into a hold */ if (turbo && (wait -= dt) <= 0) { wait = .07; if (!can() || !step()) { if (!hold) turbo = 0; } }
+    const e = open(), act = acts()?.active; if (e !== cur) { cur = e; mark = null; rd.stop(1); mouth = 0; if (!e) { turbo = 0; } }
+    const show = !!e || !!act; if (b.hidden === show) { b.hidden = !show; document.body.classList.toggle('has-ff', show); } if (show) { const ok = can(); if (b.disabled === ok) b.disabled = !ok; b.classList.toggle('run', !!turbo); }
+    if (e && e !== 'dlg') { const m = e.firstElementChild; if (m !== mark) { mark = m; bornAt = performance.now(); rd.stop(1); delete e.dataset.busy; mouth = 0; const t = e.dataset.t, g = e.dataset.g; if (t && g && !turbo && !(e.id === 'talk' && A.sounding()) && !/^（.*）$/.test(t)) { const mine = g === 'c' && e.classList.contains('me'); if (mine) mouth = 1; A.say(t, g, mine ? key(t) : e.dataset.k, 1); } if (!turbo) dress(e); else dress(e); } if (mouth && !e.dataset.busy && !A.sounding() && performance.now() - bornAt > 900) mouth = 0; rd.update(dt); }
+  }
+  return { update, step, run, get speaking() { return !!mouth; }, get reader() { return rd; }, get turbo() { return turbo; }, stop: () => { turbo = 0; } };
+}

@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270219'; import { makePerson } from './people.js?v=12270219';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270233'; import { makePerson } from './people.js?v=12270233';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -214,7 +214,10 @@ export function initInclude(ctx) {
   /* captions and pictures for sound */
   const caption = (t, who = '', stay) => { if (!st.cap && !stay) return; clearTimeout(sayT); capBox.innerHTML = ''; if (who) { const b = document.createElement('b'); b.textContent = who; capBox.append(b); } const p = document.createElement('p'); p.textContent = t; capBox.append(p); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '关闭字幕'); x.onclick = () => capBox.hidden = true; capBox.append(x); capBox.hidden = false; capBox.scrollTop = 0; sayT = setTimeout(() => capBox.hidden = true, 2500 + t.length * 260 / +st.slow); };
   const seen = t => { const k = t.replace(/\s/g, '').slice(0, 10); return [...document.querySelectorAll('#talk:not([hidden]) p, #panel:not([hidden]) p, #gmenu p')].some(p => p.offsetParent && p.textContent.replace(/\s/g, '').includes(k)); };
-  const say = (t, g, key, auto) => { if (st.cap && !ctx.talking?.() && !seen(t)) caption(t); return A.say(t, g, key, auto); };
+  // every box that talks shows its own words (typed letter by letter), so a caption on top would only repeat them
+  const TALKS = '#dlg,#qtalk,#talk,[id$="-talk"],[id$="-card"],[id$="-pad"],.tvcard,.tvpad,#lifecard,#panel,#gmenu,#jn-card', open_ = e => !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const boxes = t => { const k = t.replace(/\s/g, '').slice(0, 10); return [...document.querySelectorAll(TALKS)].some(e => open_(e) && (/talk$|^dlg$/.test(e.id) || e.innerText.replace(/\s/g, '').includes(k))); };
+  const say = (t, g, key, auto) => { if (st.cap && !ctx.talking?.() && !seen(t) && !boxes(t)) { caption(t); setTimeout(() => { if (!capBox.hidden && capBox.textContent.includes(t.slice(0, 10)) && boxes(t)) capBox.hidden = true; }, 60); } else if (boxes(t)) capBox.hidden = true; return A.say(t, g, key, auto); };
   const task = (t, g, key) => { if (st.tasktext) caption(t, '', 1); return A.say(t, g, key); }; // a listening exercise shows its words only when the student has asked for them
   const cue = k => { if (!st.cue) return; const c = CUE[k] || ['♪', k], n = performance.now(); if (lastCue === c[1] && n - cueAt < 1200) return; lastCue = c[1]; cueAt = n; cueBox.innerHTML = '<i></i><span></span>'; cueBox.firstChild.textContent = c[0]; cueBox.lastChild.textContent = c[1]; cueBox.className = 'on ' + (k === 'no' ? 'again' : 'fine'); clearTimeout(cueT); cueT = setTimeout(() => cueBox.className = '', 1700); };
   for (const k in CUE) if (A.sfx[k]) { const f = A.sfx[k]; A.sfx[k] = (...a) => { f(...a); cue(k); }; } // also when the sound is off

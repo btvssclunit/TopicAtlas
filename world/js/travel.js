@@ -1,6 +1,6 @@
 // 环球旅行: an airport with unlimited tickets, a short flight above the clouds, and small walkable versions of real places.
 // Each place is built only when visited and thrown away on leaving. Text lives in data/travel.json. See docs/travel_integration.md.
-import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from './core.js?v=12270219';
+import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from './core.js?v=12270233';
 const OX = 900, OZ = 0, OY = 1, KEY = 'topicatlas3d.travel.v1', PI = Math.PI, sin = Math.sin, cos = Math.cos, V = (x, y, z) => new T.Vector3(x, y, z);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const C = { cream: '#fff3d9', wall: '#f8e6c4', red: '#e2604d', coral: '#ef8468', teal: '#4fb0b0', blue: '#5a9fd0', navy: '#3f5f8a', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', stone: '#cfc8ba', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', white: '#fffaf0', grey: '#8d8a88', ink: '#4a3a33' };
@@ -76,7 +76,7 @@ export function initTravel(ctx) {
 
   /* ---------- cards: text at the bottom, buttons for touch, keyboard and mouse ---------- */
   const ask = (text, opts, o = {}) => new Promise((ok, no) => {
-    cardNo = no; cardAt = performance.now(); card.className = 'tvcard' + (o.cls ? ' ' + o.cls : ''); card.innerHTML = `${o.who ? `<div class="who">${esc(o.who)}<small>${esc(o.job || '')}</small></div>` : ''}<p></p>${o.html || ''}<div class="hint" role="status"></div><div class="btns${opts.length > 1 ? ' many' : ''}"></div>`; card.hidden = false; const p = card.querySelector('p'), B = card.querySelector('.btns');
+    cardNo = no; cardAt = performance.now(); card.className = 'tvcard' + (o.cls ? ' ' + o.cls : ''); card.innerHTML = `${o.who ? `<div class="who">${esc(o.who)}<small>${esc(o.job || '')}</small></div>` : ''}<p></p>${o.html || ''}<div class="hint" role="status"></div><div class="btns${opts.length > 1 ? ' many' : ''}"></div>`; card.dataset.t = o.who ? text : ''; card.dataset.g = o.g || o.n?.g || o.n?.d?.g || 'f'; card.hidden = false; const p = card.querySelector('p'), B = card.querySelector('.btns');
     typing = o.who ? { t: text, i: 0, k: 0, p, n: o.n } : null; p.textContent = typing ? '' : text;
     if (o.who && ctx.say && (!ctx.canSpeak || ctx.canSpeak())) { const s = el('button', 'alt', esc(txt().say)); s.onclick = () => ctx.say(text); B.append(s); }
     opts.forEach((t, i) => { const b = el('button', opts.length > 1 ? 'opt' : '', (opts.length > 1 && !touch ? `<i>${i + 1}</i>` : '') + esc(t)); b.dataset.i = i; b.onclick = () => { if (typing && typing.i < typing.t.length) { typing.i = typing.t.length; p.textContent = typing.t; return; } if (o.check) { const r = o.check(i); if (r !== true) { b.classList.add('bad'); b.disabled = true; sfx.no(); card.querySelector('.hint').textContent = r; card.querySelector('.opt:not(:disabled)')?.focus({ preventScroll: true }); return; } } cardNo = null; typing = null; ctx.hush?.(); (o.check ? sfx.get : sfx.tap)(); card.hidden = true; ok(i); }; B.append(b); });
@@ -217,7 +217,7 @@ export function initTravel(ctx) {
   const greet = async () => { if (busy) return; busy = true; ctx.setMode('travel'); bsy(true); const st = D.airport.staff; port.staff.wave = 1; onEsc = stopAll; let ok = false; try { for (let i = 0; i < st.lines.length; i++) await ask(st.lines[i], [i < st.lines.length - 1 ? txt().next : txt().choose], { who: st.name, job: st.who, n: { v: st } }); ok = true; } catch { } busy = false; onEsc = null; bsy(false); ctx.setMode('play'); if (ok) board(); };
   Object.assign(api, { stamps: () => Object.keys(store.stamps), words: () => store.words, leave, go, board, passport, OX, info: () => ({ x: port.x, z: port.z, y: port.y, spread: port.spread, ok: port.ok }) }); Object.defineProperties(api, { cur: { get: () => cur }, busy: { get: () => busy }, port: { get: () => port } });
   q('.tvhome').onclick = () => leave(); q('.tvpass').onclick = () => { if (!busy) { sfx.tap(); passport(); } };
-  api.loaded = fetch('data/travel.json?v=12270219').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
+  api.loaded = fetch('data/travel.json?v=12270233').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
   return api;
 }
 

@@ -1,8 +1,8 @@
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270219'; import { give } from './life.js?v=12270219';
-import { Paint, G, C } from './singapore.js?v=12270219';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270219';
+import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270233'; import { give } from './life.js?v=12270233';
+import { Paint, G, C } from './singapore.js?v=12270233';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270233';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -245,6 +245,6 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = () => { const H = live?.host; if (!H || !root.visible) return null; return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12270219').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=12270233').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }

@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270219'; import { aside, force as claimed, raster } from './solid.js?v=12270219'; import { boxes } from './props.js?v=12270219';
-import { makePerson, RIG } from './people.js?v=12270219'; import { dressAs } from './include.js?v=12270219';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270233'; import { aside, force as claimed, raster } from './solid.js?v=12270233'; import { boxes } from './props.js?v=12270233';
+import { makePerson, RIG } from './people.js?v=12270233'; import { dressAs } from './include.js?v=12270233';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -278,7 +278,7 @@ class Troupe {
   addPerson(a) { const p = a.p, s = p.mesh.skeleton, g = p.mesh.geometry, at = this.bones.length; s.bones.forEach((b, i) => this.bone(b, s.boneInverses[i])); a.sc = p.root.scale.y; a.fixed = p.root; this.jobs.push({ g, at, own: 1 }); a.headBone = at + s.bones.indexOf(p.head); a.grips = []; a.has = 0; p.mesh.removeFromParent(); p.disc.removeFromParent(); p.face.removeFromParent();
     for (const [h, when] of [...[a.hold || []].flat().map(h => [h, a.late ? 'day' : '']), ...(a.late ? [[a.late, 'late']] : [])]) { const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); if (!q.p.length) continue; let o = new T.Object3D(); // o: where the thing is fastened, in the hand's own space. Never use the skeleton's rest matrices here: they belong to the skin
       if (side === 'S') { a.sway = o; o.position.set(0, .7 - RIG.chest, .33); p.chest.add(o); } else if (side === 'H') p.head.add(o); else if (side === 'B') { o.position.y = (p.rig?.head ?? RIG.head) - (p.rig?.chest ?? RIG.chest) - RIG.head + RIG.chest; p.chest.add(o); }
-      else { const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); a.has = a.has === 2 || TWO.test(h) || a.has && a.hasR !== R ? 2 : 1; a.hasR = R; const lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; if (lv) a.grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } }
+      else { const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); (a.props ||= {})[h] = o; a.has = a.has === 2 || TWO.test(h) || a.has && a.hasR !== R ? 2 : 1; a.hasR = R; const lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; if (lv) a.grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } }
       if (when) { const w = new T.Object3D(); o.add(w); (a.swap ||= {})[when] = w; o = w; } this.jobs.push({ g: q.geometry(), at: this.bone(o), one: 1 }); }
     if (a.ride) { const q = new Paint(); RIDE[a.ride](q); this.jobs.push({ g: q.geometry(), at: this.bone(p.root), one: 1 }); } }
   addPart(draw, node) { const q = new Paint(); draw(q); if (!q.p.length) return node; node ||= new T.Object3D(); if (!node.parent) { this.root.add(node); this.nodes.push(node); } this.jobs.push({ g: q.geometry(), at: this.bone(node), one: 1, node }); return node; }
@@ -429,7 +429,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12270219').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12270233').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -487,7 +487,7 @@ export function initLife(ctx) {
   let id0 = null;
 
   /* ---------- called by main.js for each topic character ---------- */
-  function face(n, d, diff, dt) { const r = n.p.root, a = n.a, near = d < (a?.near ? 5.4 : 4.4); if (a) a.near = near; let to = near ? r.rotation.y + diff : n.yaw + (a?.turn || 0); if (near && a && (a.sits || LOW.test(a.act) || a.act === 'net')) to = n.yaw + clamp(wrap(to - n.yaw), -1.25, 1.25); r.rotation.y += wrap(to - r.rotation.y) * (1 - Math.exp(-dt * (near ? 4 : 2))); }
+  function face(n, d, diff, dt) { const r = n.p.root, a = n.a, near = d < (a?.near ? 5.4 : 4.4) && !(a?.mind > Date.now()); if (a) a.near = near; let to = near ? r.rotation.y + diff : n.yaw + (a?.turn || 0); if (near && a && (a.sits || LOW.test(a.act) || a.act === 'net')) to = n.yaw + clamp(wrap(to - n.yaw), -1.25, 1.25); r.rotation.y += wrap(to - r.rotation.y) * (1 - Math.exp(-dt * (near ? 4 : 2))); }
   function poseNpc(n, d, dt, t) { const a = n.a; if (!a) return; a.att = lerp(a.att, a.near ? 1 : 0, 1 - Math.exp(-dt * 4)); const night = period === 'night', act = night && !STAYS.has(n.v.name) ? NIGHT[a.day] || a.day : a.day; if (act !== a.act) { a.act = act; a.sits = seats(act); } if (a.lift) n.p.root.position.y = a.lift; n.p.pace = 0; pose(a, t, dt, a.att); if (a.stool) a.stool.scale.setScalar(a.sits ? 1 : .001); if (a.sway && !calm) a.sway.rotation.set(sin(t * 1.1) * .07, 0, sin(t * .8 + 1) * .035); if (a.swap) { a.swap.day?.scale.setScalar(night ? .001 : 1); a.swap.late?.scale.setScalar(night ? 1 : .001); } if (a.ball) { const c = n.yaw, b = a.ball.position, held = a.att > .5 || a.sits; b.set(n.x + sin(c) * .42 + cos(c) * .3 * -1 * 1, n.p.root.position.y + (held ? .14 : .16 + abs(sin((t + a.off) * 3.7)) * .42), n.z + cos(c) * .42 + sin(c) * .3); } }
 
   /* ---------- each frame ---------- */

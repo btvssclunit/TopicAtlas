@@ -1,6 +1,6 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12270219';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12270233';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
@@ -171,7 +171,7 @@ export function build(o, a, K) { // o: options of makePerson; a: the finished av
   for (const [s, k] of [[-1, 'R'], [1, 'L']]) { const A = s < 0 ? aL : aR, U = s < 0 ? fL : fR, G2 = s < 0 ? lL : lR, S2 = s < 0 ? sL : sR; mounts['ear' + k] = spot(s * .3, -.08, -.02, s, 0, .3); mounts['behindEar' + k] = spot(s * .268, -.03, -.085, s, .1, -.5); mounts['scalp' + k] = spot(s * .24, .09, -.165, s, .3, -.6); mounts['grip' + k] = { bone: U, at: [-s * .012, -RIG.fore - .02, .012], out: [0, 0, 1] }; mounts['wrist' + k] = { bone: U, at: [0, -.165, 0], r: .04, out: [s, 0, 0] }; mounts['forearm' + k] = { bone: U, at: [0, -.09, 0], r: .05, out: [s, 0, 0] }; mounts['upperArm' + k] = { bone: A, at: [0, -.12, 0], r: .056, out: [s, 0, 0] }; mounts['thigh' + k] = { bone: G2, at: [0, -.15, 0], r: .082, out: [s, 0, 0] }; mounts['shin' + k] = { bone: S2, at: [0, -.075, -.004], r: .067, out: [s, 0, 0] }; mounts['ankle' + k] = { bone: S2, at: [0, -.215, -.002], r: .052, out: [s, 0, 0] }; }
   mounts.earsShow = hs !== 'layer';
   let held = null; if (K.HELD[a.hold] && !(a.aidWalk && a.aidWalk !== 'none') && a.aidArm !== 'armR') { const q = new Paint(); K.HELD[a.hold](q); held = new T.Mesh(q.geometry(), MAT.body); held.castShadow = true; fL.add(held); }
-  const me = { root, disc, faceOf: F, hip, chest, head, face: F.mesh, mesh, aL, aR, fL, fR, lL, lR, sL, sR, avatar: a, rig: RIG, mounts, sculpt: 1, anchor: { eye: [FACE.eyeX, FACE.eyeY, .07] }, held, seed: (h % 100) / 10, run: 0, talk: 0, wave: 0, happy: 0, blink: 1 + h % 3, air: 0, glide: 0, squash: 1, look: 0, lookY: 0, pace: 0, mood: '', moodT: 0, nod: 0, lean: 0, swing: 0, phase: 0, level: n => show(n) };
+  const me = { root, disc, faceOf: F, hip, chest, head, face: F.mesh, mesh, aL, aR, fL, fR, lL, lR, sL, sR, avatar: a, rig: RIG, mounts, bagNode: bag, sculpt: 1, anchor: { eye: [FACE.eyeX, FACE.eyeY, .07] }, held, seed: (h % 100) / 10, run: 0, talk: 0, wave: 0, happy: 0, blink: 1 + h % 3, air: 0, glide: 0, squash: 1, look: 0, lookY: 0, pace: 0, mood: '', moodT: 0, nod: 0, lean: 0, swing: 0, phase: 0, level: n => show(n) };
   me.dispose = () => { gone = true; held?.geometry.dispose(); root.removeFromParent(); geo.dispose(); far?.geometry.dispose(); best?.geometry.dispose(); F.g.dispose(); skel.dispose(); };
   move(me, { o, a, h, packed: a.bag === 'pack', tail, bag, tailK: TA ? hs : null, girth: g, stoop, held, foot, F });
   me.update(0, 0); return me;
