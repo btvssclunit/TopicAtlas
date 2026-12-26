@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260953';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261004';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -28,7 +28,9 @@ for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES);
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
-export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track']];
+export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
+  [36.3, 36.2, 10.2, 1.7, 'pave'], [40, 39.5, 6.8, 1.6, 'green'], [47, 32.8, 5, 1.6, 'green'], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave']];
+const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
 const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0); }; // signed distance to a plot edge
 const plot = (x, z, q) => Math.hypot(Math.max(0, Math.abs(x - q[0]) - q[2]), Math.max(0, Math.abs(z - q[1]) - q[3]));
 
@@ -74,7 +76,17 @@ export function deckAt(x, z) {
   }
   return best;
 }
-export const floorAt = (x, z, y = 99) => { const g = groundAt(x, z), d = deckAt(x, z); return d > g && d < y + .9 ? d : g; };
+// raised floors a walker can climb (footbridges, stairs, ramps, plinths), registered while the scene is built.
+// one structure: { x, z, r, w: [[ax, az, bx, bz, half width, height at a, height at b]], k: [[ax, az, bx, bz, height at a, height at b]] }; k are handrails
+export const WALKS = [];
+const along = (x, z, q) => { const u = q[2] - q[0], v = q[3] - q[1], t = ((x - q[0]) * u + (z - q[1]) * v) / (u * u + v * v); return [t, Math.abs((x - q[0]) * v - (z - q[1]) * u) / Math.hypot(u, v)]; };
+export const floorAt = (x, z, y = 99) => {
+  const g = groundAt(x, z), d = deckAt(x, z); let best = d > g && d < y + .9 ? d : g;
+  for (const S of WALKS) { if ((x - S.x) ** 2 + (z - S.z) ** 2 > S.r * S.r) continue;
+    for (const q of S.w) { const [t, o] = along(x, z, q); if (t < 0 || t > 1 || o > q[4]) continue; const h = q[5] + (q[6] - q[5]) * t; if (h > best && (h < y + .9 || h - g < 2.6)) best = h; } // low undersides count as a wall
+    if (y < 90) for (const q of S.k) { const [t, o] = along(x, z, q); if (t < -.02 || t > 1.02 || o > .3) continue; const h = q[4] + (q[5] - q[4]) * t; if (y > h - .8 && y < h + .95) best = Math.max(best, h + 1.05); } }
+  return best;
+};
 
 /* ---------- textures made from the fields ---------- */
 const half = T.DataUtils.toHalfFloat;
@@ -101,7 +113,7 @@ export function buildTextures() {
     if (z > -36 && h < 1.5 && h > -.6) { const rd = nearLine(x, z, RL)[0]; if (rd < 9) c = mix(c, ((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
     c = mix(deep, c, smooth(-2.2, -.2, h));
     if (h > .3) {
-      for (const q of FLAT) { if (q[4] === 'track') continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
+      for (const q of FLAT) { if (SOFT(q)) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
         let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.hypot(a + 1, b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || (z % 1.5 + 1.5) % 1.5 < .09) ? joint : (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; c = mix(c, t, e); }
       if (z > -34) { // paved footpath: slabs, a coloured edge strip and a pale kerb
         const q = p < 2.8 ? nearD(x, z) : p, gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1, sl = gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8)));
@@ -119,7 +131,7 @@ export function buildTextures() {
   // sharp edges: distance to the nearest path and to the nearest plot, 3 texels a unit; the ground shader draws every kerb from these, so edges stay clean at any zoom
   const E = 3, ew = WORLD.w * E, ed = WORLD.d * E, ef = new Uint16Array(ew * ed * 4);
   for (let j = 0; j < ed; j++) for (let i = 0; i < ew; i++) {
-    const x = WORLD.x0 + (i + .5) / E, z = WORLD.z0 + (j + .5) / E, p = pathAt(x, z); let sd = 9, pv = 9; for (const q of FLAT) if (q[4] !== 'track') { const d = inside(x, z, q); sd = Math.min(sd, d); if (q[4] === 'pave' || q[4] === 'drive') pv = Math.min(pv, d); }
+    const x = WORLD.x0 + (i + .5) / E, z = WORLD.z0 + (j + .5) / E, p = pathAt(x, z); let sd = 9, pv = 9; for (const q of FLAT) if (!SOFT(q)) { const d = inside(x, z, q); sd = Math.min(sd, d); if (q[4] === 'pave' || q[4] === 'drive') pv = Math.min(pv, d); }
     ef.set([half(p < 4 ? nearD(x, z) : p), half(sd), half(pv), half(1)], (j * ew + i) * 4);
   }
   edgeTex = new T.DataTexture(ef, ew, ed, T.RGBAFormat, T.HalfFloatType); edgeTex.minFilter = edgeTex.magFilter = T.LinearFilter; edgeTex.needsUpdate = true;

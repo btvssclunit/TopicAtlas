@@ -55,7 +55,7 @@ export function patch(m, opt) {
   m.customProgramCacheKey = () => JSON.stringify(opt);
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air });
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;`)
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;${opt.see ? '\nattribute vec2 aTall; varying float vHide;' : ''}`)
       .replace('#include <project_vertex>', `
         vec4 wp = vec4(transformed, 1.);
         #ifdef USE_INSTANCING
@@ -65,13 +65,18 @@ export function patch(m, opt) {
         ${opt.wind ? `{ float k_ = ${opt.wind}; float a_ = uTime * 1.5 + wp.x * .22 + wp.z * .17;
           wp.xz += uWind * k_ * vec2(sin(a_) + .45 * sin(a_ * 2.3 + 1.), .6 * cos(a_ * .9)) ; wp.y += k_ * .25 * sin(a_ * 2.7 + position.x * 3.);
           float g_ = gustAt(wp.xz); wp.xz += k_ * g_ * vec2(.93, .37) * (1.5 + .35 * sin(uTime * 5. + wp.x)); wp.y -= k_ * g_ * .3; }` : ''}
-        vWp = wp.xyz; ${GLSL.bend}
+        vWp = wp.xyz; ${opt.see ? `vHide = 0.;
+        #ifdef USE_INSTANCING
+        if (aTall.x > 0.) { float sc_ = length(instanceMatrix[0].xyz), R_ = aTall.x * sc_ * .8; vec2 o_ = instanceMatrix[3].xz, e_ = uEye.xz, h_ = uFocus.xz - e_; float k_ = clamp(dot(o_ - e_, h_) / max(dot(h_, h_), .01), 0., .82); vHide = 1. - smoothstep(R_, R_ + .7, length(o_ - e_ - h_ * k_)); }
+        #endif` : ''}
+        ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}${opt.see ? '\nvarying float vHide;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
-          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = smoothstep(1.2, 2.4, r_);
-          if (f_ < fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))))) discard; } }` : ''}`)
+          float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
+          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = min(smoothstep(.85, 1.3, r_), smoothstep(.9, 1.5, length(vWp - a_)) + step(.0, -t_));
+          if (f_ < n_) discard; } }` : ''}`)
       .replace('#include <opaque_fragment>', `${lit ? SHADE(opt.plain) : ''}\n#include <opaque_fragment>`)
       .replace('#include <fog_fragment>', `${opt.glow ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb * .82, min(gl_FragColor.rgb * 1.5 + .12, vec3(1.)), uNight);' : ''}
         ${opt.ink ? 'gl_FragColor.rgb = inkmark(gl_FragColor.rgb, vWp.xz);' : opt.disc || opt.face ? '' : opt.plain ? 'gl_FragColor.rgb = cloudy(gl_FragColor.rgb, vWp.xz);' : 'gl_FragColor.rgb = inkwash(gl_FragColor.rgb, vWp.xz);'}\n#include <fog_fragment>`);

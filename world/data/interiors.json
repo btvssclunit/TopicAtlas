@@ -3,7 +3,7 @@
   "ui": {
     "enter": "进去", "leave": "离开", "leaveKey": "离开 Q", "list": "收藏", "say": "朗读", "next": "继续", "done": "再见", "close": "关闭", "again": "再玩一次",
     "talk": "聊一聊", "look": "看一看", "here": "就是这里", "word": "学到新词语", "stamp": "得到印章", "round": "第 {i} 题，共 {n} 题", "stop": "先不玩了",
-    "sheet": "室内收藏", "sheetSub": "走进不同的地方，和人聊一聊，收集印章和词语。", "noStamp": "还没得到印章", "noWord": "还没找到", "found": "找到 {a} / {b} 个词语", "allWords": "这里的词语都找齐了！",
+    "sheet": "室内收藏", "sheetSub": "走进不同的地方，和人聊一聊，收集印章和词语。", "noStamp": "还没得到印章", "noWord": "还没找到", "found": "词语 {a} / {b}", "allWords": "这里的词语都找齐了！",
     "exitTip": "左上角的“离开”，随时可以回到外面。"
   },
   "places": {

@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12260953';
+import { initMusic } from './music.js?v=12261004';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 export function start() {
   if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
@@ -36,9 +36,10 @@ const store = new Map(); let turn = 0, music1 = true, voice1 = true; export cons
 export function setMusic(v) { music1 = v; score?.setVolume(on && music1 ? 1 : 0); } export function setVoice(v) { voice1 = v; if (!v) hush(); }
 // iPhones silence web sound when the ring switch is off; this asks for normal playback, and hands the microphone back while recording
 export const forMic = v => { try { if (navigator.audioSession) navigator.audioSession.type = v ? 'play-and-record' : 'playback'; } catch { } };
-export async function say(t, g = 'f', key) { hush(); const file = key && clips[key], me = ++turn; if (!file || !ac) return device(t, g);
+let offNote; export const whenOff = f => { offNote = f; };
+export async function say(t, g = 'f', key, auto) { hush(); if (!on || !voice1) { if (!auto) offNote?.(); return; } const file = key && clips[key], me = ++turn; if (!file || !ac) return device(t, g);
   try { if (!store.has(file)) { const r = await fetch('audio/' + file); if (!r.ok) throw Error(file); const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => ac.decodeAudioData(raw, ok, no)); store.set(file, b); if (store.size > 24) store.delete(store.keys().next().value); }
-    if (me !== turn) return; const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(on ? master : ac.destination); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; } catch { if (me === turn) device(t, g); } }
+    if (me !== turn) return; const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(master); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; } catch { if (me === turn) device(t, g); } }
 function device(t, g) { const p = pick(g); if (!p) return; sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = { om: .84, of: .84, c: 1 }[g] || .92;
   u.pitch = p.match ? { om: .9, of: .92, c: 1.3 }[g] || 1 : { m: .62, om: .5 }[g] || 1; speechSynthesis.speak(u); }, 60); } // no man's voice on this device: speak lower
 export const hush = () => { turn++; clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };

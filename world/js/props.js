@@ -1,8 +1,8 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12260953';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12260953';
-import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12260953';
-import { FLORA, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12260953';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261004';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261004';
+import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261004';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261004';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -25,7 +25,7 @@ const TREES = {
 export function plantTrees(scene, dens) {
   reseed(77); const low = k => k === 'bushW' || SHRUBS.has(k); const bank = {}, spots = Object.values(SPOT), geos = {};
   const put = (k, x, z, s) => { const c = `${Math.floor(x / 56)},${Math.floor(z / 56)}`; ((bank[k] ||= {})[c] ||= []).push([x, groundAt(x, z) - .06, z, s, rnd() * 6.28]); (planted[k] ||= []).push([x, z, s]); if (!low(k)) circles.push([x, z, (k === 'rock' ? .75 : TRUNK[k] || .42) * s]); };
-  const clear = (x, z, r) => groundAt(x, z) > .85 && pathAt(x, z) > 2.6 && spots.every(s => Math.hypot(x - s[0], z - s[1]) > r && Math.hypot(x - s[0], (z - s[1] - 9) * .8) > r * .8) && !(x > -44 && x < 5 && z > -25 && z < 22) && DECKS.every(d => Math.hypot(x - d.x, z - d.z) > 9) && !FLAT.some(q => Math.abs(x - q[0]) < q[2] + r * .22 && Math.abs(z - q[1]) < q[3] + r * .22) && circles.every(c => Math.hypot(c[0] - x, c[1] - z) > 1.6 + c[2]) && boxes.every(b => x < b[0] - 1.5 || x > b[1] + 1.5 || z < b[2] - 1.5 || z > b[3] + 1.5);
+  const clear = (x, z, r) => groundAt(x, z) > .85 && !KEEP_CLEAR.some(q => x > q[0] - .8 && x < q[1] + .8 && z > q[2] - .8 && z < q[3] + .8) && pathAt(x, z) > 2.6 && spots.every(s => Math.hypot(x - s[0], z - s[1]) > r && Math.hypot(x - s[0], (z - s[1] - 9) * .8) > r * .8) && !(x > -44 && x < 5 && z > -25 && z < 22) && DECKS.every(d => Math.hypot(x - d.x, z - d.z) > 9) && !FLAT.some(q => Math.abs(x - q[0]) < q[2] + r * .22 && Math.abs(z - q[1]) < q[3] + r * .22) && circles.every(c => Math.hypot(c[0] - x, c[1] - z) > 1.6 + c[2]) && boxes.every(b => x < b[0] - 1.5 || x > b[1] + 1.5 || z < b[2] - 1.5 || z > b[3] + 1.5);
   const south = z => z > -34;
   for (const [k, x, z, s] of FEATURE) find: for (let r = 0; r < 9; r += .75) for (let i = 0; i < (r ? 12 : 1); i++) { const X = x + cos(i * .5236) * r, Z = z + sin(i * .5236) * r; if (!clear(X, Z, 6.5)) continue; put(k, X, Z, s); break find; } // the trees worth a detour
   for (let i = 0, av = []; i < 9000; i++) { const x = WORLD.x0 + rnd() * WORLD.w, z = WORLD.z0 + rnd() * WORLD.d, d = pathAt(x, z); if (!south(z) || d < 3.4 || d > 5.2 || !clear(x, z, 7.8) || av.some(b => Math.hypot(b[0] - x, b[1] - z) < 8.6)) continue; av.push([x, z]); put(streetKind(x, z), x, z, .85 + rnd() * .3); } // street trees
@@ -39,7 +39,7 @@ export function plantTrees(scene, dens) {
   for (let i = 0; i < 700 * dens; i++) { const x = WORLD.x0 + rnd() * WORLD.w, z = WORLD.z0 + rnd() * WORLD.d; if (groundAt(x, z) > 1.1 && clear(x, z, 7)) put(south(z) ? underKind(x, z, rnd()) : rnd() < .7 ? 'bushW' : 'berry', x, z, .7 + rnd() * .6); }
   const m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
   for (const k in bank) { geos[k] = TREES[k]().geometry(); for (const c in bank[k]) {
-    const L = bank[k][c], im = new T.InstancedMesh(geos[k], k === 'rock' ? MAT.solid : MAT.leaf, L.length); L.forEach((t, i) => im.setMatrixAt(i, m4.compose(new T.Vector3(t[0], t[1], t[2]), q.setFromAxisAngle(up, t[4]), new T.Vector3(t[3], t[3], t[3]))));
+    const L = bank[k][c]; if (!geos[k].attributes.aTall) { const g = geos[k]; g.computeBoundingBox(); const b = g.boundingBox, n = g.attributes.position.count, r = b.max.y > 2.2 && k !== 'rock' ? Math.min(5.2, (b.max.x - b.min.x + b.max.z - b.min.z) / 4) : 0, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = r; a[i * 2 + 1] = b.max.y; } g.setAttribute('aTall', new T.BufferAttribute(a, 2)); } const im = new T.InstancedMesh(geos[k], k === 'rock' ? MAT.solid : MAT.leaf, L.length); L.forEach((t, i) => im.setMatrixAt(i, m4.compose(new T.Vector3(t[0], t[1], t[2]), q.setFromAxisAngle(up, t[4]), new T.Vector3(t[3], t[3], t[3]))));
     im.receiveShadow = true; im.castShadow = !low(k) && k !== 'rock'; im.computeBoundingSphere(); im.boundingSphere.radius += 9; scene.add(im); } }
 }
 

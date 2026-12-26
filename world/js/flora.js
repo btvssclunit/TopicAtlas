@@ -1,7 +1,7 @@
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from './core.js?v=12260953';
-import { G, Paint } from './singapore.js?v=12260953';
+import { T, clamp, smooth, lerp } from './core.js?v=12261004';
+import { G, Paint } from './singapore.js?v=12261004';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');
@@ -40,8 +40,9 @@ function mass(p, puffs, o) {
   if (o.tufts) { const from = p.p.length; onTop(puffs, o.tufts, (x, y, z, i, b) => p.add(OCT(), o.cols[(i + 1) % o.cols.length], [x, y, z], { s: [b[3] * .34, b[3] * .15, b[3] * .22], r: [0, i * 1.3, (i % 5) * .25 - .5], grad: [1.12, 1.12], j: .1 }), -.25); light(from); }
 }
 // points spread over the outside of a crown, leaving out those buried in a neighbour
+const hash = i => { const q = sin(i * 12.9898 + 4.1) * 43758.5; return q - floor(q); };
 function onTop(puffs, n, f, low = .15) {
-  for (let i = 0, k = 0; k < n && i < n * 6; i++) { const b = puffs[i % puffs.length], u = lerp(low, .97, (i * .618) % 1), a = i * GA, q = Math.sqrt(1 - u * u), x = b[0] + cos(a) * q * b[3], y = b[1] + u * b[3] * (b[4] ?? .8), z = b[2] + sin(a) * q * b[3];
+  for (let i = 0, k = 0; k < n && i < n * 6; i++) { const b = puffs[i % puffs.length], u = lerp(low, .97, hash(i)), a = i * GA, q = Math.sqrt(1 - u * u), x = b[0] + cos(a) * q * b[3], y = b[1] + u * b[3] * (b[4] ?? .8), z = b[2] + sin(a) * q * b[3];
     if (puffs.some(c => c !== b && hypot(x - c[0], (y - c[1]) / (c[4] ?? .8), z - c[2]) < c[3] * .94)) continue; k++; f(x, y, z, k, b); }
 }
 const blooms = (p, puffs, n, cols, s, o = {}) => onTop(puffs, n, (x, y, z, i) => p.add(o.tall ? DOT() : OCT(), cols[i % cols.length], [x, y + (o.tall || 0) * .5, z], { s: [s, o.tall || s * .7, s], r: [0, i, 0], j: .06, grad: [.92, 1.08] }), o.low);
@@ -95,7 +96,7 @@ export const FLORA = {
   pongpong: make(p => { const bark = '#958c80'; trunk(p, [[.36, 0], [.2, .3], [.17, 1.1], [0, 1.3]], bark, 7); for (let i = 0; i < 3; i++) { const a = i * 2.09; limb(p, bark, [0, .8, 0], [cos(a) * .8, 1.9, sin(a) * .8], .1, 4); } const l = [[0, 2.7, 0, 1.15, .8, 2]]; for (let i = 0; i < 6; i++) { const a = i * 1.047; l.push([cos(a) * 1.05, 2.25 + (i % 2) * .25, sin(a) * 1.05, .8, .8]); }
     mass(p, l, { cols: ['#418f4a', '#53a251', '#66b25a'], c: [0, 1.7, 0], e: [1.9, 2], span: [1.6, 3.6], tufts: 20 }); blooms(p, l, 20, ['#ffffff', '#fff7f4', '#ffb9b0'], .12); blooms(p, l, 6, ['#8cc152', '#c4574c'], .17, { low: -.2 }); scatter(4, (i, a) => p.add(OCT(), i % 2 ? '#8cb551' : '#9c7a50', [cos(a) * 1.2, .14, sin(a) * 1.2], { s: .14 })); }),
   // 三角梅: arching mound, papery bracts
-  bougain: make(p => { const l = [[0, .5, 0, .72, .8], [.55, .42, .1, .5, .8], [-.52, .44, .06, .52, .8], [.05, .42, .48, .48, .8]]; mass(p, l, { cols: ['#4f9f4a', '#62b153'], c: [0, 0, 0], e: [1.1, 1], span: [0, 1.15] }); blooms(p, l, 34, ['#e0459a', '#f06db0', '#cf3c98', '#ff8a5e'], .15, { low: 0 }); }),
+  bougain: make(p => { const l = [[0, .5, 0, .72, .8], [.55, .42, .1, .5, .8], [-.52, .44, .06, .52, .8], [.05, .42, .48, .48, .8]]; mass(p, l, { cols: ['#4f9f4a', '#62b153'], c: [0, 0, 0], e: [1.1, 1], span: [0, 1.15] }); blooms(p, l, 44, ['#e0459a', '#f06db0', '#cf3c98', '#e0459a', '#ff8a5e'], .15, { low: .1 }); }),
   // 蝎尾蕉: upright paddles, stepped red and yellow bracts
   helico: make(p => { scatter(9, (i, a) => blade(p, cos(a) * .12, .1, sin(a) * .12, a, .75, 1.05 + (i % 3) * .2, .17, i % 2 ? '#4fae55' : '#6cc45c', .1)); for (let i = 0; i < 4; i++) { const a = i * 1.6 + .4, x = cos(a) * .25, z = sin(a) * .25; limb(p, '#7fb85a', [x * .5, .2, z * .5], [x, 1.2, z], .025, 3); for (let k = 0; k < 4; k++) p.add(DOT(), k % 2 ? '#ffc93f' : '#ea4b36', [x + (k % 2 ? .09 : -.09), 1.1 + k * .16, z], { s: [.2, .09, .08], r: [0, 0, k % 2 ? .6 : 2.5] }); } }),
   // 龙船花 hedge: clipped, with flat-topped flower heads
@@ -130,5 +131,9 @@ export const groveKind = (x, z, h, r) => { if (h < 1.2) return r < .62 ? 'coco' 
 export const underKind = (x, z, r) => { const u = ZONES[zoneAt(x, z)].under; return u[floor(r * u.length)]; };
 // a few trees worth walking to, placed before everything else: [kind, x, z, size]; each settles on the nearest free ground
 export const FEATURE = [['tembusu', 57, -25, 1.15], ['tembusu', 76, -29, 1.05], ['rain', -66, 58, 1.2], ['mahogany', 46, 38, 1.1], ['traveller', 72, 9, 1.05], ['seaapple', 98, 14, 1.1], ['traveller', 47, 21, 1], ['mahogany', 8, 34, 1.05], ['pongpong', -84, 82, 1], ['pongpong', 92, 28, 1.05], ['pandan', -99, -4, 1.1], ['pandan', -70, -14, 1.1]];
+// a strip of 九重葛 for bridge troughs and railings: call with the leaf Paint of a place; the strip runs along x, w long, spilling over the front (+z)
+export function bougainRow(f, x, y, z, w, dir = 1) { const n = Math.max(2, Math.round(w / .62)), cols = ['#e0459a', '#f06db0', '#cf3c98', '#ff8a5e']; for (let i = 0; i < n; i++) { const X = x + ((i + .5) / n - .5) * w; f.add(G.ball(0), i % 2 ? '#4f9f4a' : '#62b153', [X, y + .16, z], { s: [.42, .3, .34] }); for (let k = 0; k < 6; k++) { const a = i * 1.7 + k * GA; f.add(OCT(), cols[(i + k) % 4], [X + cos(a) * .3, y + .32 - k * .1, z + dir * (.12 + k * .05) + sin(a) * .1], { s: [.17, .12, .15], r: [0, a, 0], j: .06 }); } } }
+// ground that must stay free of plants: [x0, x1, z0, z1]. Buildings can push to it before plantTrees runs.
+export const KEEP_CLEAR = [[63, 69, -11, 15]];
 export const planted = {}; // kind -> [[x, z, size]], filled by plantTrees; use it to find the nearest real specimen
 export const nearestPlant = (id, x, z) => (planted[id] || []).reduce((b, t) => { const d = hypot(t[0] - x, t[1] - z); return !b || d < b.d ? { x: t[0], z: t[1], s: t[2], d } : b; }, null);

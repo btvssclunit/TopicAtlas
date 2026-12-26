@@ -1,14 +1,12 @@
 {
  "status": "待审",
- "note": "options[0] is always the right answer: shuffle before showing. specimens are a snapshot; use nearestPlant(id,x,z) from js/flora.js to get the live position.",
+ "note": "options[answer] is right; the screen shuffles. specimens are a snapshot; js/plantbook.js uses the live positions.",
  "plants": [
   {
    "id": "rain",
    "name": "雨树",
    "pinyin": "yǔ shù",
-   "english": "Rain Tree",
    "scientific": "Samanea saman",
-   "nameChecked": true,
    "observe": [
     "树冠又宽又平，像一把撑开的大伞，能遮住整条小路。",
     "傍晚或阴天时，它的小叶子会慢慢合起来。"
@@ -44,15 +42,20 @@
      "region": "个人"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3106"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Rain Tree",
+   "others": [
+    "雨豆树"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3106",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E9%9B%A8%E8%B1%86%E6%A0%91"
   },
   {
    "id": "angsana",
    "name": "青龙木",
    "pinyin": "qīng lóng mù",
-   "english": "Angsana",
    "scientific": "Pterocarpus indicus",
-   "nameChecked": true,
    "observe": [
     "枝条从高高的树冠上垂下来，像绿色的帘子。",
     "黄色的小花开了大约一天就落下，树下好像铺了一层金色的地毯。"
@@ -88,15 +91,21 @@
      "region": "社区"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3093"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Angsana",
+   "others": [
+    "印度紫檀",
+    "紫檀木"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3093",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E5%8D%B0%E5%BA%A6%E7%B4%AB%E6%AA%80"
   },
   {
    "id": "yflame",
    "name": "盾柱木",
    "pinyin": "dùn zhù mù",
-   "english": "Yellow Flame",
    "scientific": "Peltophorum pterocarpum",
-   "nameChecked": true,
    "observe": [
     "一串串黄花直直地立在树顶，远看像点亮的蜡烛。",
     "花谢以后，树上会挂满扁扁的豆荚，颜色由红慢慢变成褐色。"
@@ -132,15 +141,21 @@
      "region": "家庭"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3056"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Yellow Flame",
+   "others": [
+    "双翼豆",
+    "黄焰木"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3056",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E7%9B%BE%E6%9F%B1%E6%9C%A8"
   },
   {
    "id": "seaapple",
    "name": "海蒲桃",
    "pinyin": "hǎi pú táo",
-   "english": "Sea Apple",
    "scientific": "Syzygium grande",
-   "nameChecked": true,
    "observe": [
     "树冠又高又密，叶子厚实，颜色深绿。",
     "它原本长在海边，后来也被种在路旁，白色的花带着香气。"
@@ -164,22 +179,23 @@
      "x": 100.9,
      "z": 23.3,
      "region": "国家（滨海一带）"
-    },
-    {
-     "x": 98.7,
-     "z": 4.8,
-     "region": "国家（滨海一带）"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3160"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Sea Apple",
+   "others": [
+    "大蒲桃",
+    "老挝蒲桃"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3160",
+   "wikiUrl": ""
   },
   {
    "id": "tembusu",
    "name": "香灰莉",
    "pinyin": "xiāng huī lì",
-   "english": "Tembusu",
    "scientific": "Cyrtophyllum fragrans",
-   "nameChecked": true,
    "observe": [
     "树干上有一道道很深的裂纹，还分成几根粗大的枝干。",
     "它长得很慢，却可以活一百多年；新加坡的五元钞票上就有它的身影。"
@@ -205,15 +221,20 @@
      "region": "国家（总统府一带）"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2895"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Tembusu",
+   "others": [
+    "香灰莉木"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2895",
+   "wikiUrl": ""
   },
   {
    "id": "trumpet",
    "name": "粉花风铃木",
    "pinyin": "fěn huā fēng líng mù",
-   "english": "Trumpet Tree",
    "scientific": "Tabebuia rosea",
-   "nameChecked": true,
    "observe": [
     "花朵像一个个粉红色的小喇叭，常在一段干旱的日子和一场大雨之后一起开放。",
     "花落的时候，草地也跟着变成粉红色。"
@@ -229,13 +250,13 @@
    },
    "specimens": [
     {
-     "x": -46.5,
-     "z": 36.4,
+     "x": -84.2,
+     "z": 86.7,
      "region": "个人"
     },
     {
-     "x": -84.3,
-     "z": 86.1,
+     "x": -52.8,
+     "z": 39.3,
      "region": "个人"
     },
     {
@@ -244,20 +265,26 @@
      "region": "个人"
     },
     {
-     "x": -9.4,
-     "z": -25.5,
+     "x": -12.5,
+     "z": -31.9,
      "region": "校园"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Trumpet Tree",
+   "others": [
+    "红花风铃木",
+    "紫绣球"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%8A%B1%E9%A3%8E%E9%93%83%E6%9C%A8"
   },
   {
    "id": "mahogany",
    "name": "非洲楝",
    "pinyin": "fēi zhōu liàn",
-   "english": "African Mahogany",
    "scientific": "Khaya senegalensis",
-   "nameChecked": true,
    "observe": [
     "树干又直又高，要抬起头才能看见浓密的树冠。",
     "它来自非洲西部，现在是新加坡路边常见的大树。"
@@ -283,15 +310,20 @@
      "region": "社区"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2979"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "African Mahogany",
+   "others": [
+    "塞内加尔桃花心木"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2979",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E9%9D%9E%E6%B4%B2%E6%A5%9D"
   },
   {
    "id": "frangipani",
    "name": "鸡蛋花",
    "pinyin": "jī dàn huā",
-   "english": "Frangipani",
    "scientific": "Plumeria rubra",
-   "nameChecked": true,
    "observe": [
     "枝条粗粗短短的，叶子大多长在枝头。",
     "花瓣有白的，也有粉红的，中间是蛋黄一样的黄色，走近就能闻到香味。"
@@ -317,25 +349,31 @@
      "region": "个人"
     },
     {
-     "x": -50.7,
-     "z": 62.6,
-     "region": "个人"
-    },
-    {
      "x": -78.4,
      "z": 61.4,
      "region": "个人"
+    },
+    {
+     "x": -69.3,
+     "z": 86.3,
+     "region": "个人"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3074"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Frangipani",
+   "others": [
+    "缅栀花",
+    "红花缅栀"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/8/6/8620",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%8A%B1%E7%BC%85%E6%A0%80"
   },
   {
    "id": "royal",
    "name": "大王椰子",
    "pinyin": "dà wáng yē zi",
-   "english": "Royal Palm",
    "scientific": "Roystonea regia",
-   "nameChecked": true,
    "observe": [
     "灰白色的树干高大笔直，中间微微鼓起，像一根大柱子。",
     "人们喜欢把它一排排种在大路两旁，看起来很有气势。"
@@ -351,8 +389,8 @@
    },
    "specimens": [
     {
-     "x": 97.9,
-     "z": 11.7,
+     "x": 95.2,
+     "z": 18.4,
      "region": "国家（滨海一带）"
     },
     {
@@ -366,20 +404,25 @@
      "region": "国家（滨海一带）"
     },
     {
-     "x": 65.2,
-     "z": 8.5,
+     "x": 111.1,
+     "z": 8.1,
      "region": "国家（滨海一带）"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2682"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Royal Palm",
+   "others": [
+    "王棕"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2682",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E7%8E%8B%E6%A3%95"
   },
   {
    "id": "macarthur",
    "name": "青棕",
    "pinyin": "qīng zōng",
-   "english": "MacArthur Palm",
    "scientific": "Ptychosperma macarthurii",
-   "nameChecked": false,
    "observe": [
     "几根细长的树干从同一处长出来，像手拉手的一家人。",
     "果子成熟后变成红色，常常吸引小鸟来吃。"
@@ -400,30 +443,26 @@
      "region": "社区"
     },
     {
-     "x": 32.9,
-     "z": 20.5,
-     "region": "社区"
-    },
-    {
-     "x": -96.0,
-     "z": 11.3,
-     "region": "家庭"
-    },
-    {
      "x": -47.7,
      "z": -11.3,
      "region": "家庭"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2673"
+   "source": "维基数据",
+   "en": "MacArthur Palm",
+   "others": [
+    "射叶椰",
+    "马氏射叶椰子"
+   ],
+   "sourceType": "维基百科",
+   "url": "https://www.wikidata.org/wiki/Q4047614",
+   "wikiUrl": "https://www.wikidata.org/wiki/Q4047614"
   },
   {
    "id": "coco",
    "name": "椰子树",
    "pinyin": "yē zi shù",
-   "english": "Coconut Palm",
    "scientific": "Cocos nucifera",
-   "nameChecked": true,
    "observe": [
     "长长的叶子像巨大的羽毛，海风一吹就沙沙作响。",
     "它不怕海边的盐分，树干常常斜向一边，好像在看海。"
@@ -459,15 +498,21 @@
      "region": "个人"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5618"
+   "source": "维基百科",
+   "en": "Coconut Palm",
+   "others": [
+    "椰",
+    "可可椰子"
+   ],
+   "sourceType": "维基百科",
+   "url": "https://zh.wikipedia.org/zh-cn/%E6%A4%B0",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E6%A4%B0"
   },
   {
    "id": "traveller",
    "name": "旅人蕉",
    "pinyin": "lǚ rén jiāo",
-   "english": "Traveller's Palm",
    "scientific": "Ravenala madagascariensis",
-   "nameChecked": true,
    "observe": [
     "大叶子整齐地排成一个平面，好像一把打开的折扇。",
     "叶柄的底部会积雨水，所以有口渴的旅人靠它解渴的传说。"
@@ -498,15 +543,20 @@
      "region": "社区"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3100"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Traveller's Palm",
+   "others": [
+    "扇芭蕉"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3100",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E6%97%85%E4%BA%BA%E8%95%89"
   },
   {
    "id": "pongpong",
    "name": "海杧果",
    "pinyin": "hǎi máng guǒ",
-   "english": "Pong Pong",
    "scientific": "Cerbera manghas",
-   "nameChecked": true,
    "observe": [
     "白色的花很香，果子圆圆硬硬的，有点儿像小杧果。",
     "这种植物有毒，只能看，千万不要放进嘴里。"
@@ -542,21 +592,27 @@
      "region": "社区"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2799"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Pong Pong",
+   "others": [
+    "海芒果",
+    "海檬果"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2799",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E6%B5%B7%E6%9D%A7%E6%9E%9C"
   },
   {
    "id": "bougain",
-   "name": "三角梅",
-   "pinyin": "sān jiǎo méi",
-   "english": "Bougainvillea",
+   "name": "九重葛",
+   "pinyin": "jiǔ chóng gé",
    "scientific": "Bougainvillea cultivars",
-   "nameChecked": false,
    "observe": [
     "颜色鲜艳、薄得像纸的部分其实不是花瓣，而是变了色的叶子。",
     "真正的花很小，是白色的，藏在正中间。"
    ],
    "question": {
-    "ask": "三角梅真正的花在哪里？",
+    "ask": "九重葛真正的花在哪里？",
     "options": [
      "藏在彩色苞片的中间",
      "长在树根上",
@@ -571,36 +627,43 @@
      "region": "国家（滨海一带）"
     },
     {
-     "x": -9.9,
-     "z": -28.0,
-     "region": "校园"
-    },
-    {
      "x": 96.5,
      "z": -3.4,
      "region": "国家（滨海一带）"
     },
     {
-     "x": 34.3,
-     "z": 22.5,
+     "x": 5.6,
+     "z": 34.6,
      "region": "社区"
+    },
+    {
+     "x": -104.8,
+     "z": 53.5,
+     "region": "个人"
     }
    ],
-   "source": "https://biodiversitysg.nparks.gov.sg/our-biodiversity/flowering-plants/shrubs-herbaceous-plants/bougainvillea-cultivars/"
+   "source": "维基百科",
+   "en": "Bougainvillea",
+   "others": [
+    "三角梅",
+    "三角花",
+    "叶子花"
+   ],
+   "sourceType": "维基百科",
+   "url": "https://zh.wikipedia.org/zh-cn/%E5%8F%B6%E5%AD%90%E8%8A%B1",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E5%8F%B6%E5%AD%90%E8%8A%B1"
   },
   {
    "id": "helico",
-   "name": "红鸟蕉",
-   "pinyin": "hóng niǎo jiāo",
-   "english": "Heliconia",
+   "name": "鹦黄赫蕉",
+   "pinyin": "yīng huáng hè jiāo",
    "scientific": "Heliconia psittacorum",
-   "nameChecked": true,
    "observe": [
     "红黄相间的苞片一层层向上排，好像张开的鸟嘴。",
     "叶子又大又长，长得很像香蕉叶。"
    ],
    "question": {
-    "ask": "红鸟蕉彩色的部分像什么？",
+    "ask": "鹦黄赫蕉彩色的部分像什么？",
     "options": [
      "张开的鸟嘴",
      "圆圆的气球",
@@ -615,30 +678,36 @@
      "region": "个人"
     },
     {
-     "x": 5.6,
-     "z": 34.6,
-     "region": "社区"
-    },
-    {
      "x": -91.9,
      "z": 54.9,
      "region": "个人"
     },
     {
-     "x": 6.3,
-     "z": 10.4,
+     "x": 6.5,
+     "z": 10.3,
      "region": "社区"
+    },
+    {
+     "x": -48.0,
+     "z": 55.3,
+     "region": "个人"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/4/2/4278"
+   "source": "维基百科",
+   "en": "Heliconia",
+   "others": [
+    "红鸟蕉",
+    "小天堂鸟花"
+   ],
+   "sourceType": "维基百科",
+   "url": "https://zh.wikipedia.org/zh-cn/%E9%B9%A6%E9%BB%84%E8%B5%AB%E8%95%89",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E9%B9%A6%E9%BB%84%E8%B5%AB%E8%95%89"
   },
   {
    "id": "simpoh",
-   "name": "五桠果",
-   "pinyin": "wǔ yā guǒ",
-   "english": "Simpoh Air",
+   "name": "灌木五桠果",
+   "pinyin": "guàn mù wǔ yā guǒ",
    "scientific": "Dillenia suffruticosa",
-   "nameChecked": false,
    "observe": [
     "大大的黄花只开一天，第二天就谢了。",
     "果子裂开以后像一颗红色的星星，鸟儿会来吃里面的种子。"
@@ -664,15 +733,21 @@
      "region": "个人"
     }
    ],
-   "source": "https://biodiversitysg.nparks.gov.sg/our-biodiversity/flowering-plants/shrubs-herbaceous-plants/simpoh-air/"
+   "source": "维基百科",
+   "en": "Simpoh Air",
+   "others": [
+    "黄花第伦桃",
+    "星果木"
+   ],
+   "sourceType": "维基百科",
+   "url": "https://zh.wikipedia.org/zh-cn/%E4%BA%94%E6%A1%A0%E6%9E%9C%E5%B1%9E",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E4%BA%94%E6%A1%A0%E6%9E%9C%E5%B1%9E"
   },
   {
    "id": "pandan",
    "name": "班兰",
    "pinyin": "bān lán",
-   "english": "Pandan",
    "scientific": "Pandanus amaryllifolius",
-   "nameChecked": true,
    "observe": [
     "细长的绿叶从中间向四周散开，揉一揉就有一股清香。",
     "人们用叶汁给蛋糕和娘惹糕点添上香味和绿色。"
@@ -703,15 +778,22 @@
      "region": "家庭"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2299"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Pandan",
+   "others": [
+    "香兰叶",
+    "七叶兰",
+    "香露兜"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2299",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E4%B8%83%E5%8F%B6%E5%85%B0"
   },
   {
    "id": "fern",
    "name": "巢蕨",
    "pinyin": "cháo jué",
-   "english": "Bird's Nest Fern",
    "scientific": "Asplenium nidus",
-   "nameChecked": true,
    "observe": [
     "长叶子围成一圈，中间空空的，真像一个鸟巢。",
     "它常常住在大树的枝干上，不过只是借个地方，不会吸大树的养分。"
@@ -732,11 +814,6 @@
      "region": "国家（滨海一带）"
     },
     {
-     "x": 33.9,
-     "z": 22.9,
-     "region": "社区"
-    },
-    {
      "x": -5.1,
      "z": -32.9,
      "region": "校园"
@@ -745,17 +822,28 @@
      "x": 73.8,
      "z": -31.6,
      "region": "国家（总统府一带）"
+    },
+    {
+     "x": 95.1,
+     "z": 29.6,
+     "region": "国家（滨海一带）"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/1/5/1541"
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
+   "en": "Bird's Nest Fern",
+   "others": [
+    "鸟巢蕨",
+    "山苏花"
+   ],
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/5/1541",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E5%8F%B0%E6%B9%BE%E5%B1%B1%E8%8B%8F%E8%8A%B1"
   },
   {
    "id": "orchid",
    "name": "卓锦万代兰",
    "pinyin": "zhuó jǐn wàn dài lán",
-   "english": "Vanda Miss Joaquim",
    "scientific": "Papilionanthe Miss Joaquim",
-   "nameChecked": true,
    "observe": [
     "紫红色的花瓣向外展开，中间的唇瓣颜色更深。",
     "它是两种兰花杂交而成的，一九八一年被选为新加坡的国花。"
@@ -771,27 +859,27 @@
    },
    "specimens": [
     {
-     "x": 69.6,
-     "z": -3.3,
-     "region": "国家（总统府一带）"
-    },
-    {
      "x": 73.3,
      "z": -31.3,
      "region": "国家（总统府一带）"
     },
     {
-     "x": 93.5,
-     "z": -1.4,
+     "x": 97.7,
+     "z": -4.1,
      "region": "国家（滨海一带）"
     },
     {
-     "x": 67.3,
-     "z": 16.1,
+     "x": 92.4,
+     "z": -32.4,
      "region": "国家（滨海一带）"
     }
    ],
-   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/5/2539"
+   "source": "维基百科",
+   "en": "Vanda Miss Joaquim",
+   "others": [],
+   "sourceType": "维基百科",
+   "url": "https://zh.wikipedia.org/zh-cn/%E5%8D%93%E9%94%A6%E4%B8%87%E4%BB%A3%E5%85%B0",
+   "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E5%8D%93%E9%94%A6%E4%B8%87%E4%BB%A3%E5%85%B0"
   }
  ]
 }
