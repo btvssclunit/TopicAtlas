@@ -655,15 +655,15 @@
   },
   {
    "id": "helico",
-   "name": "鹦黄赫蕉",
-   "pinyin": "yīng huáng hè jiāo",
+   "name": "红鸟蕉",
+   "pinyin": "hóng niǎo jiāo",
    "scientific": "Heliconia psittacorum",
    "observe": [
     "红黄相间的苞片一层层向上排，好像张开的鸟嘴。",
     "叶子又大又长，长得很像香蕉叶。"
    ],
    "question": {
-    "ask": "鹦黄赫蕉彩色的部分像什么？",
+    "ask": "红鸟蕉彩色的部分像什么？",
     "options": [
      "张开的鸟嘴",
      "圆圆的气球",
@@ -693,14 +693,14 @@
      "region": "个人"
     }
    ],
-   "source": "维基百科",
+   "source": "新加坡国家公园局 NParks Flora & Fauna Web",
    "en": "Heliconia",
    "others": [
-    "红鸟蕉",
+    "鹦黄赫蕉",
     "小天堂鸟花"
    ],
-   "sourceType": "维基百科",
-   "url": "https://zh.wikipedia.org/zh-cn/%E9%B9%A6%E9%BB%84%E8%B5%AB%E8%95%89",
+   "sourceType": "官方",
+   "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2076",
    "wikiUrl": "https://zh.wikipedia.org/zh-cn/%E9%B9%A6%E9%BB%84%E8%B5%AB%E8%95%89"
   },
   {
@@ -846,7 +846,7 @@
    "scientific": "Papilionanthe Miss Joaquim",
    "observe": [
     "紫红色的花瓣向外展开，中间的唇瓣颜色更深。",
-    "它是两种兰花杂交而成的，一九八一年被选为新加坡的国花。"
+    "它是两种胡姬花杂交而成的，一九八一年被选为新加坡的国花。"
    ],
    "question": {
     "ask": "卓锦万代兰是哪个国家的国花？",

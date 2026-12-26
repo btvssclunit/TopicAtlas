@@ -1,10 +1,10 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12270132';
-import { groundAt, FLAT, PATHS } from './world.js?v=12270132';
-import { circles, boxes, movers } from './props.js?v=12270132';
-import { initLod, plain } from './lod.js?v=12270132';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270132'; // every HDB front, back and end wall
+import { T, G, MAT, Paint, clamp } from './core.js?v=12270209';
+import { groundAt, FLAT, PATHS } from './world.js?v=12270209';
+import { circles, boxes, movers } from './props.js?v=12270209';
+import { initLod, plain } from './lod.js?v=12270209';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270209'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -255,7 +255,7 @@ const CARDS = {
   slab80: ['政府组屋', 'zhèngfǔ zǔwū', 'HDB block with a void deck', '1970至80年代', '组屋底层通风又遮阳，邻居常在这里聊天下棋。', '走廊分成几小段，外墙的图画让人一眼就认出自己的家。', NL + 'e342b869-736c-4e4c-a346-47b164663572'],
   point: ['高层组屋', 'gāocéng zǔwū', 'High-rise HDB block', '1970至80年代', '这种组屋又高又瘦，每层只有几户人家。', '门前少了来往的脚步，住户就多了一点隐私。', QT + 'the-first-point-blocks'],
   curve70: ['弧形组屋', 'húxíng zǔwū', 'Curved block', '1970年代', '整座楼弯成一道弧线，像张开的翅膀。', '从不同的角度看，它的样子都不一样。', QT + 'the-butterfly-block-stirling-view-estate'],
-  clover81: ['圆形组屋', 'yuánxíng zǔwū', 'Circular block', '1980年代', '四个圆柱连在一起，从空中看像一片四叶草。', '圆形的屋子很特别，摆家具却要动动脑筋。', R0 + 'landmarks/ang-mo-kio-heritage-trail/block-259-the-clover-block'],
+  clover81: ['圆柱形组屋', 'yuánzhùxíng zǔwū', 'Circular block', '1980年代', '四个圆柱连在一起，从空中看像一片四叶草。', '圆形的屋子很特别，摆家具却要动动脑筋。', R0 + 'landmarks/ang-mo-kio-heritage-trail/block-259-the-clover-block'],
   pitch90: ['斜顶组屋', 'xiédǐng zǔwū', 'Pitched-roof block', '1980至90年代', '红色的斜屋顶，让高高的组屋多了几分家的味道。', '每个市镇都想有自己的样子，屋顶就是其中一个记号。', 'https://www.hdb.gov.sg/-/media/about-us/our-role/plan-and-design-towns/town-design-guides/Pasir-Ris-Town-Design-Guide.pdf'],
   lift00: ['翻新后的组屋', 'fānxīn hòu de zǔwū', 'Block with upgraded lifts', '2000年代', '新的电梯井贴着旧楼往上长，电梯从此每层都停。', '推婴儿车的父母和坐轮椅的长辈，出门都更方便了。', NL + '7144a2bf-3ff8-4d1f-a7b1-824493296b5a'],
   bto: ['新一代组屋', 'xīn yí dài zǔwū', 'New-generation flats', '2010年代至今', '空中花园藏在高楼中间，住户不必下楼就能散步。', '屋顶的太阳能板收集阳光，雨天也能从有盖通道走回家。', 'https://www.hdb.gov.sg/-/media/about-us/our-role/plan-and-design-towns/town-design-guides/Punggol-Town-Design-Guide.pdf'],
@@ -276,7 +276,7 @@ const CARDS = {
   church: ['教堂', 'jiàotáng', 'Church', '1800年代至今', '尖尖的塔楼指向天空，窗户又高又窄。', '阳光透过彩色玻璃，在地上留下一片柔和的颜色。', R0 + 'national-monuments/saint-andrews-cathedral'],
   hindu: ['兴都庙', 'xīngdūmiào', 'Hindu temple', '1800年代至今', '门楼一层一层往上收，布满彩色的塑像。', '红白相间的围墙，远远就能认出来。', R0 + 'national-monuments/sri-mariamman-temple'],
   gurdwara: ['锡克庙', 'xīkèmiào', 'Gurdwara', '1920年代至今', '白色的圆顶和拱窗，让整座建筑显得宁静。', '庙里的厨房准备素食，谁来都可以坐下一起吃。', NL + 'f59d005d-c9cb-47f5-859e-3eaa60925e0a'],
-  factory: ['工业大厦', 'gōngyè dàshà', 'Flatted factory', '1960年代至今', '不同的工厂在同一栋大楼里，上上下下都在忙。', '卡车停在楼下装货，把产品送到各个地方。', QT + 'the-first-flatted-factory'],
+  factory: ['工业大厦', 'gōngyè dàshà', 'Flatted factory', '1960年代至今', '不同的工厂在同一栋大楼里，上上下下都在忙。', '罗厘停在楼下装货，把产品送到各个地方。', QT + 'the-first-flatted-factory'],
   business: ['商业园', 'shāngyèyuán', 'Business park', '1990年代至今', '玻璃大楼之间有树荫和天桥，不同公司的人在这里来往。', '研究新科技的团队，午休时也会到树下走走。', 'https://www.jtc.gov.sg/about-jtc/news-and-stories/press-releases/one-north-designated-as-the-first-car-lite-business-park-in-singapore'],
   school: ['小学', 'xiǎoxué', 'Primary school', '各个年代', '敞开的走廊一层接一层，下课时到处是笑声。', '早上大家在操场集合，看着国旗慢慢升起。', 'https://www.moe.gov.sg/primary'],
   preschool: ['幼儿园', 'yòu’éryuán', 'Preschool', '各个年代', '圆圆的窗户开得很低，小朋友踮起脚就能往外看。', '他们在这里学说话、学分享，也学会等一等别人。', 'https://www.ecda.gov.sg'],
