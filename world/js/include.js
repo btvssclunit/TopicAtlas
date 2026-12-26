@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270343'; import { makePerson } from './people.js?v=12270343';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270355'; import { makePerson } from './people.js?v=12270355';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -134,7 +134,7 @@ const stand = (m, top, foot) => { m.position.copy(top); m.quaternion.setFromUnit
 
 // Put devices on a figure. a: an avatar or any object with the aid keys. Returns { stow(bool), dispose() }; the figure's own update() then does the rest.
 export function wearAids(me, a) {
-  me.aids?.dispose(); a = fixAids(a); if (Object.keys(AID_OPT).every(k => a[k] === 'none')) return me.aids = null; const seed = seedNow(), colour = AID_COLOURS[a.aidC][1], parts = [], held = []; let post = null;
+  me.aids?.dispose(); me.refit = null; a = fixAids(a); if (Object.keys(AID_OPT).every(k => a[k] === 'none')) return me.aids = null; const seed = seedNow(), colour = AID_COLOURS[a.aidC][1], parts = [], held = []; let post = null;
   const head = new Paint(), H = a.aidEar !== 'none' || a.aidEye !== 'none' ? measureHead(me) : null, rm = a.aidRM === 'on';
   if (a.aidEar !== 'none') { const m = a.aidEar.match(/(hear|ci)([LR2])/g); for (const q of m) { const [, k, s] = q.match(/(hear|ci)(.)/); for (const w of s === '2' ? [1, -1] : [SIDE[s]]) earAid(head, H, w, k, colour, rm); } }
   if (a.aidEye !== 'none') eyeAid(head, H, a.aidEye); if (head.p.length) parts.push(meshOn(me.head, head));
@@ -149,7 +149,7 @@ export function wearAids(me, a) {
     post = () => { for (const [s, m] of pr) { const th = me[THIGH(-s)].rotation.x, kn = me[SHIN(-s)].rotation.x, w = smooth(0, .25, me.run), z = -Math.sin(clamp(th, -.75, .75)) * legL * w; tip.set(s * (shX + .13), .006 + w * clamp(kn, 0, 1.4) * .05, .12 + z); h.set(s * (shX + .055), 0, .055 + z * .42); h.y = tip.y + Math.sqrt(Math.max(.01, L * L - (h.x - tip.x) ** 2 - (h.z - tip.z) ** 2)); reach(me, s, h, low, .25); stand(m, h, tip); } }; } // each crutch moves with the opposite foot
   if (walk === 'frame') { const h = shY - reachL * .93, w = shX + .08, d = .34, m = meshOn(me.root, framePaint(h, w, d)), t = V(0, 0, 0); held.push(m); m.position.z = .06; post = () => { for (const s of [1, -1]) { t.set(s * w, h + .012, .06 + d * .28); reach(me, s, t, low, .3); } me.hip.rotation.x += .05; }; }
   const base = me.update; const run = (dt, t) => { base(dt, t); if (!gone && post && me.root.visible) post(dt, t); }; if (post) { me.update = run; post(0, 0); } reseed(seed);
-  const api = { a, stow(on) { gone = !!on; for (const m of held) m.visible = !on; }, get stowed() { return gone; }, dispose() { gone = true; for (const m of [...parts, ...held]) if (m) { m.removeFromParent(); m.geometry.dispose(); } if (me.update === run) me.update = base; if (me.aids === api) me.aids = null; } }; return me.aids = api; // changed skin (new arm or leg) comes back when the figure is made again
+  const api = { a, stow(on) { gone = !!on; for (const m of held) m.visible = !on; }, get stowed() { return gone; }, dispose() { gone = true; for (const m of [...parts, ...held]) if (m) { m.removeFromParent(); m.geometry.dispose(); } if (me.update === run) me.update = base; if (me.aids === api) me.aids = null; } }; me.refit = () => wearAids(me, a); return me.aids = api; // changed skin (new arm or leg) comes back when the figure is made again
 }
 
 // makePerson, with the devices saved in the avatar already on
@@ -178,10 +178,10 @@ export function handTalk(me, t, on = 1) { const y = me.rig ? me.rig.shoulderY : 
 
 const FOLK = [ // with a speed v they walk to and fro on the footpath near this point
   { n: '用白手杖的上班族', a: { g: 'm', avatar: { skin: 3, hair: 'swept', outfit: 'polo', topC: 8, bottom: 'trousers', lowC: 13, shoes: 'school', shoeC: 16, bag: 'sling', bagC: 13, glasses: 'none' } }, w: { aidWalk: 'cane', aidEye: 'dark' }, path: [[27, 29]], v: 1.15, night: 1 },
-  { n: '打手语的同学甲', a: { g: 'f', avatar: { skin: 1, hair: 'pony', outfit: 'uniform', bottom: 'skirt', bag: 'pack' } }, w: { aidEar: 'hear2', aidC: 5 }, path: [[-70.2, 3.9]], sign: 0 }, { n: '打手语的同学乙', a: { g: 'm', avatar: { skin: 5, hair: 'crop', outfit: 'uniform', bottom: 'trousers', bag: 'none' } }, w: {}, path: [[-68.9, 4.2]], sign: 1 },
+  { n: '打手语的同学甲', a: { g: 'f', avatar: { skin: 1, hair: 'pony', outfit: 'uniform', bottom: 'culottes', bag: 'pack' } }, w: { aidEar: 'hear2', aidC: 5 }, path: [[-70.2, 3.9]], sign: 0 }, { n: '打手语的同学乙', a: { g: 'm', avatar: { skin: 5, hair: 'crop', outfit: 'uniform', bottom: 'slacks', bag: 'none' } }, w: {}, path: [[-68.9, 4.2]], sign: 1 },
   { n: '放学的同学', a: { g: 'm', avatar: { skin: 6, hair: 'curly', outfit: 'pe', bag: 'pack', bagC: 5 } }, w: { aidEar: 'ciL', aidC: 4 }, path: [[-28, 8]], v: 1.5 },
   { n: '散步的婆婆', a: { g: 'of', avatar: { skin: 2, hair: 'bun', hairC: 7, outfit: 'tee', topC: 9, bottom: 'long', lowC: 13, bag: 'none' } }, w: { aidWalk: 'frame', aidEar: 'hearR', aidC: 0 }, path: [[-84, 3]], v: .55 },
-  { n: '去上课的同学', a: { g: 'f', avatar: { skin: 4, hair: 'braid', outfit: 'uniform', bottom: 'trousers', bag: 'pack' } }, w: { aidWalk: 'crutches', aidLeg: 'afo2', aidC: 7 }, path: [[-17, 22]], v: .95 }
+  { n: '去上课的同学', a: { g: 'f', avatar: { skin: 4, hair: 'braid', outfit: 'uniform', bottom: 'culottes', bag: 'pack' } }, w: { aidWalk: 'crutches', aidLeg: 'afo2', aidC: 7 }, path: [[-17, 22]], v: .95 }
 ];
 function buildFolk({ scene, W, pos, U, reachable }) {
   const root = new T.Group(); scene.add(root); const signs = [['loop', 52.22, 1.6, 28.72], ['toilet', 50, 1.9, 29.02]].map(([k, x, y, z]) => { const m = sign(k, k === 'loop' ? .8 : 1.1); m.position.set(x, W.groundAt(54, 26) + y, z); root.add(m); return m; }); // on the front of the community club

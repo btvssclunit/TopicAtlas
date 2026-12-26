@@ -1,8 +1,8 @@
 // Singapore places to travel to: 地铁站, 星耀樟宜, 植物园, 滨海湾花园, 东海岸公园, and the train ride that takes you there.
 // Each place is built when entered and thrown away on leaving. All text is in data/city.json.
-import { cityHall } from './transit_cityhall.js?v=12270343'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270343';
-import { G, Paint, C } from './singapore.js?v=12270343';
-import { FLORA } from './flora.js?v=12270343';
+import { cityHall } from './transit_cityhall.js?v=12270355'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270355';
+import { G, Paint, C } from './singapore.js?v=12270355';
+import { FLORA } from './flora.js?v=12270355';
 
 const KEY = 'topicatlas3d.city.v1', OX = 1300, OZ = 640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -236,7 +236,7 @@ export function initCity(ctx) {
   const has = (id, i) => (store.words[id] || []).includes(i), gloss = (py, en) => S.stream === 'HCL' ? ['', ''] : ['　' + py, en], hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang + v.name));
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('city-bar', '<button class="go"></button>'), talk = mk('city-talk'), card = mk('city-card'), pad = mk('city-pad'), veil = mk('city-veil', '<i></i><i></i><b></b>');
   bar.firstChild.onclick = () => { sfx.tap?.(); here === 'ride' ? endRide() : leave(); };
-  const loaded = fetch('data/city.json?v=12270343').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
+  const loaded = fetch('data/city.json?v=12270355').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
 
   /* ---------- going in and out ---------- */
   async function curtain(col, name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); let hold; try { hold = await mid(); } catch (e) { console.error(e); } await later(hold ? 900 : calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }

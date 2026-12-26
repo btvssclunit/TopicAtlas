@@ -1,6 +1,6 @@
 // What each old-street place looks like. One shophouse builder with many variations, then one function per place.
-import { G, clamp } from './core.js?v=12270343';
-import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S as CELL, VEH, prop, pupil, hour } from './streets.js?v=12270343';
+import { G, clamp } from './core.js?v=12270355';
+import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S as CELL, VEH, prop, pupil, hour } from './streets.js?v=12270355';
 export const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = `"Kaiti SC","STKaiti","KaiTi",${FONT}`;
 export const rand = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, H2 = PI / 2;

@@ -1,8 +1,8 @@
-// 墨宝: points earned by learning, kept on this device only. Nothing here depends on luck, waiting, streaks or other students.
+// 金币: points earned by learning, kept on this device only. Nothing here depends on luck, waiting, streaks or other students.
 // Every amount is stored under a key that names the task, so the same task can never pay twice. The balance is always
 // worked out again (all earned minus all exchanged), so a damaged number cannot take anything away.
 // initPoints(ctx) always returns the same object; calling it again only adds to ctx. See docs/points_integration.md.
-const KEY = 'topicatlas3d.points.v1', NAME = '墨宝', isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const KEY = 'topicatlas3d.points.v1', NAME = '金币', isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 export const WORTH = { // reason: [amount, words shown to the student]
   heard: [5, '听完三种看法'], word: [1, '收集词语'], cloze: [2, '一次就填对'], clozeTry: [1, '再想一想，填对了'], topic: [5, '得到印章'], l: [8, '听一听'], s: [12, '说一说'], r: [8, '读一读'], w: [12, '写一写'], brief: [4, '试了一试'],
   again: [2, '隔天再用学过的词语'], redo: [2, '隔天再练一次'], scroll: [2, '读到一句话'], moling: [1, '找到墨灵'], plant: [3, '认识植物'], place: [10, '帮了大家'], placeWord: [1, '收集词语'], early: [3, '以前的选词填空'], goal: [15, '探索成就'], mend: [0, '修好记录'] };
@@ -39,7 +39,7 @@ function make(ctx) {
     let n = put(full ? k : 'brief', key, (full ? WORTH[k][0] : WORTH.brief[0]) / half);
     if (!n && full && was && was[1] < day && times(`re:${id}:${k}:`) < MAX_AGAIN) { n = put('redo', `re:${id}:${k}:${day}`); why = WORTH.redo[1]; }
     if (full && k === 'w') { const old = D.last[id] || '', all = [...new Set(Object.values(isObj(S.words) ? S.words : {}).flat().filter(w => typeof w === 'string' && w))], q = reuse(all.filter(w => text.includes(w) && !old.includes(w))); if (q) why = n ? why + '，' + WORTH.again[1] : WORTH.again[1]; n += q; D.last[id] = text.slice(0, 1200); }
-    keep(); if (n) { show(n, why); tell(); } if (!full && D.paid[key][0] < WORTH[k][0] / half) say(k === 'w' ? '再写丰富一点' : '再说长一点', '用上不同的词语，墨宝会更多。', 4200); return n; }
+    keep(); if (n) { show(n, why); tell(); } if (!full && D.paid[key][0] < WORTH[k][0] / half) say(k === 'w' ? '再写丰富一点' : '再说长一点', '用上不同的词语，金币会更多。', 4200); return n; }
   function cloze(word, right) { let n = put(right ? 'cloze' : 'clozeTry', 'cz:' + word); if (right) n += reuse([word]); if (n) { keep(); show(n, WORTH[right ? 'cloze' : 'clozeTry'][1]); tell(); } return n; }
   const plant = id => add('plant', 'fl:' + id);
   // everything the game already remembers: earlier progress, and rooms, cities and islands that save { stamps, words } in topicatlas3d.<name>.v1

@@ -1,11 +1,11 @@
 // School life on the campus: small scenes of students doing ordinary things. Places are [x, z] on the campus plan, turned into world places at the end.
 // The look of a figure is one line (stu = uniform, pe = royal blue top); change those two and every scene follows.
-import { G, clamp, smooth, lerp } from './core.js?v=12270343';
-import { OX, FY } from './bvss_kit.js?v=12270343'; import { HUB, HEX } from './bvss.js?v=12270343';
+import { G, clamp, smooth, lerp } from './core.js?v=12270355';
+import { OX, FY } from './bvss_kit.js?v=12270355'; import { HUB, HEX } from './bvss.js?v=12270355';
 const { PI, sin, abs } = Math, HB = PI / 2;
 
 export function schoolLife({ stu, cast, SET, rod }, level) {
-  const pe = (n, g, skin, hair) => cast(n, g, { skin, hair, outfit: 'pe', topC: 19, bottom: 'shorts', lowC: 16, shoes: 'sneaker', bag: 'none', hat: 'none', stache: false });
+  const pe = (n, g, skin, hair) => cast(n, g, { skin, hair, outfit: 'pe', topC: 19, bottom: 'peshorts', lowC: 16, shoes: 'sneaker', bag: 'none', hat: 'none', stache: false });
   const u = (n, g, skin, hair, bag = 'none') => stu(n, g, skin, hair, bag), low = () => level() === 0, table = (tx, tz, s, i) => ({ at: [tx + s * .74, tz + i * .95], yaw: -s * HB, seat: .46, in: 1, y: FY });
   const HX = HUB.x0, HZ = HUB.z1 - .16, HY = HUB.y, chair = (x, z, i) => { const b = [PI / 6, PI * 5 / 6, PI * 7 / 6, PI * 11 / 6][i], X = x + Math.cos(b) * 1.24, Z = z + sin(b) * 1.178; return { at: [HX + X, HZ + Z], y: FY + HY, yaw: Math.atan2(x - X, z - Z), seat: .45, in: 1 }; };
   const L = [
