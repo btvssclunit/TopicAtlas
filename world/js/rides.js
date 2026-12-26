@@ -1,5 +1,5 @@
 // Ways to get around: bicycle, wheelchair, mobility scooter, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12262237'; import { onRoad, force, busAt, hit } from './solid.js?v=12262237';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12262259'; import { onRoad, force, busAt, hit } from './solid.js?v=12262259';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -49,7 +49,7 @@ const drawWheel = (p, kind, i) => { const r = KIND[kind].wheels[i][3]; if (kind 
 export function initRides(z) {
   const { scene, cam, pos, vel, W, P, S, npcs, toast, sfx, puff, burst, calm, touch } = z, KEY = 'topicatlas3d.rides.v1';
   let lastX = pos.x, lastZ = pos.z, D = null, cur = null, R = null, K = 0, off = null, time = 0, spd = 0, st = 0, lean = 0, yawV = 0, setYaw = null, face = 0, crank = 0, push = 0, bounce = 0, bounceV = 0, dust = 0, warn = 0, ride = 0, turned = 0, moved = false, pitch = 0, prevKind = null, still = 0;
-  const store = { v: 1, own: '', words: [], tasks: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && typeof o === 'object') { store.own = o.own === 'pma' || o.own === 'chair' ? o.own : o.chair ? 'chair' : ''; if (Array.isArray(o.words)) store.words = o.words.filter(w => typeof w === 'string').slice(0, 60); if (o.tasks && typeof o.tasks === 'object' && !Array.isArray(o.tasks)) for (const k of ['bike', 'chair', 'pma', 'kick', 'bus']) if (Array.isArray(o.tasks[k])) store.tasks[k] = o.tasks[k].map(Boolean).slice(0, 3); } } catch { }
+  const store = { v: 1, fresh: 1, own: '', words: [], tasks: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && typeof o === 'object') { store.own = !o.fresh ? '' : o.own === 'pma' || o.own === 'chair' ? o.own : ''; /* once: everybody starts on foot; a wheelchair is chosen in 衣柜 → 辅具 */ if (Array.isArray(o.words)) store.words = o.words.filter(w => typeof w === 'string').slice(0, 60); if (o.tasks && typeof o.tasks === 'object' && !Array.isArray(o.tasks)) for (const k of ['bike', 'chair', 'pma', 'kick', 'bus']) if (Array.isArray(o.tasks[k])) store.tasks[k] = o.tasks[k].map(Boolean).slice(0, 3); } } catch { }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, me = () => z.me(), hcl = () => S.stream === 'HCL', playing = () => z.getMode() === 'play', abroad = () => Math.abs(pos.x) > 139 || Math.abs(pos.z) > 106;
 
   /* ---------- sound: bell and horn, following the game's sound switch ---------- */

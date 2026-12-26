@@ -1,8 +1,8 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12262237';
-import { makeWith as makePerson } from './include.js?v=12262237';
-import { initPoints } from './points.js?v=12262237';
+import { T, U } from './core.js?v=12262259';
+import { makeWith as makePerson } from './include.js?v=12262259';
+import { initPoints } from './points.js?v=12262259';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -181,7 +181,7 @@ export function initMenu(ctx) {
       const se = mods.seasons, cs = se?.current?.(), stale = view.quality !== start.quality || calmWant() !== start.calm; acts.link = linkPage; acts.seasons = () => side(() => se.open()); acts.reload = () => restart(); acts.hear = () => { if (!A.voiceOn() || A.muted()) say_('reply', '先打开“全部声音”和“人物说话”'); else A.say('你好，欢迎来到谈天说地。', 'f'); }; acts.out = exportPage; acts.in = importPage; acts.zero = zeroPage; acts.look = () => { close(); ctx.look(); }; acts.book = () => side(() => mods.rides.book());
       return card('学习', sw('pinyin', '拼音', '词语旁边的拼音', view.pinyin) + pick('text', '文字大小', '', [['0', '标准'], ['1', '大'], ['2', '特大']], String(view.text)), 'coral')
         + card('声音', sw('all', '全部声音', '', !A.muted()) + sw('music', '音乐', '', A.musicOn()) + sw('voice', '人物说话', '也包括朗读', A.voiceOn()) + tip(A.canSpeak() ? '这台设备有华文朗读声音。' : '这台设备没有华文朗读声音，有录音的人物还是可以听到。') + row(btn('hear', '试听')), 'teal')
-        + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.rides?.setOwn ? pick('own', '我怎么出行', '每个话题都可以坐着完成', [['', '走路'], ['chair', '坐轮椅'], ['pma', '坐电动代步车']], mods.rides.own) : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
+        + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
         + (ctx.access ? card('方便使用', ctx.access.html(pick, sw), 'coral') : '')
         + card('镜头', pick('sens', '转动速度', '', [['0.6', '慢'], ['1', '标准'], ['1.6', '快']], String(view.sens)) + sw('invert', '上下反转', '往上拖，镜头往下看', view.invert) + row(btn('look', '环顾四周', '', off())))
         + card('画面', pick('quality', '画面质量', '不顺的时候，选“省电”', [['auto', '自动'], ['save', '省电'], ['clear', '清晰']], view.quality) + (window.__atlas?.dialogue ? sw('marks', '课本词语标记', '对话里的课本词语加颜色和下划线', window.__atlas.dialogue.marks) : '') + sw('calm', '动作少一点', '风、花瓣和镜头都会安静下来', calmWant()) + sw('fps', '显示速度', '每秒画几张，给老师检查用', view.fps) + (stale ? `<div class="gm-warn" role="status"><p>要重新打开游戏，新的画面设定才会生效。进度不会丢。</p>${btn('reload', '重新打开', 'main')}</div>` : ''), 'teal')
