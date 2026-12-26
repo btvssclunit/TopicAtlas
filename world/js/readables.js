@@ -1,6 +1,6 @@
 // 读一读: the full words of signs, noticeboards, screens, menus and labels. All words are in data/readables.json. Same page, button and 朗读 as js/signread.js.
 // Most of them already stand in the world. Eight plain boards are added where one would really stand; they share one mesh and one picture.
-import { T, Paint, MAT, soft, bendAt } from './core.js?v=12270739'; import { addWalls, STAGES } from './farstage.js?v=12270739'; import { reads } from './signread.js?v=12270739';
+import { T, Paint, MAT, soft, bendAt } from './core.js?v=12270744'; import { addWalls, STAGES } from './farstage.js?v=12270744'; import { reads } from './signread.js?v=12270744';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // [x, z, heading, line, colour]; every board faces +z. Three stand in far places (js/farstage.js)
@@ -48,7 +48,7 @@ export function initReadables(ctx) {
   const take = (rows, x, z) => { if (!D || away() || up()) return false; let b = null, bd = 6; for (const r of D.list) { const t = r.sign || NEW[r.id]?.[2]; if (!t || r.pl || !rows.some(q => q.includes(t))) continue; const [a, c] = spot(r), d = Math.hypot(a - x, c - z); if (d < bd) { bd = d; b = r; } } if (!b) return false; show(b.id); return true; };
   const near = () => { const r = nearest(); return r ? { label: `读一读 · ${r.t}`, run: () => show(r.id) } : null; };
   function update(dt, time) { if ((t0 -= dt) < 0) { t0 = .25; group.visible = !away() && !far(); eye.on = getMode() === 'play' ? nearest(8) : null; } const r = eye.on; eye.visible = !!r && getMode() === 'play'; if (r) { const [x, z] = spot(r), y = r.y ?? 2.45; eye.position.set(x, W.floorAt(x, z + .6) + y + (calm ? 0 : Math.sin(time * 2) * .04) - bendAt(x, z), z); eye.material.opacity = Math.min(1, (9 - dist(r)) / 3); } }
-  const ready = Promise.all(['readables', 'dialogue'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }))).then(([d, g]) => { D = d; V = { ...g.vocab, ...d.words }; avoid = g.avoid || []; keys = Object.keys(V).filter(k => k.length > 1).sort((a, b) => b.length - a.length); }).catch(e => console.warn('readables', e));
+  const ready = Promise.all(['readables', 'dialogue'].map(f => ctx.load && f === 'dialogue' ? ctx.load('dialogue.json') : fetch(`data/${f}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }))).then(([d, g]) => { D = d; V = { ...g.vocab, ...d.words }; avoid = g.avoid || []; keys = Object.keys(V).filter(k => k.length > 1).sort((a, b) => b.length - a.length); }).catch(e => console.warn('readables', e));
   const api = { ready, update, near, take, show, paint, word, want: null, get list() { return D?.list || []; }, title: id => D?.list.find(r => r.id === id)?.t || '', at: id => { const r = D?.list.find(q => q.id === id); return r ? spot(r) : null; }, get open() { return !!cur; }, _: { NEW, group, eye, parts, get D() { return D; } } };
   return api;
 }

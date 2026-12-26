@@ -2,9 +2,9 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270739';
-import * as LAND from './world.js?v=12270739'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12270739'; import { planted } from './flora.js?v=12270739';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270744';
+import * as LAND from './world.js?v=12270744'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12270744'; import { planted } from './flora.js?v=12270744'; import { thin, fatten } from './kept.js?v=12270744';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -53,16 +53,24 @@ function scan(root, skip, info) { const moving = new Set([...movers.map(m => m.m
   const walk = o => { if (moving.has(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && ok.has(o.material) && !known.has(o)) { known.add(o); info.meshes++; nowMesh = o; raster(o); } for (const c of o.children) walk(c); }; walk(root); }
 
 /* ---------- built once, after the scenery stands and before the walker's grid is made ---------- */
-export function initSolid({ scene, fix = true, skip = [] }) {
+export let kept = null; const forest = scene => { const L = []; scene.traverse(o => { if (o.isInstancedMesh && o.material === MAT.leaf && o.geometry.attributes.aTall) L.push(o); }); return L; };
+export function initSolid({ scene, fix = true, skip = [], past = null }) {
   const t0 = performance.now(), info = { meshes: 0, ms: 0, posts: 0, plants: 0 }; bits = new Uint32Array(NX * NZ); base = new Float32Array(NX * NZ); pads = new Uint8Array(NX * NZ); if (LAND.PAD) LAND.PAD.at = (x, z) => { const k = at(x, z); return k < 0 ? 0 : pads[k] / 200; };
-  for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) base[j * NX + i] = Math.max(0, groundAt(WORLD.x0 + (i + .5) / CS, WORLD.z0 + (j + .5) / CS));
-  scene.updateMatrixWorld(true); known = new WeakSet();
+  if (past) base.set(past.base); else for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) base[j * NX + i] = Math.max(0, groundAt(WORLD.x0 + (i + .5) / CS, WORLD.z0 + (j + .5) / CS));
+  scene.updateMatrixWorld(true); known = new WeakSet(); if (past) again(scene, skip, info, past); else {
   scan(scene, skip, info);
   for (const b of boxes) for (let x = b[0] + .1; x < b[1]; x += .25) for (let z = b[2] + .1; z < b[3]; z += .25) { const k = at(x, z); if (k >= 0) bits[k] |= band(0, 3); }
-  info.raster = performance.now() - t0; if (fix) { posts(info); plants(scene, info); } info.ms = performance.now() - t0; 
+  info.raster = performance.now() - t0; if (fix) { const n = circles.length, zero = o => { const a = o.instanceMatrix.array, L = []; for (let i = 0; i < o.count; i++) if (!a[i * 16] && !a[i * 16 + 1] && !a[i * 16 + 2] && !a[i * 16 + 5]) L.push(i); return L; }; posts(info); const more = circles.slice(n).flat(); plants(scene, info); const b = thin(bits), d = thin(pads); kept = { base: base.slice(), bitsR: b.runs, bitsV: b.v, padsR: d.runs, padsV: d.v, posts: Float64Array.from(more), gone: Int32Array.from(forest(scene).flatMap((o, k) => zero(o).flatMap(i => [k, i]))) }; } } info.ms = performance.now() - t0; 
   // things built after the start (airport, ride stands, festival stalls) join the field a moment later; give it everything that moves
   const late = (skip = []) => { const t = performance.now(), n = { meshes: 0, posts: 0, plants: 0 }; scene.updateMatrixWorld(true); scan(scene, skip, n); if (n.meshes) plants(scene, n); n.ms = performance.now() - t; return info.late = n; };
   return { info, late, hit, inside, ask, claim, force, free, find, onRoad, arm, settle, hover, taken };
+}
+// everything as it was worked out last time: the same marks, the same small circles, the same shrubs taken out
+function again(scene, skip, info, past) {
+  fatten(past.bitsR, past.bitsV, bits); fatten(past.padsR, past.padsV, pads); for (let i = 0; i < past.posts.length; i += 3) circles.push([past.posts[i], past.posts[i + 1], past.posts[i + 2]]); info.posts = past.posts.length / 3;
+  { const moving = new Set([...movers.map(m => m.m), ...skip]), ok = new Set([MAT.solid, MAT.mark, MAT.body, MAT.pass, MAT.glow, MAT.flag, MAT.citySolid, MAT.cityMark, MAT.cityGlow, MAT.cityFlag]), look = o => { if (moving.has(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && ok.has(o.material)) { known.add(o); info.meshes++; } for (const c of o.children) look(c); }; look(scene); }
+  const F = forest(scene), m4 = new T.Matrix4(), zero = new T.Matrix4().makeScale(0, 0, 0), g = past.gone; for (let k = 0; k < g.length; k += 2) { const o = F[g[k]], i = g[k + 1]; o.getMatrixAt(i, m4); const x = m4.elements[12], z = m4.elements[14]; o.setMatrixAt(i, zero); o.instanceMatrix.needsUpdate = true; info.plants++; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    for (const n in planted) { const q = planted[n].findIndex(p => Math.abs(p[0] - x) < .01 && Math.abs(p[1] - z) < .01); if (q >= 0) planted[n].splice(q, 1); } const q = circles.findIndex(c => Math.abs(c[0] - x) < .01 && Math.abs(c[1] - z) < .01); if (q >= 0) circles.splice(q, 1); }
 }
 // a shape at body height with no circle or box round it gets small circles of its own
 function posts(info) {

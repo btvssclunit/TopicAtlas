@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270739';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270744';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -209,6 +209,18 @@ export function repaint(list) {
     paintData[(j * PW + i) * 4] = v * 255;
   }
   paintTex.needsUpdate = true;
+}
+
+/* ---------- heights and pictures handed over as they are: from the helper (world_paint.js) or from the last visit (kept.js) ---------- */
+export const landOut = () => ({ hgt: HGT, home: HOME, lnd: LAND, pth: PTH, field: U.field.value.image.data, ground: U.ground.value.image.data, edge: edgeTex.image.data });
+export const heightsIn = o => { HGT.set(o.hgt); HOME.set(o.home); LAND.set(o.lnd); PTH.set(o.pth); landed = false; };
+export const tables = () => JSON.parse(JSON.stringify({ SPOT, FLAT }));
+export const sameHeights = o => { for (let i = 0; i < HGT.length; i++) if (HGT[i] !== o.hgt[i] || HOME[i] !== o.home[i] || PTH[i] !== o.pth[i]) return false; return true; };
+let pics = null; const touches = []; export const touchField = f => { touches.push(f); f(); }; // a place that changes the grass picture does it through here, so it is done again when the picture arrives later
+export function picturesIn(o) { // the first call makes the pictures (empty when nothing is ready yet), a later call fills them
+  if (!pics) { const N = NX * NZ * 4, W = WORLD.w, D = WORLD.d, f = new T.DataTexture(o?.field || new Uint16Array(N), NX, NZ, T.RGBAFormat, T.HalfFloatType), g = new T.DataTexture(o?.ground || new Uint8Array(W * D * 144), W * 6, D * 6), e = new T.DataTexture(o?.edge || new Uint16Array(W * D * 36), W * 3, D * 3, T.RGBAFormat, T.HalfFloatType);
+    f.minFilter = f.magFilter = e.minFilter = e.magFilter = g.magFilter = T.LinearFilter; g.colorSpace = T.SRGBColorSpace; g.minFilter = T.LinearMipmapLinearFilter; g.generateMipmaps = true; g.anisotropy = 4; pics = { f, g, e }; paintData = new Uint8Array(PW * PD * 4); paintTex = new T.DataTexture(paintData, PW, PD); paintTex.minFilter = paintTex.magFilter = T.LinearFilter; }
+  if (o) { pics.f.image.data = o.field; pics.g.image.data = o.ground; pics.e.image.data = o.edge; pics.f.needsUpdate = pics.g.needsUpdate = pics.e.needsUpdate = true; } U.field.value = pics.f; U.ground.value = pics.g; edgeTex = pics.e; U.paint.value = paintTex; paintTex.needsUpdate = true; if (o) touches.forEach(f => f());
 }
 
 /* ---------- meshes ---------- */

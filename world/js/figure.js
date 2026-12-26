@@ -1,13 +1,13 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12270739'; import * as WR from './wear.js?v=12270739'; import { Face2, paint } from './face2.js?v=12270739'; import { YUNFAN_MODEL, YUNFAN, YHAIR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12270739'; import { makeFit } from './fit.js?v=12270739';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12270744'; import * as WR from './wear.js?v=12270744'; import { Face2, paint } from './face2.js?v=12270744'; import { YUNFAN_MODEL, YUNFAN, YHAIR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12270744'; import { makeFit } from './fit.js?v=12270744';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
 export const whenReady = f => { LIB ? f() : subs.push(f); }; // f runs once the shapes are here; never if they cannot be loaded
 export const ready = () => !!LIB;
 const readGlb = async url => {
-  const r = await fetch(url); if (!r.ok) throw Error('figures ' + r.status); const buf = await r.arrayBuffer(), v = new DataView(buf); if (v.getUint32(0, true) !== 0x46546c67) throw Error('not a glb');
+  const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw Error('figures ' + r.status); const buf = await r.arrayBuffer(), v = new DataView(buf); if (v.getUint32(0, true) !== 0x46546c67) throw Error('not a glb');
   const n = v.getUint32(12, true), g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), at = 28 + n, X = g.extras, parts = {};
   for (const nd of g.nodes) { if (nd.mesh == null) continue; const p = g.meshes[nd.mesh].primitives[0], A = g.accessors, a = A[p.attributes.POSITION], bv = g.bufferViews[a.bufferView], c = a.count, o = at + bv.byteOffset, s = nd.scale[0] / 32767, t = nd.translation;
     const i16 = new Int16Array(buf.slice(o, o + c * 24)), i8 = new Int8Array(i16.buffer), u8 = new Uint8Array(i16.buffer), P = new Float32Array(c * 3), N = new Float32Array(c * 3), C = new Float32Array(c * 3), J = new Uint16Array(c * 4), W = new Float32Array(c * 4), ib = g.bufferViews[A[p.indices].bufferView], I = new Uint16Array(buf.slice(at + ib.byteOffset, at + ib.byteOffset + A[p.indices].count * 2));

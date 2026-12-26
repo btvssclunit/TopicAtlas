@@ -3,11 +3,11 @@
 // Low things (under about 40 cm) are stepped over, things above the head are walked under, stairs and ramps are climbed.
 // This file answers: is there room to stand here (stops), which way does a blocked step slide (slide), where is the nearest free
 // place (nearest) and what is the way round (path). See docs/solid_integration.md.
-import { T, WORLD, MAT, clamp } from './core.js?v=12270739';
-import * as LAND from './world.js?v=12270739';
-import { also, raster, baseAt } from './solid.js?v=12270739';
-import { movers, circles } from './props.js?v=12270739';
-import { planted, SHRUBS } from './flora.js?v=12270739';
+import { T, WORLD, MAT, clamp } from './core.js?v=12270744';
+import * as LAND from './world.js?v=12270744';
+import { also, raster, baseAt } from './solid.js?v=12270744'; import { thin, fatten } from './kept.js?v=12270744';
+import { movers, circles } from './props.js?v=12270744';
+import { planted, SHRUBS } from './flora.js?v=12270744';
 
 const FS = 8, SL = .2, NX = WORLD.w * FS, NZ = WORLD.d * FS; // finer than the .25 m of solid.js: a doorway needs it
 const STEP = .36, HEAD = 1.45; // what the feet pass over, and how high the body reaches above the floor
@@ -27,15 +27,17 @@ const m4 = new T.Matrix4(), one = new T.Matrix4();
 export function each(o, put) { if (!o.isInstancedMesh) return raster(o, put); const q = { geometry: o.geometry, matrixWorld: new T.Matrix4() }; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, one); q.matrixWorld.multiplyMatrices(o.matrixWorld, one); if (Math.abs(q.matrixWorld.determinant()) > 1e-9) raster(q, put); } }
 // called once after initSolid: shapes that solid.js leaves out, namely seesaws and wheels that turn on the spot, rocks, and bushes above the knee
 const DRIFT = [0, 6, 14, 22, 30, 38, 46, 54, 62, 70, 78, 86]; // a boat at its mooring: everywhere it drifts to
-export function initWalk(scene) {
-  const t0 = performance.now(), put = into(still), home = new T.Vector3(), solid = real(), mv = new Set(movers.map(q => q.m));
+export function initWalk(scene, past = null) {
+  const t0 = performance.now(), put = past ? () => { } : into(still), home = new T.Vector3(), solid = real(), mv = new Set(movers.map(q => q.m));
   for (const q of movers) { const o = q.m, all = []; if (!q.fn) continue; o.traverse(m => { if (m.isMesh && solid.has(m.material) && m.geometry.attributes.position?.count < 60000) all.push(m); }); if (!all.length) continue; const L = [], bin = (x, y, z) => { L.push(x, y, z); }; let far = false;
-    for (const t of q.far ? DRIFT : [0, .7, 1.9, 3.1, 5.3]) { try { q.fn(o, t); } catch { far = true; break; } o.updateWorldMatrix(true, true); const p = home2.setFromMatrixPosition(o.matrixWorld); if (!t) home.copy(p); else if (p.distanceTo(home) > (q.far ? 3.2 : 1.6) || p.y > 9) { far = true; break; } for (const m of all) each(m, bin); } if (far) continue; for (let i = 0; i < L.length; i += 3) put(L[i], L[i + 1], L[i + 2]); info.moving++; }
+    for (const t of q.far ? DRIFT : [0, .7, 1.9, 3.1, 5.3]) { try { q.fn(o, t); } catch { far = true; break; } o.updateWorldMatrix(true, true); const p = home2.setFromMatrixPosition(o.matrixWorld); if (!t) home.copy(p); else if (p.distanceTo(home) > (q.far ? 3.2 : 1.6) || p.y > 9) { far = true; break; } if (!past) for (const m of all) each(m, bin); } if (far) continue; for (let i = 0; i < L.length; i += 3) put(L[i], L[i + 1], L[i + 2]); info.moving++; }
+  if (past) { fatten(past.stillR, past.stillV, still); info.ms = performance.now() - t0; return api; }
   scene.traverse(o => { if (o.isInstancedMesh && !mv.has(o) && solid.has(o.material) && o.count < 400) each(o, put); });
   scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.material === MAT.leaf && !mv.has(o)) raster(o, put); }); // hedges and flower beds; the crowns of trees are too high to matter
   { const P = new T.Vector3(); scene.traverse(o => { if (!o.isInstancedMesh || o.material !== MAT.leaf || !o.geometry.attributes.aTall) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; if (b.max.y > 2.2) return; const w = Math.min(b.max.x - b.min.x, b.max.z - b.min.z) / 2; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, one); const e = one.elements, s = Math.hypot(e[0], e[1], e[2]); if (b.max.y * s < .6) continue; const r = w * s * .55, h = Math.min(b.max.y * s * .8, 1.6); P.setFromMatrixPosition(one); for (let a = -r; a <= r; a += .12) for (let c = -r; c <= r; c += .12) if (a * a + c * c <= r * r) for (let y = .1; y < h; y += .19) put(P.x + a, P.y + y, P.z + c); info.bushes++; } }); }
   info.ms = performance.now() - t0; return api;
 }
+export const walkOut = () => { const s = thin(still); return { stillR: s.runs, stillV: s.v }; };
 const home2 = new T.Vector3();
 // the festival's own things are kept apart, so that they go when it goes
 export function setFeast(root) { feastRoot = root; const t0 = performance.now(); feast.fill(0); let n = 0; const put = into(feast), ok = real(); root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry?.attributes.position && (ok.has(o.material) || o.material?.isMeshToonMaterial && !o.material.transparent) && o.position.lengthSq() < 1e-6) { each(o, put); n++; } }); info.feast = n; info.feastMs = performance.now() - t0; }

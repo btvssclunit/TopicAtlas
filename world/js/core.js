@@ -148,7 +148,13 @@ export class Paint {
     M.compose(V.set(pos[0] + ox, pos[1] + oy, pos[2] + oz), Q.setFromEuler(E.set(...(o.r || [0, 0, 0]))), new T.Vector3(...sc)); N3.getNormalMatrix(M);
     const a = g.attributes.position, b = g.attributes.normal, base = C1.set(color).clone(), jit = 1 + (rnd() - .5) * 2 * (o.j ?? .03), gr = o.grad || [.86, 1.06], v = new T.Vector3(), n = new T.Vector3();
     let lo = 1e9, hi = -1e9; const at = this.p.length;
-    for (let i = 0; i < a.count; i++) {
+    if (!o.puff && a.array && b?.array && a.itemSize === 3 && b.itemSize === 3 && !a.normalized && !b.normalized) { // the same sums as below, written out: most of the start goes through here
+      const A = a.array, B = b.array, m = M.elements, q = N3.elements, P = this.p, N = this.n;
+      for (let i = 0, k = a.count * 3; i < k; i += 3) {
+        let x = A[i], y = A[i + 1], z = A[i + 2]; const Y = m[1] * x + m[5] * y + m[9] * z + m[13]; P.push(m[0] * x + m[4] * y + m[8] * z + m[12], Y, m[2] * x + m[6] * y + m[10] * z + m[14]); if (Y < lo) lo = Y; if (Y > hi) hi = Y;
+        x = B[i]; y = B[i + 1]; z = B[i + 2]; const X = q[0] * x + q[3] * y + q[6] * z, V2 = q[1] * x + q[4] * y + q[7] * z, W = q[2] * x + q[5] * y + q[8] * z, l = 1 / (Math.sqrt(X * X + V2 * V2 + W * W) || 1); N.push(X * l, V2 * l, W * l);
+      }
+    } else for (let i = 0; i < a.count; i++) {
       v.fromBufferAttribute(a, i).applyMatrix4(M); n.fromBufferAttribute(b, i).applyMatrix3(N3).normalize();
       if (o.puff) n.lerp(new T.Vector3(v.x - ox - o.puff[0], v.y - oy - o.puff[1], v.z - oz - o.puff[2]).normalize(), .7).normalize();
       this.p.push(v.x, v.y, v.z); this.n.push(n.x, n.y, n.z); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
