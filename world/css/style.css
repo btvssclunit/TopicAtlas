@@ -57,3 +57,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a
 @media(max-width:600px){#place{max-width:42vw}.sheet>.row:last-child:not(:empty){bottom:-20px}.touch #act{bottom:calc(168px + env(safe-area-inset-bottom))}}
 .stats{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
 .passage{background:#fff;border-radius:20px;padding:14px 18px;text-align:left;max-height:38vh;overflow:auto}.passage p,.txt p{white-space:pre-line;line-height:1.85;margin:.4em 0;font-size:18px}#tools .on{background:var(--coral);color:#fff}@media(max-width:600px){#tools{gap:5px}#tools button{padding:0 10px}#place{max-width:36vw}}
+/* calm play screen: place name, one row of buttons, controls, one message at a time. Everything else is in 旅程 and 设定. */
+#hud #mobao,#hud #moling,#hud #bseason,#ridebar .book,#ridebar .task{display:none!important}
+#hud #place{display:flex;align-items:baseline;gap:8px;padding:7px 15px;border-radius:99px;max-width:44vw;white-space:nowrap;overflow:hidden}
+#hud #place b{font-size:15px;overflow:hidden;text-overflow:ellipsis}#hud #place span{font-size:12.5px;flex:none}
+#toast{padding:9px 18px!important;font-size:16px;border-radius:18px!important;box-shadow:0 3px 0 rgba(120,90,60,.2)!important}#toast small{font-size:13.5px}
+@media(max-width:700px) and (orientation:portrait){#tools{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))!important;justify-content:space-between}#hud #place{top:calc(66px + env(safe-area-inset-top));max-width:62vw}#ridebar,#ridebar.in{top:calc(108px + env(safe-area-inset-top))}#toast{top:23%}}
