@@ -1,8 +1,8 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12270744';
-import * as sculpted from './figure.js?v=12270744';
-import { fixPerson } from './dresscode.js?v=12270744';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12270757';
+import * as sculpted from './figure.js?v=12270757';
+import { fixPerson } from './dresscode.js?v=12270757';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -301,7 +301,7 @@ const HELD = {
 };
 export function makePerson(o) {
   // the sculpted figure, once its shapes have arrived; the figure below is what people see until then, or if they cannot be loaded
-  if (sculpted.ready() && !o.plain) { const s0 = seedNow(), a = { ...legacy(o, hash(o.kin || o.name || 'x')), ...(o.avatar || {}) }; if (o.avatar && !o.adult) a.hat = 'none'; fixPerson(a, o.g === 'f' || o.g === 'of' || o.fem ? true : o.g === 'm' || o.g === 'om' ? false : null, hash(o.name || 'x')); try { return sculpted.build(o, a, { hash, col, HELD }); } catch (e) { console.warn('figure', e); } finally { reseed(s0); } }
+  if (sculpted.ready() && !o.plain) { const s0 = seedNow(), a = { ...legacy(o, hash(o.kin || o.name || 'x')), ...(o.avatar || {}) }; if (o.avatar && !o.adult) a.hat = 'none'; fixPerson(a, o.g === 'f' || o.g === 'of' || o.fem ? true : o.g === 'm' || o.g === 'om' ? false : null, hash(o.name || 'x')); try { const me = sculpted.build(o, a, { hash, col, HELD }); me.root.userData.fig = me; return me; } catch (e) { console.warn('figure', e); } finally { reseed(s0); } }
   if (!faceMat) faces(); const seed0 = seedNow();
   const h = hash(o.kin || o.name || 'x'), old = o.g === 'om' || o.g === 'of', kid = o.g === 'c', a = { ...legacy(o, h), ...(o.avatar || {}) }, hi = !!o.fine || o.name === '我' || (!!o.avatar && !o.g && !o.name); if (o.avatar && !o.adult) a.hat = 'none'; a.bottom = { peshorts: 'shorts', bermudas: 'shorts', slacks: 'trousers', culottes: 'skirt', jogger: 'trousers' }[a.bottom] || a.bottom; // students wear no headgear; the simple figure knows only the four basic bottoms
   if (!LIST.hair.some(q => q[0] === a.hair)) a.hair = 'crop'; const sock = col(a.sockC ?? 0, 'cloth'), girth = (a.girth || [.88, .94, 1, 1.09, 1.19][a.build ?? 2] || 1) * 1.06, broad = a.broad || lerp(1, girth, .5);
@@ -507,7 +507,7 @@ export function makePerson(o) {
     const say = me.talk > .1, m = Math.sin(t * 17 + Math.sin(t * 5) * 3), eye = joy > .5 ? 4 : su > .5 ? 6 : 0, mouth = joy > .5 ? MOUTH.laugh : su > .5 ? MOUTH.oh : say ? (m > .35 ? MOUTH.talk : m > -.3 ? MOUTH.small : MOUTH.smile) : th > .5 ? MOUTH.hmm : MOUTH.smile;
     (near ? best.f : F).draw(gx, gy, open, eye, mouth, joy * .5 + su * .9 + me.talk * .22 * Math.sin(t * 3.1), th * -.12 + su * .12, th * .9);
   };
-  me.update(0, 0); return me;
+  root.userData.fig = me; me.update(0, 0); return me;
 }
 export const probe = { headAt, LINE, H, thin }; // for the clipping check
 export function umbrella() { // 油纸伞

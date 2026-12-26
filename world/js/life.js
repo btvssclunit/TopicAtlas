@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270744'; import { aside, force as claimed, raster } from './solid.js?v=12270744'; import { boxes } from './props.js?v=12270744';
-import { makePerson, RIG } from './people.js?v=12270744'; import { dressAs } from './include.js?v=12270744';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270757'; import { aside, force as claimed, raster } from './solid.js?v=12270757'; import { boxes } from './props.js?v=12270757';
+import { makePerson, RIG } from './people.js?v=12270757'; import { dressAs } from './include.js?v=12270757';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -271,7 +271,7 @@ function thin(src, cell) {
 }
 const geom = (P, Nn, C, S, W, idx) => { const g = new T.BufferGeometry(), f = (k, v, n) => g.setAttribute(k, v instanceof Float32Array ? new T.BufferAttribute(v, n) : new T.Float32BufferAttribute(v, n)); f('position', P, 3); f('normal', Nn, 3); f('color', C, 3); f('skinWeight', W, 4); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(S, 4)); if (idx) g.setIndex(idx); g.boundingSphere = new T.Sphere(new T.Vector3(), 9); return g; };
 class Troupe {
-  constructor(home) { this.home = home; this.root = new T.Group(); this.actors = []; this.bones = []; this.inv = []; this.jobs = []; this.nodes = []; this.sphere = new T.Sphere(new T.Vector3(), 6); this.shown = false; this.ready = false; this.things = []; }
+  constructor(home) { this.home = home; this.root = new T.Group(); this.actors = this.root.userData.actors = []; this.bones = []; this.inv = []; this.jobs = []; this.nodes = []; this.sphere = new T.Sphere(new T.Vector3(), 6); this.shown = false; this.ready = false; this.things = []; }
   // each job adds a piece of geometry; run one per frame while the student is still far away
   bone(o, inv = new T.Matrix4()) { this.bones.push(o); this.inv.push(inv); return this.bones.length - 1; }
   addPerson(a) { const p = a.p, s = p.mesh.skeleton, g = p.mesh.geometry, at = this.bones.length; s.bones.forEach((b, i) => this.bone(b, s.boneInverses[i])); a.sc = p.root.scale.y; a.fixed = p.root; this.jobs.push({ g, at, own: 1 }); a.headBone = at + s.bones.indexOf(p.head); a.grips = []; a.has = 0; p.mesh.removeFromParent(); p.disc.removeFromParent(); p.face.removeFromParent();
@@ -428,7 +428,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12270744').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12270757').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -520,7 +520,7 @@ export function initLife(ctx) {
     const g = i => ({ m: 'm', f: 'f', om: 'om', of: 'of', c: 'c' })[L.d.who[i]?.c.g] || 'f'; card.querySelectorAll('[data-i]').forEach(b => { b.hidden = !!(ctx.canSpeak && !ctx.canSpeak()); b.onclick = () => ctx.say?.(c.say[+b.dataset.i][1], g(+b.dataset.i)); }); card.querySelector('.lfx').onclick = shut; card.querySelector('.lfo').onclick = () => { seen[L.d.card] = 1; try { localStorage.setItem(KEEP, JSON.stringify({ v: 1, seen })); } catch { } ctx.sfx?.get?.(); shut(); ctx.toast?.(D.ui.saved, c.w + (hcl ? '' : '　' + c.py)); }; card.querySelector('.lfo').focus({ preventScroll: true }); }
   function shut() { if (!looking) return; looking = null; card?.remove(); card = null; ctx.hush?.(); if (ctx.getMode?.() === 'life') ctx.setMode?.('play'); }
   addEventListener('keydown', e => { if (looking && e.code === 'Escape') { e.stopPropagation(); shut(); } });
-  const near = () => { if (!D || looking || !alive()) return null; let b = null, bd = 3.4; for (const L of shown) { if (!L.d.card || !L.S?.ready || !L.S.root.visible) continue; const at = L.d.board, e = at ? hyp(at[0] - pos.x, at[1] - pos.z) + 1.5 : L.dist; if (e < bd) { bd = e; b = L; } } return b && { label: (b.d.board ? '看布告' : D.ui.look) + ' · ' + D.cards[b.d.card].t, run: () => look(b) }; };
+  const near = all => { if (!D || looking || !alive()) return null; let b = null, bd = 3.4; for (const L of shown) { if (!L.d.card || !L.S?.ready || !L.S.root.visible) continue; const q = L.d.board ? { x: L.d.board[0], z: L.d.board[1] } : L.S.actors[0]; if (q) all?.push([q.x, q.z, L.d.board ? 1.9 : 3.4, { label: (L.d.board ? '看布告' : D.ui.look) + ' · ' + D.cards[L.d.card].t, kind: 'book', run: () => look(L) }]); const at = L.d.board, e = at ? hyp(at[0] - pos.x, at[1] - pos.z) + 1.5 : L.dist; if (e < bd) { bd = e; b = L; } } return b && { label: (b.d.board ? '看布告' : D.ui.look) + ' · ' + D.cards[b.d.card].t, run: () => look(b) }; };
   const list = () => Object.entries(D?.cards || {}).map(([id, c]) => ({ id, zh: c.t, en: c.en, word: c.w, when: SCENES.find(s => s.card === id)?.when, got: !!seen[id] }));
   // people to walk around, for the collision step in main.js
   const bodies = (r = 4) => { const o = []; for (const L of shown) if (L.S?.ready && L.S.root.visible && L.dist < r) for (const a of L.S.actors) if (!a.free) o.push(a); return o; };

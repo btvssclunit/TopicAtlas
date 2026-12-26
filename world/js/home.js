@@ -1,9 +1,9 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270744';
-import { ACT, periodOf } from './life.js?v=12270744';
-import { YUNFAN } from './wardrobe.js?v=12270744';
-import { RIG } from './people.js?v=12270744';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270757';
+import { ACT, periodOf } from './life.js?v=12270757';
+import { YUNFAN } from './wardrobe.js?v=12270757';
+import { RIG } from './people.js?v=12270757';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const DOOR = [-89.1, -21.3]; // in front of the lift of block 108, 家庭
@@ -309,11 +309,11 @@ export function initHome(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, later = ms => new Promise(r => setTimeout(r, ms));
   const hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name));
   // the only thing outside: a gold ring in front of the lift
-  const at = [DOOR[0], DOOR[1]], ring = (() => { const p = new Paint(); p.add(G.torus(1, .07), '#ffd36b', [0, 0, 0], { s: [.85, .85, .5], r: [PI / 2, 0, 0] }); const m = p.mesh(MAT.glow, false); m.position.set(at[0], W.floorAt(at[0], at[1], 0) + .1, at[1]); scene.add(m); return m; })(); let greeted = 0;
+  const at = [DOOR[0], DOOR[1]], ring = (() => { const p = new Paint(); p.add(G.torus(1, .07), '#ffd36b', [0, 0, 0], { s: [.85, .85, .5], r: [PI / 2, 0, 0] }); const m = p.mesh(MAT.glow, false); m.position.set(at[0], W.floorAt(at[0], at[1], 0) + .1, at[1]); return m; })(); /* js/doors.js draws the open door, the mat and the sign */ let greeted = 0;
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12270744').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12270757').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */
@@ -402,12 +402,12 @@ export function initHome(ctx) {
     s.querySelector('.ok').onclick = () => { const more = [...pick].filter(k => !need.has(k)), less = [...need].filter(k => !pick.has(k)); if (less.length || more.length) { sfx.no?.(); const x = less.includes('美术') && less.length === 1 ? '那张通知' : f('{day}的课'); return packing(pick, f(less.length ? A.need.replace('{x}', x) : A.extra)); } close(); finish('bag', A.end); }; }
 
   /* ---------- what is close by ---------- */
-  function near() {
-    if (busy || dead || !D) return null; if (!flat) return pos.y < 3 && Math.hypot(at[0] - pos.x, at[1] - pos.z) < 2.1 ? { label: D.ui.go, run: enter } : null;
-    const x = pos.x - OX, z = pos.z - OZ; let best = null, bs = 1; const tryit = (px, pz, r, o) => { const k = Math.hypot(px - x, pz - z) / r; if (k < bs) { bs = k; best = o; } }, A = D.acts, L = D.ui.look, see = id => () => { sfx.get?.(); toast(D.things[id], '', 4200); }, step = task && A.note.steps, wall = (a, b) => flat.walls.some(w => { const p = w.along ? z : x, q = w.along ? b : a; if ((p - w.c) * (q - w.c) >= 0) return 0; const k = (w.c - p) / (q - p), s = w.along ? x + (a - x) * k : z + (b - z) * k; return s > w.s0 && s < w.s1 && !flat.open(w, s); });
+  function near(all) {
+    if (busy || dead || !D) return null; if (!flat && all) all.push([at[0], at[1], 2.1, { label: D.ui.go, kind: 'door', run: enter }]); if (!flat) return pos.y < 3 && Math.hypot(at[0] - pos.x, at[1] - pos.z) < 2.1 ? { label: D.ui.go, run: enter } : null;
+    const x = pos.x - OX, z = pos.z - OZ; let best = null, bs = 1; const tryit = (px, pz, r, o) => { all?.push([OX + px, OZ + pz, r, o]); const k = Math.hypot(px - x, pz - z) / r; if (k < bs) { bs = k; best = o; } }, A = D.acts, L = D.ui.look, see = id => () => { sfx.get?.(); toast(D.things[id], '', 4200); }, step = task && A.note.steps, wall = (a, b) => flat.walls.some(w => { const p = w.along ? z : x, q = w.along ? b : a; if ((p - w.c) * (q - w.c) >= 0) return 0; const k = (w.c - p) / (q - p), s = w.along ? x + (a - x) * k : z + (b - z) * k; return s > w.s0 && s < w.s1 && !flat.open(w, s); });
     for (const s of flat.spots) { if (wall(s.x, s.z)) continue; const st = step?.find(q => q.at === s.id); if (st && (step[task.i].at === s.id || s.id !== 'dining' && step.indexOf(st) >= task.i)) { tryit(s.x, s.z, s.r, { label: st.label, run: () => doStep(s.id) }); continue; } if (task && s.id === 'fridge') continue;
       const o = { lift: { label: D.ui.leave, run: leave }, neighbour: { label: `${L} · ${D.ui.door}`, run: () => { sfx.get?.(); toast(D.ui.door, '#09-10'); } }, photo: { label: A.photo.label, run: seePhoto }, dining: { label: A.table.label, run: layTable }, cal: { label: A.cal.label, run: calendar }, fridge: { label: A.note.label, run: startNote }, recipe: { label: `${L} · 食谱`, run: () => read('recipe') }, rice: { label: `${L} · 电饭锅`, run: () => toast('电饭锅', D.gloss['电饭锅'][1]) }, bag: { label: A.bag.label, run: () => packing() }, robe: { label: D.ui.robe, run: () => { sfx.tap?.(); window.__atlas?.wardrobe?.open(); } } }[s.id] || { label: `${L} · ${NAME[s.id] || ''}`, run: see(s.id) }; if (s.id === 'dining' && !host()) continue; tryit(s.x, s.z, s.r, o); }
-    for (const n of people) if (!wall(n.x, n.z)) tryit(n.x, n.z, n.seat ? 2.3 : 2.1, n.id === 'po' && flat.saw && !act ? { label: A.photo.askLabel, run: () => { flat.saw = 0; photoTalk(n); } } : { label: `${D.ui.talk} · ${n.d.name}`, run: () => chat(n) }); return best;
+    for (const n of people) if (!wall(n.x, n.z)) tryit(n.x, n.z, n.seat ? 2.3 : 2.1, n.id === 'po' && flat.saw && !act ? { label: A.photo.askLabel, who: n, run: () => { flat.saw = 0; photoTalk(n); } } : { label: `${D.ui.talk} · ${n.d.name}`, who: n, run: () => chat(n) }); return best;
   }
   const NAME = { tv: '电视', plants: '花', shoes: '鞋架', stool: '凳子', store: '储藏室', wash: '洗衣机', rack: '晾衣架', map: '世界地图', boat: '小帆船', guitar: '吉他', ball: '篮球和球拍', desk: '书桌', basin: '洗手盆', family: '全家福', bike: '脚踏车', bed: '爸妈的房间', bath: '浴室' };
   function floorAt(x, z) { if (flat && x === pos.x && z === pos.z && Math.abs(z - OZ) < 60) { const push = (cx, cz, R) => { const a = pos.x - OX - cx, b = pos.z - OZ - cz, d = Math.hypot(a, b); if (d < R && d > 1e-4) { const k = (R - d) / d; pos.x += a * k + b * k * .02; pos.z += b * k - a * k * .02; } }; for (const c of flat.rounds) push(c[0], c[1], c[2] + .36); for (const n of people) if (!n.seat) push(n.x, n.z, .74); if (blocked(pos.x, pos.z)) { pos.x = good[0]; pos.z = good[1]; } else { good[0] = pos.x; good[1] = pos.z; } } return FY; }
@@ -435,6 +435,6 @@ export function initHome(ctx) {
     const a = document.querySelector('#pname'), b = document.querySelector('#pstate'); if (a) { a.textContent = D.place.zh; const u = document.querySelector('#punit'); if (u) u.textContent = ''; } if (b) b.textContent = task ? D.acts.note.steps[task.i].todo : D.away[period];
   }
   const places = [{ id: 'home', zh: '云帆的家', name: '云帆的家', x: at[0], z: at[1] }];
-  const api = { get active() { return !!flat; }, update, floorAt, peek: () => FY, blocked, near, places, enter, leave, get door() { return [...at]; } };
+  const api = { get active() { return !!flat; }, quit: () => { if (!pad.hidden) quit(); else if (dlg) { endAll(); setMode('play'); } }, update, floorAt, peek: () => FY, blocked, near, places, enter, leave, get door() { return [...at]; } };
   Object.defineProperty(api, 'test', { enumerable: false, value: { ready, store, people, chat, enter, read, get here() { return flat ? 'home' : null; }, get flat() { return flat; }, get D() { return D; }, get dlg() { return dlg; }, get act() { return act; }, get task() { return task; }, get period() { return period; }, get busy() { return busy; }, OX, OZ, school, today } }); return api;
 }

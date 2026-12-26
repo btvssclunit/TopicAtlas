@@ -1,6 +1,6 @@
 // 植物图鉴: stand beside a plant, look closely, answer one question, collect the page. Pictures are drawn from the same shapes as the plants in the world.
-import { T } from './core.js?v=12270744';
-import { FLORA, SHRUBS, planted } from './flora.js?v=12270744';
+import { T } from './core.js?v=12270757';
+import { FLORA, SHRUBS, planted } from './flora.js?v=12270757';
 
 const KEY = 'topicatlas3d.plants.v1', PALM = new Set(['royal', 'macarthur', 'coco']);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,10 +10,10 @@ export function initPlantbook(ctx) {
   const { renderer, pos, open, sfx = {}, say, puff, calm, getMode } = ctx, found = {}, book = new Map(), pics = {}; let spots = null, wait = 1, order = [];
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k in o) if (o[k] === 1 || o[k] === 2) found[k] = o[k]; } catch { /* private mode: finds last for this visit */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch { /* as above */ } };
-  const ready = fetch('data/flora.json?v=12270744').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
+  const ready = fetch('data/flora.json?v=12270757').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
   const all = () => { if (!spots && book.size) { spots = []; for (const id of order) for (const [x, z, s] of planted[id] || []) spots.push({ id, x, z, r: SHRUBS.has(id) ? 1.7 : 2 + .45 * s }); } return spots || []; };
   const closest = (reach, ok = () => true) => { let best = null, k = 1; for (const s of all()) { const d = Math.hypot(s.x - pos.x, s.z - pos.z) / (reach || s.r); if (d < k && ok(s)) { k = d; best = s; } } return best; };
-  const count = () => order.filter(id => found[id]).length;
+  const count = () => order.filter(id => found[id]).length, nearby = r => all().filter(s => Math.hypot(s.x - pos.x, s.z - pos.z) < r);
 
   /* ---------- a small portrait of the plant, drawn once ---------- */
   function pic(id) {
@@ -52,7 +52,7 @@ export function initPlantbook(ctx) {
 
   return {
     ready, list, card, get found() { return { ...found }; }, get total() { return order.length; }, get count() { return count(); },
-    near() { const s = closest(0); if (!s) return null; const id = s.id, name = book.get(id).name; return { label: found[id] ? `再看看 · ${name}` : SHRUBS.has(id) ? id === 'bougain' || id === 'orchid' ? '看看这丛花' : '看看这株植物' : id === 'traveller' ? '看看这株植物' : '看看这棵树', run: () => card(id) }; },
+    near(all) { if (all) for (const s of nearby(16)) all.push([s.x, s.z, s.r, { label: book.get(s.id).name, kind: 'leaf', run: () => card(s.id) }]); const s = closest(0); if (!s) return null; const id = s.id, name = book.get(id).name; return { label: found[id] ? `再看看 · ${name}` : SHRUBS.has(id) ? id === 'bougain' || id === 'orchid' ? '看看这丛花' : '看看这株植物' : id === 'traveller' ? '看看这株植物' : '看看这棵树', run: () => card(id) }; },
     // a few drifting glints over the nearest plant not yet in the book
     update(dt) { if (calm || !puff || getMode?.() !== 'play' || (wait -= dt) > 0) return; wait = .7; const s = closest(10, q => !found[q.id]); if (!s) return; const a = Math.random() * 6.283; puff(s.x + Math.cos(a) * .9, ctx.W.groundAt(s.x, s.z) + .7 + Math.random() * 1.2, s.z + Math.sin(a) * .9, { vy: .35, l: 1.8, s: .1, c: new T.Color('#fff2a8'), sw: .4 }); }
   };

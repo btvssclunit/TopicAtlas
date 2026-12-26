@@ -1,17 +1,31 @@
-// Who can I talk to? A small speech bubble floats over everyone who has something to say: coral with three dots = not talked yet, small and pale = talked before.
-// The nearest one grows and gets a ring at their feet. Background people never have a bubble.
-import { T, bendAt } from './core.js?v=12270744';
-const FAR = 17, POOL = 6;
-export function initTalkers({ scene, npcs, pos, W, S, calm, badge, open }) {
-  const draw = (fill, dot, edge) => { const c = document.createElement('canvas'); c.width = 128; c.height = 112; const g = c.getContext('2d'); g.lineJoin = 'round'; g.beginPath(); g.roundRect ? g.roundRect(8, 8, 112, 72, 34) : g.rect(8, 8, 112, 72); g.moveTo(48, 78); g.lineTo(60, 104); g.lineTo(76, 78); g.closePath(); g.strokeStyle = edge; g.lineWidth = 8; g.stroke(); g.fillStyle = fill; g.fill(); g.fillStyle = dot; for (const x of [38, 64, 90]) { g.beginPath(); g.arc(x, 44, 8, 0, 7); g.fill(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; };
-  const fresh = draw('#e2604d', '#fffaf0', '#fffaf0'), old = draw('#fffaf0', '#b9a58d', '#d9c9b0');
-  const pool = Array.from({ length: POOL }, () => { const s = new T.Sprite(new T.SpriteMaterial({ map: fresh, fog: false, transparent: true, depthWrite: false })); s.visible = false; s.k = 0; scene.add(s); return s; });
+// Who can I talk to? ONE rule for every place: everybody who answers has the same speech bubble over the head, and nobody else has one.
+//   coral, three dots  = has something new to say          gold, ! = has a task to give, or is waiting for the player
+//   small and pale     = talked before (small talk)
+// No place draws its own bubble. A place only offers its people in near(all) (see js/tap.js, collect): whoever can be tapped to talk is on that list, so nobody can be forgotten.
+// Bubbles fade out between 20 and 25 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
+import { T, bendAt } from './core.js?v=12270757';
+const FAR = 25, FADE = 20, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
+const v = new T.Vector3(), q = new T.Vector3();
+/** the place of the crown of a figure (js/people.js) in world numbers; works for people who sit, stand, ride or are children */
+export function crown(p, out = new T.Vector3()) { p.head.getWorldPosition(out); out.y += .5 * (p.root.scale.y || 1); return out; }
+export function initTalkers({ scene, cam, pos, W, calm, people, outside = () => true }) {
+  let met = new Set(); try { met = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { }
+  const meet = k => { if (!k || met.has(k)) return; met.add(k); try { localStorage.setItem(KEY, JSON.stringify([...met].slice(-600))); } catch { } };
+  const c = document.createElement('canvas'); c.width = 384; c.height = 128; const g = c.getContext('2d'); g.lineJoin = 'round';
+  for (const [i, [fill, dot, edge]] of [['#e2604d', '#fffaf0', '#fffaf0'], ['#ffc53d', '#5a3a20', '#fffaf0'], ['#fffaf0', '#b9a58d', '#d9c9b0']].entries()) { const x = i * 128; g.beginPath(); g.moveTo(x + 42, 10); g.arcTo(x + 120, 10, x + 120, 82, 34); g.arcTo(x + 120, 82, x + 8, 82, 34); g.lineTo(x + 78, 82); g.lineTo(x + 62, 112); g.lineTo(x + 48, 82); g.arcTo(x + 8, 82, x + 8, 10, 34); g.arcTo(x + 8, 10, x + 120, 10, 34); g.closePath(); g.strokeStyle = edge; g.lineWidth = 10; g.stroke(); g.fillStyle = fill; g.fill(); g.fillStyle = dot; if (i === 1) { g.beginPath(); g.roundRect ? g.roundRect(x + 57, 20, 14, 32, 7) : g.rect(x + 57, 20, 14, 32); g.fill(); g.beginPath(); g.arc(x + 64, 66, 8, 0, 7); g.fill(); } else for (const d of [38, 64, 90]) { g.beginPath(); g.arc(x + d, 46, 8.5, 0, 7); g.fill(); } }
+  const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
+  const geo = new T.InstancedBufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute([-.5, 0, 0, .5, 0, 0, .5, 1, 0, -.5, 1, 0], 3)); geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3]); const at = new T.InstancedBufferAttribute(new Float32Array(MOST * 4), 4), look = new T.InstancedBufferAttribute(new Float32Array(MOST * 2), 2); geo.setAttribute('at', at); geo.setAttribute('look', look); geo.instanceCount = 0;
+  const mesh = new T.Mesh(geo, new T.ShaderMaterial({ uniforms: { map: { value: map } }, transparent: true, depthWrite: false, vertexShader: 'attribute vec4 at; attribute vec2 look; varying vec2 u; varying float a; void main() { a = look.y; u = vec2((uv.x + look.x) / 3., uv.y); vec4 m = viewMatrix * vec4(at.xyz, 1.); m.xy += position.xy * at.w; gl_Position = projectionMatrix * m; gl_Position.z -= .0006 * gl_Position.w; }', fragmentShader: 'uniform sampler2D map; varying vec2 u; varying float a; void main() { vec4 c = texture2D(map, u); gl_FragColor = vec4(c.rgb, c.a * a); if (gl_FragColor.a < .02) discard;\n#include <colorspace_fragment>\n }' })); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.visible = false; scene.add(mesh);
   const ring = new T.Mesh(new T.RingGeometry(.5, .62, 28).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#e2604d', transparent: true, opacity: .85, depthWrite: false, fog: false })); ring.visible = false; scene.add(ring);
-  let list = [], wait = 0; const met = n => (S.heard[n.id] || []).includes(n.i);
-  return { get list() { return list; }, ring, pool, met,
-    update(dt, time, near, on) {
-      if ((wait -= dt) < 0) { wait = .25; list = on ? npcs.filter(n => n.p && n.p.root.visible && !n.home && !badge(n)).map(n => [Math.hypot(n.x - pos.x, n.z - pos.z), n]).filter(a => a[0] < FAR).sort((a, b) => a[0] - b[0]).slice(0, POOL).map(a => a[1]) : []; }
-      pool.forEach((s, i) => { const n = on ? list[i] : null; s.visible = !!n; if (!n) return; const m = met(n), me = near === n; s.material.map = m ? old : fresh; s.material.opacity = m && !me ? .8 : 1; const w = me ? .86 : m ? .42 : .6, y = n.v.g === 'c' ? 1.72 : 2.16; s.k += (w - s.k) * (1 - Math.exp(-dt * 10)); s.scale.set(s.k, s.k * .875, 1); s.position.set(n.x, (n.a?.lift ? n.a.lift + .45 : W.floorAt(n.x, n.z)) + y + s.k * .2 + (calm || m ? 0 : Math.sin(time * 2.4 + i) * .05) - bendAt(n.x, n.z), n.z); });
-      const n = on && near; ring.visible = !!n; if (n) { ring.position.set(n.x, W.floorAt(n.x, n.z) + .06 - bendAt(n.x, n.z), n.z); const k = calm ? 1 : 1 + Math.sin(time * 4) * .06; ring.scale.set(k, 1, k); }
-    } };
+  const shown = o => { for (; o; o = o.parent) { if (!o.visible) return false; if (o === scene) return true; } return true; }, grow = new WeakMap(); let list = [];
+  // a person: { p: figure, state: 'fresh' | 'task' | 'old', key, r: how near one must be }
+  function update(dt, time, on) { list = []; const px = innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360), out = outside();
+    if (on) for (const n of people()) { if (!n.p?.head || !shown(n.p.root)) continue; crown(n.p, v); n.d = Math.hypot(v.x - pos.x, v.z - pos.z); if (n.d > FAR) continue; n.x = v.x; n.y = v.y; n.z = v.z; list.push(n); }
+    list.sort((a, b) => a.d - b.d); list.length = Math.min(list.length, MOST); const me = list[0] && list[0].d < Math.min(list[0].r || 2.6, 3) ? list[0] : null, boxes = [];
+    list.forEach((n, i) => { const want = n === me ? .86 : SIZE[n.state], k0 = grow.get(n.p) ?? want * .4, g1 = k0 + (want - k0) * (1 - Math.exp(-dt * 10)); let k = g1; grow.set(n.p, g1); let y = n.y + .06 + (calm || n.state === 'old' ? 0 : Math.sin(time * 2.4 + i) * .04) - (out ? bendAt(n.x, n.z) : 0);
+      q.set(n.x, y, n.z).applyMatrix4(cam.matrixWorldInverse); const dz = -q.z; if (dz > .3) { const s = px / dz, X = q.x * s; k = Math.max(k, (n.state === 'old' ? 17 : 29) / s); /* never too small to see */ let Y = q.y * s; const h = k * s; for (let t = 0; t < 8; t++) { const hit = boxes.find(b => Math.abs(b[0] - X) < (b[2] + h) * .46 && Y < b[1] + b[2] && Y + h > b[1]); if (!hit) break; const up = hit[1] + hit[2] + 3 - Y; Y += up; y += up / s; } boxes.push([X, Y, h]); }
+      at.setXYZW(i, n.x, y, n.z, k); look.setXY(i, FRAME[n.state], (n.state === 'old' && n !== me ? .85 : 1) * Math.max(0, Math.min(1, (FAR - n.d) / (FAR - FADE)))); n.top = y + (out ? bendAt(n.x, n.z) : 0); n.k = k; });
+    geo.instanceCount = list.length; mesh.visible = list.length > 0; at.needsUpdate = look.needsUpdate = true;
+    ring.visible = !!me && !me.next; if (me) { const r = me.p.root; r.getWorldPosition(v); ring.position.set(v.x, v.y + .07 - (out ? bendAt(v.x, v.z) : 0), v.z); const k = calm ? 1 : 1 + Math.sin(time * 4) * .06; ring.scale.set(k, 1, k); } }
+  return { update, ring, mesh, meet, met: k => met.has(k), get list() { return list; }, get near() { return list[0] || null; } };
 }
