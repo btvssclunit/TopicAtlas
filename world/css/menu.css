@@ -63,3 +63,8 @@
 [data-text="1"] :is(.gm-page,.gm-sheet,#panel>.sheet,#talk,#toast,.inn-talk){zoom:1.14}[data-text="2"] :is(.gm-page,.gm-sheet,#panel>.sheet,#talk,#toast,.inn-talk){zoom:1.3}
 .stillness :is(#gmenu,#gmenu *,#talk,#panel *,#toast){animation:none!important;transition:none!important}
 #hrt-bar .li{display:none!important}
+
+/* level and unit */
+#hud #place{flex-direction:column;align-items:flex-start;gap:1px;border-radius:0;overflow:visible}#punit{font-style:normal;font-weight:700;font-size:13px;line-height:1.35;color:#fffaf0;text-shadow:0 1px 3px #33241d,0 0 8px #33241daa}#punit:empty{display:none}.in-contrast #punit{color:#111;text-shadow:none}
+#dlg[data-unit]:not([data-unit=""])::before{content:attr(data-unit);position:absolute;right:14px;top:-50px;background:#fff6e4;color:#6b3a2e;font-weight:700;font-size:13.5px;line-height:1.4;border-radius:99px;padding:3px 12px}
+body:has(#dlg:not([hidden])) #incap{display:none} /* the talk box already shows the words */

@@ -1,8 +1,8 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12261926';
-import { makeWith as makePerson } from './include.js?v=12261926';
-import { initPoints } from './points.js?v=12261926';
+import { T, U } from './core.js?v=12261935';
+import { makeWith as makePerson } from './include.js?v=12261935';
+import { initPoints } from './points.js?v=12261935';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -146,7 +146,7 @@ export function initMenu(ctx) {
 
   /* ---------- pages ---------- */
   const card = (h, body, c = '') => `<section class="gm-card ${c}">${h ? `<h3>${h}</h3>` : ''}${body}</section>`, btn = (act, t, c = '', x = '') => `<button type="button" class="gm-btn ${c}" ${act ? `data-a="${act}"` : ''} ${x}>${t}</button>`, row = (...b) => `<div class="gm-row">${b.join('')}</div>`, tip = t => `<p class="gm-tip">${t}</p>`, first = () => away() ? tip('先离开这里，才能去别的地方。') : '', off = () => away() ? 'disabled' : '';
-  const chips = id => `<ol class="gm-steps">${steps(id).map(([t, ok]) => `<li class="${ok ? 'on' : ''}">${t}${ok ? '<span class="gm-sr">，完成了</span>' : ''}</li>`).join('')}</ol>`, tile = t => { const d = S.done[t.id], n = skills(t.id), st = d ? n === 4 ? '听说读写都完成了' : '有印章了' : begun(t.id) ? '进行中' : '还没去过'; return `<button type="button" class="gm-topic ${d ? 'on' : begun(t.id) ? 'half' : ''}" data-topic="${t.id}"><b>${esc(t.name)}</b><small>${st}${ctx.mine(t) ? '' : ' · 其他课程'}</small>${d ? `<span class="gm-sk">${SKILL.map(([k, z]) => `<i class="${S.skills[t.id]?.[k] ? 'on' : ''}">${z}</i>`).join('')}</span>` : ''}</button>`; };
+  const chips = id => `<ol class="gm-steps">${steps(id).map(([t, ok]) => `<li class="${ok ? 'on' : ''}">${t}${ok ? '<span class="gm-sr">，完成了</span>' : ''}</li>`).join('')}</ol>`, tile = t => { const d = S.done[t.id], n = skills(t.id), st = d ? n === 4 ? '听说读写都完成了' : '有印章了' : begun(t.id) ? '进行中' : '还没去过'; return `<button type="button" class="gm-topic ${d ? 'on' : begun(t.id) ? 'half' : ''}" data-topic="${t.id}"><b>${esc(t.name)}</b><small>${ctx.unit(t)} · ${st}${ctx.mine(t) ? '' : ' · 其他课程'}</small>${d ? `<span class="gm-sk">${SKILL.map(([k, z]) => `<i class="${S.skills[t.id]?.[k] ? 'on' : ''}">${z}</i>`).join('')}</span>` : ''}</button>`; };
   const aimBox = a => `<p class="gm-aim">${esc(a.t)}<em>${a.now} / ${a.n}</em></p>${bar(a.now, a.n, a.t)}`, earBtn = (t, l) => `<button type="button" class="gm-say" data-a="say" data-t="${esc(t)}" aria-label="朗读 ${esc(l)}">${EAR}</button>`;
   const PAGE = {
     trip() { const p = ctx.progress(), n = next(), a = aim(), done = my().some(t => S.done[t.id]); acts.next = n.run; acts.map = () => { hideHost(); ctx.map(); };
@@ -205,7 +205,7 @@ export function initMenu(ctx) {
     if (d.topic) return S.done[d.topic] ? side(() => ctx.skills(d.topic)) : topicPage(d.topic); if (d.set) { SET[d.set](d.v); keep(); apply(); return paint(true); } if (d.sw) { SW[d.sw](); keep(); apply(); return paint(true); } if (d.a && acts[d.a]) acts[d.a](b); }
   // a small sheet over the menu, for questions
   function sheet(html, label) { const old = document.activeElement, s = document.createElement('div'); s.className = 'gm-over'; s.innerHTML = `<div class="gm-sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><h3>${esc(label)}</h3>${html}</div>`; host.append(s); s.done = () => { s.remove(); if (old?.isConnected) old.focus({ preventScroll: true }); }; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-no]')) { e.stopPropagation(); tap(); s.done(); } }); s.querySelector('button:not(:disabled)')?.focus({ preventScroll: true }); return s; }
-  function topicPage(id) { const t = topic[id], s = sheet(`<p>${esc(todo(id))}${ctx.mine(t) ? '' : '（其他课程）'}</p>${chips(id)}${first()}<div class="gm-row">${btn('', '带我去', 'main', `data-lead ${off()}`)}${btn('', '飞过去', '', `data-fly ${off()}`)}${btn('', '返回', 'plain', 'data-no')}</div>`, t.name); s.querySelector('[data-lead]').onclick = () => lead(id); s.querySelector('[data-fly]').onclick = () => { close(); ctx.flyTo(id); }; }
+  function topicPage(id) { const t = topic[id], s = sheet(`<p class="gm-unit">${esc(ctx.units(t))}</p><p>${esc(todo(id))}${ctx.mine(t) ? '' : '（其他课程）'}</p>${chips(id)}${first()}<div class="gm-row">${btn('', '带我去', 'main', `data-lead ${off()}`)}${btn('', '飞过去', '', `data-fly ${off()}`)}${btn('', '返回', 'plain', 'data-no')}</div>`, t.name); s.querySelector('[data-lead]').onclick = () => lead(id); s.querySelector('[data-fly]').onclick = () => { close(); ctx.flyTo(id); }; }
 
   /* ---------- saving to a file, joining a file, starting again ---------- */
   // other modules write their own copy when the page closes, so writing is switched off for the last moment before reloading

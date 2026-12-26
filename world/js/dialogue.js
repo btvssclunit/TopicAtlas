@@ -6,7 +6,7 @@ const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stage
 const today = () => new Date().toDateString(), GONE = new Set(['stranger', 'visitor', 'strangerchild', 'transport']);
 const FEEL = { 开玩笑: 'happy', 做一做: 'happy', 分享经历: 'happy', 问候: 'happy', 说心情: 'think', 回应: 'happy', 表示不同意: 'think', 提出疑问: 'surprise', 追问: 'think', 请对方解释: 'think', 举例: 'happy', 语气: 'surprise' };
 
-export function initDialogue({ data, relations: R, care: C = null, world = () => ({}), A, stream, topics = {}, calm = () => false, onEnd = () => { }, onWarm = () => { }, onReact = () => { }, onWord = () => { }, onLine = null, say = null, root = document.body }) {
+export function initDialogue({ data, relations: R, care: C = null, world = () => ({}), A, stream, topics = {}, unitOf = () => '', calm = () => false, onEnd = () => { }, onWarm = () => { }, onReact = () => { }, onWord = () => { }, onLine = null, say = null, root = document.body }) {
   const T = data?.topics || {}, PP = R?.people || {}, TY = R?.types || {}, V = data?.vocab || {}, IN = data?.where || {}, LEVEL = data?.level || {}; if (C?.where) for (const w in C.where) if (!IN[w]) { IN[w] = C.where[w]; V[w] = C.vocab[w]; }
   const speak = (...a) => say ? say(...a) : A.say(...a); let mem = { v: 1, p: {}, words: {}, marks: true, w: null, ev: [], g: [] }; try { const m = JSON.parse(localStorage.getItem(KEY)); if (isO(m)) mem = { v: 1, p: isO(m.p) ? m.p : {}, words: isO(m.words) ? m.words : {}, marks: m.marks !== false, w: isO(m.w) ? m.w : null, ev: Array.isArray(m.ev) ? m.ev.filter(isO).slice(-24) : [], g: Array.isArray(m.g) ? m.g.slice(0, 8) : [] }; } catch { }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { } };
@@ -62,7 +62,7 @@ export function initDialogue({ data, relations: R, care: C = null, world = () =>
     else if (C?.people?.[name] && known(name)) S.q = checkIn(name, need(name), d, first, id);
     else { const e = elderly(r, name), a = e ? R.later.askElder : R.later.ask; S.q = [{ say: greet }, { pick: [{ r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }, { r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { r: a[2], go: () => says([R.later.bye[e ? 1 : 0]]) }] }]; }
     E.who.innerHTML = `${esc(name)}<small>${esc(who)}</small>${r ? `<em>${esc(v || !GONE.has(r.type) ? stageName(name) : ty[0])}</em>` : ''}`;
-    E.mine.hidden = true; toggleLog(false); box.hidden = false; box.classList.toggle('calm', !!calm()); step(); return true;
+    box.dataset.unit = unitOf(id); E.mine.hidden = true; toggleLog(false); box.hidden = false; box.classList.toggle('calm', !!calm()); step(); return true;
   }
   /* ---- care: short check-ins for people who already know the student. Data: data/care.json (待审) ---- */
   const DAY = 864e5, URGENT = /^(bike|late|away|rain)$/, KNOWN = /^(friend|classmate|family|teacher|formteacher|staff|elder|neighbour|stall)$/;
