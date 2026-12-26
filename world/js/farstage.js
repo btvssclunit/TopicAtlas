@@ -2,8 +2,8 @@
 // The topic keeps its id, so its three people, words, quests, seal and saved progress are the same as before; only the ground under them is new.
 // Floors and walls are plain numbers, known from the start (main.js asks for them before anything is drawn). The shapes are made on the first visit.
 // Words are in data/farstage.json. See docs/farstage_integration.md.
-import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270635';
-import { FLORA } from './flora.js?v=12270635'; import { readable } from './signread.js?v=12270635'; import { bayStages } from './farbay.js?v=12270635';
+import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270638';
+import { FLORA } from './flora.js?v=12270638'; import { readable } from './signread.js?v=12270638'; import { bayStages } from './farbay.js?v=12270638';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hypot = Math.hypot, FY = 1, HALF = 180;
 
 /* ---------- where things are: [x0, x1, z0, z1] in stage places; the topic stands at [0, 0] and the sea is towards -z ---------- */
@@ -20,7 +20,7 @@ export const STAGES = {
     walls: [[9.6, 17.9, -4.9, -.9], [9.2, 9.5, 7.2, 11.1], [18.5, 18.8, 7.2, 11.1], [9.2, 18.8, 10.8, 11.1], [-19.4, -18.2, -4.6, -3.4], [-19.4, -18.2, 3.9, 5.1], [-19.4, -18.2, 11.9, 13.1], [-19.4, -18.2, 19.9, 21.1], [18.9, 20.1, 14.4, 15.6], [18.9, 20.1, 22.4, 23.6], [-8.6, -7.4, 22.4, 23.6], [6.9, 8.1, 23.4, 24.6],
       [-16.4, -9.6, -3.9, -2.9], [-6.5, -2.9, -5.1, -4.8], [3.55, 6.65, 13.85, 14.15], [-17.6, -17, 22.6, 25] /* bench */] },
   s4G13: { ox: -2900, spawn: [0, 19], exit: [0, 25.6], area: [-14, 14, -6.2, 26.4], decks: [], walls: [[-2.6, 2.6, -4, 1], [11.4, 12.2, 4.8, 13.2], [-12.2, -11.4, 12.8, 15.2]] },
-  s1u5: { ox: -3300, spawn: [0, 19], exit: [0, 25], area: [-16.4, 16.4, -8.4, 26], decks: [], walls: [[-4.4, 4.4, -8, 1.4], [3.3, 4.3, 1.1, 2.1], [-14.8, -12, -4.4, 5], [12, 14.8, -4.4, -1.6], [-14.8, -12, 8.6, 11.4], [12, 14.8, 8.6, 16], [-14.8, -12, 17.6, 20.4], [12, 14.8, 17.6, 20.4]] }
+  s1u5: { ox: -3300, spawn: [0, 19], exit: [0, 25.6], area: [-20, 20, -8.4, 27], decks: [], walls: [[-4.4, 4.4, -8, 1.4], [3.3, 4.3, 1.1, 2.1], [-19.5, -17.5, -6.6, -4.6], [-19.5, -17.5, 1.4, 3.4], [17.6, 19.6, -6.6, -4.6], [17.6, 19.6, 1, 3], [17.6, 19.6, 16.8, 18.8], [-19.5, -17.5, 17.2, 19.2], [6.8, 8.8, 17.6, 19.6], [-8.4, -6.4, 22.4, 24.4], [7.8, 17.2, 5.3, 13.8], [8.9, 16.1, 15.1, 16.9], [-8.1, -7.1, 6.5, 15.5], [-8.8, -6.4, 4.1, 5.1], [-15.2, -9.6, -4.7, -3.3], [10.6, 15.4, -5.5, -3.3], [-18.2, -11, 23.2, 26.2], [-16.2, -15, 20, 21.2], [-11.8, -10.6, 19.4, 20.6], [9.8, 16.6, 22.6, 26.2], [-11.9, -8.9, 17.1, 17.9], [-14.4, -11.6, 5.2, 5.6]] }
 };
 export const STATION = [33, 7]; // the 地铁站 of the town: where the way to these topics begins
 const IDS = Object.keys(STAGES); for (const id of IDS) if (id !== 's2u6') STAGES[id].board ||= [5.6, -1.2];
@@ -132,7 +132,7 @@ let VEST; const vest = () => { if (!VEST) { // a plain safety vest with bright b
 /* ---------- while playing ---------- */
 export function initFar(ctx) {
   const { cam, hemi, sun, scene, pos, vel, put, face, toast, sfx, setMode, getMode, calm, tier, makePerson, land, LM, loading, touch } = ctx, built = {}, home = [-74, 61]; let D = null, here = '', R = null, hidden = [], was = null, busy = false, bend = .0013;
-  const ready = fetch('data/farstage.json?v=12270635').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
+  const ready = fetch('data/farstage.json?v=12270638').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
   const bar = document.createElement('div'); bar.id = 'far-bar'; bar.hidden = true; bar.innerHTML = '<button type="button"></button>'; document.body.append(bar); bar.firstChild.onclick = () => { sfx.tap?.(); leave(); };
   const veil = document.createElement('div'); veil.id = 'far-veil'; veil.hidden = true; veil.innerHTML = '<div><b></b><span></span></div>'; document.body.append(veil); const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(a, b, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.hidden = !a; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 420); loading?.()?.(true, 'far'); await later(40); try { mid(); } catch (e) { console.error('farstage', e); } await later(calm ? 60 : 450); loading?.()?.(false, 'far'); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }

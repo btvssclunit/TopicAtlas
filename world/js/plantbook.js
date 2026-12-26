@@ -1,6 +1,6 @@
 // 植物图鉴: stand beside a plant, look closely, answer one question, collect the page. Pictures are drawn from the same shapes as the plants in the world.
-import { T } from './core.js?v=12270635';
-import { FLORA, SHRUBS, planted } from './flora.js?v=12270635';
+import { T } from './core.js?v=12270638';
+import { FLORA, SHRUBS, planted } from './flora.js?v=12270638';
 
 const KEY = 'topicatlas3d.plants.v1', PALM = new Set(['royal', 'macarthur', 'coco']);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,7 +10,7 @@ export function initPlantbook(ctx) {
   const { renderer, pos, open, sfx = {}, say, puff, calm, getMode } = ctx, found = {}, book = new Map(), pics = {}; let spots = null, wait = 1, order = [];
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k in o) if (o[k] === 1 || o[k] === 2) found[k] = o[k]; } catch { /* private mode: finds last for this visit */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch { /* as above */ } };
-  const ready = fetch('data/flora.json?v=12270635').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
+  const ready = fetch('data/flora.json?v=12270638').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
   const all = () => { if (!spots && book.size) { spots = []; for (const id of order) for (const [x, z, s] of planted[id] || []) spots.push({ id, x, z, r: SHRUBS.has(id) ? 1.7 : 2 + .45 * s }); } return spots || []; };
   const closest = (reach, ok = () => true) => { let best = null, k = 1; for (const s of all()) { const d = Math.hypot(s.x - pos.x, s.z - pos.z) / (reach || s.r); if (d < k && ok(s)) { k = d; best = s; } } return best; };
   const count = () => order.filter(id => found[id]).length;

@@ -1,6 +1,6 @@
 // The people who happen to be at the places by the bay (js/farstage.js). They are scenes of js/life.js, so they sit, talk, take photos and leave with the hour and the rain like the people of the town.
 // They stand in the picture only: nothing here is a conversation, a word or a task.
-import { T } from './core.js?v=12270635'; import { STAGES } from './farstage.js?v=12270635';
+import { T } from './core.js?v=12270638'; import { STAGES } from './farstage.js?v=12270638';
 const PI = Math.PI, FY = 1;
 export const bayLife = ({ stu, cast }) => {
   const old = (n, g, o) => cast(n, g === 'm' ? 'om' : 'of', o), kid = (n, skin, hair, topC, o) => cast(n, 'c', { skin, hair, topC, outfit: 'tee', bottom: 'shorts', bag: 'none', ...o }), tee = (n, g, skin, hair, topC, o) => cast(n, g, { skin, hair, topC, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker', ...o });
@@ -8,6 +8,7 @@ export const bayLife = ({ stu, cast }) => {
   const on = id => { const s = STAGES[id]; return (c, x, z, yaw, act, o = {}) => ({ c, at: [s.ox + x, z], y: FY + (s.rise?.(x, z) || 0), yaw, act, in: 1, ...o }); }, way = (id, L) => L.map(([x, z]) => [STAGES[id].ox + x, z]);
   const m = on('s1u3'), step = (c, row, z, act, o) => ({ ...m(c, -14.3 - row * .9, z, PI / 2, act, o), y: FY + row * .32, seat: .33 });
   const b = on('s2u5'), tier = (c, row, x, act, o) => ({ ...b(c, x, 7.3 + row * .95, PI, act, o), y: FY + row * .42, seat: .42 }), sung = (c, x, z, act, o) => ({ ...b(c, x, z, 0, act, o), y: FY + .5 });
+  const o = on('s1u5');
   return [
     /* 鱼尾狮公园 */
     { id: 'ml_family', when: 'MDAE', who: [m(cast('拍照的爸爸', 'm', { skin: 3, topC: 7, outfit: 'polo' }), -4.7, 9.6, PI + .12, 'photo', { hold: 'phone' }), m(cast('来玩的妈妈', 'f', { skin: 3, hair: 'bob', topC: 4 }), -5.2, 6.2, .1, 'handR'), m(kid('来玩的妹妹', 3, 'twin', 10), -4.5, 6.4, 0, 'vsign'), m(kid('来玩的弟弟', 3, 'crop', 3), -3.8, 6.2, -.2, 'vsign')] },
@@ -27,6 +28,14 @@ export const bayLife = ({ stu, cast }) => {
     { id: 'mb_lawn', when: 'AE', set: (p, h) => { for (const [c, w] of [['#e2604d', 2.6], ['#fff3dc', 2.2], ['#3fb3ac', 1.6]]) p.add(new T.BoxGeometry(w, .012, w * .72).toNonIndexed(), c, [STAGES.s2u5.ox - 12.6, FY + .1 + (2.6 - w) * .006, 8.4]); p.add(new T.BoxGeometry(.5, .3, .34).toNonIndexed(), '#c99355', [STAGES.s2u5.ox - 12.6, FY + .26, 8.3]); }, who: [b(tee('野餐的姐姐', 'f', 1, 'long', 4), -13.5, 8.2, .5, 'laze'), b(tee('野餐的哥哥', 'm', 5, 'short', 2), -11.6, 8.3, -.6, 'laze')] },
     { id: 'mb_seat', when: 'MDAEN', who: [{ ...b(cast('看海的妈妈', 'f', { skin: 3, hat: 'scarf', hatC: 6, outfit: 'baju', topC: 6, bottom: 'long' }), -9.2, -12.2, 0, 'sittalk'), seat: .46 }, { ...b(cast('看海的爸爸', 'm', { skin: 4, topC: 3, outfit: 'polo' }), -8.3, -12.2, 0, 'sit'), seat: .46 }] },
     { id: 'mb_shade', when: 'MDA', who: [{ ...b(old('乘凉看报的伯伯', 'm', { skin: 5, topC: 0, outfit: 'polo' }), -14.6, -3.25, 0, 'paper', { hold: 'paper' }), seat: .52 }, { ...b(old('乘凉聊天的阿姨', 'f', { skin: 2, topC: 11 }), -12, -3.25, 0, 'sittalk'), seat: .52 }] },
-    { id: 'mb_view', when: 'MDAEN', who: [b(tee('拍海湾的游客', 'f', 0, 'wavy', 10, { bag: 'pack', bagC: 3 }), 4.2, -10.9, PI, 'photo', { hold: 'phone' })] }
+    { id: 'mb_view', when: 'MDAEN', who: [b(tee('拍海湾的游客', 'f', 0, 'wavy', 10, { bag: 'pack', bagC: 3 }), 4.2, -10.9, PI, 'photo', { hold: 'phone' })] },
+    /* 纬壹科技城 */
+    { id: 'on_course', when: 'MDA', who: [o(cast('看机器人的研究员', 'f', { skin: 5, hair: 'bun', topC: 1, outfit: 'shirt' }), 7.3, 8.4, PI / 2, 'write', { hold: 'tablet' }), o(cast('测试机器人的技师', 'm', { skin: 3, topC: 8, outfit: 'polo' }), 7.25, 11.4, PI / 2, 'point')] },
+    { id: 'on_kids', when: 'MDAE', who: [o(kid('看机器人的弟弟', 2, 'crop', 3), 12.4, 14.2, PI, 'vsign'), o(kid('看机器人的妹妹', 5, 'twin', 10), 13.3, 14.3, PI + .2, 'point'), o(cast('看机器人的妈妈', 'f', { skin: 4, hat: 'scarf', hatC: 3, outfit: 'baju', topC: 4, bottom: 'long' }), 14.6, 14.4, PI + .3, 'photo', { hold: 'phone' })] },
+    { id: 'on_table', when: 'MDA', who: [o(cast('介绍机器人的叔叔', 'm', { skin: 6, topC: 5, outfit: 'polo' }), -13.6, -5.1, 0, 'talk'), o(stu('参观的学生', 'm', 1, 'short', 'pack'), -13.4, -2.6, PI, 'listen'), o(stu('做笔记的学生', 'f', 5, 'pony', 'pack'), -12.2, -2.5, PI - .3, 'write', { hold: ['notes', 'pen'] })] },
+    { id: 'on_coffee', when: 'MDA', who: [o(cast('等咖啡的姐姐', 'f', { skin: 1, hair: 'long', topC: 6 }), 13.4, -2.5, PI, 'clasp'), o(cast('喝咖啡的哥哥', 'm', { skin: 2, topC: 0, outfit: 'polo' }), 11.4, -1.6, .8, 'drink', { hold: 'cup' })] },
+    { id: 'on_food', when: 'MDAEN', who: [{ ...o(tee('吃鸡饭的哥哥', 'm', 4, 'crop', 7), -16.65, 20.6, PI / 2, 'eat'), seat: .46 }, { ...o(tee('吃饭的姐姐', 'f', 2, 'bob', 9), -14.55, 20.6, -PI / 2, 'sittalk'), seat: .46 }, { ...o(old('歇脚的伯伯', 'm', { skin: 5, topC: 2, outfit: 'polo' }), -11.2, 18.95, 0, 'tea'), seat: .46 }] },
+    { id: 'on_seat', when: 'MDAE', who: [{ ...o(tee('看书的姐姐', 'f', 3, 'wavy', 5), -7.4, 9, PI / 2, 'sitread', { hold: 'book' }), seat: .5 }, { ...o(old('晒太阳的婆婆', 'f', { skin: 2, topC: 11 }), -7.4, 13, PI / 2, 'handrest'), seat: .5 }] },
+    { id: 'on_walk', when: 'MDAE', way: way('s1u5', [[23.4, 27], [22.9, 9], [23.4, -8]]), v: 1.2, who: [{ c: cast('上班的叔叔', 'm', { skin: 3, topC: 1, outfit: 'shirt' }) }, { c: cast('上班的阿姨', 'f', { skin: 6, hair: 'bun', topC: 4 }), side: .8, back: .2 }] },
   ];
 };
