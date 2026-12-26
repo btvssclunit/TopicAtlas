@@ -1,12 +1,12 @@
-import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261038';
-import * as W0 from './world.js?v=12261038'; import { initTravel } from './travel.js?v=12261038';
+import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261045';
+import * as W0 from './world.js?v=12261045'; import { initTravel } from './travel.js?v=12261045';
 let travel = null; const W = { ...W0, floorAt: (x, z, y) => travel?.active ? travel.floorAt(x, z, y) : W0.floorAt(x, z, y), groundAt: (x, z) => travel?.active ? travel.groundAt(x, z) : W0.groundAt(x, z) };
-import * as P from './props.js?v=12261038'; import { buildCampus } from './campus.js?v=12261038';
-import { makePerson, umbrella } from './people.js?v=12261038'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261038'; import { initPoints } from './points.js?v=12261038';
-import { initLife, placeNpcs, dayFromClock } from './life.js?v=12261038'; import * as A from './audio.js?v=12261038';
-import { senseWater } from './music.js?v=12261038';
-import { initExplore } from './explore.js?v=12261038'; import { initMenu, makeSay, savedView } from './menu.js?v=12261038';
-import { initInteriors } from './interiors.js?v=12261038'; import { initChapter3 } from './chapter3.js?v=12261038'; import { initUbin } from './ubin.js?v=12261038'; import { initAbroad } from './abroad.js?v=12261038'; import { initHeritage } from './heritage.js?v=12261038'; import { initSeasons } from './seasons.js?v=12261038'; import { initRides } from './rides.js?v=12261038'; import { initCity } from './city.js?v=12261038'; import { initPlantbook } from './plantbook.js?v=12261038'; import { buildEstate } from './estate.js?v=12261038'; import { initAtmosphere } from './atmosphere.js?v=12261038'; import { initLights, plantLamps } from './lights.js?v=12261038';
+import * as P from './props.js?v=12261045'; import { buildCampus } from './campus.js?v=12261045';
+import { makePerson, umbrella } from './people.js?v=12261045'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261045'; import { initPoints } from './points.js?v=12261045';
+import { initLife, placeNpcs, dayFromClock } from './life.js?v=12261045'; import * as A from './audio.js?v=12261045';
+import { senseWater } from './music.js?v=12261045';
+import { initExplore } from './explore.js?v=12261045'; import { initMenu, makeSay, savedView } from './menu.js?v=12261045';
+import { initInteriors } from './interiors.js?v=12261045'; import { initChapter3 } from './chapter3.js?v=12261045'; import { initUbin } from './ubin.js?v=12261045'; import { initAbroad } from './abroad.js?v=12261045'; import { initHeritage } from './heritage.js?v=12261045'; import { initSeasons } from './seasons.js?v=12261045'; import { initRides } from './rides.js?v=12261045'; import { initCity } from './city.js?v=12261045'; import { initPlantbook } from './plantbook.js?v=12261045'; import { buildEstate } from './estate.js?v=12261045'; import { initAtmosphere } from './atmosphere.js?v=12261045'; import { initLights, plantLamps } from './lights.js?v=12261045';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), view = savedView(), calm = view.calm ?? matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -18,7 +18,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
   for (const k in o) if (!(k in S)) S[k] = o[k]; } catch { } const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 if (/^(G[123]|HCL)$/.test(Q.get('stream') || '')) S.stream = Q.get('stream');
 
-const load = f => fetch('data/' + f + '?v=12261038').then(r => { if (!r.ok) throw Error(f); return r.json(); });
+const load = f => fetch('data/' + f + '?v=12261045').then(r => { if (!r.ok) throw Error(f); return r.json(); });
 const fail = m => { $('#go').textContent = m; };
 let topics, index, words, bots, renderer;
 try { [topics, index, words, bots] = await Promise.all(['topics.json', 'index.json', 'words.json', 'edcafe.json'].map(load)); renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: !touch, powerPreference: 'high-performance' }); }
