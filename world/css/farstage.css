@@ -1,0 +1,9 @@
+/* 世界 topics on their own stages: js/farstage.js */
+#far-bar{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(82px + env(safe-area-inset-top));z-index:4}
+#far-bar[hidden],#far-veil[hidden],#far-veil>div[hidden]{display:none}
+#far-bar button{min-height:46px;padding:0 18px;border-radius:999px;font-weight:900;font-size:16px;background:var(--teal);color:#fff;box-shadow:0 3px 0 #286b69;touch-action:manipulation}
+#far-bar button:active{transform:translateY(2px);box-shadow:none}
+.busy #far-bar{visibility:hidden}
+#far-veil{position:fixed;inset:0;z-index:8;background:#4f8fb8;opacity:0;transition:opacity .4s;display:grid;place-items:center;text-align:center;color:#fff8ea}
+#far-veil.on{opacity:1}#far-veil b{display:block;font-size:34px;font-weight:900}#far-veil span{display:block;margin-top:8px;font-size:17px}
+@media (prefers-reduced-motion:reduce){#far-veil{transition:none}}
