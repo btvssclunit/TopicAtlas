@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12262111';
-import * as P from './people.js?v=12262111';
-import { initPoints } from './points.js?v=12262111'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12262111';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12262124';
+import * as P from './people.js?v=12262124';
+import { initPoints } from './points.js?v=12262124'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12262124';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -49,7 +49,7 @@ const only = w => Object.fromEntries(Object.entries(w).filter(([k, v]) => (k in 
 const UNI = { topC: 0, bottom: 'trousers', lowC: 8, shoes: 'school', shoeC: 0, bag: 'pack', ...(isObj(P.SETS?.uniform) ? P.SETS.uniform : {}), outfit: 'uniform' }, SETS = [{ zh: P.DEFAULT_AVATAR ? nameOf('outfit', KIT.outfit) : '体育服', en: 'BVSS PE attire', w: only(KIT) }, { zh: nameOf('outfit', 'uniform'), en: 'School uniform', w: only(UNI) }];
 if (isObj(P.SETS)) for (const o in P.SETS) if (OPT.outfit.includes(o) && o !== 'uniform' && o !== KIT.outfit && isObj(P.SETS[o])) SETS.push({ zh: nameOf('outfit', o), en: enOf('outfit', o), w: only({ ...P.SETS[o], outfit: o }) });
 const LOCK = { 'bag:basket': ['done', 8], 'bag:drum': ['scrolls', 10] }, NEED = { done: ['个印章', '印章'], scrolls: ['个卷轴', '卷轴'], spirits: ['个墨灵', '墨灵'] };
-const GOALS = { straw: ['done', 3], crown: ['scrolls', 5], ink: ['spirits', 12] }; // these three gave hats before; now each gives 墨宝, also to students who already had the hat
+const GOALS = { straw: ['done', 3], crown: ['scrolls', 5] }; // these three gave hats before; now each gives 墨宝, also to students who already had the hat
 // tabs: [name, turn of the figure, rows of [title, key, colour list or none, camera]]
 const TABS = [['样子', .2, [['发型', 'hair', 0, 'head'], ['眼镜', 'glasses', 0, 'face']]], ['上衣', 0, [['款式', 'outfit', 0, 'body'], ['颜色', 'topC', 'cloth', 'body']]],
   ['下身', .3, [['款式', 'bottom', 0, 'legs'], ['颜色', 'lowC', 'cloth', 'legs'], ['鞋子', 'shoes', 0, 'feet'], ['鞋子颜色', 'shoeC', 'cloth', 'feet']]], ['背包', 2.55, [['款式', 'bag', 0, 'back'], ['颜色', 'bagC', 'cloth', 'back']]], ...(MORE.length ? [['配饰', .2, MORE.flatMap(k => [[SLOT[k] || '配饰', k, 0, k === 'socks' ? 'feet' : k === 'charm' ? 'back' : k === 'badge' ? 'body' : 'full'], ...(k === 'socks' ? [['袜子颜色', 'sockC', 'cloth', 'feet']] : [])])]] : []), ['辅具', 0, [['耳朵', 'aidEar', 0, 'ear'], ['教师麦克风的接收器', 'aidRM', 0, 'ear'], ['眼睛', 'aidEye', 0, 'face'], ['走路', 'aidWalk', 0, 'full'], ['腿和脚', 'aidLeg', 0, 'legs'], ['手', 'aidArm', 0, 'body'], ['颜色', 'aidC', 'aid', 'full']]], ['搭配', 0, null]];

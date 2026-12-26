@@ -1,6 +1,6 @@
 // 社区任务: small favours for people already standing in the world. All words are in data/quests.json.
 // One quest at a time, kept on this device only. A favour leaves something behind in the world, and it stays.
-import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12262111';
+import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12262124';
 
 const KEY = 'topicatlas3d.quests.v1', LV = { G1: 0, G2: 1, G3: 2, HCL: 3 }, obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -62,7 +62,7 @@ export function initQuests(ctx) {
     box.querySelector('.say')?.addEventListener('click', () => say?.(o.t, n.v.g)); box.querySelector('.qx').onclick = quit; o.on?.(box); (box.querySelector('.qo button') || row.querySelector('button:not(.say):not(.alt)') || box.querySelector('button')).focus({ preventScroll: true }); }
   const quit = () => card?.end ? card.end() : leave(1); // closing the last page still finishes the quest
   function leave(quiet) { hush?.(); box.hidden = true; box.innerHTML = ''; card = null; who = null; talkTo?.(null); if (getMode() === 'talk') setMode('play'); const q = now(); if (q && !quiet) tellNext(q); }
-  const tellNext = q => { const n = target(); if (n) toast(`去找${n.v.name}`, '跟着纸鹤走'); }, hint = t => { const h = box.querySelector('.qh'); if (h) h.textContent = t; };
+  const tellNext = q => { const n = target(); if (n) toast(`去找${n.v.name}`, '朝着光柱走'); }, hint = t => { const h = box.querySelector('.qh'); if (h) h.textContent = t; };
   addEventListener('keydown', e => { if (box.hidden) return; if (e.code === 'Escape') { e.preventDefault(); return quit(); } if (e.code === 'KeyE' && !e.repeat && !/TEXTAREA/.test(e.target.tagName) && performance.now() - born > 250) box.querySelector('.row button:not(.say):not(.alt):not(:disabled)')?.click(); });
   const listenHTML = t => `<div class="ql"><button class="play">播放</button><button class="look" aria-expanded="false">看文字</button></div><p class="qt" hidden>${esc(t)}</p>`;
   const wireListen = (t, g) => { const p = box.querySelector('.qt'), pl = box.querySelector('.play'), lk = box.querySelector('.look'); if (!p) return; if (!ctx.canSpeak?.()) { pl.hidden = lk.hidden = true; p.hidden = false; return; } pl.onclick = () => say?.(t, g); lk.onclick = () => { p.hidden = !p.hidden; lk.setAttribute('aria-expanded', !p.hidden); }; };
@@ -102,8 +102,8 @@ export function initQuests(ctx) {
     s.querySelector('[data-stop]')?.addEventListener('click', () => { D.on = ''; save(); page(); }); s.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { sfx.tap?.(); one(byId(b.dataset.q)); }); }
   function one(q) { const n = man(q.by), ok = D.stamps[q.id], cur = now(), pl = place[q.id];
     const s = open(`<div class="top"><div><h2>${esc(q.zh)}</h2><p class="sub">${esc(n.v.name)} · ${esc(ctx.topic(q.by[0]).name)}</p></div><button class="x" aria-label="关闭">×</button></div><div class="qpage"><p>${esc(at(q.t))}</p>${D.text[q.id] ? `<h3>我写的</h3><p class="note">${esc(D.text[q.id])}</p>` : ''}${ok ? `<h3>${esc(Q.paths[q.path].think)}</h3><textarea lang="zh-Hans" rows="3" maxlength="200" aria-label="想一想"></textarea><small class="q0">写不写都可以，只给自己看。</small>` : ''}</div><div class="row"><button class="alt" data-b>返回</button>${ok ? '' : `<button data-g>${cur && cur !== q ? '先帮这个' : '带我去'}</button>`}</div>`);
-    const a = s.querySelector('textarea'); if (a) { a.value = D.note[q.id] || ''; a.oninput = () => { D.note[q.id] = a.value; save(); }; } s.querySelector('[data-b]').onclick = page; s.querySelector('[data-g]')?.addEventListener('click', () => { if (cur !== q) { if (D.at[q.id]) D.on = q.id; else { D.on = ''; lead = q.by[0]; } delete later[q.id]; save(); } close(); const m = D.on ? target() : n; toast(`去找${m.v.name}`, '跟着纸鹤走'); }); }
+    const a = s.querySelector('textarea'); if (a) { a.value = D.note[q.id] || ''; a.oninput = () => { D.note[q.id] = a.value; save(); }; } s.querySelector('[data-b]').onclick = page; s.querySelector('[data-g]')?.addEventListener('click', () => { if (cur !== q) { if (D.at[q.id]) D.on = q.id; else { D.on = ''; lead = q.by[0]; } delete later[q.id]; save(); } close(); const m = D.on ? target() : n; toast(`去找${m.v.name}`, '朝着光柱走'); }); }
 
-  const ready = fetch('data/quests.json?v=12262111').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; plan(); for (const q of Q.quests) { if (!(D.at[q.id] < q.steps.length)) delete D.at[q.id]; if (D.on === q.id) D.at[q.id] ||= 0; if (D.stamps[q.id] || D.made[q.id]) build(q); } }).catch(e => console.warn('quests', e));
+  const ready = fetch('data/quests.json?v=12262124').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; plan(); for (const q of Q.quests) { if (!(D.at[q.id] < q.steps.length)) delete D.at[q.id]; if (D.on === q.id) D.at[q.id] ||= 0; if (D.stamps[q.id] || D.made[q.id]) build(q); } }).catch(e => console.warn('quests', e));
   return { ready, update, near, marked: n => marks.some(m => m.visible && m.on === n), open: page, get count() { return count(); }, get total() { return Q ? Q.quests.length : 0; }, get active() { return now()?.id || null; }, goal: () => { const t = target(); return t && !t.home ? t.id : lead; }, line: () => { const t = target(); return t ? `去找${t.v.name}` : ''; }, _: { D, get Q() { return Q; }, place, built, npc: man, target, save } };
 }

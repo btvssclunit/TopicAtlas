@@ -1,17 +1,10 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a petal trail to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12262111';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12262124';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
-const HOMES = [
-  [-67, 58, 'geren'], [-101, 35, 'geren'], [-64, 21, 'geren'], [-45, 34, 'geren'],
-  [-102, 6, 'jiating'], [-111, -6, 'jiating'], [-105, -24, 'jiating'], [-72, -17, 'jiating'],
-  [-55, -4, 'xiaoyuan'], [-45, -15, 'xiaoyuan'], [-6, -25, 'xiaoyuan'], [-19, -10, 'xiaoyuan'],
-  [-27.5, 45, 'shequ'], [45, 8, 'shequ'], [17, 7, 'shequ'], [21, 52, 'shequ'],
-  [73, -19, 'guojia'], [80, 33, 'guojia'], [118, -1, 'guojia'], [100, 5, 'guojia'],
-  [20, -44, 'shijie'], [18, -75, 'shijie'], [-14, -56, 'shijie'], [58, -68, 'shijie']
-];
+const HOMES = []; // the ink drops were taken out on 26 Dec 2026: they looked like rubbish bags
 // [x, z, look x, look z, distance back, height]
 const VIEWS = [
   [-66, 66, -84, 46, 17, 10], [-92, 7, -89, -14, 17, 10], [-26, 23, -21, 0, 17, 10], [30, 53, 22, 30, 17, 10], [72, 26, 83, 8, 17, 10], [91, -43, 82, -62, 17, 10]
@@ -67,7 +60,7 @@ export function initExplore(ctx) {
     [0, p => { p.add(G.lathe([[0, 0], [.3, .01], [.42, .12], [.45, .28], [.38, .48], [.24, .66], [.11, .8], [.05, .92], [0, .96]], 14), '#46536a', [0, 0, 0], { grad: [.62, 1.35] });
       for (const s of [-1, 1]) p.ball('#fffaf0', s * .15, .4, .335, [.092, .125, .07], { grad: [1, 1.05] }, 1).ball('#1d232c', s * .143, .4, .392, [.046, .07, .03], {}, 0).ball('#ffffff', s * .143 + .02, .437, .418, .017, {}, 0).ball('#f08a7c', s * .275, .275, .315, [.062, .036, .03], {}, 0).ball('#46536a', s * .43, .22, .06, [.1, .075, .08], { grad: [.8, 1.2] }, 0); }],
     [1, p => { p.add(G.ball(1), '#ffffff', [.12, .98, 0], { s: [.15, .035, .08], r: [0, 0, .5] }).add(G.ball(1), '#ffffff', [-.11, .97, 0], { s: [.13, .035, .07], r: [0, 0, 2.6] }); }]
-  ]), shape(soft({ plain: 1 }), 'spirit', DECL, 'transformed.x += .1 * transformed.y * transformed.y * sin(uTime * 2.6 + iVal);', DYE), HOMES.length);
+  ]), shape(soft({ plain: 1 }), 'spirit', DECL, 'transformed.x += .1 * transformed.y * transformed.y * sin(uTime * 2.6 + iVal);', DYE), 1);
   let saved = []; try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) saved = v.filter(i => Number.isInteger(i) && i >= 0 && i < HOMES.length); } catch { }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(list.filter(s => s.got).map(s => s.i))); } catch { } };
   const settle = (x, z) => { for (let r = 0; r < 9; r += .5) for (let k = 0; k < (r ? 16 : 1); k++) { const X = Math.round((x + Math.cos(k * .3927) * r) * 2) / 2, Z = Math.round((z + Math.sin(k * .3927) * r) * 2) / 2; if (reach.has(rk(X, Z)) && !blocked(X, Z, .5) && W.floorAt(X, Z) > .5 && npcs.every(n => Math.hypot(n.x - X, n.z - Z) > 1.8)) return [X, Z]; } return null; };
@@ -75,7 +68,7 @@ export function initExplore(ctx) {
   let found = list.filter(s => s.got).length;
 
   const hud = document.querySelector('#hud'), chip = document.createElement('button'), look = document.createElement('button'), num = document.createElement('b');
-  chip.id = 'moling'; chip.type = look.type = 'button'; look.id = 'scenic'; look.textContent = '看风景'; look.hidden = true; chip.innerHTML = '<i aria-hidden="true"></i>墨灵 '; chip.append(num); hud.append(chip, look);
+  chip.id = 'moling'; chip.type = look.type = 'button'; look.id = 'scenic'; look.textContent = '看风景'; look.hidden = true; chip.innerHTML = '<i aria-hidden="true"></i>墨灵 '; chip.append(num); hud.append(look);
   const count = () => { num.textContent = `${found} / ${list.length}`; chip.setAttribute('aria-label', `墨灵，已找到 ${found} 个，共 ${list.length} 个`); }; count();
   const regionAt = () => { let b = 'geren', d = 1e9; for (const k in W.REGION) { const g = W.REGION[k], v = Math.hypot(g[0] - pos.x, g[1] - pos.z) / g[2]; if (v < d) { d = v; b = k; } } return b; };
   chip.onclick = () => { chip.blur(); sfx.tap(); const r = regionAt(), n = list.filter(s => s.r === r && !s.got).length; toast(found === list.length ? '墨灵都找齐了！' : n ? `这一带还有 ${n} 个墨灵` : '这一带的墨灵都找到了', found === list.length || !n ? '' : '看看树后、桥上和水边。'); };

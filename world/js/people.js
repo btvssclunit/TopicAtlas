@@ -1,7 +1,7 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12262111';
-import * as sculpted from './figure.js?v=12262111';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12262124';
+import * as sculpted from './figure.js?v=12262124';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady;
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -21,7 +21,7 @@ const LIST = {
     ['batik', '峇迪衬衫', 'Batik shirt', 25, 2, { occasion: 'culture festival' }], ['kebaya', '可峇雅', 'Sarong kebaya', 25, 2, { occasion: 'culture festival' }], ['melayu', '马来套装', 'Baju Melayu with samping', 25, 2, { occasion: 'culture festival' }], ['saree', '纱丽', 'Saree', 25, 2, { full: true, occasion: 'culture festival' }], ['tang', '唐装', 'Tang jacket', 25, 2, { occasion: 'culture festival' }], ['qipao', '旗袍', 'Qipao', 25, 2, { full: true, occasion: 'culture festival' }],
     ['football', '足球衣', 'Football kit', 15, 1, { occasion: 'sport' }], ['basket', '篮球衣', 'Basketball kit', 15, 1, { occasion: 'sport' }], ['shuttle', '羽球衣', 'Badminton kit', 15, 1, { occasion: 'sport' }], ['dance', '舞蹈服', 'Dance outfit', 25, 2, { full: true, occasion: 'festival culture' }],
     ['chef', '厨师服', 'Chef', 20, 2, { occasion: 'work' }], ['garden', '园丁服', 'Gardener', 20, 2, { occasion: 'work' }], ['nurse', '护理服', 'Nurse', 20, 2, { occasion: 'work' }], ['engineer', '工程师背心', 'Engineer', 20, 2, { occasion: 'work' }], ['pilot', '飞行员制服', 'Pilot', 20, 2, { occasion: 'work' }], ['station', '地铁服务员制服', 'Train station staff', 20, 2, { occasion: 'work' }],
-    ['coat', '冬天外套和围巾', 'Winter coat and scarf', 20, 2, { occasion: 'travel' }], ['explorer', '探险背心', 'Explorer', 30, 2, { occasion: 'travel' }], ['ink', '墨灵装', 'Ink spirit outfit', 45, 3, { occasion: 'festival' }]],
+    ['coat', '冬天外套和围巾', 'Winter coat and scarf', 20, 2, { occasion: 'travel' }], ['explorer', '探险背心', 'Explorer', 30, 2, { occasion: 'travel' }], ['ink', '水墨装', 'Ink wash outfit', 45, 3, { occasion: 'festival' }]],
   bottom: [['shorts', '短裤', 'Shorts'], ['trousers', '长裤', 'Trousers'], ['skirt', '短裙', 'Skirt'], ['long', '长裙', 'Long skirt']],
   shoes: [['sneaker', '运动鞋', 'Sports shoes'], ['school', '校鞋', 'School shoes'], ['sandal', '凉鞋', 'Sandals'], ['boot', '靴子', 'Boots']],
   socks: [['ankle', '短袜', 'Ankle socks'], ['none', '不穿', 'None']], glasses: [['none', '没有', 'None'], ['round', '圆框', 'Round'], ['square', '方框', 'Rectangular']],
