@@ -1,7 +1,7 @@
 // Carries every piece of clothing, hair, glasses and bag from the body it was made on (the town's figure, models/figures.glb) to 云帆's own body (models/yunfan.glb).
 // The numbers were measured on both bodies and travel inside yunfan.glb: [height or distance before, now, sizes before, sizes now]. What lay on the skin lies on the skin again; thickness of cloth stays the same.
 // The same rules in Python: blender/fit.py
-import { lerp, clamp, smooth } from './core.js?v=12270648';
+import { lerp, clamp, smooth } from './core.js?v=12270651';
 const at = (T, i, v) => { let k = 1; while (k < T.length - 1 && T[k][i] < v) k++; return [T[k - 1], T[k], clamp((v - T[k - 1][i]) / (T[k][i] - T[k - 1][i]))]; }, mixT = ([a, b, t], c) => a[c] + (b[c] - a[c]) * t;
 export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { rig, armAngle } of the town's figure
   const R = X.rig, O = OLD.rig, H0 = O.head, H1 = R.head, Ao = OLD.armAngle, An = X.armAngle, SO = [O.shoulderX, O.shoulderY], SN = [R.shoulderX, R.shoulderY], { trunk: TR, arm: AR, shoe: SH, skull: SK } = X;
@@ -26,7 +26,7 @@ export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { ri
     // one part of the town's library: all its points on 云帆's body. Kept, because clothes change often
     part(m, w, names) { const k = '_y' + (w.head ? 'h' : ''); if (m[k]) return m[k]; const Q = new Float32Array(m.n * 3), P = m.P, f = w.n.startsWith('glasses_') ? glasses : w.n.startsWith('hair_') ? hair : w.head ? head : SHOE.test(w.n) ? shoe : null, isArm = w.n === 'arm'; for (let i = 0; i < m.n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let q; if (f) q = f(x, y, z); else { const a = isArm ? 1 : clamp(armOf(m.J, m.W, i, names)); q = a >= 1 ? arm(x, y, z) : mixP(trunk(x, y, z), a > 0 ? arm(x, y, z) : null, a); } if (w.n === 'boot' || w.n === 'leg') { const s = smooth(.14, .2, y); if (s > 0) q = mixP(shoe(x, y, z), trunk(x, y, z), s); } Q.set(q, i * 3); } return m[k] = Q; },
     // and backwards: where a point of 云帆's own clothes would lie on the town's figure. Patterns, the crest and all rules about lengths are written for that figure
-    old(m, w) { if (m.O) return m.O; const Q = new Float32Array(m.n * 3), P = m.P, foot = SHOE.test(w.n), all = w.n === 'arm'; for (let i = 0; i < m.n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let q; if (w.head) q = [x, y - H1 + H0, z]; else if (foot) q = shoe(x, y, z, 1); else { const a = all ? 1 : /^(bvshirt|bvplacket|pcollar|shirt)$/.test(w.n) ? armGeo(x, y, z) : 0; q = mixP(trunk(x, y, z, 1), a > 0 ? arm(x, y, z, 1) : null, a); } Q.set(q, i * 3); } return m.O = Q; },
+    old(m, w) { if (m.O) return m.O; const Q = new Float32Array(m.n * 3), P = m.P, foot = SHOE.test(w.n), all = w.n === 'arm'; for (let i = 0; i < m.n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let q; if (w.head) q = [x, y - H1 + H0, z]; else if (foot) q = shoe(x, y, z, 1); else { const a = all ? 1 : /^(bvshirt|bvplacket|pcollar|shirt)$/.test(w.n) ? armGeo(x, y, z) : 0; q = mixP(trunk(x, y, z, 1), a > 0 ? arm(x, y, z, 1) : null, a); } if (w.n === 'ucollar' && q[0] > 0) q[0] -= .006; Q.set(q, i * 3); } return m.O = Q; },
     point: (x, y, z) => trunk(x, y, z), onHead: (x, y, z) => { const q = head(x, y + H0, z); return [q[0], q[1] - H1, q[2]]; }
   };
 }

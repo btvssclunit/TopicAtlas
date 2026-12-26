@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270648';
-import * as P from './people.js?v=12270648';
-import { initPoints } from './points.js?v=12270648'; import { EYE_N, BROW_N } from './face2.js?v=12270648'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270648'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270648'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270648';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270651';
+import * as P from './people.js?v=12270651';
+import { initPoints } from './points.js?v=12270651'; import { EYE_N, BROW_N } from './face2.js?v=12270651'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270651'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270651'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270651';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */

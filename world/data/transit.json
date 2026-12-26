@@ -747,6 +747,44 @@
    "en": "Eunos",
    "ta": "யூனுஸ்",
    "ug": 0
+  },
+  "TE7": {
+   "codes": [
+    "TE7"
+   ],
+   "zh": "光明山",
+   "en": "Bright Hill",
+   "ta": "பிரைட் ஹில்",
+   "ug": 1
+  },
+  "TE8": {
+   "codes": [
+    "TE8"
+   ],
+   "zh": "汤申路上段",
+   "en": "Upper Thomson",
+   "ta": "அப்பர் தாம்சன்",
+   "ug": 1
+  },
+  "TE9": {
+   "codes": [
+    "TE9",
+    "CC17"
+   ],
+   "zh": "加利谷",
+   "en": "Caldecott",
+   "ta": "கால்டிகாட்",
+   "ug": 1
+  },
+  "TE11": {
+   "codes": [
+    "TE11",
+    "DT10"
+   ],
+   "zh": "史蒂芬",
+   "en": "Stevens",
+   "ta": "ஸ்டீவன்ஸ்",
+   "ug": 1
   }
  },
  "routes": {
@@ -1250,6 +1288,48 @@
     "大士连路",
     "Tuas Link"
    ]
+  ],
+  "加利谷": [
+   "TE",
+   "A",
+   [
+    "TE7",
+    "TE8",
+    "TE9",
+    "TE11"
+   ],
+   [
+    "TE31",
+    "双溪勿洛",
+    "Sungei Bedok"
+   ],
+   "B",
+   [
+    "TE1",
+    "兀兰北",
+    "Woodlands North"
+   ]
+  ],
+  "滨海湾花园": [
+   "TE",
+   "A",
+   [
+    "TE19",
+    "TE20",
+    "TE22",
+    "TE23"
+   ],
+   [
+    "TE31",
+    "双溪勿洛",
+    "Sungei Bedok"
+   ],
+   "B",
+   [
+    "TE1",
+    "兀兰北",
+    "Woodlands North"
+   ]
   ]
  },
  "exits": {
@@ -1557,6 +1637,20 @@
    [
     "B",
     "Jalan Bukit Merah",
+    "",
+    0
+   ]
+  ],
+  "barrage": [
+   [
+    "1",
+    "滨海堤坝",
+    "Marina Barrage",
+    0
+   ],
+   [
+    "2",
+    "Marina Gardens Drive",
     "",
     0
    ]
