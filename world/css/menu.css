@@ -70,6 +70,6 @@
 body:has(#dlg:not([hidden])) #incap{display:none} /* the talk box already shows the words */
 
 /* welcome back: one tap to go on; course and look are still one tap away */
-#intro .change{display:none}#intro.back .change{display:block;margin:10px auto 0;background:none;border:0;text-decoration:underline;font:inherit;font-weight:700;min-height:44px;color:inherit}#intro.back :is(.label,#streams,.ridechair,.pv-skin,.pv-row,.pv-prev,.pv-next,.pv-arrow){display:none}#intro.back .seg{display:none}
+#intro .change{display:none}#intro.back .change{display:block;margin:10px auto 0;background:none;border:0;text-decoration:underline;font:inherit;font-weight:700;min-height:44px;color:inherit}#intro.back :is(.label,#streams,.ridechair,.pv-who,.pv-row,.pv-prev,.pv-next,.pv-arrow){display:none}#intro.back .seg{display:none}
 
-#names button{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding-top:8px;padding-bottom:8px}#names small{font-size:13px;font-weight:600}#intro.back.noname #namelab{display:block}#intro.back.noname #names{display:flex}
+.pv-who{margin-top:10px}.pv-who button{min-width:112px;min-height:48px}

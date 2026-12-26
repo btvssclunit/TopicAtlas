@@ -53,7 +53,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
   const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '林奶奶';
   /* ---- greetings: each person's own hello, chosen by time of day, school day, heat or a long absence; only people who know the student use the name. Data: data/greetings.json (待审) ---- */
-  const HI = /^(……)?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|你来|你也来|又见|又来|是你|同学，(你好|又)|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.[me()]?.[0] || H?.names?.care?.[0] || '同学');
+  const HI = /^(……)?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|你来|你也来|又见|又来|是你|同学，(你好|又)|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.one?.[0] || '云帆');
   const SAME = { ate: /吃/, hungry: /吃|饿/, eat: /吃/, sleep: /睡/, water: /水|渴/, thirsty: /水|渴/, how: /最近|好吗|怎么样/, school: /放学|放假/, read: /书/, busy: /忙/, home: /回家/ };
   function hello(name, r, skip, rest = '') { // the greeting, then a short answer to choose when it asks something
     const g = H?.people?.[name]; if (!g) return null; const w = look(), t = new Date(), h = t.getHours(), m = t.getMonth(), school = t.getDay() % 6 && h > 12 && h < 19 && m !== 5 && !(m === 10 && t.getDate() > 14) && m !== 11, gap = r?.n ? Date.now() - (+r.last || Date.parse(r.day) || Date.now()) : 0;
