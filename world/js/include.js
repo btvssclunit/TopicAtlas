@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12261059'; import { makePerson } from './people.js?v=12261059';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12261109'; import { makePerson } from './people.js?v=12261109';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -86,7 +86,8 @@ function earAid(p, H, side, kind, colour, rm) {
   const hold = V(0, e.y, 0), aim = on(e.z - k * 1.95, e.y + k * 1.25, 0).sub(hold).normalize(), probe = d => hit(s, hold.clone().addScaledVector(d, 2), d.clone().negate()), h0 = probe(aim) || { p: hold.clone().addScaledVector(aim, e.x), n: aim.clone() }, sd = V(0, 1, 0).cross(aim).normalize(), nr = aim.clone().multiplyScalar(1.2), rc = k * .62; let lift = 0;
   const ringP = Array.from({ length: 16 }, (_, i) => { const w = rc * (i % 2 ? 1 : .55) / h0.p.distanceTo(hold); return probe(aim.clone().addScaledVector(sd, Math.cos(i * .785) * w).addScaledVector(V(0, 1, 0), Math.sin(i * .785) * w).normalize()); }).filter(Boolean); for (const q of ringP) nr.add(q.n.clone().multiplyScalar(.12)); nr.normalize(); for (const q of ringP) lift = Math.max(lift, Math.min(k * .8, q.p.clone().sub(h0.p).dot(nr))); // rest on the highest lock of hair under it
   const cp = h0.p.clone().addScaledVector(nr, lift - k * .03); disc(p, colour, cp, nr, rc, k * .2); disc(p, lite, cp.clone().addScaledVector(nr, k * .17), nr, rc * .46, k * .07); 
-  const from = c.getPoint(.3), to = cp.clone().addScaledVector(nr, k * .08), dir = to.clone().sub(from), leave = to.clone().addScaledVector(dir.clone().addScaledVector(nr, -dir.dot(nr)).normalize(), -rc * .96), wire = [from.clone().add(V(side * R * .2, 0, 0))]; for (let i = 1; i < 6; i++) { const q = from.clone().lerp(leave, i / 6).add(V(0, -k * .34 * Math.sin(i / 6 * PI), 0)), d = q.clone().sub(hold).normalize(), far = [0, 1, 2, 3, 4].map(j => probe(d.clone().add(V(0, j === 1 ? .06 : j === 2 ? -.06 : 0, j === 3 ? .06 : j === 4 ? -.06 : 0)).normalize())).reduce((n, h) => Math.max(n, h ? h.p.distanceTo(hold) : 0), 0); if (far) q.copy(hold).addScaledVector(d, far + k * .07); wire.push(q); } // a cable lies over the hair, never through it wire.push(leave); p.add(rod(wire, [k * .058, k * .058], { n: 6, m: 22 }), dark, [0, 0, 0], SELF);
+  const from = c.getPoint(.3), to = cp.clone().addScaledVector(nr, k * .08), dir = to.clone().sub(from), leave = to.clone().addScaledVector(dir.clone().addScaledVector(nr, -dir.dot(nr)).normalize(), -rc * .96), wire = [from.clone().add(V(side * R * .2, 0, 0))]; for (let i = 1; i < 6; i++) { const q = from.clone().lerp(leave, i / 6).add(V(0, -k * .34 * Math.sin(i / 6 * PI), 0)), d = q.clone().sub(hold).normalize(), far = [0, 1, 2, 3, 4].map(j => probe(d.clone().add(V(0, j === 1 ? .06 : j === 2 ? -.06 : 0, j === 3 ? .06 : j === 4 ? -.06 : 0)).normalize())).reduce((n, h) => Math.max(n, h ? h.p.distanceTo(hold) : 0), 0); if (far) q.copy(hold).addScaledVector(d, far + k * .07); wire.push(q); } // a cable lies over the hair, never through it
+      wire.push(leave); p.add(rod(wire, [k * .058, k * .058], { n: 6, m: 22 }), dark, [0, 0, 0], SELF);
 }
 function eyeAid(p, H, kind) {
   const { s, eye: [ex, ey, er], ear: e } = H, on = (x, y, up) => { const h = hit(s, V(x, y, 2), V(0, 0, -1)); return V(x, y, (h ? h.p.z : .3) + up); }, oval = (cx, cy, rx, ry, up, q = 1, m = 28) => Array.from({ length: m }, (_, i) => { const a = i / m * 2 * PI, pw = v => Math.sign(v) * Math.abs(v) ** q; return on(cx + rx * pw(Math.cos(a)), cy + ry * pw(Math.sin(a)), up); });
@@ -194,7 +195,7 @@ function buildFolk({ scene, W, pos, U, reachable }) {
 }
 
 /* ---------- 方便使用: settings, kept on this device ---------- */
-const KEY = 'topicatlas3d.include.v1', DEF = { cap: true, cue: true, tasktext: false, slow: '1', contrast: false, big: false, left: false, hold: false, guide: false, scan: '0' }, PICK = { slow: ['1', '0.85', '0.7'], scan: ['0', '2.4', '1.4'] };
+const KEY = 'topicatlas3d.include.v1', DEF = { cap: true, cue: false, tasktext: false, slow: '1', contrast: false, big: false, left: false, hold: false, guide: false, scan: '0' }, PICK = { slow: ['1', '0.85', '0.7'], scan: ['0', '2.4', '1.4'] };
 export const readAccess = () => { const o = { ...DEF }; try { const q = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; for (const k in DEF) if (PICK[k] ? PICK[k].includes(q[k]) : typeof q[k] === 'boolean') o[k] = q[k]; } catch { } return o; };
 export const ACCESS = [ // for the menu: [key, name, explanation, choices or none]
   ['cap', '字幕', '用文字显示人物说的话'], ['cue', '声音提示', '有声音的时候，画面上也有文字和图案'], ['tasktext', '听力练习显示文字', '一边听，一边看'], ['slow', '说话速度', '', [['1', '标准'], ['0.85', '慢一点'], ['0.7', '很慢']]],
