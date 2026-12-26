@@ -1,5 +1,5 @@
 // 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
-import { T } from './core.js?v=12270638';
+import { T } from './core.js?v=12270643';
 const LIST = new Map(), P = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
 // rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
 export const readable = (mesh, rows, o = {}) => { LIST.set(mesh, { rows, ...o }); return mesh; }, forget = mesh => LIST.delete(mesh), initRead = c => { ctx = c; };
