@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12270709';
+import { T, lerp, clamp } from './core.js?v=12270715';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -46,6 +46,15 @@ const LONG = .30, SHORT = .13, BODY = {
   engineer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .06)); A('vest', '#f3892f', { pat: 20, c2: '#f4f3dc' }); A('vpockets', '#d9731f'); A('vflaps', '#c4641a'); },
   explorer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .05)); A('vest', '#b08d57', { pat: 30, c2: '#8a6a3c' }); A('vpockets', '#a27f4b'); A('vflaps', '#8f6d3e'); },
   station: (A, c) => { A('shirt', c, { pat: 31, c2: '#3f4654' }); A('pcollar', '#3f4654'); A('oplacket', mix(c, .06)); A('obuttons', '#fffaf2'); A('lanyard', '#2f3850'); A('card', '#fffaf0'); }
+};
+// 云帆's own festive clothes, made for that body: which file, and what goes on in which colour. Everything else in the town keeps the shapes above
+export const OWN = {
+  qipao: ['cn', (A, c, a, k) => { const t = trim(c), f = lum(c) > .6 ? '#e58a86' : mix(c, .78, CREAM); A('yqipao', c); A('yqstand', c); A('yqtrim', t); A('yqknots', t); A('yqflower', f); A('yqheart', t); A('yqcuff', t); A('yqshort', mix(c, .55)); k.arm = .07; k.legTop = .30; }],
+  tang: ['cn', (A, c, a, k, l) => { const t = trim(c); A('ytang', c); A('ytstand', c); A('ytpock', mix(c, .05)); A('yttrim', t); A('ytknots', t); A('ytcuff', CREAM); A('trousers', l); k.arm = LONG; }],
+  baju: ['my', (A, c, a, k, l) => { const t = lum(c) > .6 ? mix(c, .35, '#8a4a3a') : mix(c, .80, CREAM); A('ybaju', c); A('ybtrim', t); A('ybbtn', GOLD); A('ybcuff', t); A('ybflower', t); A('ybheart', GOLD); A('ylskirt', l); k.arm = LONG; k.legTop = .16; }],
+  melayu: ['my', (A, c, a, k) => { const s = mix(c, .52); A('ymelayu', c); A('ymstand', mix(c, .04)); A('ymbtn', GOLD); A('trousers', c); A('ysamping', s); A('ysampfold', s); A('ysamptrim', GOLD); k.arm = LONG; }],
+  kurta: ['in', (A, c, a, k, l) => { A('ykurta', c); A('ykstand', c); A('yktrim', trim(c)); A('ykcuff', trim(c)); A('ykbtn', CREAM); A('trousers', l); k.arm = LONG; }],
+  saree: ['in', (A, c, a, k) => { const b = mix(c, .40); A('ycholi', b); A('ysari', c); A('ypleat', c); A('ypallu', mix(c, .06, '#ffffff')); A('ysaritrim', trim(b)); A('yscuff', trim(b)); k.arm = .10; k.legTop = .16; }]
 };
 export const outfitOf = id => BODY[id]; export const MADE = new Set([...Object.keys(BODY), 'pilot']);
 // some clothes come with their own lower half

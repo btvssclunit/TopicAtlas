@@ -19,7 +19,7 @@ export function bottomFor(who, top, bottom) { const L = bottomsFor(who, top); if
 // To show one, take its name out of this table; nothing else needs to change. Townspeople may still wear them.
 // A student who had paid for a hidden thing gets the coins back and wears the nearest shown one (NEAR below).
 export const HIDDEN = {
-  outfit: 'hoodie dress baju kurta melayu tang saree qipao raglan sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
+  outfit: 'hoodie dress raglan sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
   shoes: 'boot', bag: 'basket drum', hold: 'book umbrella football basketball racket brush fan lantern',
   hair: 'swept curly hipony pony short fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
 };

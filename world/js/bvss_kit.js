@@ -1,6 +1,6 @@
 // Tools for building the school campus (js/bvss.js): boxes and shapes gathered by place, one sheet of painted signs,
 // a ground that knows grass from tiles, and exact solid boxes for walking, sitting and the camera.
-import { T, U, G, Paint, MAT, soft, clamp } from './core.js?v=12270709';
+import { T, U, G, Paint, MAT, soft, clamp } from './core.js?v=12270715';
 
 export const OX = -1100, FY = 1; // where the campus stands, far beyond the main land; and the height of its ground
 const { sin, cos, PI, abs, min, max, floor, ceil, hypot } = Math;

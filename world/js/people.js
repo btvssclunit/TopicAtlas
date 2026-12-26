@@ -1,8 +1,8 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12270709';
-import * as sculpted from './figure.js?v=12270709';
-import { fixPerson } from './dresscode.js?v=12270709';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12270715';
+import * as sculpted from './figure.js?v=12270715';
+import { fixPerson } from './dresscode.js?v=12270715';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -19,7 +19,7 @@ export const PAL_ZH = { hair: ['黑色', '深棕', '棕色', '浅棕', '金棕',
 const LIST = {
   outfit: [['pe', '学校体育服', 'BVSS PE attire'], ['uniform', '学校校服', 'School uniform'], ['raglan', '插肩T恤', 'Raglan T-shirt'], ['tee', 'T恤', 'T-shirt'], ['stripe', '条纹T恤', 'Striped T-shirt'], ['polo', 'Polo衫', 'Polo shirt'], ['hoodie', '连帽衣', 'Hoodie'], ['sports', '运动衣', 'Sports top'], ['dress', '连衣裙', 'Dress', 0, 1, { full: true }], ['baju', '马来长衫', 'Baju kurung'], ['cheong', '中式立领上衣', 'Mandarin-collar top'], ['kurta', '印度长衫', 'Kurta'],
     ['camp', '露营服', 'Camp shirt', 0, 1, { occasion: 'travel school' }], ['raincoat', '雨衣', 'Raincoat', 0, 1, { occasion: 'travel' }], ['national', '国庆红衣', 'National Day top', 0, 1, { occasion: 'festival' }],
-    ['batik', '峇迪衬衫', 'Batik shirt', 25, 2, { occasion: 'culture festival' }], ['kebaya', '卡峇雅', 'Sarong kebaya', 25, 2, { occasion: 'culture festival' }], ['melayu', '马来套装', 'Baju Melayu with samping', 25, 2, { occasion: 'culture festival' }], ['saree', '纱丽', 'Saree', 25, 2, { full: true, occasion: 'culture festival' }], ['tang', '唐装', 'Tang jacket', 25, 2, { occasion: 'culture festival' }], ['qipao', '旗袍', 'Qipao', 25, 2, { full: true, occasion: 'culture festival' }],
+    ['batik', '峇迪衬衫', 'Batik shirt', 25, 2, { occasion: 'culture festival' }], ['kebaya', '卡峇雅', 'Sarong kebaya', 25, 2, { occasion: 'culture festival' }], ['melayu', '马来套装', 'Baju Melayu with samping', 0, 1, { occasion: 'culture festival' }], ['saree', '纱丽', 'Saree', 0, 1, { full: true, occasion: 'culture festival' }], ['tang', '唐装', 'Tang jacket', 0, 1, { occasion: 'culture festival' }], ['qipao', '旗袍', 'Qipao', 0, 1, { full: true, occasion: 'culture festival' }],
     ['football', '足球衣', 'Football kit', 15, 1, { occasion: 'sport' }], ['basket', '篮球衣', 'Basketball kit', 15, 1, { occasion: 'sport' }], ['shuttle', '羽球衣', 'Badminton kit', 15, 1, { occasion: 'sport' }], ['dance', '舞蹈服', 'Dance outfit', 25, 2, { full: true, occasion: 'festival culture' }],
     ['chef', '厨师服', 'Chef', 20, 2, { occasion: 'work' }], ['garden', '园丁服', 'Gardener', 20, 2, { occasion: 'work' }], ['nurse', '护理服', 'Nurse', 20, 2, { occasion: 'work' }], ['engineer', '工程师背心', 'Engineer', 20, 2, { occasion: 'work' }], ['pilot', '飞行员制服', 'Pilot', 20, 2, { occasion: 'work' }], ['station', '地铁服务员制服', 'Train station staff', 20, 2, { occasion: 'work' }],
     ['coat', '冬天外套和围巾', 'Winter coat and scarf', 20, 2, { occasion: 'travel' }], ['explorer', '探险背心', 'Explorer', 30, 2, { occasion: 'travel' }], ['ink', '水墨装', 'Ink wash outfit', 45, 3, { occasion: 'festival' }]],
