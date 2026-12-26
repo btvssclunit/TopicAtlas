@@ -6,7 +6,7 @@
  "home": "新加坡"
 },
 "ui": {
- "choose": "选目的地", "passport": "护照", "home": "回家", "boardsub": "点一个地方，领取登机牌。", "gate": "登机口", "seat": "座位", "from": "出发", "to": "到达", "price": "票价", "free": "无限次", "goboard": "登机", "back": "再选一次", "skip": "跳过", "stop": "先不玩了",
+ "choose": "选目的地", "passport": "护照", "home": "回家", "boardsub": "点一个地方，领取登机牌。", "gate": "登机口", "seat": "座位", "from": "出发", "to": "到达", "price": "票价", "free": "无限次", "goboard": "去机场", "back": "再选一次", "skip": "跳过", "stop": "先不玩了",
  "talk": "听一听", "next": "下一句", "done": "好的", "say": "朗读", "fact": "这是真的吗？", "true": "是真的", "false": "不是真的", "right": "答对了！", "wrong": "想错了也没关系，现在你知道了。", "source": "资料来源",
  "photo": "拍照", "shoot": "按快门", "again": "再拍一张", "keep": "拍好了", "words": "词语", "t_exp": "体验", "t_fact": "真的吗", "t_photo": "拍照", "plane": "坐飞机回家",
  "stamp": "盖章！", "stampsub": "护照上多了一枚印章。可以继续逛，也可以回家。", "homeok": "回到新加坡了", "homesub": "下一次想去哪里？", "passsub": "盖了 {a} / {b} 枚印章。记录只保存在这台设备上。", "empty": "还没去过", "vetting": "原型 · 内容待审", "left": "还差：{x}", "replay": "再玩一次", "takeoff": "正在起飞", "arrive": "欢迎来到", "climb": "飞在云海上", "backflight": "正在回家"
