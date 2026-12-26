@@ -1,13 +1,15 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270357';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12270357';
-import { Ground, Far, Rig, Traffic, Folk, rein } from './streets.js?v=12270357';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270424';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12270424';
+import { Ground, Far, Rig, Traffic, Folk, rein } from './streets.js?v=12270424';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
 let mats; const M = () => mats ||= { p: soft({ plain: 1, see: 1 }), b: MAT.body, q: soft({ plain: 1, glow: 1 }), l: soft({ plain: 1, see: 1, wind: 'smoothstep(1.5, 7., position.y) * .13' }), w: soft({ plain: 1, glass: 1 }, { transparent: true, opacity: .34, depthWrite: false }) };
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
 const texOf = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); } return t; };
+// the same box without its back and its underside, for thin boards that sit against a wall
+const board1 = (() => { let g; return () => { if (g) return g; const b = unit(), n = b.attributes.normal, keep = []; for (let i = 0; i < n.count; i += 3) if (n.getZ(i) > -.5 && n.getY(i) > -.5) keep.push(i, i + 1, i + 2); g = new T.BufferGeometry(); for (const k in b.attributes) { const a = b.attributes[k], v = new Float32Array(keep.length * a.itemSize); keep.forEach((i, j) => { for (let q = 0; q < a.itemSize; q++) v[j * a.itemSize + q] = a.array[i * a.itemSize + q]; }); g.setAttribute(k, new T.BufferAttribute(v, a.itemSize)); } return g; }; })();
 const unit = (() => { let g; return () => g ||= new T.BoxGeometry(1, 1, 1).toNonIndexed(); })();
 
 /* ---------- a building kit: everything added inside at() is moved and turned together ---------- */
@@ -21,7 +23,7 @@ export class Kit {
   hits(x, z, r = .3) { for (const b of this.boxes) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; for (const c of this.rounds) if (Math.hypot(x - c[0], z - c[1]) < c[2] + r) return true; return false; }
   add(o) { this.g.add(o); return o; }
   // plain box, y is its base
-  f(c, x, y, z, w, h, d, o = {}) { (o.on || this.p).add(unit(), c, [x, y + h / 2, z], { ...o, s: [w, h, d] }); return this; }
+  f(c, x, y, z, w, h, d, o = {}) { (o.on || this.p).add(this.trim && d <= .12 ? board1() : unit(), c, [x, y + h / 2, z], { ...o, s: [w, h, d] }); return this; }
   solid(x, z, w, d) { this.boxes.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); return this; }
   round(x, z, r) { this.rounds.push([x, z, r]); return this; }
   at(x, y, z, ry, fn, s = 1) {
@@ -173,5 +175,7 @@ export function initHeritage(ctx) {
   const list = () => IDS.map(id => ({ id, zh: NAMES[id][0], en: NAMES[id][1], unit: META[id][0], station: META[id][1], region: 'sg', by: 'mrt', got: !!store.stamps[id] }));
   // where the pink door for the way home stands ([x, z, turn] in the world), roads and crossings in the world
   const wide = L => L.map(q => [q[0] + OX, q[1] + OZ, q[2] + OX, q[3] + OZ]);
-  const api = { get active() { return !!here; }, get doorAt() { return R?.door && [R.door[0] + OX, R.door[1] + OZ, R.door[2]]; }, get roads() { return R ? wide(R.road) : []; }, get crossings() { return R ? wide(R.cross) : []; }, near, blocked, floorAt, update, enter, leave, list }; Object.defineProperty(api, 'test', { enumerable: false, value: { ready, place, store, people, orbs, begin, arrive, get R() { return R; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, get here() { return here; }, get data() { return D; } } }); return api;
+  // somebody who stands on a crossing: the nearest place on a pavement, or null when there is no need to move
+  function kerb(x, z) { if (!R) return null; const on = (a, b) => R.road.some(q => a - OX > q[0] - .5 && a - OX < q[2] + .5 && b - OZ > q[1] - .5 && b - OZ < q[3] + .5); if (!on(x, z)) return null; for (let r = .5; r < 9; r += .5) for (let i = 0; i < 16; i++) { const a = x + cos(i * PI / 8) * r, b = z + sin(i * PI / 8) * r; if (!on(a, b) && !blocked(a, b)) return [a, b]; } return null; }
+  const api = { get active() { return !!here; }, get doorAt() { return R?.door && [R.door[0] + OX, R.door[1] + OZ, R.door[2]]; }, get roads() { return R ? wide(R.road) : []; }, get crossings() { return R ? wide(R.cross) : []; }, kerb, near, blocked, floorAt, update, enter, leave, list }; Object.defineProperty(api, 'test', { enumerable: false, value: { ready, place, store, people, orbs, begin, arrive, get R() { return R; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; }, get here() { return here; }, get data() { return D; } } }); return api;
 }

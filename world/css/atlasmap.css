@@ -82,3 +82,5 @@
 
 .am-card .see{background:#fbefd2;border-radius:14px;padding:9px 13px;margin:0 0 10px;font-size:16px}.am-card .see b{color:#8a640f;margin-right:8px}
 .am-card .syl{background:#e3f0ee;border-radius:14px;padding:9px 13px;margin:0 0 12px;font-size:16px}.am-card .syl>b{color:#22615f}.am-card .syl ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}.am-card .syl li{display:flex;justify-content:space-between;gap:12px;font-weight:700}.am-card .syl small{font-weight:500;color:#4d6f6c;font-size:14px;white-space:nowrap}.am-card .syl.none{background:#f3ece1}.am-card .syl.none p{margin:2px 0 0}
+
+.am-chips .myhome{display:inline-flex;align-items:center;gap:6px;padding-left:8px}.am-chips .myhome img{width:36px;height:36px;margin:-4px 0;object-fit:contain}
