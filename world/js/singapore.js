@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12260937';
-import { groundAt } from './world.js?v=12260937';
-import { circles, boxes, movers } from './props.js?v=12260937';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12260946';
+import { groundAt } from './world.js?v=12260946';
+import { circles, boxes, movers } from './props.js?v=12260946';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -129,7 +129,9 @@ function beyond(scene) {
 /* ---------- everything inside, except the school (js/campus.js) ---------- */
 export const DOORS = { istana: [66, -17.6], club: [54, 28.8], gym: [-84, 71.8] };
 export function buildSingapore(scene) {
-  MAT.far ||= soft({ plain: 1 }); reseed(808);
+  if (!MAT.far) { MAT.far = soft({ plain: 1, far: 1 }); const before = MAT.far.onBeforeCompile; // distant towns keep their colour: haze stops at two thirds
+    MAT.far.onBeforeCompile = s => { before(s); s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, min(smoothstep(fogNear, fogFar, vFogDepth) * .8, .56));'); }; }
+  reseed(808);
   /* 个人: gym, playground, park connector, community garden */
   place(scene, -84, 68.6, (p, g, f) => {
     p.box('#fff2da', 0, 0, 0, 9, 4.4, 5.6, .15).box(C.teal, 0, 4.3, .2, 9.8, .4, 6.6, .12).q(C.coral, -3.5, 0, 2.9, 1.6, 5.4, .5).q(C.gold, -2.5, 0, 2.86, .3, 4.9, .4); g.q('#bfeef0', 1.6, .5, 2.83, 5.2, 2.2, .06); for (let i = 0; i < 5; i++) p.q(C.white, -1 + i * 1.3, .4, 2.88, .1, 2.4, .08); p.q(C.navy, 0, .05, 2.87, 1.9, 2.5, .1); g.q('#d9f7f4', -.42, .2, 2.94, .74, 2.2, .05).q('#d9f7f4', .42, .2, 2.94, .74, 2.2, .05);

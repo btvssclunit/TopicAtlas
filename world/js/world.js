@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260937';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260946';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -8,7 +8,7 @@ export const SPOT = {
   s1u2: [-90, 0], s2u1: [-105, -12], s3u6: [-78, -19],
   s1u1: [-11, 15], s3u1: [-35, 9], s3u4: [-8, -2], s4HCL4: [-25, -5],
   s1u6: [18, 41], s2u2: [36, 45], s3u3: [20, 17], s4G25: [42, 26], s4G31: [2, 45],
-  s1u3: [73, 21], s2u5: [84, -7], s4G13: [110, 18], s4G14: [61, -3], s4G23: [107, -9],
+  s1u3: [73, 21], s2u5: [84, -7], s4G13: [110, 18], s4G14: [56, -3], s4G23: [107, -9],
   s1u5: [58, -47], s2u3: [83, -61], s2u6: [106, -45], s4G32: [30, -67], s4G33: [5, -51], s4G34: [-24, -66]
 };
 export const REGION = { geren: [-78, 52, 40], jiating: [-90, -10, 24], xiaoyuan: [-22, 5, 26], shequ: [22, 32, 28], guojia: [86, 5, 34], shijie: [40, -56, 60] };
@@ -28,7 +28,8 @@ for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES);
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
-export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave']];
+export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track']];
+const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0); }; // signed distance to a plot edge
 const plot = (x, z, q) => Math.hypot(Math.max(0, Math.abs(x - q[0]) - q[2]), Math.max(0, Math.abs(z - q[1]) - q[3]));
 
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -77,12 +78,12 @@ export const floorAt = (x, z, y = 99) => { const g = groundAt(x, z), d = deckAt(
 
 /* ---------- textures made from the fields ---------- */
 const half = T.DataUtils.toHalfFloat;
-let paintData, paintTex; const PW = 140, PD = 105;
+let paintData, paintTex, edgeTex; const PW = 140, PD = 105;
 export function buildTextures() {
   const f = new Uint16Array(NX * NZ * 4);
   for (let k = 0; k < NX * NZ; k++) {
     const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k];
-    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -40 && x < -10 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, fbm(x * .09 + 4, z * .09)) * (Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1] - 1.5) < 7.2) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
+    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, fbm(x * .09 + 4, z * .09)) * (Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1] - 1.5) < 7.2) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
     f.set([half(h), half(grass), half(PTH[k]), half(1)], k * 4);
   }
   const ft = new T.DataTexture(f, NX, NZ, T.RGBAFormat, T.HalfFloatType); ft.minFilter = ft.magFilter = T.LinearFilter; ft.needsUpdate = true; U.field.value = ft;
@@ -100,12 +101,11 @@ export function buildTextures() {
     if (z > -36 && h < 1.5 && h > -.6) { const rd = nearLine(x, z, RL)[0]; if (rd < 9) c = mix(c, ((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
     c = mix(deep, c, smooth(-2.2, -.2, h));
     if (h > .3) {
-      for (const q of FLAT) { const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
+      for (const q of FLAT) { if (q[4] === 'track') continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
         let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.hypot(a + 1, b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || (z % 1.5 + 1.5) % 1.5 < .09) ? joint : (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; c = mix(c, t, e); }
-      if (x > -39 && x < -11 && z > 20.4 && z < 24.4 && h > .7) c = Math.abs(((z - 20.4) % 1.33) - .06) < .07 ? kerb : track; // running track beside the parade square
       if (z > -34) { // paved footpath: slabs, a coloured edge strip and a pale kerb
         const q = p < 2.8 ? nearD(x, z) : p, gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1, sl = gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8)));
-        c = mix(c, kerb, smooth(2.0, 1.88, q)); c = mix(c, canal2, smooth(1.74, 1.68, q)); c = mix(c, pcn, smooth(1.66, 1.6, q)); c = mix(c, sl, smooth(1.24, 1.18, q));
+        c = mix(c, kerb, smooth(1.95, 1.8, q)); c = mix(c, canal2, smooth(1.74, 1.68, q)); c = mix(c, pcn, smooth(1.66, 1.6, q)); c = mix(c, sl, smooth(1.24, 1.18, q));
       } else {
       // rounded cobbles along the path
       const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.hypot(fx, fz));
@@ -115,6 +115,14 @@ export function buildTextures() {
     const v = .955 + m * .05 + h2(i, j) * .03; px.set([Math.min(255, c[0] * v), Math.min(255, c[1] * v), Math.min(255, c[2] * v), 255], (j * W + i) * 4);
   }
   const gt = new T.DataTexture(px, W, D); gt.colorSpace = T.SRGBColorSpace; gt.minFilter = T.LinearMipmapLinearFilter; gt.magFilter = T.LinearFilter; gt.generateMipmaps = true; gt.anisotropy = 4; gt.needsUpdate = true; U.ground.value = gt;
+
+  // sharp edges: distance to the nearest path and to the nearest plot, 3 texels a unit; the ground shader draws every kerb from these, so edges stay clean at any zoom
+  const E = 3, ew = WORLD.w * E, ed = WORLD.d * E, ef = new Uint16Array(ew * ed * 4);
+  for (let j = 0; j < ed; j++) for (let i = 0; i < ew; i++) {
+    const x = WORLD.x0 + (i + .5) / E, z = WORLD.z0 + (j + .5) / E, p = pathAt(x, z); let sd = 9, pv = 9; for (const q of FLAT) if (q[4] !== 'track') { const d = inside(x, z, q); sd = Math.min(sd, d); if (q[4] === 'pave' || q[4] === 'drive') pv = Math.min(pv, d); }
+    ef.set([half(p < 4 ? nearD(x, z) : p), half(sd), half(pv), half(1)], (j * ew + i) * 4);
+  }
+  edgeTex = new T.DataTexture(ef, ew, ed, T.RGBAFormat, T.HalfFloatType); edgeTex.minFilter = edgeTex.magFilter = T.LinearFilter; edgeTex.needsUpdate = true;
 
   paintData = new Uint8Array(PW * PD * 4); paintTex = new T.DataTexture(paintData, PW, PD); paintTex.minFilter = paintTex.magFilter = T.LinearFilter; paintTex.needsUpdate = true; U.paint.value = paintTex;
 }
@@ -134,7 +142,28 @@ const FOG = { fogColor: { value: new T.Color() }, fogNear: { value: 1 }, fogFar:
 
 export function buildLand(scene, ramp) {
   // terrain in tiles so that off-screen ground is skipped
-  const mat = new T.MeshLambertMaterial({ map: U.ground.value }); patch(mat, {});
+  const mat = new T.MeshLambertMaterial({ map: U.ground.value }); patch(mat, { ground: 1 });
+  const C3 = h => ({ value: new T.Color(h) }), before = mat.onBeforeCompile;
+  mat.onBeforeCompile = s => {
+    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#f6f0e2'), cDrain: C3('#b9b1a2'), cStrip: C3('#e59a7e'), cSlab: C3('#eadfcb'), cSlab2: C3('#dccfb7'), cJoint: C3('#b7a98f'), cTrack: C3('#c9503c') });
+    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform vec3 cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack;
+      float band(float v, float a, float b, float w){ return smoothstep(a - w, a + w, v) * smoothstep(b + w, b - w, v); }
+      void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
+      { vec2 g_ = vWp.xz; vec3 e_ = texture2D(uEdge, wuv(g_)).rgb; float w_ = clamp(length(fwidth(g_)) * .5, .006, .6), dry_ = smoothstep(.35, .5, vWp.y), q_ = e_.r; vec3 c_ = diffuseColor.rgb;
+        vec2 t_ = g_ * .8, f_ = abs(fract(t_ - .5) - .5) / .8, i_ = floor(t_); float r_ = fract(sin(dot(i_, vec2(12.99, 78.23))) * 437.58), j_ = 1. - smoothstep(.03 - w_, .03 + w_, min(f_.x, f_.y));
+        vec3 sl_ = mix(cSlab, cSlab2, mix(r_, .5, smoothstep(.15, .5, w_))); sl_ = mix(sl_, cJoint, j_ * .8 * (1. - smoothstep(.1, .4, w_)));
+        c_ = mix(c_, sl_, smoothstep(.15 + w_, .15 - w_, e_.b) * dry_);
+        // plot kerbs, left out where a path runs in
+        c_ = mix(c_, cKerb, band(e_.g, .06, .42, w_) * smoothstep(1.5 - w_, 1.5 + w_, q_) * dry_);
+        // footpath: pale kerb, drain line, coloured strip, concrete slabs. Not on the parade square, not in the world region
+        vec2 cq_ = abs(g_ - vec2(-19.5, 5.5)) - vec2(21.5, 14.5); float on_ = dry_ * step(-34., g_.y) * smoothstep(-1.2, .1, max(cq_.x, cq_.y)), out_ = smoothstep(.0, .1 + w_, e_.g);
+        c_ = mix(c_, cKerb, band(q_, 1.7, 2.02, w_) * on_ * out_); c_ = mix(c_, cDrain, band(q_, 1.62, 1.72, w_) * on_ * out_); c_ = mix(c_, cStrip, band(q_, 1.22, 1.63, w_) * on_ * out_);
+        c_ = mix(c_, sl_, smoothstep(1.24 + w_, 1.24 - w_, q_) * on_);
+        // running track: red rubber, rounded ends, four white lanes
+        vec2 k_ = abs(g_ - vec2(-24.5, 22.4)) - vec2(12.4, 2.) + .9; float d_ = length(max(k_, 0.)) + min(max(k_.x, k_.y), 0.) - .9, z_ = g_.y - 20.4;
+        if (d_ < .3) { vec3 tr_ = cTrack; float l_ = abs(fract(z_ - .5) - .5); tr_ = mix(tr_, cKerb, 1. - smoothstep(.045 - w_, .045 + w_, l_) ); tr_ = mix(tr_, cKerb, smoothstep(-.12 - w_, -.12 + w_, d_)); c_ = mix(c_, tr_, smoothstep(w_, -w_, d_) * dry_); }
+        diffuseColor.rgb = c_; }`);
+  };
   const step = 1.25, tile = 35;
   for (let tz = WORLD.z0; tz < WORLD.z0 + WORLD.d; tz += tile) for (let tx = WORLD.x0; tx < WORLD.x0 + WORLD.w; tx += tile) {
     const n = tile / step, pos = [], uv = [], nor = [], idx = []; let top = -9;
