@@ -1,9 +1,9 @@
-import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js';
-import * as W from './world.js';
-import * as P from './props.js';
-import { makePerson, umbrella } from './people.js';
-import * as A from './audio.js';
-import { initExplore } from './explore.js';
+import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12260937';
+import * as W from './world.js?v=12260937';
+import * as P from './props.js?v=12260937'; import { buildCampus } from './campus.js?v=12260937';
+import { makePerson, umbrella } from './people.js?v=12260937';
+import * as A from './audio.js?v=12260937';
+import { initExplore } from './explore.js?v=12260937'; import { initAtmosphere } from './atmosphere.js?v=12260937';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -15,7 +15,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
   for (const k in o) if (!(k in S)) S[k] = o[k]; } catch { } const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 if (/^(G[123]|HCL)$/.test(Q.get('stream') || '')) S.stream = Q.get('stream');
 
-const load = f => fetch('data/' + f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+const load = f => fetch('data/' + f + '?v=12260937').then(r => { if (!r.ok) throw Error(f); return r.json(); });
 const fail = m => { $('#go').textContent = m; };
 let topics, index, words, bots, renderer;
 try { [topics, index, words, bots] = await Promise.all(['topics.json', 'index.json', 'words.json', 'edcafe.json'].map(load)); renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: !touch, powerPreference: 'high-performance' }); }
@@ -31,7 +31,7 @@ renderer.shadowMap.enabled = tier !== 'low'; renderer.shadowMap.type = T.PCFSoft
 const hemi = new T.HemisphereLight('#fff8ec', '#a9c79a', 1.55), sun = new T.DirectionalLight('#fff0cf', 2.5); scene.add(hemi, sun, sun.target); sun.castShadow = tier !== 'low'; sun.shadow.mapSize.set(hi ? 2048 : 1024, hi ? 2048 : 1024); Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05; sun.shadow.radius = 3;
 initMaterials(); W.buildFields(); W.buildTextures(); W.buildLand(scene); const sky = W.buildSky(scene); const meadow = W.buildMeadow(scene, hi ? 9000 : tier === 'mid' ? 4500 : 1800, hi ? 1500 : 700);
 const LM = P.buildLandmarks(scene); for (const id in LM) LM[id].group.traverse(o => { if (o.material === MAT.solid) o.material = MAT.mark; }); // ink until the topic is finished
-P.buildScenery(scene); P.plantTrees(scene, hi ? 1 : .75); scene.traverse(o => { if (o.isMesh && !o.userData.x && o.parent !== scene) { o.updateMatrixWorld(); } });
+P.buildScenery(scene); buildCampus(scene); P.plantTrees(scene, hi ? 1 : .75); scene.traverse(o => { if (o.isMesh && !o.userData.x && o.parent !== scene) { o.updateMatrixWorld(); } });
 const cell = (x, z) => ((x + 160) >> 3) * 100 + ((z + 120) >> 3), grid = new Map(); P.circles.forEach(c => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const k = cell(c[0] + a * 8, c[1] + b * 8); (grid.get(k) || grid.set(k, []).get(k)).push(c); } });
 const blocked = (x, z, r = .4) => { for (const c of grid.get(cell(x, z)) || []) if (Math.hypot(x - c[0], z - c[1]) < c[2] + r) return true; return P.boxes.some(b => x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r); };
 // ground a walker can really get to from the start, so nothing is ever placed out of reach
@@ -44,7 +44,7 @@ const signs = {}; function sign(id) { const c = document.createElement('canvas')
 const signGeo = new T.PlaneGeometry(1.08, .717);
 
 /* ---------- people ---------- */
-const npcs = []; for (const id in W.SPOT) TOPIC[id].voices.forEach((v, i) => { const [x, z] = spotNear(id, (i - 1) * .72, 4.4, .6, npcs.filter(n => n.id === id).map(n => [n.x, n.z])); npcs.push({ id, i, v, x, z, yaw: Math.atan2(W.SPOT[id][0] - x, W.SPOT[id][1] + 9 - z) * .5 }); });
+const SEE = hi ? 42 : tier === 'mid' ? 32 : 24; const npcs = []; for (const id in W.SPOT) TOPIC[id].voices.forEach((v, i) => { const [x, z] = spotNear(id, (i - 1) * .72, 4.4, .6, npcs.filter(n => n.id === id).map(n => [n.x, n.z])); npcs.push({ id, i, v, x, z, yaw: Math.atan2(W.SPOT[id][0] - x, W.SPOT[id][1] + 9 - z) * .5 }); });
 const wake = n => { n.p = makePerson({ name: v0(n), g: n.v.g }); n.p.root.position.set(n.x, W.floorAt(n.x, n.z), n.z); n.p.root.rotation.y = n.yaw; scene.add(n.p.root); }, v0 = n => n.v.name;
 const LOOKS = [{ name: '我', g: 'm', style: 1 }, { name: '我', g: 'f', style: 2 }, { name: '我', g: 'm', style: 0, hat: '#f4bf4b' }, { name: '努', g: 'f' }]; let me, brolly = umbrella();
 function dress() { const old = me; me = makePerson({ ...LOOKS[S.look], top: S.look === 3 ? undefined : '#fffaf0', low: '#4b7fa8', uniform: 1, bag: '#e2604d', skin: S.look === 3 ? '#e8b186' : '#ffdcc0', scale: 1.04 }); if (old) { me.root.position.copy(old.root.position); me.root.rotation.copy(old.root.rotation); scene.remove(old.root); } scene.add(me.root); brolly.position.set(.42, 1.35, 0); brolly.visible = false; me.root.add(brolly); }
@@ -129,6 +129,7 @@ const C = h => new T.Color(h), KEYS = [[0, '#4aa6e0', '#aadcee', '#e3efe0', '#ff
 function light() { let i = 0; while (i < KEYS.length - 2 && day > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], t = smooth(a[0], b[0], day), m = (o, k) => o.copy(a[k]).lerp(b[k], t); m(sky.u.top.value, 1); m(sky.u.mid.value, 2); m(sky.u.low.value, 3); m(sun.color, 4); m(U.tint.value, 6); const n = U.night.value = lerp(a[5], b[5], t); scene.fog.color.copy(sky.u.low.value); hemi.color.copy(U.tint.value); hemi.intensity = lerp(1.55, 1.95, n); sun.intensity = lerp(2.5, 1.25, n); const an = lerp(.5, 1.15, day); sky.u.sun.value.set(Math.cos(an * 2.2) * .7, .62, -.62); sky.u.sunC.value.copy(sun.color).multiplyScalar(lerp(1, .45, n)); }
 
 const explore = initExplore({ scene, cam, pos, vel, W, reach, rk, blocked, npcs, goal: () => goal(), mode: () => mode, toast, sfx: A.sfx, puff, burst, tier, calm });
+const atmosphere = initAtmosphere({ scene, cam, renderer, W, U, tier, calm });
 /* ---------- main loop ---------- */
 let time = 0, last = performance.now(), stepT = 0, hudT = 0, slow = 0, frames = 0, fpsT = 0, cur = null; const v1 = new T.Vector3(), v2 = new T.Vector3();
 const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 62 : 48; cam.updateProjectionMatrix(); pts.material.uniforms.h.value = h * renderer.getPixelRatio() * 1.1; }; addEventListener('resize', size); size();
@@ -155,11 +156,11 @@ function step(dt) {
   look.lerp(v1, 1 - Math.exp(-dt * 12)); if (camPos.lengthSq() === 0) look.copy(v1); let k = 1; for (let i = 2; i <= 8; i++) { const q = D * i / 8, X = look.x + Math.sin(camYaw) * Math.cos(pt) * q, Z = look.z + Math.cos(camYaw) * Math.cos(pt) * q; if (Math.max(W.groundAt(X, Z), 0) + .5 > look.y + Math.sin(pt) * q) pt = Math.min(1.2, Math.asin(clamp((Math.max(W.groundAt(X, Z), 0) + .7 - look.y) / q, -1, 1))); } v2.set(look.x + Math.sin(camYaw) * Math.cos(pt) * D, look.y + Math.sin(pt) * D, look.z + Math.cos(camYaw) * Math.cos(pt) * D); if (camPos.lengthSq() === 0) camPos.copy(v2); camPos.lerp(v2, 1 - Math.exp(-dt * 9)); camPos.y = Math.max(camPos.y, W.groundAt(camPos.x, camPos.z) + .45, .5); cam.position.copy(camPos); cam.lookAt(look.x, look.y + (tk ? 0 : .5) + Math.max(0, .1 - camPitch) * 9, look.z);
   me.root.visible = !(eyes && !tk); if (eyes && !tk) { cam.position.set(pos.x, pos.y + 1.75, pos.z); const cp = Math.cos(camPitch); cam.lookAt(pos.x - Math.sin(camYaw) * cp, pos.y + 1.75 - Math.sin(camPitch), pos.z - Math.cos(camYaw) * cp); }
   U.focus.value.copy(pos); U.eye.value.copy(cam.position); sky.mesh.position.copy(cam.position); sun.position.set(pos.x + 22, pos.y + 42, pos.z + 24); sun.target.position.copy(pos);
-  life(dt, tk); explore.update(dt, time);
+  life(dt, tk); explore.update(dt, time); U.day.value = day; atmosphere.update(dt, time, pos);
 }
 const look = new T.Vector3();
 function life(dt, tk) {
-  near = null; let best = 2.9; for (const n of npcs) { const d = Math.hypot(n.x - pos.x, n.z - pos.z); if (d < 46 && !n.p) wake(n); if (!n.p) continue; const r = n.p.root; r.visible = d < 52; if (!r.visible) continue; r.position.y = W.floorAt(n.x, n.z); const to = Math.atan2(pos.x - n.x, pos.z - n.z), diff = Math.atan2(Math.sin(to - r.rotation.y), Math.cos(to - r.rotation.y)); n.p.look = d < 8 ? diff : 0; if (d < 5) r.rotation.y += diff * (1 - Math.exp(-dt * 4)); if (d < 7 && !n.hi) { n.hi = 1; n.p.wave = 1.2; } n.p.talk = lerp(n.p.talk, line && line.n === n && line.i < line.t.length ? 1 : 0, 1 - Math.exp(-dt * 10)); if (d < 34) n.p.update(dt, time); if (d < best && mode === 'play') { best = d; near = { kind: 'npc', n }; } }
+  near = null; let best = 2.9; for (const n of npcs) { const d = Math.hypot(n.x - pos.x, n.z - pos.z); if (d < SEE - 3 && !n.p) wake(n); if (!n.p) continue; const r = n.p.root; r.visible = d < SEE; if (!r.visible) continue; const sh = d < 15; if (n.sh !== sh) { n.sh = sh; r.traverse(o => { if (o.isMesh) { if (o.userData.cs === undefined) o.userData.cs = o.castShadow; o.castShadow = sh && o.userData.cs; } }); } r.position.y = W.floorAt(n.x, n.z); const to = Math.atan2(pos.x - n.x, pos.z - n.z), diff = Math.atan2(Math.sin(to - r.rotation.y), Math.cos(to - r.rotation.y)); n.p.look = d < 8 ? diff : 0; if (d < 5) r.rotation.y += diff * (1 - Math.exp(-dt * 4)); if (d < 7 && !n.hi) { n.hi = 1; n.p.wave = 1.2; } n.p.talk = lerp(n.p.talk, line && line.n === n && line.i < line.t.length ? 1 : 0, 1 - Math.exp(-dt * 10)); if (d < 34) n.p.update(dt, time); if (d < best && mode === 'play') { best = d; near = { kind: 'npc', n }; } }
   if (tk) { const f = Math.atan2(speaker.x - pos.x, speaker.z - pos.z); yaw += Math.atan2(Math.sin(f - yaw), Math.cos(f - yaw)) * (1 - Math.exp(-dt * 8)); }
   if (line && line.i < line.t.length) { line.k += dt * 24; while (line.k > 1 && line.i < line.t.length) { line.k--; line.i++; if (line.i % 2) A.sfx.blip({ m: 210, f: 330, om: 150, of: 260, c: 420 }[line.n.v.g] || 260); } talk.querySelector('p').textContent = line.t.slice(0, line.i); }
   for (const m of P.movers) if (m.far || Math.hypot(m.x - pos.x, m.z - pos.z) < 70) m.fn(m.m, time);
@@ -183,4 +184,4 @@ renderer.setAnimationLoop(() => { const n = performance.now(), dt = Math.min(.05
 /* ---------- start ---------- */
 const seg = (id, get, set) => { const L = [...$(id).children]; const f = () => L.forEach((b, i) => b.classList.toggle('on', get(b, i))); L.forEach((b, i) => b.onclick = () => { set(b, i); f(); save(); A.start(); A.sfx.tap(); }); f(); }; seg('#streams', b => b.textContent === S.stream, b => { S.stream = b.textContent; colour(); }); seg('#looks', (b, i) => i === S.look, (b, i) => { S.look = i; dress(); });
 $('#go').disabled = false; $('#go').textContent = Object.keys(S.done).length ? '继续旅程' : '出发'; $('#go').focus({ preventScroll: true }); $('#go').onclick = () => { A.start(); A.sfx.get(); $('#intro').remove(); $('#hud').hidden = false; mode = 'play'; save(); if (!Object.keys(S.heard).length) toast('跟着纸鹤走吧！', touch ? '左边摇杆走路，右边拖动看四周。' : '方向键或 WASD 走路，空格键跳跃，拖动鼠标看四周。', 6000); };
-window.__atlas = { explore, progress, S, pos, put, npcs, orbs: () => orbs, step, render: () => renderer.render(scene, cam), info: renderer.info, bloom, chat, chatNext, cloze, speak, skills, album, map, blocked, reach, rk, act, W, P, TOPIC, scrolls, cam: (y, p, d) => { camYaw = y; camPitch = p ?? camPitch; camDist = d ?? camDist; camPos.set(0, 0, 0); }, day: d => day = d, get mode() { return mode; }, get near() { return near; }, spotNear, size, renderer, scene, U };
+window.__atlas = { atmosphere, explore, progress, S, pos, put, npcs, orbs: () => orbs, step, render: () => renderer.render(scene, cam), info: renderer.info, bloom, chat, chatNext, cloze, speak, skills, album, map, blocked, reach, rk, act, W, P, TOPIC, scrolls, cam: (y, p, d) => { camYaw = y; camPitch = p ?? camPitch; camDist = d ?? camDist; camPos.set(0, 0, 0); }, day: d => day = d, get mode() { return mode; }, get near() { return near; }, spotNear, size, renderer, scene, U };

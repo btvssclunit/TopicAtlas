@@ -1,5 +1,5 @@
 // Characters: big round heads, pear bodies, soft limbs. Movement is done in code, so no skeleton files are needed.
-import { T, G, Paint, MAT, soft, lerp, clamp } from './core.js';
+import { T, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12260937';
 const SKIN = ['#ffdcc0', '#f7c9a3', '#e8b186', '#c98d62', '#a56c48'], HAIR = ['#3a2d2b', '#4a3630', '#2b2a30', '#5b4034'], TOP = ['#e2604d', '#4fb0b0', '#f4bf4b', '#5a9fd0', '#7dbb63', '#b59be0', '#ef8468', '#f6a6b4'], LOW = ['#3f5f8a', '#6b5a4c', '#4b6b63', '#7a4c55', '#55607a'];
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 

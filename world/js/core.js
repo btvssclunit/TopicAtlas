@@ -6,16 +6,22 @@ export const WORLD = { x0: -140, z0: -105, w: 280, d: 210 };
 export const U = {
   time: { value: 0 }, focus: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, bend: { value: .0013 },
   paint: { value: null }, field: { value: null }, ground: { value: null }, night: { value: 0 }, wind: { value: 1 },
-  tint: { value: new T.Color(1, 1, 1) }
+  tint: { value: new T.Color(1, 1, 1) },
+  // moving air, driven by atmosphere.js: gust strength, gust travel, cloud shadow strength, cloud drift. All zero = still air, no clouds.
+  air: { value: new T.Vector4() }, day: { value: -1 } // day 0..1, set by main.js if it wants dawn and dusk told apart exactly
 };
 const box4 = `vec4(${WORLD.x0.toFixed(1)}, ${WORLD.z0.toFixed(1)}, ${WORLD.w.toFixed(1)}, ${WORLD.d.toFixed(1)})`;
 export const GLSL = {
-  uni: `uniform float uTime, uBend, uWind; uniform vec3 uFocus, uEye;`,
+  uni: `uniform float uTime, uBend, uWind; uniform vec3 uFocus, uEye; uniform vec4 uAir;
+    // 0..1 where a gust front is passing; fronts roll along (.93, .37) and are bent sideways so they never look ruled
+    float gustAt(vec2 p){ float k = .5 + .5 * sin(dot(p, vec2(.93, .37)) * .17 - uAir.y + .9 * sin(dot(p, vec2(-.37, .93)) * .08)); return uAir.x * k * k * k; }`,
   bend: `vec3 q_ = wp.xyz - uFocus; wp.y -= dot(q_.xz, q_.xz) * uBend;`,
   ink: `uniform sampler2D uPaint; uniform float uNight; varying vec3 vWp;
     vec2 wuv(vec2 p){ vec4 b = ${box4}; return (p - b.xy) / b.zw; }
-    vec3 inkwash(vec3 c, vec2 p){ float l = dot(c, vec3(.3,.55,.15)); return clamp(mix(vec3(l), c, 1.14), 0., 1.); } // the land is in full colour from the start
-    vec3 inkmark(vec3 c, vec2 p){ // only a landmark waiting for its stories is still ink
+    // soft cloud shadows drifting over everything; cool and light, never grey
+    vec3 cloudy(vec3 c, vec2 p){ vec2 q = p * .052 - vec2(.93, .37) * uAir.w; float k = sin(q.x + 1.6 * sin(q.y * .8 + 1.)) + sin(q.y * 1.3 + 1.4 * sin(q.x * .7 - uAir.w * .3)); float s = uAir.z * smoothstep(.35, 1.25, k), l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, 1. + .10 * s) * mix(vec3(1. + .035 * uAir.z, 1. + .025 * uAir.z, 1.), vec3(.80,.86,.92), s); }
+    vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return clamp(mix(vec3(l), c, 1.14), 0., 1.); } // the land is in full colour from the start
+    vec3 inkmark(vec3 c, vec2 p){ c = cloudy(c, p); // only a landmark waiting for its stories is still ink
       float k = texture2D(uPaint, wuv(p)).r; float l = dot(c, vec3(.3,.55,.15));
       vec3 ink = mix(vec3(.30,.40,.41), vec3(.95,.91,.82), smoothstep(.05,.9,l)); vec3 rich = clamp(mix(vec3(l), c, 1.16), 0., 1.);
       return mix(mix(ink, c, .22), rich, k); }`
@@ -34,10 +40,21 @@ export function soft(opt = {}, base = {}) {
   const m = opt.glow ? new T.MeshBasicMaterial({ vertexColors: true, ...base }) : new T.MeshToonMaterial({ vertexColors: true, gradientMap: ramp, ...base });
   return patch(m, opt);
 }
+// Painted shade: how lit a pixel is decides its colour. Shade turns violet on walls and teal where it faces the sky,
+// undersides near the land pick up a little green from the grass, and full sun is a touch warmer.
+const SHADE = body => { const soft_ = body ? '.6' : '1.', wall_ = body ? 'vec3(1.14,.95,1.03)' : 'vec3(1.13,.93,1.17)'; return `
+  #if NUM_DIR_LIGHTS > 0
+  { float l_ = clamp(dot(reflectedLight.directDiffuse, vec3(3.14159)) / (dot(diffuseColor.rgb, directionalLights[0].color) + .001), 0., 1.);
+    float up_ = dot(normalize(normal), viewMatrix[1].xyz), s_ = smoothstep(.85, .1, l_), d_ = (1. - uNight * .7) * ${soft_};
+    vec3 cool_ = mix(${wall_}, vec3(.90,1.03,1.13), smoothstep(-.1, .9, up_));
+    outgoingLight *= mix(vec3(1.045,1.,.94), cool_, s_) * d_ + 1. - d_;
+    outgoingLight += diffuseColor.rgb * vec3(.26,.31,.08) * smoothstep(.35, -.8, up_) * smoothstep(7., 0., vWp.y - max(uFocus.y, 0.) + 1.) * d_; }
+  #endif`; };
 export function patch(m, opt) {
+  const lit = !m.isMeshBasicMaterial && !opt.disc && !opt.face;
   m.customProgramCacheKey = () => JSON.stringify(opt);
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind });
+    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;`)
       .replace('#include <project_vertex>', `
         vec4 wp = vec4(transformed, 1.);
@@ -46,7 +63,8 @@ export function patch(m, opt) {
         #endif
         wp = modelMatrix * wp;
         ${opt.wind ? `{ float k_ = ${opt.wind}; float a_ = uTime * 1.5 + wp.x * .22 + wp.z * .17;
-          wp.xz += uWind * k_ * vec2(sin(a_) + .45 * sin(a_ * 2.3 + 1.), .6 * cos(a_ * .9)) ; wp.y += k_ * .25 * sin(a_ * 2.7 + position.x * 3.); }` : ''}
+          wp.xz += uWind * k_ * vec2(sin(a_) + .45 * sin(a_ * 2.3 + 1.), .6 * cos(a_ * .9)) ; wp.y += k_ * .25 * sin(a_ * 2.7 + position.x * 3.);
+          float g_ = gustAt(wp.xz); wp.xz += k_ * g_ * vec2(.93, .37) * (1.5 + .35 * sin(uTime * 5. + wp.x)); wp.y -= k_ * g_ * .3; }` : ''}
         vWp = wp.xyz; ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}`)
@@ -54,8 +72,9 @@ export function patch(m, opt) {
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
           if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = smoothstep(1.2, 2.4, r_);
           if (f_ < fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))))) discard; } }` : ''}`)
+      .replace('#include <opaque_fragment>', `${lit ? SHADE(opt.plain) : ''}\n#include <opaque_fragment>`)
       .replace('#include <fog_fragment>', `${opt.glow ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb * .82, min(gl_FragColor.rgb * 1.5 + .12, vec3(1.)), uNight);' : ''}
-        ${opt.ink ? 'gl_FragColor.rgb = inkmark(gl_FragColor.rgb, vWp.xz);' : opt.plain ? '' : 'gl_FragColor.rgb = inkwash(gl_FragColor.rgb, vWp.xz);'}\n#include <fog_fragment>`);
+        ${opt.ink ? 'gl_FragColor.rgb = inkmark(gl_FragColor.rgb, vWp.xz);' : opt.disc || opt.face ? '' : opt.plain ? 'gl_FragColor.rgb = cloudy(gl_FragColor.rgb, vWp.xz);' : 'gl_FragColor.rgb = inkwash(gl_FragColor.rgb, vWp.xz);'}\n#include <fog_fragment>`);
   };
   return m;
 }

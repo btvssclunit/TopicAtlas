@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260937';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -23,8 +23,13 @@ const PATHS = [
 const LINES = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b]));
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return [Math.hypot(x - a - u * t, z - b - v * t), a + u * t, b + v * t]; };
 const nearLine = (x, z, L) => L.reduce((m, s) => { const r = seg(x, z, ...s); return r[0] < m[0] ? r : m; }, [1e9]);
+const nearD = (x, z) => { let m = 1e9; for (const s of LINES) { const u = s[2] - s[0], v = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * u + (z - s[1]) * v) / (u * u + v * v))), a = x - s[0] - u * t, b = z - s[1] - v * t, d = a * a + b * b; if (d < m) m = d; } return Math.sqrt(m); };
 for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES); LINES.push([x, z + 4, n[1], n[2]]); } // a small track to every landmark
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
+
+// level building plots in the Singapore half: [x, z, half width, half depth, surface]
+export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave']];
+const plot = (x, z, q) => Math.hypot(Math.max(0, Math.abs(x - q[0]) - q[2]), Math.max(0, Math.abs(z - q[1]) - q[3]));
 
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return lerp(lerp(h2(i, j), h2(i + 1, j), u), lerp(h2(i, j + 1), h2(i + 1, j + 1), u), v); };
@@ -41,11 +46,12 @@ export function buildFields() {
     const pd = nearLine(x, z, LINES)[0]; let sd = 1e9; for (const s of spots) sd = Math.min(sd, Math.hypot(x - s[0], z - s[1]));
     let h = lerp(-4, 1.3, smooth(5, -5, d));
     const inland = smooth(-3, -13, d), free = smooth(3, 13, pd) * smooth(8, 17, sd);
-    h += inland * free * (fbm(x * .045 + 3, z * .045) * 8.5 - 1.2);
+    h += inland * free * (fbm(x * .045 + 3, z * .045) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
     h += smooth(-22, -39, z) * smooth(2, -8, d) * 5.5;                       // the high north: 世界
     h += smooth(26, 46, Math.hypot(x + 78, z - 52)) * 0;
     const rd = nearLine(x, z, RL)[0]; h = lerp(-1.7, h, smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd));
     for (const [a, b, r] of POND) h = lerp(z < -35 ? h - 1.6 : -1.5, h, smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2));
+    for (const q of FLAT) { const o = plot(x, z, q); if (o < 3.5 && d < 5) h = lerp(1.3, h, smooth(0, 3.5, o)); }
     HGT[k] = h; LAND[k] = d; PTH[k] = pd;
   }
 }
@@ -76,7 +82,7 @@ export function buildTextures() {
   const f = new Uint16Array(NX * NZ * 4);
   for (let k = 0; k < NX * NZ; k++) {
     const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k];
-    const grass = smooth(1.2, 2.6, PTH[k]) * smooth(.75, 1.15, h) * smooth(.15, .45, fbm(x * .09 + 4, z * .09)) * (Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1] - 1.5) < 7.2) || (x > -41 && x < 2 && z > -9 && z < 20) ? 0 : 1);
+    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -40 && x < -10 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, fbm(x * .09 + 4, z * .09)) * (Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1] - 1.5) < 7.2) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
     f.set([half(h), half(grass), half(PTH[k]), half(1)], k * 4);
   }
   const ft = new T.DataTexture(f, NX, NZ, T.RGBAFormat, T.HalfFloatType); ft.minFilter = ft.magFilter = T.LinearFilter; ft.needsUpdate = true; U.field.value = ft;
@@ -84,20 +90,29 @@ export function buildTextures() {
   // painted ground, 4 texels a unit
   const S = 6, W = WORLD.w * S, D = WORLD.d * S, px = new Uint8Array(W * D * 4);
   const col = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  const g1 = col('#8fc46a'), g2 = col('#b3d67c'), g3 = col('#6faf62'), sand = col('#f3e2b4'), wet = col('#d8c193'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#7fb6b0');
+  const g1 = col('#8fc46a'), g2 = col('#b3d67c'), g3 = col('#6faf62'), sand = col('#f3e2b4'), wet = col('#d8c193'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#7fb6b0'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#e9ddc6'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8fd06a'), mown2 = col('#a5de78'), track = col('#dd6b52');
   for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) {
     const x = WORLD.x0 + (i + .5) / S, z = WORLD.z0 + (j + .5) / S, h = groundAt(x, z), p = pathAt(x, z);
     const n = fbm(x * .11, z * .11), m = noise(x * 1.7, z * 1.7), wob = (noise(x * .8, z * .8) - .5) * .7;
     let c = mix(mix(g1, g2, smooth(.35, .7, n)), g3, smooth(.55, .8, fbm(x * .06 + 20, z * .06)) * .7); c = mix(c, g2, smooth(.7, .9, m) * .35);
     const slope = Math.hypot(groundAt(x + .8, z) - groundAt(x - .8, z), groundAt(x, z + .8) - groundAt(x, z - .8)) / 1.6; c = mix(c, rock, smooth(.85, 1.3, slope) * .8);
-    c = mix(sand, c, smooth(.55, 1.05, h + wob * .5)); c = mix(wet, c, smooth(-.05, .4, h)); c = mix(deep, c, smooth(-2.2, -.2, h));
+    c = mix(sand, c, smooth(.55, 1.05, h + wob * .5)); c = mix(wet, c, smooth(-.05, .4, h)); 
+    if (z > -36 && h < 1.5 && h > -.6) { const rd = nearLine(x, z, RL)[0]; if (rd < 9) c = mix(c, ((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
+    c = mix(deep, c, smooth(-2.2, -.2, h));
     if (h > .3) {
+      for (const q of FLAT) { const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
+        let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.hypot(a + 1, b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || (z % 1.5 + 1.5) % 1.5 < .09) ? joint : (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; c = mix(c, t, e); }
+      if (x > -39 && x < -11 && z > 20.4 && z < 24.4 && h > .7) c = Math.abs(((z - 20.4) % 1.33) - .06) < .07 ? kerb : track; // running track beside the parade square
+      if (z > -34) { // paved footpath: slabs, a coloured edge strip and a pale kerb
+        const q = p < 2.8 ? nearD(x, z) : p, gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1, sl = gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8)));
+        c = mix(c, kerb, smooth(2.0, 1.88, q)); c = mix(c, canal2, smooth(1.74, 1.68, q)); c = mix(c, pcn, smooth(1.66, 1.6, q)); c = mix(c, sl, smooth(1.24, 1.18, q));
+      } else {
       // rounded cobbles along the path
       const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.hypot(fx, fz));
-      const s = mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55); c = mix(c, s, smooth(1.75, 1.25, p + wob));
+      const s = mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55); c = mix(c, s, smooth(1.75, 1.25, p + wob)); }
       if (x > -41 && x < 2 && z > -9 && z < 20) { const e = smooth(0, 1.2, Math.min(x + 41, 2 - x, z + 9, 20 - z) + wob); c = mix(c, (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? court : court2, e * .95); }
     }
-    const v = .955 + m * .05 + h2(i, j) * .03; px.set([c[0] * v, c[1] * v, c[2] * v, 255], (j * W + i) * 4);
+    const v = .955 + m * .05 + h2(i, j) * .03; px.set([Math.min(255, c[0] * v), Math.min(255, c[1] * v), Math.min(255, c[2] * v), 255], (j * W + i) * 4);
   }
   const gt = new T.DataTexture(px, W, D); gt.colorSpace = T.SRGBColorSpace; gt.minFilter = T.LinearMipmapLinearFilter; gt.magFilter = T.LinearFilter; gt.generateMipmaps = true; gt.anisotropy = 4; gt.needsUpdate = true; U.ground.value = gt;
 
@@ -162,19 +177,32 @@ export function buildSky(scene) {
   const m = new T.Mesh(new T.SphereGeometry(400, 40, 24), new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, fog: false, uniforms: u,
     vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w; }`,
-    fragmentShader: `uniform vec3 top, mid, low, sun, sunC; uniform float uTime, uNight; varying vec3 vP;
+    fragmentShader: `uniform vec3 top, mid, low, sun, sunC, uFocus; uniform float uTime, uNight; varying vec3 vP;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+1.),f.x), f.y); }
       float fb(vec2 p){ return n2(p)*.5 + n2(p*2.03+3.)*.27 + n2(p*4.1+7.)*.15 + n2(p*8.2)*.08; }
+      // one row of flats and towers standing in the haze; every cell is one block with floors, end wall and lift core
+      void row(inout vec3 c, float a, float y, float n, float base, float up, vec3 tint, float k, float slim){
+        float u = (a / 6.2831853 + .5) * n, id = floor(u), f = fract(u), r = h(vec2(id, n)), r2 = h(vec2(id + 3., n * 2.)); if (r2 < .2) return;
+        float g = .04 + .2 * r2 * (.5 + slim), t = base + up * (.35 + .65 * floor(r * 5.) / 4.), e = .012; float core = smoothstep(.04, .03, abs(f - .5 + (r - .5) * .3)) * .008;
+        float m = smoothstep(g - e, g + e, f) * smoothstep(1. - g + e, 1. - g - e, f) * smoothstep(t + core + .0015, t + core - .0015, y); if (m < .01) return;
+        vec3 p = r < .2 ? vec3(.97,.62,.50) : r < .4 ? vec3(.50,.78,.76) : r < .6 ? vec3(.98,.84,.52) : r < .8 ? vec3(.74,.85,.95) : vec3(.80,.86,.66);
+        float fl = step(.5, fract(y * 118.)), side = step(1. - g - .10, f); vec3 w = mix(vec3(.99,.95,.87), p, max(fl * .5, side)) * tint; w *= 1. - .14 * step(.55, fract(f * 11.)) * (1. - side) * (1. - fl);
+        w = mix(w, vec3(.16,.22,.38) + vec3(.95,.75,.35) * step(.62, h(floor(vec2(u * 11., y * 118.)))) * (1. - fl) * .8, uNight * .85);
+        c = mix(c, mix(low, w, k * smoothstep(-.09, .03, y)), m); }
       void main(){ vec3 d = normalize(vP); float y = d.y; float a = atan(d.x, d.z);
         vec3 c = mix(low, mid, smoothstep(-.01, .12, y)); c = mix(c, top, smoothstep(.07, .5, y));
         float ca = max(dot(d, normalize(sun)), 0.); c += sunC * (pow(ca, 260.) * 1.1 + pow(ca, 22.) * .28 + pow(ca, 4.) * .12);
         if (uNight > .01 && y > 0.) { vec2 g = d.xz / (y + .35) * 46.; float s = step(.985, h(floor(g))) * smoothstep(.35, .0, length(fract(g) - .5)); c += s * uNight * (.6 + .4 * sin(uTime * 2. + h(floor(g)) * 40.)); }
         if (y > .02) { vec2 q = d.xz / (y + .22) * 1.15 + uTime * .006; float f = fb(q * 1.5), g = fb(q * 1.5 + vec2(.10, -.12)); // painted puffy clouds, lit from one side
           float k = smoothstep(.50, .62, f) * smoothstep(.02, .16, y); vec3 cl = mix(mix(mid, vec3(.80,.82,.93), .55), vec3(1.,.985,.95), smoothstep(-.03, .08, f - g + .02)); c = mix(c, cl * mix(1., .38, uNight), k * .88); }
+        vec2 nd = normalize(d.xz + .0001); float M = max(smoothstep(.84, .97, dot(nd, normalize(vec2(30., -150.) - uFocus.xz))), smoothstep(-16., -46., uFocus.z) * smoothstep(.1, .5, -nd.y)); // mountains only behind the world region
         for (int i = 0; i < 3; i++) { float fi = float(i), sc = 2.6 + fi * 1.4;                    // far ink mountains in mist
-          vec2 q = vec2(cos(a), sin(a)) * sc + fi * 11.; float r = .10 - fi * .034 + (fb(q * 1.3) - .45) * (.2 - fi * .045);
-          float k = smoothstep(r + .004, r - .004, y); vec3 mt = mix(vec3(.52,.66,.70), vec3(.40,.58,.56), fi * .5) * mix(1., .3, uNight); c = mix(c, mix(low, mt, smoothstep(-.02, r, y) * (.34 + fi * .13)), k); }
+          vec2 q = vec2(cos(a), sin(a)) * sc + fi * 11.; float r = -.05 + M * .15 - fi * .034 + (fb(q * 1.3) - .45) * (.2 - fi * .045);
+          float k = smoothstep(r + .004, r - .004, y); vec3 mt = mix(vec3(.52,.66,.70), vec3(.40,.58,.56), fi * .5) * mix(1., .3, uNight); c = mix(c, mix(low, mt, smoothstep(-.02, r, y) * (.34 + fi * .13)), k * M); }
+        float city = smoothstep(.2, .75, nd.x), S = 1. - M;
+        if (y < .26 && S > .01) { row(c, a, y, 74., .035, mix(.05, .15, city), vec3(.70,.82,.88), .55 * S, 1.); row(c, a, y, 52., .02, mix(.06, .07, city), vec3(.86,.86,.84), .72 * S, 0.); row(c, a, y, 38., .0, .055, vec3(1.), .9 * S, 0.);
+          float tl = -.012 + .03 * fb(nd * 17.) ; c = mix(c, mix(low, vec3(.36,.62,.40) * mix(1., .3, uNight), .8), smoothstep(tl + .003, tl - .003, y) * S); }
         c = mix(low, c, smoothstep(-.05, .03, y)); gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }`
