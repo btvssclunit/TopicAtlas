@@ -1,5 +1,5 @@
 // Ways to get around: bicycle, wheelchair, mobility scooter, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12262124'; import { onRoad, force, busAt, hit } from './solid.js?v=12262124';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12262211'; import { onRoad, force, busAt, hit } from './solid.js?v=12262211';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -111,7 +111,7 @@ export function initRides(z) {
   /* ---------- getting on and off ---------- */
   const useOf = kind => D.rides[kind], say = () => D.rides[cur];
   function mount(kind, o = null) { if (cur || off) stop(true); cur = kind; prevKind = null; drop(); R = rig(kind); me().root.add(R.g); K = calm ? 1 : 0; spd = st = lean = yawV = bounce = bounceV = 0; ride = turned = still = 0; moved = false; if (o) { pos.x = o.x; pos.z = o.z; pos.y = W.floorAt(o.x, o.z); vel.set(0, 0, 0); setYaw = o.yaw; o.s = 0; stamp(o); R.from = o; } lastX = pos.x; lastZ = pos.z; me().root.rotation.order = 'YXZ'; sfx.tap?.(); bar_(); const d = useOf(kind); if (!store.tasks[kind]?.every(Boolean) || !store.tasks[kind]) toast(d.zh + (hcl() ? '' : '　' + d.py), d.hello + (hcl() ? '' : '　' + d.en), 5200); jumpLabel(); }
-  const jumpLabel = () => { const j = $('#jump'); if (j && D) { const t = cur && cur !== 'bus' ? D.rides[cur].horn : D.ui.jump; if (j.textContent !== t) j.textContent = t; } };
+  const jumpLabel = () => { const j = $('#jump'); if (j && D) { document.body.classList.toggle('riding', !!cur && cur !== 'bus'); const t = cur && cur !== 'bus' ? D.rides[cur].horn : D.ui.jump; if (j.textContent !== t) j.textContent = t; } };
   function tidy() { const m = me(); m.root.rotation.x = m.root.rotation.z = 0; m.root.rotation.order = 'XYZ'; m.hip.position.set(0, 0, 0); m.hip.rotation.set(0, 0, 0); }
   // leaves the vehicle standing here and steps to a clear side
   function stop(quiet) { if (bus.on) return bus.leave(); if (!cur) return; const o = R?.from, yaw = me().root.rotation.y; if (o) { o.x = pos.x; o.z = pos.z; o.yaw = yaw; o.s = 1; if (abroad() || z.indoors?.()) [o.x, o.z, o.yaw] = o.home; far = 0; stamp(o); for (const [a, b] of [[.95, 0], [-.95, 0], [0, -1.1], [0, 1.1], [1.4, -.8], [-1.4, -.8]]) { const x = pos.x + cos(yaw) * a + sin(yaw) * b, q = pos.z - sin(yaw) * a + cos(yaw) * b, f = W.floorAt(x, q, pos.y); if (!abroad() && Math.abs(f - pos.y) < .45 && f > -.3 && !hits(x, q, .37)) { pos.x = x; pos.z = q; pos.y = f; break; } } }

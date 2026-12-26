@@ -75,3 +75,5 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a
 /* every read-aloud button carries a loudspeaker */
 button.say::before,button.hear::before,button.read::before,button.jn-hear::before{content:"📣";margin-right:.35em;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 button.say,button.hear,button.read,button.jn-hear{white-space:nowrap}
+/* no jump button on touch screens: it was pressed by accident. The same button is the bell while riding */
+body:not(.riding) #jump{display:none!important}

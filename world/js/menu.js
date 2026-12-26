@@ -1,8 +1,8 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12262124';
-import { makeWith as makePerson } from './include.js?v=12262124';
-import { initPoints } from './points.js?v=12262124';
+import { T, U } from './core.js?v=12262211';
+import { makeWith as makePerson } from './include.js?v=12262211';
+import { initPoints } from './points.js?v=12262211';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -187,8 +187,8 @@ export function initMenu(ctx) {
         + card('画面', pick('quality', '画面质量', '不顺的时候，选“省电”', [['auto', '自动'], ['save', '省电'], ['clear', '清晰']], view.quality) + (window.__atlas?.dialogue ? sw('marks', '课本词语标记', '对话里的课本词语加颜色和下划线', window.__atlas.dialogue.marks) : '') + sw('calm', '动作少一点', '风、花瓣和镜头都会安静下来', calmWant()) + sw('fps', '显示速度', '每秒画几张，给老师检查用', view.fps) + (stale ? `<div class="gm-warn" role="status"><p>要重新打开游戏，新的画面设定才会生效。进度不会丢。</p>${btn('reload', '重新打开', 'main')}</div>` : ''), 'teal')
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')
         + card('更多资源', `<div class="gm-row"><a class="gm-btn" href="https://btvssclunit.github.io/VocabSummit/" target="_blank" rel="noopener">词山学海</a><a class="gm-btn" href="https://sites.google.com/moe.edu.sg/bvss-cl-hub/oral-coach" target="_blank" rel="noopener">口试小帮手</a><a class="gm-btn" href="https://btvssclunit.github.io/TopicAtlas/topics.html" target="_blank" rel="noopener">话题资源</a></div>${tip('原型，内容待审。')}`); },
-    help() { const dl = L => `<dl class="gm-dl">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, K = ctx.touch ? [['下面的箭头', '推着它走路'], ['点一点地面', '自己走过去'], ['两根手指', '张开看近一点，合起来看远一点'], ['拖动画面', '看四周，也能看上下'], ['跳', '跳起来，按住可以撑伞滑翔'], ['环顾', '用自己的眼睛看四面八方'], ['红色按钮', '说话、进门、坐车、看植物']] : [['WASD 或方向键', '走路'], ['拖动鼠标', '看四周'], ['滚轮、＋ 和 －', '看近一点，看远一点'], ['Z 和 C', '看左右'], ['T 和 G', '看上下'], ['空格键', '跳，按住可以撑伞滑翔'], ['Shift', '跑快一点'], ['E 或 Enter', '说话、进门、坐车'], ['F', '环顾四周'], ['M', '地图'], ['Tab 或 Esc', '菜单']];
-      return card('一个话题怎么完成', '<ol class="gm-how"><li>朝着光柱走，到一个地方去。</li><li>听三个人说他们的看法。</li><li>找到三个发光的词语。</li><li>选词填空，再说出你的看法。</li><li>那里会变成彩色，你也得到一枚印章。</li><li>回到菜单，练习听说读写。</li></ol>', 'coral') + card(ctx.touch ? '手指怎么动' : '键盘和鼠标', dl(K), 'teal') + card('路上会看到', dl([['光柱', '那里是下一个话题'], ['发光的词语', '走过去就能收集'], ['卷轴', '里面有一句名句或谚语'], ['对话泡泡', '头上有泡泡的人，可以聊天'], ['闪光的植物', '走近看，答一题'], ['借车处', '可以骑脚踏车，也可以坐轮椅'], ['门', '可以走进去，帮助里面的人'], ['墨宝', '学习得到的点数，可以换衣服'], ['小红点', '菜单里有新的收获']]), 'gold') + card('迷路了？', tip('打开地图，点一个地方飞过去。菜单里的任务也可以带你去。')); }
+    help() { const dl = L => `<dl class="gm-dl">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, K = ctx.touch ? [['下面的箭头', '推着它走路'], ['点一点地面', '自己走过去'], ['两根手指', '张开看近，合起来看远；转一转，画面也跟着转；一起上下滑，看高看低'], ['拖动画面', '看四周，也能看上下'], ['环顾', '用自己的眼睛看四面八方'], ['红色按钮', '说话、进门、坐车、看植物']] : [['WASD 或方向键', '走路'], ['拖动鼠标', '看四周'], ['滚轮、＋ 和 －', '看近一点，看远一点'], ['Z 和 C', '看左右'], ['T 和 G', '看上下'], ['空格键', '跳，按住可以撑伞滑翔'], ['Shift', '跑快一点'], ['E 或 Enter', '说话、进门、坐车'], ['F', '环顾四周'], ['M', '地图'], ['Tab 或 Esc', '菜单']];
+      return card('一个话题怎么完成', '<ol class="gm-how"><li>朝着光柱走，到一个地方去。</li><li>听三个人说他们的看法。</li><li>找到三个发光的词语。</li><li>选词填空，再说出你的看法。</li><li>那里会热闹起来，你也得到一枚印章。</li><li>回到菜单，练习听说读写。</li></ol>', 'coral') + card(ctx.touch ? '手指怎么动' : '键盘和鼠标', dl(K), 'teal') + card('路上会看到', dl([['光柱', '那里是下一个话题'], ['发光的词语', '走过去就能收集'], ['卷轴', '里面有一句名句或谚语'], ['对话泡泡', '头上有泡泡的人，可以聊天'], ['闪光的植物', '走近看，答一题'], ['借车处', '可以骑脚踏车，也可以坐轮椅'], ['门', '可以走进去，帮助里面的人'], ['墨宝', '学习得到的点数，可以换衣服'], ['小红点', '菜单里有新的收获']]), 'gold') + card('迷路了？', tip('打开地图，点一个地方飞过去。菜单里的任务也可以带你去。')); }
   };
 
   /* ---------- drawing the page and answering taps ---------- */

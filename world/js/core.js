@@ -27,10 +27,8 @@ export const GLSL = {
     // soft cloud shadows drifting over everything; cool and light, never grey
     vec3 cloudy(vec3 c, vec2 p){ vec2 q = p * .052 - vec2(.93, .37) * uAir.w; float k = sin(q.x + 1.6 * sin(q.y * .8 + 1.)) + sin(q.y * 1.3 + 1.4 * sin(q.x * .7 - uAir.w * .3)); float s = uAir.z * smoothstep(.35, 1.25, k), l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, 1. + .10 * s) * mix(vec3(1. + .035 * uAir.z, 1. + .025 * uAir.z, 1.), vec3(.93,.94,.93), s); } // a passing cloud, never a blue patch that reads as a puddle
     vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, .94); } // the land is in full colour from the start
-    vec3 inkmark(vec3 c, vec2 p){ c = cloudy(c, p); // only a landmark waiting for its stories is still ink
-      float k = texture2D(uPaint, wuv(p)).r; float l = dot(c, vec3(.3,.55,.15));
-      vec3 ink = mix(vec3(.30,.40,.41), vec3(.95,.91,.82), smoothstep(.05,.9,l)); vec3 rich = mix(vec3(l), c, .94);
-      return mix(mix(ink, c, .22), rich, k); }`
+    vec3 inkmark(vec3 c, vec2 p){ return inkwash(c, p); }
+`
 };
 const ramp = (() => { // three soft steps
   const n = 64, d = new Uint8Array(n * 4);

@@ -29,7 +29,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
 
   /* ---- the panel ---- */
   const box = document.createElement('section'); box.id = 'dlg'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '对话');
-  box.innerHTML = '<div class="who"></div><div class="mine" hidden></div><p class="now"></p><div class="sr" aria-live="polite"></div><div class="tip" role="status" hidden></div><div class="lead" hidden></div><div class="picks"></div><ol class="log" hidden tabindex="0" aria-label="刚才说过的话"></ol><div class="row"><button class="skip" type="button">先告辞</button><button class="back" type="button" aria-expanded="false">回看</button><button class="say" type="button">朗读</button><button class="next" type="button">继续</button></div><div class="card" role="dialog" aria-label="词语" hidden></div>';
+  box.innerHTML = '<button class="skip" type="button" aria-label="先告辞，离开对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button><div class="who"></div><div class="mine" hidden></div><p class="now"></p><div class="sr" aria-live="polite"></div><div class="tip" role="status" hidden></div><div class="lead" hidden></div><div class="picks"></div><ol class="log" hidden tabindex="0" aria-label="刚才说过的话"></ol><div class="row"><button class="back" type="button" aria-expanded="false">回看</button><button class="say" type="button">朗读</button><button class="next" type="button">继续</button></div><div class="card" role="dialog" aria-label="词语" hidden></div>';
   root.append(box); const $ = q => box.querySelector(q), E = {}; for (const k of ['who', 'mine', 'now', 'sr', 'tip', 'lead', 'picks', 'log', 'skip', 'back', 'say', 'next', 'card']) E[k] = $('.' + k);
   let S = null, from = null; const high = () => /G3|HCL/.test(stream());
   const show = () => { const end = S.i >= S.text.length; E.now.innerHTML = paint(S.seg, S.i, end); };
@@ -115,8 +115,8 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (enough) { r.n = (+r.n || 0) + 1; r.day = today(); r.last = Date.now(); } if (s.mem) r.mem = s.mem; save(); if (enough) warm(s.name, r.n <= 2 ? 2 : fresh ? 1 : 0); onEnd(s.n, { visits: r.n, heard: enough, left: !!s.left });
   }
   function next() { if (!S) return; if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) return; if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
-  function leave() { // a polite goodbye that suits the person; pressing it again closes at once
-    if (!S) return; if (S.left) return finish(); S.left = 1; S.pick = null; S.tip = null; toggleLog(false); const L = S.bye?.() || R.leave[S.ty[2]] || R.leave.kind; E.mine.textContent = L[0].replace('{call}', S.r?.call && !/^(你|您)$/.test(S.r.call) ? S.r.call + '，' : ''); E.mine.hidden = false; S.log.push(['我', E.mine.textContent]); onReact(S.n, 'happy', { bye: 1 }); S.q = [{ say: L[1], after: 1 }]; step();
+  function leave() { // the red cross: closes at once, with a friendly wave
+    if (!S) return; S.left = 1; onReact(S.n, 'happy', { bye: 1 }); finish();
   }
   function toggleLog(on = E.log.hidden) { E.log.hidden = !on; E.back.setAttribute('aria-expanded', String(on)); E.back.textContent = on ? '收起' : '回看'; box.classList.toggle('reading', on); if (on && S) { E.log.innerHTML = S.log.map(([w, t]) => `<li class="${w === '我' ? 'me' : ''}"><b>${esc(w)}</b>${esc(t)}</li>`).join(''); E.log.scrollTop = 1e6; focus(E.log); } }
   /* ---- word card: the talk stays exactly where it was ---- */

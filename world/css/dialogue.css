@@ -22,3 +22,8 @@
 @media(max-height:480px){#dlg{padding:24px 20px 8px;bottom:6px;width:min(860px,calc(100vw - 144px))}#dlg .now{font-size:18px;line-height:1.6}#dlg .now.long{min-height:1.6em}#dlg .mine{font-size:15.5px;padding:4px 14px;margin-bottom:5px}#dlg .lead{margin:4px 0}#dlg .picks{grid-template-columns:1fr 1fr}#dlg .picks button{min-height:46px;font-size:15.5px;line-height:1.35}#dlg .picks small{display:none}#dlg .row{margin-top:8px}#dlg .row button{min-height:44px}#dlg .card{padding:10px 16px}#dlg .card p{font-size:16px;margin-top:3px}}
 
 @media(max-width:600px) and (max-height:700px){body:has(#dlg:not([hidden])) #fbflag.side{top:92px}} /* small phones: the 意见 tab moves above the talk panel */
+
+/* leaving a talk: one red cross, always in the same corner */
+#dlg .skip,#qtalk .qx{position:absolute;right:-6px;top:-22px;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:#e0483a;color:#fff;border:3px solid #fff;box-shadow:0 4px 0 rgba(120,50,40,.4);display:grid;place-items:center;z-index:3;font-size:28px;font-weight:900;line-height:1}
+#dlg .skip svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#dlg .who{max-width:calc(100% - 96px)}
