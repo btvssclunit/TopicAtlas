@@ -1,7 +1,7 @@
 // Living air: sun shafts, dust, gusts, wind streaks, carried leaves, cloud shadows, water glitter, dawn mist, golden hour and lamp halos.
 // Everything is anchored in the world or wraps around the player, moves on the GPU, and costs at most five small draw calls.
-import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12270715';
-import * as P from './props.js?v=12270715';
+import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12270722';
+import * as P from './props.js?v=12270722';
 
 const DIR = [.93, .37], SUN = new T.Vector3(22, 42, 24).normalize(); // the same direction as the shadow light in main.js
 let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // own seed, so the rest of the world stays as it was

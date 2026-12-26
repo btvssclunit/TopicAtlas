@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270715';
-import * as P from './people.js?v=12270715';
-import { initPoints } from './points.js?v=12270715'; import { EYE_N, BROW_N } from './face2.js?v=12270715'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270715'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270715'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270715';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270722';
+import * as P from './people.js?v=12270722';
+import { initPoints } from './points.js?v=12270722'; import { EYE_N, BROW_N } from './face2.js?v=12270722'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270722'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270722'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270722';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -47,7 +47,7 @@ const priceOf = key => { const m = META[key]; return m && !m.free && m.price > 0
 // sets shown together: the pieces people.js suggests for an outfit, plus the two school ones
 const only = w => Object.fromEntries(Object.entries(w).filter(([k, v]) => (k in IDS ? IDS[k].includes(v) : k in NUM && k !== 'skin' && k !== 'hairC' && v < NUM[k]) && !['hair', 'eyeStyle', 'browStyle', 'eyes', 'brow', 'mark', 'glasses', 'face', ...FORM].includes(k)));
 // a set, a saved outfit or 随机 changes these and nothing else: hair, glasses, bag, small things and assistive devices stay as the student chose them
-const GARMENT = ['outfit', 'topC', 'bottom', 'lowC', 'shoes', 'shoeC', 'socks', 'sockC'].filter(k => k in IDS || k in NUM), garb = a => Object.fromEntries(GARMENT.filter(k => a?.[k] != null).map(k => [k, a[k]]));
+const FESTIVE = /^(qipao|tang|baju|melayu|kurta|saree)$/, GARMENT = ['outfit', 'topC', 'bottom', 'lowC', 'shoes', 'shoeC', 'socks', 'sockC'].filter(k => k in IDS || k in NUM), garb = a => Object.fromEntries(GARMENT.filter(k => a?.[k] != null).map(k => [k, a[k]]));
 const PART = { topC: 'outfit', lowC: 'bottom', shoeC: 'shoes', sockC: 'socks', bagC: 'bag' }; // the colour of something being tried on is tried on too
 const setFor = (o, who) => { const w = garb(only({ ...(isObj(P.SETS?.[o]) ? P.SETS[o] : {}), outfit: o })); const b = bottomFor(who, o, w.bottom); if (b !== w.bottom) w.bottom = b; return w; }, SETS = ['pe', 'uniform', ...OPT.outfit.filter(o => o !== 'pe' && o !== 'uniform' && isObj(P.SETS?.[o]))];
 const LOCK = { 'bag:basket': ['done', 8], 'bag:drum': ['scrolls', 10] }, NEED = { done: ['个印章', '印章'], scrolls: ['个卷轴', '卷轴'], spirits: ['个墨灵', '墨灵'] };
@@ -76,6 +76,8 @@ P.whenFigures?.(() => { pics.clear(); if (cur?.me) { const s = cur.me.squash; cu
 function stageOff() { stand.geometry.dispose(); stand.material.dispose(); cv.remove(); R.dispose(); R.forceContextLoss(); R = cv = scene = cam = stand = null; }
 const apart = f => { const o = [U.bend.value, U.night.value, U.wind.value], c = U.focus.value.clone(), z = U.air?.value.z; if (U.air) U.air.value.z = 0; U.bend.value = 0; U.night.value = 0; U.focus.value.set(0, 0, 0); try { f(); } finally { [U.bend.value, U.night.value, U.wind.value] = o; U.focus.value.copy(c); if (U.air) U.air.value.z = z; } }; // the world outside keeps its own settings
 const aim = (y, h, asp, x = 0) => { cam.aspect = asp; const d = h / 2 / Math.tan(cam.fov * Math.PI / 360) / Math.min(1, asp * 1.25); cam.position.set(x, y + d * .1, d); cam.lookAt(x, y, 0); cam.updateProjectionMatrix(); };
+// where the eyes and eyebrows are, whatever the height and build: their middle, and how wide a picture shows both sides whole
+export const faceAt = head => { const v = new T.Vector3(0, .012, .2).applyMatrix4(head.matrixWorld); return { x: v.x, y: v.y, z: v.z, size: .37 * head.getWorldScale(new T.Vector3()).x }; };
 // a live figure in a box; onGone runs when the box has left the page
 function viewer(box, avatar, hey, onGone) {
   let me, raf = 0, last = 0, time = 0, W = 0, H = 0, live = false; const v = { yaw: 0, want: 0, drag: false, jobs: [], get me() { return me; },
@@ -90,7 +92,8 @@ function viewer(box, avatar, hey, onGone) {
   }
   function shoot([el, a, view, wide]) { // little pictures: the choice seen close up, on the player's own figure
     if (!el.isConnected) return; const key = view + (wide || '') + same(a); let c = pics.get(key); if (!c) { if (P.missingWear?.(a).length) { if ((el.tries = (el.tries || 0) + 1) < 4) P.needWear(a).then(() => { if (el.isConnected) v.jobs.push([el, a, view, wide]); }); return; }
-      const n = Math.min(cv.width, cv.height, 230), nw = Math.round(n * (wide ? .8 : 1)), q = R.getPixelRatio(), p = person({ name: '我', avatar: { ...a } }), [y, h, t, x = 0] = VIEW[view]; p.root.rotation.y = t; p.blink = 9; p.pose = 'plain'; scene.add(p.root); me.root.visible = stand.visible = false; p.disc.visible = false; for (let i = 0; i < 12; i++) p.update(.05, 1); p.root.updateMatrixWorld(true); aim(y * 1.04, h * (wide ? 1 : 1.04), nw / n, x ? x * 1.04 : 0); if (wide) { const d = h / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, y + d * .1, d); cam.lookAt(0, y, 0); cam.updateProjectionMatrix(); }
+      const n = Math.min(cv.width, cv.height, 230), nw = Math.round(n * (wide ? .8 : 1)), q = R.getPixelRatio(), p = person({ name: '我', avatar: { ...a } }), [y, h, t, x = 0] = VIEW[view]; p.root.rotation.y = t; p.blink = 9; p.pose = 'plain'; const front = view === 'eyes' || view === 'face'; p.steady = front; scene.add(p.root); me.root.visible = stand.visible = false; p.disc.visible = false; for (let i = 0; i < 12; i++) p.update(.05, 1); if (front) for (const b of [p.hip, p.chest, p.head]) b.rotation.set(0, 0, 0); p.root.updateMatrixWorld(true); aim(y * 1.04, h * (wide ? 1 : 1.04), nw / n, x ? x * 1.04 : 0); if (wide) { const d = h / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, y + d * .1, d); cam.lookAt(0, y, 0); cam.updateProjectionMatrix(); }
+      if (view === 'eyes') { const e = faceAt(p.head); cam.position.set(e.x, e.y, e.z + e.size / 2 / Math.tan(cam.fov * Math.PI / 360)); cam.lookAt(e.x, e.y, e.z); cam.updateProjectionMatrix(); }
       R.setScissorTest(true); R.setScissor(0, 0, nw / q, n / q); R.setViewport(0, 0, nw / q, n / q); R.clear(); R.render(scene, cam); c = document.createElement('canvas'); c.width = nw; c.height = n; c.getContext('2d').drawImage(cv, 0, cv.height - n, nw, n, 0, 0, nw, n); R.setScissorTest(false); R.setViewport(0, 0, W, H); p.dispose(); me.root.visible = stand.visible = true; pics.set(key, c); if (pics.size > 260) pics.delete(pics.keys().next().value); }
     el.width = c.width; el.height = c.height; el.getContext('2d').drawImage(c, 0, 0); el.classList.add('on'); }
   return v;
@@ -128,7 +131,7 @@ export function initWardrobe(ctx) {
   function redraw() { const y = $('.wd-picks').scrollTop; page(tab); $('.wd-picks').scrollTop = y; }
   function dice() { // garments only, all of them owned, in colours that go together
     const pick = l => l[Math.floor(Math.random() * l.length)], O = SETS.filter(o => has('outfit', o) && mine_('outfit', o)), a = S.avatar, o = pick(O.filter(o => o !== a.outfit)) || a.outfit, w = setFor(o, who()); for (const k in IDS) if (k in w && !has(k, w[k])) w[k] = has(k, a[k]) ? a[k] : BASE[k];
-    if (o !== 'uniform' && o !== 'pe') { if (Math.random() < .6) w.topC = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]); if (!whole(o) && Math.random() < .5) w.bottom = pick(bottomsFor(who(), o).filter(v => has('bottom', v))); if (w.lowC === w.topC && !whole(o)) w.lowC = 13; } else w.bottom = pick(bottomsFor(who(), o)); return fix({ ...w, who: who() }, owned), w; }
+    if (o !== 'uniform' && o !== 'pe') { if (!FESTIVE.test(o) && Math.random() < .6) w.topC = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]); if (!whole(o) && Math.random() < .5) w.bottom = pick(bottomsFor(who(), o).filter(v => has('bottom', v))); if (w.lowC === w.topC && !whole(o)) w.lowC = 13; } else w.bottom = pick(bottomsFor(who(), o)); return fix({ ...w, who: who() }, owned), w; }
   function refresh() { // pictures are drawn when their card comes into view
     const a = worn(), W = who(); seen?.disconnect(); view.jobs = []; const job = c => { const [k, v, w] = c.dataset.pic.split('|'); let o = { ...a, hold: 'none' };
       if (k === 'fit') Object.assign(o, garb(S.outfits[v]), { bag: 'none' }); else if (k === 'set') Object.assign(o, setFor(v, W), { bag: 'none' }); else if (k === 'outfit') Object.assign(o, setFor(v, W), { bag: 'none', badge: 'none', glasses: 'none', aidWalk: 'none' });
