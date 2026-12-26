@@ -20,10 +20,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12270233').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12270259').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12270233').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12270259').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -75,7 +75,7 @@ export function initAtlasMap(ctx) {
     const w = whereAmI(); if (w.away || w.bus) return false; if (w.zone) { w.zone.leave(); if (!await wait(() => !ctx.zone() && ctx.getMode() === 'play')) return false; } if (M().bvss.active) { ctx.toGate(); if (!await wait(() => !M().bvss.active, 3000)) return false; } return true;
   }
   const go = (place, how) => { const q = D.places.find(p => p.id === place && p.m) || D.world.places[place]; return q ? travelTo(q.m, place, how) : undefined; }; // one door for every journey; `how` is passed on for the choice of transport
-  async function travelTo(m, id, how) { sfx.tap?.(); ctx.close(); if (!await free()) return; const mod = M()[m], c = info(m, id); if (m === 'topic') return void tripTopic(D.places.find(p => p.id === id).tp); if (m === 'travel') return void mod.go(id); if (m === 'interiors') { const d = door(id); return void ctx.walkTo(d[0], d[1] + 1.1); } if (c.by === 'mrt') M().city.rideTo(c.station || c.zh, () => mod.enter(id)); else mod.enter(id); }
+  async function travelTo(m, id, how) { sfx.tap?.(); ctx.close(); if (m !== 'interiors' && m !== 'topic' && M().journeys?.travelBy) return void M().journeys.travelBy(id, how || null, M()[m]); if (!await free()) return; const mod = M()[m], c = info(m, id); if (m === 'topic') return void tripTopic(D.places.find(p => p.id === id).tp); if (m === 'travel') return void mod.go(id); if (m === 'interiors') { const d = door(id); return void ctx.walkTo(d[0], d[1] + 1.1); } if (c.by === 'mrt') M().city.rideTo(c.station || c.zh, () => mod.enter(id)); else mod.enter(id); }
   // a 世界 topic is a real trip: by train to its place on the island, or by plane, and then its own scene
   function tripTopic(id) { const at = D.trip[id], p = D.places.find(q => q.id === at), arrive = () => { const f = () => ctx.flyTopic(id); ctx.getMode() === 'play' && !ctx.zone() ? f() : wait(() => ctx.getMode() === 'play' && !ctx.zone(), 9000).then(f); }; if (p) M().city.rideTo(D.st.find(s => s.c.includes(p.s)).zh, arrive); else M().journeys.depart(at, info(D.world.places[at].m, at).zh, arrive); }
   async function toTopic(id) { sfx.tap?.(); ctx.close(); if (D.trip[id]) { if (await free()) tripTopic(id); return; } if ((whereAmI().zone || M().bvss.active && TOPIC[id].region !== 'xiaoyuan') && !await free()) return; ctx.flyTopic(id); }

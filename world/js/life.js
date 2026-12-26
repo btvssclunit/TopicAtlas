@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270233'; import { aside, force as claimed, raster } from './solid.js?v=12270233'; import { boxes } from './props.js?v=12270233';
-import { makePerson, RIG } from './people.js?v=12270233'; import { dressAs } from './include.js?v=12270233';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270259'; import { aside, force as claimed, raster } from './solid.js?v=12270259'; import { boxes } from './props.js?v=12270259';
+import { makePerson, RIG } from './people.js?v=12270259'; import { dressAs } from './include.js?v=12270259';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -429,7 +429,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12270233').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12270259').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -533,3 +533,5 @@ export function initLife(ctx) {
 // for people who are not part of a crowd (festival hosts): fasten things to their hands and hold a pose. Call the returned function after p.update
 export function give(p, hold, act = 'hold') { const own = [], grips = []; let has = 0, hasR = false; for (const h of [hold].flat()) { const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r), lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } const o = new T.Mesh(q.geometry(), MAT.solid); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); own.push(o); if (lv) grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); has = has || TWO.test(h) ? 2 : 1; hasR = R; }
   const a = { p, act, seed: 1.3, sc: p.root.scale.y || 1, grips, has, hasR }; const step = (dt, t, att = 0) => pose(a, t, dt, att); step.dispose = () => own.forEach(o => { o.removeFromParent(); o.geometry.dispose(); }); return step; }
+
+export { Troupe, pose as strike, HOLD, RIDE }; // the crowd on trains, platforms and buses (transit_crowd.js) is made of the same people
