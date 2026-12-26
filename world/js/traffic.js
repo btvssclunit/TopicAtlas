@@ -1,12 +1,15 @@
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12270507';
-import * as W from './world.js?v=12270507';
-import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12270507';
+import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12270529';
+import * as W from './world.js?v=12270529';
+import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12270529';
+import { townRoadAt } from './townplan.js?v=12270529';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
-export const kerb = makeKerb({ road: W.roadAt, ground: W.groundAt, cross: W.ZEBRA.map(q => ({ ...q, half: W.ZEBRA_HALF - .1, reach: 4.3 })) });
+// outside the walking area the roads of js/townplan.js count too: no crossing there, so nobody on foot, ever
+const roads = (x, z) => W.homeAt(x, z) > .16 ? W.roadAt(x, z) : min(W.roadAt(x, z), townRoadAt(x, z));
+export const kerb = makeKerb({ road: roads, ground: W.groundAt, cross: W.ZEBRA.map(q => ({ ...q, half: W.ZEBRA_HALF - .1, reach: 4.3 })) });
 export const LIFTDOOR = [[43, 32.35], [43, 43.05]]; // the third way over: the lifts of the bridge
 const LEN = W.LANEC.getLength(), ahead = (a, b) => ((b - a) % LEN + LEN) % LEN, SIG = kerb.cross.findIndex(q => q.sig);
 // where the two lanes pass the middle of each crossing

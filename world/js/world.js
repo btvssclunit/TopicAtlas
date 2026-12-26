@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270507';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270529';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -54,7 +54,7 @@ const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
 export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 32.9, 5.6, 1.9, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
-  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [73, 21, 2, 4.4, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave']];
+  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [73, 21, 2, 4.4, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave'], [-114, 60.6, 5.6, 5, 'pave']];
 const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
 const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 && b > 0 ? Math.sqrt(a * a + b * b) : Math.max(a, b); }; // signed distance to a plot edge
 const plot = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 ? b > 0 ? Math.sqrt(a * a + b * b) : a : b > 0 ? b : 0; };
@@ -66,8 +66,9 @@ const rowNoise = y => { const j = Math.floor(y), g = y - j, v = g * g * (3 - 2 *
 const rowFbm = y => { const a = rowNoise(y), b = rowNoise(y * 2.1), c = rowNoise(y * 4.3 + 7); return x => a(x) * .55 + b(x * 2.1 + 9) * .3 + c(x * 4.3) * .15; };
 const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1 + 9, y * 2.1) * .3 + noise(x * 4.3, y * 4.3 + 7) * .15;
 
+export const CULVERT = 101; // z where the canal ends in a headwall
 /* ---------- fields: height, land, path distance on a 1-unit grid ---------- */
-const NX = WORLD.w + 1, NZ = WORLD.d + 1, HGT = new Float32Array(NX * NZ), LAND = new Float32Array(NX * NZ), PTH = new Float32Array(NX * NZ);
+const NX = WORLD.w + 1, NZ = WORLD.d + 1, HGT = new Float32Array(NX * NZ), HOME = new Float32Array(NX * NZ), LAND = new Float32Array(NX * NZ), PTH = new Float32Array(NX * NZ);
 export function buildFields() {
   const spots = Object.values(SPOT);
   for (let j = 0; j < NZ; j++) { const Z = WORLD.z0 + j, shore = rowFbm(Z * .07), hill = rowFbm(Z * .045); for (let i = 0; i < NX; i++) {
@@ -77,15 +78,17 @@ export function buildFields() {
     const pd = flatD(x, z, LINES); if (d > -5 && pd < 13) d = Math.min(d, lerp(-5, 9, smooth(4, 13 + (shore(x * .07) - .5) * 4, flatD(x, z, WAYS)))); // a footpath never runs into the sea
     const rv = roadAt(x, z); if (rv < 9 && d > -5) d = Math.min(d, lerp(-5, 9, smooth(3, 9, rv))); // nor does the road
     let sd = 1e18; for (const s of spots) sd = Math.min(sd, (x - s[0]) * (x - s[0]) + (z - s[1]) * (z - s[1])); sd = Math.sqrt(sd);
-    let h = lerp(-4, 1.3, smooth(5, -5, d));
+    // two heights: home (minus outside the part students can walk in) and the land that is drawn, which goes on in every direction
+    let h = lerp(-4, 1.3, smooth(5, -5, d)), dip = h - 1.3;
     const inland = smooth(-3, -13, d), free = smooth(3, 13, pd) * smooth(8, 17, sd);
     h += inland * free * (hill(x * .045 + 3) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
     h += smooth(-22, -39, z) * smooth(2, -8, d) * 5.5;                       // the high north: 世界
-    const rd = flatD(x, z, RL); h = lerp(-1.7, h, smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd));
-    for (const [a, b, r] of POND) h = lerp(z < -35 ? h - 1.6 : -1.5, h, smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2));
-    const ro = roadAt(x, z); if (ro < 8) h = lerp(1.3, h, smooth(3, 8, ro));
-    for (const q of FLAT) { const o = plot(x, z, q), s = q[5] || 3.5; if (o < s && d < 5) h = lerp(1.3, h, smooth(0, s, o)); }
-    HGT[k] = h; LAND[k] = d; PTH[k] = pd;
+    h -= 1.3 * smooth(10, 4, Math.abs(x - 43)) * smooth(-28, -36, z) * smooth(-55, -49, z); // a shallow cutting, so there is room to walk under the MRT line
+    let H = h - dip; const rd = flatD(x, z, RL), cut = smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd); h = lerp(-1.7, h, cut); H = lerp(-1.7, H, z > CULVERT ? 1 : cut); // the canal goes under the ring road in a culvert
+    for (const [a, b, r] of POND) { const s = smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2); h = lerp(z < -35 ? h - 1.6 : -1.5, h, s); H = lerp(z < -35 ? H - 1.6 : -1.5, H, s); }
+    const ro = roadAt(x, z); if (ro < 8) { const s = smooth(3, 8, ro); h = lerp(1.3, h, s); H = lerp(1.3, H, s); }
+    for (const q of FLAT) { const o = plot(x, z, q), s = q[5] || 3.5; if (o < s && d < 5) { const t = smooth(0, s, o); h = lerp(1.3, h, t); H = lerp(1.3, H, t); } }
+    HGT[k] = H; HOME[k] = h; LAND[k] = d; PTH[k] = pd;
   } }
 }
 const bil = (A, x, z) => {
@@ -93,12 +96,15 @@ const bil = (A, x, z) => {
   return lerp(lerp(A[k], A[k + 1], u), lerp(A[k + NX], A[k + NX + 1], u), v);
 };
 // heights exactly as the land is drawn (triangles of STEP), so feet, benches and wheels meet the picture and not a smoother sum
-const STEP = 1.25, MX = Math.ceil(WORLD.w / STEP) + 2, MZ = Math.ceil(WORLD.d / STEP) + 2, LANDH = new Float32Array(MX * MZ); let landed = false; const land = () => { landed = true; for (let j = 0; j < MZ; j++) for (let i = 0; i < MX; i++) LANDH[j * MX + i] = bil(HGT, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); };
-export const groundAt = (x, z) => {
+const STEP = 1.25, MX = Math.ceil(WORLD.w / STEP) + 2, MZ = Math.ceil(WORLD.d / STEP) + 2, LANDH = new Float32Array(MX * MZ), HOMEH = new Float32Array(MX * MZ); let landed = false; const land = () => { landed = true; for (let j = 0; j < MZ; j++) for (let i = 0; i < MX; i++) { LANDH[j * MX + i] = bil(HGT, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); HOMEH[j * MX + i] = bil(HOME, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); } };
+const onLand = A => (x, z) => {
   if (!landed) land();
-  const fx = clamp((x - WORLD.x0) / STEP, 0, MX - 1.001), fz = clamp((z - WORLD.z0) / STEP, 0, MZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * MX + i, b = LANDH[k + 1], c = LANDH[k + MX];
-  if (u + v < 1) { const a = LANDH[k]; return a + (b - a) * u + (c - a) * v; } const d = LANDH[k + MX + 1]; return d + (c - d) * (1 - u) + (b - d) * (1 - v);
+  const fx = clamp((x - WORLD.x0) / STEP, 0, MX - 1.001), fz = clamp((z - WORLD.z0) / STEP, 0, MZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * MX + i, b = A[k + 1], c = A[k + MX];
+  if (u + v < 1) { const a = A[k]; return a + (b - a) * u + (c - a) * v; } const d = A[k + MX + 1]; return d + (c - d) * (1 - u) + (b - d) * (1 - v);
 };
+export const groundAt = onLand(LANDH);
+// the part students can walk in: above .16 inside it, minus outside. The hedge of js/townland.js stands on this line
+export const homeAt = onLand(HOMEH);
 export const pathAt = (x, z) => bil(PTH, x, z);
 // bridges and platforms: {x, z, w, d, y, arch, turn}
 export const DECKS = [
@@ -118,7 +124,7 @@ export const WALKS = [];
 const along = (x, z, q) => { const u = q[2] - q[0], v = q[3] - q[1], t = ((x - q[0]) * u + (z - q[1]) * v) / (u * u + v * v); return [t, Math.abs((x - q[0]) * v - (z - q[1]) * u) / Math.hypot(u, v)]; };
 export const PAD = { at: null }; // solid.js tells how high thin things lie on the land: mats, paving, courts
 export const floorAt = (x, z, y = 99) => {
-  const g = groundAt(x, z) + (PAD.at ? PAD.at(x, z) : 0), d = deckAt(x, z); let best = d > g && d < y + .9 ? d : g;
+  const hm = homeAt(x, z), g = (hm < .16 ? hm : groundAt(x, z)) + (PAD.at ? PAD.at(x, z) : 0), d = deckAt(x, z); let best = d > g && d < y + .9 ? d : g;
   for (const S of WALKS) { if ((x - S.x) ** 2 + (z - S.z) ** 2 > S.r * S.r) continue;
     for (const q of S.w) { const [t, o] = along(x, z, q); if (t < 0 || t > 1 || o > q[4]) continue; const h = q[5] + (q[6] - q[5]) * t; if (h > best && (h < y + .9 || h - g < 2.6)) best = h; } // low undersides count as a wall
     if (y < 90) for (const q of S.k) { const [t, o] = along(x, z, q); if (t < -.02 || t > 1.02 || o > .3) continue; const h = q[4] + (q[5] - q[4]) * t; if (y > h - .8 && y < h + .95) best = Math.max(best, h + 1.05); } }
@@ -142,7 +148,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   // painted ground, 4 texels a unit
   const S = 6, W = WORLD.w * S, D = WORLD.d * S, px = new Uint8Array(W * D * 4);
   const col = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#e8d9b5'), wet = col('#c7b994'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#e9ddc6'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), tar = col('#6d7074'), track = col('#dd6b52');
+  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#c9c3ab'), wet = col('#a5a48f'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#a8a795'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#bfbdab'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), tar = col('#6d7074'), track = col('#dd6b52');
   let R = 0, Gn = 0, Bl = 0; const over = (c, t) => { R += (c[0] - R) * t; Gn += (c[1] - Gn) * t; Bl += (c[2] - Bl) * t; }, under = (c, t) => { R = c[0] + (R - c[0]) * t; Gn = c[1] + (Gn - c[1]) * t; Bl = c[2] + (Bl - c[2]) * t; };
   for (let j = 0; j < D; j++) { if (rest && performance.now() - t0 > 14) await pause();
     const z = WORLD.z0 + (j + .5) / S, nA = rowFbm(z * .065), nB = rowFbm(z * .06), nM = rowNoise(z * 1.7), nW = rowNoise(z * .8), near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] <= .5), mz = ((z % 1.5 + 1.5) % 1.5 < .09), bz = Math.floor(z / 1.5);
@@ -154,7 +160,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
       R = g1[0]; Gn = g1[1]; Bl = g1[2]; over(g2, smooth(.35, .7, n)); over(g3, smooth(.55, .8, nB(x * .06 + 20)) * .7); over(g2, smooth(.7, .9, m) * .35);
       const sx = groundAt(x + .8, z) - groundAt(x - .8, z), sz = groundAt(x, z + .8) - groundAt(x, z - .8), slope = Math.sqrt(sx * sx + sz * sz) / 1.6; if (slope > .85) over(rock, smooth(.85, 1.3, slope) * .8);
     } under(sand, smooth(.55, 1.05, h + wob * .5)); under(wet, smooth(-.05, .4, h));
-    if (z > -36 && h < 1.5 && h > -.6) { const rd = flatD(x, z, RL); if (rd < 9) over(((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
+    if (z > -36 && h < 1.5 && h > -.6) { const rd = flatD(x, z, RL); if (rd < 9) over(((h * 5 + .1) % 1 < .16) ? edge : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
     under(deep, smooth(-2.2, -.2, h));
     if (h > .3) {
       for (const q of near) { if (Math.abs(x - q[0]) - q[2] > .5) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
@@ -240,8 +246,8 @@ export function buildLand(scene, ramp) {
     const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   }
 
-  // sea, river and ponds share one painted sheet
-  const wg = new T.PlaneGeometry(460, 390, 46, 39).rotateX(-Math.PI / 2);
+  // canal and ponds share one painted sheet, hidden under the land everywhere else
+  const wg = new T.PlaneGeometry(210, 170, 28, 22).rotateX(-Math.PI / 2);
   const water = new T.Mesh(wg, new T.ShaderMaterial({
     fog: true, uniforms: { ...uni(), ...FOG },
     vertexShader: `${GLSL.uni} varying vec3 vWp; varying float vFogDepth; void main(){ vec4 wp = modelMatrix * vec4(position, 1.); wp.y += .018 * sin(uTime * .65 + wp.x * .22) ; vWp = wp.xyz; ${GLSL.bend} vec4 mv = viewMatrix * wp; vFogDepth = -mv.z; gl_Position = projectionMatrix * mv; }`,
@@ -268,7 +274,7 @@ export function buildLand(scene, ramp) {
         #include <colorspace_fragment>
        }`
   }));
-  water.position.set(0, 0, 0); water.frustumCulled = false; scene.add(water);
+  water.position.set(0, 0, 18); water.frustumCulled = false; scene.add(water);
 }
 
 export function buildSky(scene) {
