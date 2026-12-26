@@ -1,12 +1,12 @@
-import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261220';
-import * as W0 from './world.js?v=12261220'; import { initTravel } from './travel.js?v=12261220';
+import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261427';
+import * as W0 from './world.js?v=12261427'; import { initTravel } from './travel.js?v=12261427';
 let travel = null; const W = { ...W0, floorAt: (x, z, y) => travel?.active ? travel.floorAt(x, z, y) : W0.floorAt(x, z, y), groundAt: (x, z) => travel?.active ? travel.groundAt(x, z) : W0.groundAt(x, z) };
-import * as P from './props.js?v=12261220'; import { initSolid } from './solid.js?v=12261220'; import { buildCampus } from './campus.js?v=12261220';
-import { makePerson, umbrella } from './people.js?v=12261220'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261220'; import { initPoints } from './points.js?v=12261220';
-import { initLife, placeNpcs, dayFromClock } from './life.js?v=12261220'; import * as A from './audio.js?v=12261220';
-import { senseWater } from './music.js?v=12261220'; import { initDialogue } from './dialogue.js?v=12261220'; import { initInclude, makeWith } from './include.js?v=12261220';
-import { initFeedback } from './feedback.js?v=12261220'; import { initExplore } from './explore.js?v=12261220'; import { initMenu, makeSay, savedView } from './menu.js?v=12261220';
-import { initInteriors } from './interiors.js?v=12261220'; import { initChapter3 } from './chapter3.js?v=12261220'; import { initUbin } from './ubin.js?v=12261220'; import { initAbroad } from './abroad.js?v=12261220'; import { initHeritage } from './heritage.js?v=12261220'; import { initSeasons } from './seasons.js?v=12261220'; import { initRides } from './rides.js?v=12261220'; import { initCity } from './city.js?v=12261220'; import { initPlantbook } from './plantbook.js?v=12261220'; import { initQuests } from './quests.js?v=12261220'; import { buildEstate } from './estate.js?v=12261220'; import { initAtmosphere } from './atmosphere.js?v=12261220'; import { initLights, plantLamps } from './lights.js?v=12261220';
+import * as P from './props.js?v=12261427'; import { initSolid } from './solid.js?v=12261427'; import { buildCampus } from './campus.js?v=12261427';
+import { makePerson, umbrella } from './people.js?v=12261427'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261427'; import { initPoints } from './points.js?v=12261427';
+import { initLife, placeNpcs, dayFromClock } from './life.js?v=12261427'; import * as A from './audio.js?v=12261427';
+import { senseWater } from './music.js?v=12261427'; import { initDialogue } from './dialogue.js?v=12261427'; import { initInclude, makeWith } from './include.js?v=12261427';
+import { initFeedback } from './feedback.js?v=12261427'; import { initExplore } from './explore.js?v=12261427'; import { initMenu, makeSay, savedView } from './menu.js?v=12261427';
+import { initInteriors } from './interiors.js?v=12261427'; import { initChapter3 } from './chapter3.js?v=12261427'; import { initUbin } from './ubin.js?v=12261427'; import { initAbroad } from './abroad.js?v=12261427'; import { initHeritage } from './heritage.js?v=12261427'; import { initSeasons } from './seasons.js?v=12261427'; import { initRides } from './rides.js?v=12261427'; import { initCity } from './city.js?v=12261427'; import { initPlantbook } from './plantbook.js?v=12261427'; import { initQuests } from './quests.js?v=12261427'; import { buildEstate } from './estate.js?v=12261427'; import { initAtmosphere } from './atmosphere.js?v=12261427'; import { initLights, plantLamps } from './lights.js?v=12261427';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), view = savedView(), calm = view.calm ?? matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -18,7 +18,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
   for (const k in o) if (!(k in S)) S[k] = o[k]; } catch { } const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 if (/^(G[123]|HCL)$/.test(Q.get('stream') || '')) S.stream = Q.get('stream');
 
-const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=12261220').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['passages.json', 'voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
+const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=12261427').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['passages.json', 'voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
 const fail = m => { $('#go').textContent = m; $('#go').disabled = true; };
 // the start card works while the world is still being painted: choose a level, change the look, press start; an early press is remembered
 let eager = false; { const g = $('#go'), L = [...$('#streams').children], f = () => L.forEach(b => b.classList.toggle('on', b.textContent === S.stream)); L.forEach(b => b.onclick = () => { S.stream = b.textContent; f(); save(); }); f(); g.disabled = false; g.textContent = Object.keys(S.done).length ? '继续旅程' : '出发'; g.onclick = () => { eager = true; g.textContent = '正在画世界……'; g.disabled = true; A.start(); }; }
