@@ -45,6 +45,7 @@
    {"to":"lake","text":"这里十分幽静，天空和树木都倒映出来。两只白色的鸟慢慢游过，身后留下弯弯的水纹。","hint":"能照出倒影、又有鸟游泳的地方，一定有水。","yes":"没错！牌子挂好了，游客又能看懂这里的故事了。"}],
   "no":"这里是{x}，跟介绍不太一样。"},
  "fact":{"t":"新加坡植物园在 2015 年列入联合国教科文组织世界遗产名录，是名录上唯一的热带植物园。","url":"https://www.nparks.gov.sg/sbg/about/singapore-s-first-unesco-world-heritage-site","src":"National Parks Board"},
+ "looks":{"fowl":["公鸡一家","公鸡走在前面，母鸡带着小鸡找虫吃。看看就好，别喂它们。"],"fish":["湖里的鱼","你一走近，鱼儿就游过来，水面上起了一圈一圈的水纹。"],"fall":["落下来的花","风一吹，几朵小黄花飘了下来，落在你的脚边。"]},
  "stamp":{"name":"植物观察员","sub":"抓住特点，就能认出植物。"}},
 "gardens":{"name":"滨海湾花园","py":"Bīnhǎiwān Huāyuán","en":"Gardens by the Bay","unit":"s2u3","hello":"天黑了，擎天树就要亮灯了。",
  "signs":{"brand":"滨海湾花园","dome":"冷室花园","sky":"空中走道","ctrl":"灯光控制台"},
@@ -59,6 +60,7 @@
    {"c":["只要","大家节约用电，","璀璨的灯光","就能亮得更久。"],"yes":"整个花园都亮了！"}],
   "thanks":"太美了！句子通顺了，整个花园也跟着亮了。"},
  "fact":{"t":"擎天树之间的空中走道长 128 米，离地面 22 米，大约有七层楼那么高。","url":"https://www.gardensbythebay.com.sg/en/attractions/ocbc-skyway.html","src":"Gardens by the Bay"},
+ "looks":{"otter":["水獭一家","它们一边游，一边吱吱叫。别靠近，也别喂它们，让它们安心回家。"],"mist":["水雾","细细的水雾喷出来，石壁上的植物又喝到水了。"],"lie":["躺着看灯","大家躺在草地上，灯光好像从天上洒下来。"]},
  "stamp":{"name":"点灯小导演","sub":"词序对了，句子就亮了。"}},
 "eastcoast":{"name":"东海岸公园","py":"Dōnghǎi'àn Gōngyuán","en":"East Coast Park","unit":"s2u5","hello":"海风吹来了，风筝也飞起来了。",
  "signs":{"brand":"东海岸公园","rent":"脚踏车出租","bbq":"烧烤区","path":"脚踏车道"},
@@ -73,5 +75,6 @@
    {"to":"pier","text":"这次它飞得最远。沿着伸到海里的石堤一直走，走到不能再走为止。","hint":"不是走到一半就停。要走到石堤的尽头。","yes":"抓住了！谢谢你，你听得真清楚！"}],
   "no":"这里是{x}，没有风筝。"},
  "fact":{"t":"东海岸公园建在填海得来的土地上，1970 年代开放，现在是国人常去的海边公园。","url":"https://mnd.gov.sg/newsroom/speeches/view/speech-by-minister-desmond-lee-at-east-coast-park-habitat-enhancement-event-and-long-island-announcement","src":"Ministry of National Development"},
+ "looks":{"castle":["沙堡","海浪一来，沙堡就矮了一截。孩子们笑着说：“再堆一座！”"],"crab":["小螃蟹","它横着跑，一眨眼就钻进沙洞里。看看就好，别抓它。"],"ship":["海上的大船","远远的海面上停着许多大船，它们在等候进港。"]},
  "stamp":{"name":"海边好帮手","sub":"听懂方位，就能找到风筝。"}}
 }}
