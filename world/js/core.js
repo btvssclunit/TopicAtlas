@@ -12,25 +12,30 @@ export const U = {
 };
 const box4 = `vec4(${WORLD.x0.toFixed(1)}, ${WORLD.z0.toFixed(1)}, ${WORLD.w.toFixed(1)}, ${WORLD.d.toFixed(1)})`;
 export const GLSL = {
-  uni: `uniform float uTime, uBend, uWind; uniform vec3 uFocus, uEye; uniform vec4 uAir;
+  uni: `precision highp float;
+    uniform float uTime, uBend, uWind; uniform vec3 uFocus, uEye; uniform vec4 uAir;
     // 0..1 where a gust front is passing; fronts roll along (.93, .37) and are bent sideways so they never look ruled
     float gustAt(vec2 p){ float k = .5 + .5 * sin(dot(p, vec2(.93, .37)) * .17 - uAir.y + .9 * sin(dot(p, vec2(-.37, .93)) * .08)); return uAir.x * k * k * k; }`,
   bend: `vec3 q_ = wp.xyz - uFocus; wp.y -= dot(q_.xz, q_.xz) * uBend;`,
-  ink: `uniform sampler2D uPaint; uniform float uNight; varying vec3 vWp;
+  ink: `// Shared linear-light exposure and hue-preserving filmic shoulder, before output encoding.
+    vec3 lookTone(vec3 c){ c = max(c, vec3(0.)) * .92; float y = dot(c, vec3(.2126,.7152,.0722));
+      float t = (y * (2.51 * y + .03)) / (y * (2.43 * y + .59) + .14);
+      return c * (mix(y, t, .72) / max(y, .0001)); }
+    uniform sampler2D uPaint; uniform float uNight; varying vec3 vWp;
     vec2 wuv(vec2 p){ vec4 b = ${box4}; return (p - b.xy) / b.zw; }
     // soft cloud shadows drifting over everything; cool and light, never grey
     vec3 cloudy(vec3 c, vec2 p){ vec2 q = p * .052 - vec2(.93, .37) * uAir.w; float k = sin(q.x + 1.6 * sin(q.y * .8 + 1.)) + sin(q.y * 1.3 + 1.4 * sin(q.x * .7 - uAir.w * .3)); float s = uAir.z * smoothstep(.35, 1.25, k), l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, 1. + .10 * s) * mix(vec3(1. + .035 * uAir.z, 1. + .025 * uAir.z, 1.), vec3(.80,.86,.92), s); }
-    vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return clamp(mix(vec3(l), c, 1.14), 0., 1.); } // the land is in full colour from the start
+    vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, .94); } // the land is in full colour from the start
     vec3 inkmark(vec3 c, vec2 p){ c = cloudy(c, p); // only a landmark waiting for its stories is still ink
       float k = texture2D(uPaint, wuv(p)).r; float l = dot(c, vec3(.3,.55,.15));
-      vec3 ink = mix(vec3(.30,.40,.41), vec3(.95,.91,.82), smoothstep(.05,.9,l)); vec3 rich = clamp(mix(vec3(l), c, 1.16), 0., 1.);
+      vec3 ink = mix(vec3(.30,.40,.41), vec3(.95,.91,.82), smoothstep(.05,.9,l)); vec3 rich = mix(vec3(l), c, .94);
       return mix(mix(ink, c, .22), rich, k); }`
 };
 const ramp = (() => { // three soft steps
   const n = 64, d = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) {
     const x = i / (n - 1), s = (a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const v = .42 + .28 * s(.38, .54) + .3 * s(.6, .8); d.set([v * 255, v * 255, v * 255, 255], i * 4);
+    const v = .26 + .36 * s(.28, .48) + .38 * s(.64, .84); d.set([v * 255, v * 255, v * 255, 255], i * 4);
   }
   const t = new T.DataTexture(d, n, 1); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
 })();
@@ -40,21 +45,34 @@ export function soft(opt = {}, base = {}) {
   const m = opt.glow ? new T.MeshBasicMaterial({ vertexColors: true, ...base }) : new T.MeshToonMaterial({ vertexColors: true, gradientMap: ramp, ...base });
   return patch(m, opt);
 }
-// Painted shade: how lit a pixel is decides its colour. Shade turns violet on walls and teal where it faces the sky,
-// undersides near the land pick up a little green from the grass, and full sun is a touch warmer.
-const SHADE = body => { const soft_ = body ? '.6' : '1.', wall_ = body ? 'vec3(1.14,.95,1.03)' : 'vec3(1.13,.93,1.17)'; return `
+// Three broad light families. Direct diffuse retains Three's shadow-map visibility;
+// reducing the ambient contribution restores form even when low quality has no shadow map.
+const SHADE = body => `
   #if NUM_DIR_LIGHTS > 0
-  { float l_ = clamp(dot(reflectedLight.directDiffuse, vec3(3.14159)) / (dot(diffuseColor.rgb, directionalLights[0].color) + .001), 0., 1.);
-    float up_ = dot(normalize(normal), viewMatrix[1].xyz), s_ = smoothstep(.85, .1, l_), d_ = (1. - uNight * .7) * ${soft_};
-    vec3 cool_ = mix(${wall_}, vec3(.90,1.03,1.13), smoothstep(-.1, .9, up_));
-    outgoingLight *= mix(vec3(1.045,1.,.94), cool_, s_) * d_ + 1. - d_;
-    outgoingLight += diffuseColor.rgb * vec3(.26,.31,.08) * smoothstep(.35, -.8, up_) * smoothstep(7., 0., vWp.y - max(uFocus.y, 0.) + 1.) * d_; }
-  #endif`; };
+  { vec3 n_ = normalize(normal); float up_ = dot(n_, viewMatrix[1].xyz);
+    float energy_ = max(dot(diffuseColor.rgb * directionalLights[0].color, vec3(.2126,.7152,.0722)), .0001);
+    float sun_ = clamp(dot(reflectedLight.directDiffuse, vec3(.2126,.7152,.0722)) * 3.14159 / energy_, 0., 1.);
+    float mid_ = smoothstep(.27, .48, sun_), high_ = smoothstep(.65, .86, sun_);
+    vec3 shade_ = mix(vec3(.64,.73,.86), vec3(.69,.81,.79), smoothstep(-.2,.85,up_));
+    vec3 light_ = mix(shade_, vec3(.94,.96,.89), mid_); light_ = mix(light_, vec3(1.18,1.08,.91), high_);
+    ${body.plain ? 'light_ = mix(vec3(.91,.93,.98), light_, .48);' : ''}
+    vec3 formed_ = diffuseColor.rgb * light_ + reflectedLight.indirectDiffuse * .18;
+    outgoingLight = mix(formed_ + totalEmissiveRadiance, outgoingLight, uNight * .85);
+    ${body.ground ? '' : `float land_ = texture2D(uField, clamp(wuv(vWp.xz), vec2(0.), vec2(1.))).r;
+    float contact_ = 1. - smoothstep(.04, 1.15, max(vWp.y - land_, 0.));
+    outgoingLight *= mix(vec3(1.), vec3(.81,.87,.88), contact_ * (1. - uNight * .5));`}
+    ${body.leaf ? `// Green mask excludes woody stems and flowers sharing the tree material.
+    float green_ = smoothstep(.015,.10,diffuseColor.g - max(diffuseColor.r,diffuseColor.b));
+    float back_ = pow(max(dot(normalize(vViewPosition), -directionalLights[0].direction), 0.), 3.);
+    float edge_ = pow(1. - abs(dot(n_, normalize(vViewPosition))), 2.);
+    outgoingLight += diffuseColor.rgb * vec3(.82,.65,.25) * green_ * (back_ * .22 + edge_ * high_ * .12) * (1. - uNight);` : ''}
+  }
+  #endif`;
 export function patch(m, opt) {
   const lit = !m.isMeshBasicMaterial && !opt.disc && !opt.face;
   m.customProgramCacheKey = () => JSON.stringify(opt);
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air });
+    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air, uField: U.field });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;${opt.see ? '\nattribute vec2 aTall; varying float vHide;' : ''}`)
       .replace('#include <project_vertex>', `
         vec4 wp = vec4(transformed, 1.);
@@ -71,15 +89,26 @@ export function patch(m, opt) {
         #endif` : ''}
         ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}${opt.see ? '\nvarying float vHide;' : ''}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.see ? '\nvarying float vHide;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
           float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
           if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = min(smoothstep(.85, 1.3, r_), smoothstep(.9, 1.5, length(vWp - a_)) + step(.0, -t_));
           if (f_ < n_) discard; } }` : ''}`)
-      .replace('#include <opaque_fragment>', `${lit ? SHADE(opt.plain) : ''}\n#include <opaque_fragment>`)
-      .replace('#include <fog_fragment>', `${opt.glow ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb * .82, min(gl_FragColor.rgb * 1.5 + .12, vec3(1.)), uNight);' : ''}
-        ${opt.ink ? 'gl_FragColor.rgb = inkmark(gl_FragColor.rgb, vWp.xz);' : opt.disc || opt.face ? '' : opt.plain ? 'gl_FragColor.rgb = cloudy(gl_FragColor.rgb, vWp.xz);' : 'gl_FragColor.rgb = inkwash(gl_FragColor.rgb, vWp.xz);'}\n#include <fog_fragment>`);
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        ${!opt.plain && !opt.leaf && !opt.board && lit ? `{ float value_ = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
+          diffuseColor.rgb = mix(vec3(value_) * vec3(1.025,1.,.96), diffuseColor.rgb, .87); }` : ''}
+        ${opt.leaf ? `{ float green_ = smoothstep(.015,.10,diffuseColor.g - max(diffuseColor.r,diffuseColor.b));
+          float patch_ = .5 + .3 * sin(vWp.x * .15 + sin(vWp.z * .11)) + .2 * sin(vWp.z * .23 - vWp.x * .06);
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.12,.25,.115), vec3(.29,.42,.16), patch_), green_ * .46); }` : ''}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        ${opt.leaf ? `{ float green_ = smoothstep(.015,.10,diffuseColor.g - max(diffuseColor.r,diffuseColor.b));
+          normal = normalize(mix(normal, viewMatrix[1].xyz, green_ * .14)); }` : ''}`)
+      .replace('#include <opaque_fragment>', `${lit ? SHADE(opt) : ''}
+        ${opt.glow ? 'outgoingLight *= mix(.82, 1.35, uNight);' : ''}
+        ${opt.ink ? 'outgoingLight = inkmark(outgoingLight, vWp.xz);' : opt.disc || opt.face ? '' : opt.plain ? 'outgoingLight = cloudy(outgoingLight, vWp.xz);' : 'outgoingLight = inkwash(outgoingLight, vWp.xz);'}
+        outgoingLight = lookTone(outgoingLight);
+        #include <opaque_fragment>`);
   };
   return m;
 }
@@ -139,7 +168,7 @@ export class Paint {
 }
 export const MAT = {};
 export function initMaterials() {
-  MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.leaf = soft({ see: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
+  MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.leaf = soft({ see: 1, leaf: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
   MAT.flag = soft({ wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }); MAT.glow = soft({ glow: 1 });
   MAT.reed = soft({ wind: 'position.y * position.y * .035' });
 }

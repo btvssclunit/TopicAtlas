@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261008';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261008';
-import { circles, boxes, movers } from './props.js?v=12261008';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261016';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261016';
+import { circles, boxes, movers } from './props.js?v=12261016';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -30,14 +30,14 @@ export class Paint extends Paint0 {
 const words = []; export const TX = { x: 0, y: 0, z: 0, ry: 0 };
 export function board(t, x, y, z, w, h, o = {}) { const c = cos(TX.ry), s = sin(TX.ry); words.push({ t, w, h, bg: C.teal, fg: '#fffaf0', ...o, x: TX.x + x * c + z * s, y: TX.y + y, z: TX.z - x * s + z * c, ry: TX.ry + (o.ry || 0) }); }
 function buildBoards(scene) {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d'), cell = {}, P = [], N = [], Q = [], R = 72; let cx = 0, cy = 0;
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 2048; const g = cv.getContext('2d'), cell = {}, P = [], N = [], Q = [], R = 72; let cx = 0, cy = 0;
   for (const b of words) {
     const k = [b.t, b.bg, b.fg, (b.w / b.h).toFixed(1)].join(), w = Math.min(1000, Math.round(R * b.w / b.h));
     if (!cell[k]) { if (cx + w > 1024) { cx = 0; cy += R + 2; } g.fillStyle = b.bg; g.fillRect(cx, cy, w, R); const f = Math.min(R * .72, w * .86 / [...b.t].reduce((n, c) => n + (c < 'z' ? .6 : 1), 0)); g.font = `900 ${f}px "Noto Sans SC","PingFang SC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = b.fg; if (b.t === '@') { g.save(); g.translate(cx + w / 2, cy + R / 2); g.strokeStyle = g.fillStyle; g.lineWidth = 5.5; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.arc(-3, -23, 5.5, 0, 7); g.fill(); g.beginPath(); g.moveTo(-3, -13); g.lineTo(-2, 4); g.lineTo(11, 4); g.lineTo(17, 20); g.lineTo(22, 18); g.moveTo(-3, -6); g.lineTo(9, -6); g.stroke(); g.beginPath(); g.arc(-2, 11, 14, -2.4, .75, true); g.stroke(); g.restore(); } else g.fillText(b.t, cx + w / 2, cy + R * .53); cell[k] = [cx + 1, cy + 1, cx + w - 1, cy + R - 1]; cx += w + 2; }
-    const [u0, v0, u1, v1] = cell[k].map(v => v / 1024), c = cos(b.ry), s = sin(b.ry), at = (i, j) => { P.push(b.x + i * b.w / 2 * c, b.y + j * b.h / 2, b.z - i * b.w / 2 * s); N.push(s, 0, c); Q.push(i < 0 ? u0 : u1, 1 - (j < 0 ? v1 : v0)); };
+    const [u0, v0, u1, v1] = cell[k].map((v, i) => v / (i % 2 ? 2048 : 1024)), c = cos(b.ry), s = sin(b.ry), at = (i, j) => { P.push(b.x + i * b.w / 2 * c, b.y + j * b.h / 2, b.z - i * b.w / 2 * s); N.push(s, 0, c); Q.push(i < 0 ? u0 : u1, 1 - (j < 0 ? v1 : v0)); };
     at(-1, -1); at(1, -1); at(1, 1); at(-1, -1); at(1, 1); at(-1, 1);
   }
-  if (cy > 1024 - R) console.error('boards: picture is full', cy);
+  if (cy > 2048 - R) console.error('boards: picture is full', cy);
   const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const geo = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); geo.setAttribute('position', f(P, 3)); geo.setAttribute('normal', f(N, 3)); geo.setAttribute('uv', f(Q, 2));
   const m = new T.Mesh(geo, soft({ board: 1, see: 1 }, { vertexColors: false, map: t, polygonOffset: true, polygonOffsetFactor: -2 })); m.frustumCulled = false; scene.add(m);
 }

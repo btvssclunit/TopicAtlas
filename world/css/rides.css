@@ -18,3 +18,7 @@
 @media (max-height:480px){#ridebar{top:calc(74px + env(safe-area-inset-top))}#ridebar .task{max-width:270px;padding:7px 14px}#ridebar .task p{font-size:14px;padding-top:1px;padding-bottom:1px}}
 @media (max-width:700px){.bussign{font-size:16px;padding:9px 16px}.busbar{gap:8px}.busbar button{padding:0 13px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){#ridebar button,.busbar button{transition:none}}
+#ridebar.in{top:calc(150px + env(safe-area-inset-top))}#ridebar.in .task{display:none}
+#ridebar .task small,.rulebox h3 small,.bookwords i{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (max-width:700px){#ridebar{top:calc(110px + env(safe-area-inset-top))}#ridebar.in{top:calc(164px + env(safe-area-inset-top))}}
+@media (max-height:480px){#ridebar{top:calc(86px + env(safe-area-inset-top))}#ridebar.in{top:calc(136px + env(safe-area-inset-top))}}

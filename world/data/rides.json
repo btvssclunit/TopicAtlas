@@ -1,39 +1,282 @@
 {
-  "status": "待审",
-  "ui": {
-    "stand": "借车处", "ride": "骑上 · ", "sit": "坐上 · ", "off": "下车", "book": "出行手册", "ok": "知道了", "got": "学到新词语：", "jump": "跳",
-    "steep": "这里太陡了", "steepMore": "轮子上不去。换一条平坦的路，或者找一找坡道。", "back": "借来的车已经送回借车处了。", "inside": "车子停在门口等你。",
-    "chair": "我坐轮椅", "chairOn": "我坐轮椅：开", "chairOff": "我坐轮椅：关", "how": "我怎么走", "walk": "走路", "chairShort": "坐轮椅", "chairSaved": "设定好了。所有话题都可以坐着轮椅完成。",
-    "bookSub": "这些提醒根据新加坡陆路交通管理局的规则写成。", "words": "出行词语", "noWord": "还没学到", "link": "看官方网页", "done": "完成了！", "all": "你已经学会用这种车了。"
+ "status": "待审",
+ "ui": {
+  "stand": "借车处",
+  "ride": "骑上 · ",
+  "sit": "坐上 · ",
+  "off": "下车",
+  "book": "出行手册",
+  "ok": "知道了",
+  "got": "学到新词语：",
+  "jump": "跳",
+  "steep": "这里太陡了",
+  "steepMore": "轮子上不去。换一条平坦的路，或者找一找坡道。",
+  "back": "借来的车已经送回借车处了。",
+  "inside": "车子停在门口等你。",
+  "chair": "我坐轮椅",
+  "chairOn": "我坐轮椅：开",
+  "chairOff": "我坐轮椅：关",
+  "how": "我怎么走",
+  "walk": "走路",
+  "chairShort": "坐轮椅",
+  "chairSaved": "设定好了。所有话题都可以坐着轮椅完成。",
+  "bookSub": "这些提醒根据新加坡陆路交通管理局的规则写成。",
+  "words": "出行词语",
+  "noWord": "还没学到",
+  "link": "看官方网页",
+  "done": "完成了！",
+  "all": "你已经学会用这种车了。",
+  "board": "上车",
+  "liftUp": "乘电梯上天桥",
+  "liftDown": "乘电梯下去",
+  "liftTop": "到天桥上了",
+  "liftLow": "到地面了"
+ },
+ "rides": {
+  "bike": {
+   "zh": "脚踏车",
+   "py": "jiǎotàchē",
+   "en": "bicycle",
+   "horn": "铃",
+   "hello": "先看一看刹车，再出发。",
+   "rules": [
+    "人行道上，时速不可以超过 10 公里。",
+    "脚踏车道和共用道上，时速不可以超过 25 公里。",
+    "看到“行人专用道”，不可以骑进去。",
+    "骑到马路上，一定要戴头盔。",
+    "骑车的时候，不可以用手机。"
+   ],
+   "task": [
+    [
+     "bell",
+     "按一按车铃，提醒前面的人。",
+     "车铃"
+    ],
+    [
+     "go",
+     "沿着小路，慢慢骑一段。",
+     "头盔"
+    ],
+    [
+     "stop",
+     "放开方向，刹车停下来。",
+     "刹车"
+    ]
+   ]
   },
-  "rides": {
-    "bike": { "zh": "脚踏车", "py": "jiǎotàchē", "en": "bicycle", "horn": "铃", "hello": "先看一看刹车，再出发。",
-      "rules": ["人行道上，时速不可以超过 10 公里。", "脚踏车道和共用道上，时速不可以超过 25 公里。", "看到“行人专用道”，不可以骑进去。", "骑到马路上，一定要戴头盔。", "骑车的时候，不可以用手机。"],
-      "task": [["bell", "按一按车铃，提醒前面的人。", "车铃"], ["go", "沿着小路，慢慢骑一段。", "头盔"], ["stop", "放开方向，刹车停下来。", "刹车"]] },
-    "chair": { "zh": "轮椅", "py": "lúnyǐ", "en": "wheelchair", "horn": "挥手", "hello": "双手推动轮圈，就可以前进。",
-      "rules": ["轮椅可以走人行道、行人专用道、脚踏车道和共用道。", "上下坡的时候，走坡道比较安全。", "想帮忙推轮椅，先问一问对方。"],
-      "task": [["go", "双手推轮圈，向前走一段。", "轮椅"], ["turn", "慢慢转一个弯。", "坡道"], ["stop", "停稳了，再和别人打招呼。", "无障碍"]] },
-    "pma": { "zh": "电动代步车", "py": "diàndòng dàibùchē", "en": "mobility scooter (a Personal Mobility Aid, PMA)", "horn": "喇叭", "hello": "这种车帮助行动不便的人出门。在这里，大家都可以试一试。",
-      "rules": ["电动代步车的时速不可以超过 6 公里。", "它可以走人行道和脚踏车道，不可以走马路。", "真正上路以前，使用者要有需要用车的证明，有些人可以免去证明。"],
-      "task": [["go", "握好扶手，向前开一段。", "扶手"], ["bell", "人多的地方，先按一下喇叭。", "慢行"], ["stop", "放开方向，等车子停稳。", "让路"]] },
-    "kick": { "zh": "滑板车", "py": "huábǎnchē", "en": "kick scooter (no motor)", "horn": "铃", "hello": "这是没有马达的滑板车，用脚蹬地就能前进。",
-      "rules": ["没有马达的滑板车可以走人行道，时速不可以超过 10 公里。", "有马达的滑板车不可以走人行道，也不可以上马路。", "人多的地方，下来推着走。"],
-      "task": [["go", "一只脚蹬地，滑行一段。", "滑行"], ["bell", "从别人身边经过，先按一下铃。", "提醒"], ["stop", "放开方向，慢慢停下来。", "刹车"]] },
-    "bus": { "zh": "巴士", "py": "bāshì", "en": "public bus", "hello": "请先让车上的人下车，再排队上车。",
-      "rules": ["车还没停稳，不要离开座位。", "站着的时候，握紧扶手。", "看到有需要的人，请把座位让给他们。"],
-      "task": [["board", "在巴士站等车，再上车。", "巴士站"], ["look", "看一看窗外的风景。", "风景"], ["press", "快到站的时候，按铃下车。", "到站"]] }
+  "chair": {
+   "zh": "轮椅",
+   "py": "lúnyǐ",
+   "en": "wheelchair",
+   "horn": "挥手",
+   "hello": "双手推动轮圈，就可以前进。",
+   "rules": [
+    "轮椅可以走人行道、行人专用道、脚踏车道和共用道。",
+    "上下坡的时候，走坡道比较安全。",
+    "想帮忙推轮椅，先问一问对方。"
+   ],
+   "task": [
+    [
+     "go",
+     "双手推轮圈，向前走一段。",
+     "轮椅"
+    ],
+    [
+     "turn",
+     "慢慢转一个弯。",
+     "坡道"
+    ],
+    [
+     "stop",
+     "停稳了，再和别人打招呼。",
+     "无障碍"
+    ]
+   ]
   },
-  "bus": { "wait": "等巴士", "coming": "巴士快到了", "comingMore": "请在站牌旁边等一等。", "arrived": "巴士到了", "sit": "坐下", "standUp": "站着", "press": "按铃下车", "pressed": "下一站停车", "view": "换个角度", "next": "下一站：", "now": "到了：", "ramp": "车门的坡道放下来了，请上车。", "space": "请停在轮椅专用位。", "park": "车子先停在巴士站，下车以后再来拿。",
-    "stops": { "shequ": "社区", "guojia": "国家", "geren": "个人", "jiating": "家庭", "xiaoyuan": "校园" } },
-  "words": {
-    "刹车": ["shāchē", "brake; to brake", "让车子慢下来或者停下来"], "让路": ["rànglù", "to give way", "让别人先走"], "扶手": ["fúshǒu", "handrail; handle", "可以用手握住、保持平稳的地方"], "无障碍": ["wúzhàng'ài", "barrier-free", "方便每一个人进出和使用的"],
-    "车铃": ["chēlíng", "bicycle bell", "装在车上、会发出声音提醒别人的铃"], "头盔": ["tóukuī", "helmet", "保护头部的硬帽子"], "轮椅": ["lúnyǐ", "wheelchair", "有轮子的椅子，帮助人们移动"], "坡道": ["pōdào", "ramp", "连接高处和低处的斜路"], "慢行": ["mànxíng", "to go slowly", "慢慢地走或者慢慢地开"], "滑行": ["huáxíng", "to glide", "不用力，顺着向前滑动"], "提醒": ["tíxǐng", "to remind; to alert", "让别人注意到一件事"],
-    "巴士站": ["bāshìzhàn", "bus stop", "巴士停下来让人上下车的地方"], "风景": ["fēngjǐng", "scenery", "可以看到的美丽景色"], "到站": ["dàozhàn", "to arrive at a stop", "车子到了停靠的地方"]
+  "pma": {
+   "zh": "电动代步车",
+   "py": "diàndòng dàibùchē",
+   "en": "mobility scooter (a Personal Mobility Aid, PMA)",
+   "horn": "喇叭",
+   "hello": "这种车帮助行动不便的人出门。在这里，大家都可以试一试。",
+   "rules": [
+    "电动代步车的时速不可以超过 6 公里。",
+    "它可以走人行道和脚踏车道，不可以走马路。",
+    "真正上路以前，使用者要有需要用车的证明，有些人可以免去证明。"
+   ],
+   "task": [
+    [
+     "go",
+     "握好扶手，向前开一段。",
+     "扶手"
+    ],
+    [
+     "bell",
+     "人多的地方，先按一下喇叭。",
+     "慢行"
+    ],
+    [
+     "stop",
+     "放开方向，等车子停稳。",
+     "让路"
+    ]
+   ]
   },
-  "links": {
-    "bike": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
-    "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
-    "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html",
-    "pma": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
+  "kick": {
+   "zh": "滑板车",
+   "py": "huábǎnchē",
+   "en": "kick scooter (no motor)",
+   "horn": "铃",
+   "hello": "这是没有马达的滑板车，用脚蹬地就能前进。",
+   "rules": [
+    "没有马达的滑板车可以走人行道，时速不可以超过 10 公里。",
+    "有马达的滑板车不可以走人行道，也不可以上马路。",
+    "人多的地方，下来推着走。"
+   ],
+   "task": [
+    [
+     "go",
+     "一只脚蹬地，滑行一段。",
+     "滑行"
+    ],
+    [
+     "bell",
+     "从别人身边经过，先按一下铃。",
+     "提醒"
+    ],
+    [
+     "stop",
+     "放开方向，慢慢停下来。",
+     "刹车"
+    ]
+   ]
+  },
+  "bus": {
+   "zh": "巴士",
+   "py": "bāshì",
+   "en": "public bus",
+   "hello": "请先让车上的人下车，再排队上车。",
+   "rules": [
+    "车还没停稳，不要离开座位。",
+    "站着的时候，握紧扶手。",
+    "看到有需要的人，请把座位让给他们。"
+   ],
+   "task": [
+    [
+     "board",
+     "在巴士站等车，再上车。",
+     "巴士站"
+    ],
+    [
+     "look",
+     "看一看窗外的风景。",
+     "风景"
+    ],
+    [
+     "press",
+     "快到站的时候，按铃下车。",
+     "到站"
+    ]
+   ]
   }
+ },
+ "bus": {
+  "wait": "等巴士",
+  "coming": "巴士快到了",
+  "comingMore": "请在站牌旁边等一等。",
+  "arrived": "巴士到了",
+  "sit": "坐下",
+  "standUp": "站着",
+  "press": "按铃下车",
+  "pressed": "下一站停车",
+  "view": "换个角度",
+  "next": "下一站：",
+  "now": "到了：",
+  "ramp": "车门的坡道放下来了，请上车。",
+  "space": "请停在轮椅专用位。",
+  "park": "车子先停在巴士站，下车以后再来拿。",
+  "stops": {
+   "shequ": "社区",
+   "guojia": "国家",
+   "shijie": "世界"
+  }
+ },
+ "words": {
+  "刹车": [
+   "shāchē",
+   "brake; to brake",
+   "让车子慢下来或者停下来"
+  ],
+  "让路": [
+   "rànglù",
+   "to give way",
+   "让别人先走"
+  ],
+  "扶手": [
+   "fúshǒu",
+   "handrail; handle",
+   "可以用手握住、保持平稳的地方"
+  ],
+  "无障碍": [
+   "wúzhàng'ài",
+   "barrier-free",
+   "方便每一个人进出和使用的"
+  ],
+  "车铃": [
+   "chēlíng",
+   "bicycle bell",
+   "装在车上、会发出声音提醒别人的铃"
+  ],
+  "头盔": [
+   "tóukuī",
+   "helmet",
+   "保护头部的硬帽子"
+  ],
+  "轮椅": [
+   "lúnyǐ",
+   "wheelchair",
+   "有轮子的椅子，帮助人们移动"
+  ],
+  "坡道": [
+   "pōdào",
+   "ramp",
+   "连接高处和低处的斜路"
+  ],
+  "慢行": [
+   "mànxíng",
+   "to go slowly",
+   "慢慢地走或者慢慢地开"
+  ],
+  "滑行": [
+   "huáxíng",
+   "to glide",
+   "不用力，顺着向前滑动"
+  ],
+  "提醒": [
+   "tíxǐng",
+   "to remind; to alert",
+   "让别人注意到一件事"
+  ],
+  "巴士站": [
+   "bāshìzhàn",
+   "bus stop",
+   "巴士停下来让人上下车的地方"
+  ],
+  "风景": [
+   "fēngjǐng",
+   "scenery",
+   "可以看到的美丽景色"
+  ],
+  "到站": [
+   "dàozhàn",
+   "to arrive at a stop",
+   "车子到了停靠的地方"
+  ]
+ },
+ "links": {
+  "bike": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
+  "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
+  "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html",
+  "pma": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
+ }
 }
