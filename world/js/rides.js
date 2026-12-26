@@ -1,5 +1,5 @@
 // Ways to get around: bicycle, wheelchair, mobility scooter, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12261935'; import { BUS, onRoad, force, busAt, hit } from './solid.js?v=12261935';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12261945'; import { BUS, onRoad, force, busAt, hit } from './solid.js?v=12261945';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -203,7 +203,8 @@ export function initRides(z) {
   const ready = fetch(new URL('../data/rides.json', import.meta.url)).then(r => r.json()).then(d => { D = d; sign(); intro(); startBus?.(); }).catch(e => console.warn('rides', e));
   let startBus = null;
   /* ---------- the public bus ---------- */
-  startBus = () => {
+  const ROAD = false; // no bus until it has a real road: it used to drive on the footpath
+  startBus = () => { if (!ROAD) return;
     const F = .42, ui = D.ui, B = D.bus, HALF = BUS.half;
     const pt = (x, y) => V(x, 0, y), S0 = BUS.south, N0 = BUS.north, loop = [...HALF, ...N0, ...HALF.slice(0, -1).reverse(), ...S0], curve = new T.CatmullRomCurve3(loop.map(p => pt(...p)), true, 'centripetal'); curve.arcLengthDivisions = 1200; const LEN = curve.getLength(), at = (s, o) => curve.getPointAt(((s / LEN) % 1 + 1) % 1, o), ahead = (a, b) => ((b - a) % LEN + LEN) % LEN;
     const find = (x, y, from, to) => { let b = 0, d = 1e9; for (let s = from; s < to; s += .5) { at(s, v1); const e = Math.hypot(v1.x - x, v1.z - y); if (e < d) { d = e; b = s; } } return b; }, stops = []; for (const [id, x, y] of [['shequ', 34, 26.8], ['guojia', 77, 2.5], ['shijie', 46, -56]]) for (const side of [0, 1]) { let s = find(x, y, side ? LEN / 2 : 0, side ? LEN : LEN / 2); const s0 = s; for (const o of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) { at(s0 + o, v1); at(s0 + o + .5, v2); const a = Math.atan2(v2.x - v1.x, v2.z - v1.z), spot = q => [v1.x + cos(a) * q + sin(a) * 2.05, v1.z - sin(a) * q + cos(a) * 2.05]; if ([1.9, 2.6, 3.3].every(q => { const [X, Y] = spot(q); return !hits(X, Y, .75) && Math.abs(W.groundAt(X, Y) - W.groundAt(v1.x, v1.z)) < .35 && npcs.every(n => Math.hypot(n.x - X, n.z - Y) > 1); })) { s = s0 + o; break; } } at(s, v1); at(s + .5, v2); const yaw = Math.atan2(v2.x - v1.x, v2.z - v1.z); let ox = 2.75; for (; ox < 4.4 && hits(v1.x + cos(yaw) * ox + sin(yaw) * 3.4, v1.z - sin(yaw) * ox + cos(yaw) * 3.4, .5); ox += .3); stops.push({ id, s, x: v1.x, z: v1.z, yaw, px: v1.x + cos(yaw) * ox + sin(yaw) * 3.4, pz: v1.z - sin(yaw) * ox + cos(yaw) * 3.4 }); } stops.sort((a, b) => a.s - b.s);

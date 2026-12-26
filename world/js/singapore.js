@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261935';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261935';
-import { circles, boxes, movers } from './props.js?v=12261935'; import { onRoad } from './solid.js?v=12261935';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261945';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261945';
+import { circles, boxes, movers } from './props.js?v=12261945'; import { onRoad } from './solid.js?v=12261945';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -179,6 +179,7 @@ function streets(scene) {
 const RING = (() => { let g; return () => g ||= flat(new T.TorusGeometry(1, .09, 4, 12)); })();
 const armBench = (p, x, z, ry) => { const c = cos(ry), s = sin(ry), q = (col, X, y, Z, w, h, d) => p.q(col, x + X * c + Z * s, y, z - X * s + Z * c, w, h, d, { r: [0, ry, 0] }); q('#b77a48', 0, .48, 0, 2, .08, .5); q('#b77a48', 0, .72, -.27, 2, .3, .06); for (const X of [-.95, 0, .95]) { q('#4d5a58', X, 0, 0, .07, .76, .46); q('#4d5a58', X, .74, .02, .1, .06, .52); } for (const X of [-.55, .55]) circles.push([x + X * c, z - X * s, .4]); };
 const pebble = (p, x, z, i, y = .07) => p.add(G.cyl(.55, 1, 5), ['#8f8a80', '#c9c0ae', '#6f7f83', '#b98f6d', '#e6dfd0'][i % 5], [x, y, z], { s: [.1 + (i % 3) * .02, .09, .085], r: [0, i * 1.7, 0] });
+const vivid = (p, k = 1.5) => { const c = p.c; for (let i = 0; i < c.length; i += 3) { const l = c[i] * .3 + c[i + 1] * .59 + c[i + 2] * .11; for (let j = 0; j < 3; j++) c[i + j] = Math.max(.004, Math.min(1, l + (c[i + j] - l) * k)); } }; // playground paint is bright
 function estateLife(scene) {
   /* 游乐场 */
   place(scene, -91, -14.4, (p, g) => {
@@ -190,7 +191,7 @@ function estateLife(scene) {
     { const x = 1.1, z = -1.5, h = 3.3; p.cyl(C.red, x, 0, z, .1, .09, h, {}, 8).ball('#f7c04a', x, h + .1, z, .2, {}, 1); const P = (i, t) => [x + cos(i * 1.047) * 1.75 * (1 - t), .08 + t * (h - .1), z + sin(i * 1.047) * 1.75 * (1 - t)]; for (let i = 0; i < 6; i++) { p.bar('#3c7ec0', P(i, 0), P(i, 1), .035, 4); for (const t of [.12, .3, .48, .66, .82]) p.bar('#3c7ec0', P(i, t), P(i + 1, t), .026, 3); } circles.push([x, z, 1.35]); }
     for (const s of [-1, 1]) { p.bar(C.teal, [4.4 + s * 1.75, 0, -2.2], [4.4 + s * 1.55, 2.65, -1.4], .075).bar(C.teal, [4.4 + s * 1.75, 0, -.6], [4.4 + s * 1.55, 2.65, -1.4], .075); circles.push([4.4 + s * 1.65, -2, .2], [4.4 + s * 1.65, -.8, .2]); } p.bar(C.teal, [2.85, 2.65, -1.4], [5.95, 2.65, -1.4], .085); for (const x of [3.7, 5.1]) circles.push([x, -1.4, .35]);
     [[.6, 2.2, C.red], [3.6, 2.2, '#f7c04a'], [4.9, 1.9, '#5aa6dc']].forEach(([x, z, c], i) => { for (let k = 0; k < 4; k++) p.cyl('#6b7478', x, .08 + k * .1, z, .13, .13, .045, {}, 7); p.ball(c, x, .72, z, [.27, .28, .5], {}, 2).ball(c, x, 1.02, z + .42, [.2, .22, .22], {}, 1).ball('#fffaf0', x, 1, z + .6, [.12, .1, .08], {}, 0).bar('#fffaf0', [x - .28, .98, z + .22], [x + .28, .98, z + .22], .04, 5); for (const s of [-1, 1]) p.ball('#3b3b42', x + s * .1, 1.08, z + .6, .035, {}, 0).ball(c, x + s * .13, 1.24, z + .4, [.06, .1, .05], {}, 0); circles.push([x, z, .45]); });
-    armBench(p, -5.2, 4.6, PI); armBench(p, 2.4, 4.6, PI); board('游乐场', 5.4, 1.5, 3.95, 1.5, .55, { bg: C.teal }); p.q(C.white, 5.4, 0, 3.9, .1, 1.6, .06).q(C.teal, 5.4, 1.2, 3.91, 1.6, .62, .05); circles.push([5.4, 3.9, .15]); });
+    armBench(p, -5.2, 4.6, PI); armBench(p, 2.4, 4.6, PI); board('游乐场', 5.4, 1.5, 3.95, 1.5, .55, { bg: C.teal }); p.q(C.white, 5.4, 0, 3.9, .1, 1.6, .06).q(C.teal, 5.4, 1.2, 3.91, 1.6, .62, .05); circles.push([5.4, 3.9, .15]); vivid(p); });
   { const y = groundAt(-91, -14.4), q = new Paint(); for (const s of [-1, 1]) q.bar('#8d989b', [s * .24, 0, 0], [s * .24, -1.95, 0], .022, 4); q.box(C.red, 0, -2.02, 0, .62, .09, .3, .03); moving(scene, -91, -14.4, q, 2, (at, t) => { for (let i = 0; i < 2; i++) at(i, -91 + 3.7 + i * 1.4, y + 2.62, -15.8, sin(t * 1.9 + i * 1.3) * .5, 0, 0); }); }
   /* 健身角落 */
   place(scene, -86.5, 47.4, (p, g) => {
@@ -256,7 +257,7 @@ export function buildSingapore(scene) {
   place(scene, -63, 65, (p, g, f) => {
     for (const [x, z] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) p.cyl(C.gold, x, 0, z, .12, .12, 4, {}, 8); p.box(C.blue, 0, 1.6, 0, 2.6, .18, 2.6, .05).add(G.cyl(0, 1, 4), C.coral, [0, 4.6, 0], { s: [2.2, 1.3, 2.2], r: [0, PI / 4, 0] }).box(C.red, 0, 1.8, -1.2, 2.4, .7, .1, .04);
     p.add(rbox(1, .14, 3.3, .05), C.gold, [0, .95, 2.65], { r: [.52, 0, 0] }); for (const s of [-.5, .5]) p.add(rbox(.13, .4, 3.3, .05), C.red, [s, 1.05, 2.65], { r: [.52, 0, 0] }); for (let i = 0; i < 5; i++) p.bar(C.lilac, [-2.3 + i * .22, .2 + i * .34, -.5], [-2.3 + i * .22, .2 + i * .34, .5], .05);
-    p.bar(C.lilac, [-2.4, 0, -.5], [-1.2, 1.9, -.5], .06).bar(C.lilac, [-2.4, 0, .5], [-1.2, 1.9, .5], .06); circles.push([0, 0, 1.7], [0, 2.6, .7], [0, 3.6, .6], [-2, 0, .7]); for (const [x, c] of [[3.2, C.red], [3.9, C.teal]]) { p.cyl(C.stone2, x, 0, x - 5, .14, .1, .5, {}, 8).ball(c, x, .85, x - 5, [.28, .3, .55]).bar(C.white, [x - .3, 1.15, x - 4.8], [x + .3, 1.15, x - 4.8], .04); circles.push([x, x - 5, .45]); }
+    p.bar(C.lilac, [-2.4, 0, -.5], [-1.2, 1.9, -.5], .06).bar(C.lilac, [-2.4, 0, .5], [-1.2, 1.9, .5], .06); circles.push([0, 0, 1.7], [0, 2.6, .7], [0, 3.6, .6], [-2, 0, .7]); for (const [x, c] of [[3.2, C.red], [3.9, C.teal]]) { p.cyl(C.stone2, x, 0, x - 5, .14, .1, .5, {}, 8).ball(c, x, .85, x - 5, [.28, .3, .55]).bar(C.white, [x - .3, 1.15, x - 4.8], [x + .3, 1.15, x - 4.8], .04); circles.push([x, x - 5, .45]); } vivid(p);
   });
   place(scene, -69.3, 57.5, p => { p.cyl(C.green2, 0, 0, 0, .09, .09, 2.7, {}, 8).box(C.green2, 0, 2.2, 0, 2.1, .7, .14, .06); board('公园连道', 0, 2.55, .08, 1.95, .58, { bg: '#2f9e62' }); board('公园连道', 0, 2.55, -.08, 1.95, .58, { bg: '#2f9e62', ry: PI }); circles.push([0, 0, .14]); });
   place(scene, -47.5, 57.8, (p, g, f) => { for (let i = 0; i < 4; i++) { const x = (i % 2) * 2.6, z = (i >> 1) * 2; p.box(C.brick, x, 0, z, 2, .5, 1, .06).q('#7a5a42', x, .45, z, 1.8, .08, .8); for (let k = 0; k < 5; k++) { f.ball(k % 2 ? C.green : '#9bd65f', x - .7 + k * .35, .72, z, [.24, .28, .3], {}, 0); if (i % 2) f.ball([C.red, C.gold][i >> 1], x - .7 + k * .35, .86, z + .2, .1, {}, 0); } boxes.push([x - 1, x + 1, z - .5, z + .5]); } p.q(C.dark, 1.3, 0, -1.06, .12, 1.3, .08).q(C.wood, 1.3, 1.1, -1.06, 2.2, .7, .06); board('社区园圃', 1.3, 1.45, -1.02, 2.1, .6, { bg: '#2f9e62' }); });
