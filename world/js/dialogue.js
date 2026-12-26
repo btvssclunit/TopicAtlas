@@ -6,7 +6,7 @@ const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stage
 const today = () => new Date().toDateString(), GONE = new Set(['stranger', 'visitor', 'strangerchild', 'transport']);
 const FEEL = { 开玩笑: 'happy', 做一做: 'happy', 分享经历: 'happy', 问候: 'happy', 说心情: 'think', 回应: 'happy', 表示不同意: 'think', 提出疑问: 'surprise', 追问: 'think', 请对方解释: 'think', 举例: 'happy', 语气: 'surprise' };
 
-export function initDialogue({ data, relations: R, care: C = null, world = () => ({}), A, stream, topics = {}, unitOf = () => '', calm = () => false, onEnd = () => { }, onWarm = () => { }, onReact = () => { }, onWord = () => { }, onLine = null, say = null, root = document.body }) {
+export function initDialogue({ data, relations: R, care: C = null, greetings: H = null, me = () => 'care', world = () => ({}), A, stream, topics = {}, unitOf = () => '', calm = () => false, onEnd = () => { }, onWarm = () => { }, onReact = () => { }, onWord = () => { }, onLine = null, say = null, root = document.body }) {
   const T = data?.topics || {}, PP = R?.people || {}, TY = R?.types || {}, V = data?.vocab || {}, IN = data?.where || {}, LEVEL = data?.level || {}; if (C?.where) for (const w in C.where) if (!IN[w]) { IN[w] = C.where[w]; V[w] = C.vocab[w]; }
   const speak = (...a) => say ? say(...a) : A.say(...a); let mem = { v: 1, p: {}, words: {}, marks: true, w: null, ev: [], g: [] }; try { const m = JSON.parse(localStorage.getItem(KEY)); if (isO(m)) mem = { v: 1, p: isO(m.p) ? m.p : {}, words: isO(m.words) ? m.words : {}, marks: m.marks !== false, w: isO(m.w) ? m.w : null, ev: Array.isArray(m.ev) ? m.ev.filter(isO).slice(-24) : [], g: Array.isArray(m.g) ? m.g.slice(0, 8) : [] }; } catch { }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { } };
@@ -52,15 +52,27 @@ export function initDialogue({ data, relations: R, care: C = null, world = () =>
   const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
   const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
   const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '林奶奶';
+  /* ---- greetings: each person's own hello, chosen by time of day, school day, heat or a long absence; only people who know the student use the name. Data: data/greetings.json (待审) ---- */
+  const HI = /^(……)?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|你来|你也来|又见|又来|是你|同学，(你好|又)|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.[me()]?.[0] || H?.names?.care?.[0] || '同学');
+  const SAME = { ate: /吃/, hungry: /吃|饿/, eat: /吃/, sleep: /睡/, water: /水|渴/, thirsty: /水|渴/, how: /最近|好吗|怎么样/, school: /放学|放假/, read: /书/, busy: /忙/, home: /回家/ };
+  function hello(name, r, skip, rest = '') { // the greeting, then a short answer to choose when it asks something
+    const g = H?.people?.[name]; if (!g) return null; const w = look(), t = new Date(), h = t.getHours(), m = t.getMonth(), school = t.getDay() % 6 && h > 12 && h < 19 && m !== 5 && !(m === 10 && t.getDate() > 14) && m !== 11, gap = r?.n ? Date.now() - (+r.last || Date.parse(r.day) || Date.now()) : 0;
+    let L = null; if (!r?.n) { L = g.f; if (!L) return null; if (L[0][1] === 'school2' && !school) L = g.a; } else { const now = [['l', gap > 4 * 864e5], ['n', w.night], ['s', school && !w.night], ['m', w.morning], ['h', w.hot]].filter(([k, ok]) => ok && k !== skip && g[k]).map(x => x[0]); const k = now.find(k => k === 'l') || (now.length && Math.random() < .6 ? now[Math.random() * now.length | 0] : ''); L = (k ? g[k] : g.a).filter(x => school || x[1] !== 'school2'); if (!L.length) L = g.a; }
+    { const ok = L.filter(x => !SAME[x[1]]?.test(rest)), any = ok.length ? ok : g.a.filter(x => !SAME[x[1]]?.test(rest)); if (any.length) L = any; } // never ask the same thing twice in one chat
+    const c = isO(r?.hi) ? r.hi : r ? r.hi = {} : {}, x = lru(c, L, q => hash(q[0])), a = H.ask[x[1]], U = /[您]/.test(PP[name]?.call || '') || /elder|teacher|principal|staff|neighbour|leader|volunteer|service|shop|stall|transport/.test(PP[name]?.type) || /叔叔|阿姨|伯|爷爷|奶奶|教练|师傅|先生|博士|姑姑|姨|老师/.test(name) ? '您' : '你';
+    return [{ say: called(x[0]) }, ...(a ? [{ pick: a.map(s => ({ k: '问候', r: s.replace('{U}', U), a: [] })) }] : [])];
+  }
+  const txt = L => L.flatMap(t => t.p).join('');
+  const greeted = q => HI.test(q?.say || '');
   function start(n) {
     const name = n.v ? n.v.name : n.name, id = n.id, d = T[id]?.[name], r = PP[name]; if (!d || S) return false;
     const old = rec(name), v = +old?.n || 0, ty = TY[r?.type] || ['', 'default', 'kind'], who = n.v?.who || data.extra?.[name]?.who || '';
     S = { n, id, name, r, g: n.v?.g || data.extra?.[name]?.g || 'f', d, v, ty, log: [], q: [], chosen: 0 };
     const greet = (R.greet[ty[2]] || R.greet.kind)[warmth(name)], first = d.first.filter(t => !t.hi || high());
-    if (!v) S.q = [...turns(first), ...says(d.end)];
-    else if (v === 1 && ((old.mu = old.mem) || 1)) S.q = [...turns(d.again.slice(0, 1)), ...(old.mem ? says([old.mem]) : []), ...turns(d.again.slice(1)), ...says(d.end2)];
+    if (!v) { S.q = [...turns(first), ...says(d.end)]; S.q.unshift(...(hello(name, null, '', txt(first)) || [])); }
+    else if (v === 1 && ((old.mu = old.mem) || 1)) S.q = [...turns(d.again.slice(0, 1)), ...(old.mem ? says([old.mem]) : []), ...turns(d.again.slice(1)), ...says(d.end2)], greeted(S.q[0]) || S.q.unshift(...(hello(name, old, '', txt(d.again)) || []));
     else if (C?.people?.[name] && known(name)) S.q = checkIn(name, need(name), d, first, id);
-    else { const e = elderly(r, name), a = e ? R.later.askElder : R.later.ask; S.q = [{ say: greet }, { pick: [{ r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }, { r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { r: a[2], go: () => says([R.later.bye[e ? 1 : 0]]) }] }]; }
+    else { const e = elderly(r, name), a = e ? R.later.askElder : R.later.ask; S.q = [...(hello(name, old) || [{ say: greet }]), { pick: [{ r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }, { r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { r: a[2], go: () => says([R.later.bye[e ? 1 : 0]]) }] }]; }
     E.who.innerHTML = `${esc(name)}<small>${esc(who)}</small>${r ? `<em>${esc(v || !GONE.has(r.type) ? stageName(name) : ty[0])}</em>` : ''}`;
     box.dataset.unit = unitOf(id); E.mine.hidden = true; toggleLog(false); box.hidden = false; box.classList.toggle('calm', !!calm()); step(); return true;
   }
@@ -89,7 +101,7 @@ export function initDialogue({ data, relations: R, care: C = null, world = () =>
     if (!item) { c.ev = 0; mem.gt = mem.gt?.slice(0, 1); const L = all.filter(i => plain(i) && i.id !== c.l && day - (c.h[i.id] || 0) > 14 * DAY), fresh = L.filter(i => !mem.g.includes(i.id)), use = fresh.length ? fresh : L, own = use.filter(i => P.i?.includes(i) && !c.h[i.id]); if (use.length) item = lru(c.h, own.length && (!c.own || own.length === use.length) ? own : use.filter(i => !own.includes(i)).length ? use.filter(i => !own.includes(i)) : use, i => i.id); c.own = own.includes(item) ? 1 : 0; }
     if (item) { c.l = item.id; mem.g = [item.id, ...mem.g.filter(x => x !== item.id)].slice(0, 8); }
     const V0 = (h, L) => lru(h, L, hash), late = w.night && C.late[g], bye = () => [{ say: sub(V0(c.b, late || C.bye[g])), after: 1 }], T1 = s => fix(sub(s), fill), out = [];
-    out.push({ say: item ? sub(V0(c.o, C.open[g])) : sub(V0(c.o, C.warm[g])) });
+    out.push(...(hello(name, r, { away: 'l', late: 'n', morn: 'm', hot: 'h' }[item?.tag], txt(item?.t || [])) || [{ say: item ? sub(V0(c.o, C.open[g])) : sub(V0(c.o, C.warm[g])) }]));
     const asks = [...(P.a || []), ...C.ask[g].map(a => ({ ...a, r: fix(sub(a.r)), a: a.a.map(sub), n: sub(a.n) }))]; const back = asks.find(a => a.id === c.q); if (back) { out.push({ say: back.n }); c.q = 0; } else if (r.mem && r.mu !== r.mem) out.push({ say: r.mem }, { pick: C.memo[g].map(([q, a]) => ({ k: '回应', r: sub(q), a: [sub(a)] })) }); r.mu = r.mem;
     const soft = C.soft[g].map(([q, a]) => ({ k: '', r: sub(q), a: [sub(a)], go: () => [{ say: sub(a), after: 1 }] }));
     if (item) for (const t of item.t) { out.push(...t.p.map(s => ({ say: T1(s) })), { pick: mix(t.o.map(o => ({ k: o.k, r: T1(o.r), a: o.a.map(T1), ...(o.k === '说心情' ? { soft } : {}) }))) }); }
