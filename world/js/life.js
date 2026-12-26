@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261055';
-import { makePerson, RIG } from './people.js?v=12261055';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261059';
+import { makePerson, RIG } from './people.js?v=12261059'; import { dressAs } from './include.js?v=12261059';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -265,7 +265,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12261055').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12261059').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -298,7 +298,7 @@ export function initLife(ctx) {
     if (d.way) { L.route ??= plan(d.way) || false; if (!L.route) { L.dead = true; L.S = null; return; } let s = 0, b = 1e9; for (let i = 0; i < L.route.p.length; i += 2) { const q = L.route.p[i], e = abs(hyp(q[0] - pos.x, q[1] - pos.z) - 20); if (e < b) { b = e; s = L.route.s[i]; } } S.s = s; }
   }
   function growOne(L) { // one person each frame, then everything is joined
-    const S = L.S, d = S.d; if (S.todo.length) { const w = S.todo.shift(), a = { ...w, seed: S.actors.length * .37 + 1.1, off: w.off || 0, sits: seats(w.act || '') }; a.act ||= 'idle'; a.p = makePerson({ name: w.c.name, g: w.c.g, adult: w.c.g !== 'c' && w.c.av.outfit !== 'uniform' && !w.c.av.kid, avatar: { bag: 'none', hat: 'none', glasses: /^o/.test(w.c.g) && (w.c.av.topC || 0) % 3 ? 'round' : 'none', stache: false, ...w.c.av } });
+    const S = L.S, d = S.d; if (S.todo.length) { const w = S.todo.shift(), a = { ...w, seed: S.actors.length * .37 + 1.1, off: w.off || 0, sits: seats(w.act || '') }; a.act ||= 'idle'; a.p = makePerson({ name: w.c.name, g: w.c.g, adult: w.c.g !== 'c' && w.c.av.outfit !== 'uniform' && !w.c.av.kid, avatar: { bag: 'none', hat: 'none', glasses: /^o/.test(w.c.g) && (w.c.av.topC || 0) % 3 ? 'round' : 'none', stache: false, ...w.c.av } }); dressAs(a.p, w.c.name, w.c.g);
       if (d.way) { const q = along(L.route, S.s - (w.back || 0)); [a.x, a.z] = q; } else if (w.at) { [a.x, a.z] = w.at; if (!w.in && !d.tick && !a.sits && blocked(a.x, a.z, .24)) fit(a); } else { a.x = L.x; a.z = L.z; } a.hx = a.x; a.hz = a.z; a.hy = a.ry = w.yaw || 0; a.y = w.free ? 0 : ground(a.x, a.z, d.dry || w.in ? W.groundAt(a.x, a.z) + .7 : undefined); const r = a.p.root; r.position.set(a.x, a.y, a.z); r.rotation.y = a.ry; S.root.add(r); S.actors.push(a); S.addPerson(a);
       if (w.dog) { a.dogNode = S.addPart(p => SET.dog(p, ...w.dog)); a.leash = S.addPart(p => p.add(G.cyl(1, 1, 4), Cc.red, [0, .5, 0], { s: [.008, 1, .008] })); } return; }
     if (d.set) S.addPart(p => d.set(p, (x, z) => W.groundAt(x, z))); if (d.part) { const n = S.addPart(d.part); S.nodes = [n]; } if (d.sign) signOf(S, d.sign); S.finish(); world.add(S.root); S.root.visible = false;

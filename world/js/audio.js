@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12261055';
+import { initMusic } from './music.js?v=12261059';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 export function start() {
   if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
@@ -31,6 +31,7 @@ const MAN = /reed|rocko|eddy|grandpa|li-?mu|binbin|han\b|yun(xi|yang|jian|feng|h
 function pick(g) { const L = (window.speechSynthesis?.getVoices() || []).filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name)), man = g === 'm' || g === 'om';
   const mark = v => (/natural|neural|premium|enhanced|online/i.test(v.name) ? 6 : 0) + (/SG|CN|Hans/i.test(v.lang) ? 2 : 0) + ((man ? MAN : WOMAN).test(v.name) ? 20 : 0) + (g === 'om' && /grandpa/i.test(v.name) ? 4 : 0) + (g === 'of' && /grandma/i.test(v.name) ? 1 : 0) + (g === 'm' && /reed|yunxi/i.test(v.name) ? 2 : 0) + (!man && /tingting|ting-ting|xiaoxiao/i.test(v.name) ? 3 : 0);
   const v = L.sort((a, b) => mark(b) - mark(a))[0]; return v && { v, match: (man ? MAN : WOMAN).test(v.name) }; }
+let rate = 1; export const setRate = v => { rate = v; };
 let sayT, clip, clips = {}; export const setClips = c => { clips = c || {}; };
 const store = new Map(); let turn = 0, music1 = true, voice1 = true; export const musicOn = () => music1, voiceOn = () => voice1, hasClip = k => !!clips[k];
 export function setMusic(v) { music1 = v; score?.setVolume(on && music1 ? 1 : 0); } export function setVoice(v) { voice1 = v; if (!v) hush(); }
@@ -39,7 +40,7 @@ export const forMic = v => { try { if (navigator.audioSession) navigator.audioSe
 let offNote; export const whenOff = f => { offNote = f; };
 export async function say(t, g = 'f', key, auto) { hush(); if (!on || !voice1) { if (!auto) offNote?.(); return; } const file = key && clips[key], me = ++turn; if (!file || !ac) return device(t, g);
   try { if (!store.has(file)) { const r = await fetch('audio/' + file); if (!r.ok) throw Error(file); const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => ac.decodeAudioData(raw, ok, no)); store.set(file, b); if (store.size > 24) store.delete(store.keys().next().value); }
-    if (me !== turn) return; const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(master); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; } catch { if (me === turn) device(t, g); } }
-function device(t, g) { const p = pick(g); if (!p) return; sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = { om: .84, of: .84, c: 1 }[g] || .92;
+    if (me !== turn) return; if (rate !== 1) { const a = new Audio('audio/' + file); a.preservesPitch = a.webkitPreservesPitch = true; a.playbackRate = rate; clip = a; a.onended = () => { if (me === turn) clip = null; }; return a.play().catch(() => me === turn && device(t, g)); } const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(master); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; } catch { if (me === turn) device(t, g); } }
+function device(t, g) { const p = pick(g); if (!p) return; sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = ({ om: .84, of: .84, c: 1 }[g] || .92) * rate;
   u.pitch = p.match ? { om: .9, of: .92, c: 1.3 }[g] || 1 : { m: .62, om: .5 }[g] || 1; speechSynthesis.speak(u); }, 60); } // no man's voice on this device: speak lower
 export const hush = () => { turn++; clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };
