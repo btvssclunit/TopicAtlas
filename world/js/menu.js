@@ -1,8 +1,8 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12262328';
-import { makeWith as makePerson } from './include.js?v=12262328';
-import { initPoints } from './points.js?v=12262328';
+import { T, U } from './core.js?v=12270040';
+import { makeWith as makePerson } from './include.js?v=12270040';
+import { initPoints } from './points.js?v=12270040';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -26,7 +26,7 @@ export function makeSay({ box, getMode, busy = () => false, news }) {
 }
 
 /* ---------- settings that the game itself reads when it starts ---------- */
-export const readView = S => { const v = isObj(S.view) ? S.view : {}; return { quality: ['save', 'clear'].includes(v.quality) ? v.quality : 'auto', calm: typeof v.calm === 'boolean' ? v.calm : null, sens: [.6, 1, 1.6].includes(v.sens) ? v.sens : 1, invert: v.invert === true, text: [1, 2].includes(v.text) ? v.text : 0, pinyin: v.pinyin !== false, fps: v.fps === true }; };
+export const readView = S => { const v = isObj(S.view) ? S.view : {}; return { quality: ['save', 'clear'].includes(v.quality) ? v.quality : 'auto', calm: typeof v.calm === 'boolean' ? v.calm : null, sens: [.6, 1, 1.6].includes(v.sens) ? v.sens : 1, pace: [.55, 1, 1.4].includes(v.pace) ? v.pace : 1, invert: v.invert === true, text: [1, 2].includes(v.text) ? v.text : 0, pinyin: v.pinyin !== false, fps: v.fps === true }; };
 
 export const savedView = () => { const o = read(MAIN); return readView(isObj(o) ? o : {}); };
 
@@ -183,6 +183,7 @@ export function initMenu(ctx) {
         + card('声音', sw('all', '全部声音', '', !A.muted()) + sw('music', '音乐', '', A.musicOn()) + sw('voice', '人物说话', '也包括朗读', A.voiceOn()) + tip(A.canSpeak() ? '这台设备有华文朗读声音。' : '这台设备没有华文朗读声音，有录音的人物还是可以听到。') + row(btn('hear', '试听')), 'teal')
         + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
         + (ctx.access ? card('方便使用', ctx.access.html(pick, sw), 'coral') : '')
+        + card('走路', pick('pace', '走路速度', '', [['0.55', '慢慢散步'], ['1', '快走'], ['1.4', '跑步']], String(view.pace)), 'teal')
         + card('镜头', pick('sens', '转动速度', '', [['0.6', '慢'], ['1', '标准'], ['1.6', '快']], String(view.sens)) + sw('invert', '上下反转', '往上拖，镜头往下看', view.invert) + row(btn('look', '环顾四周', '', off())))
         + card('画面', pick('quality', '画面质量', '不顺的时候，选“省电”', [['auto', '自动'], ['save', '省电'], ['clear', '清晰']], view.quality) + (window.__atlas?.dialogue ? sw('marks', '课本词语标记', '对话里的课本词语加颜色和下划线', window.__atlas.dialogue.marks) : '') + sw('calm', '动作少一点', '风、花瓣和镜头都会安静下来', calmWant()) + sw('fps', '显示速度', '每秒画几张，给老师检查用', view.fps) + (stale ? `<div class="gm-warn" role="status"><p>要重新打开游戏，新的画面设定才会生效。进度不会丢。</p>${btn('reload', '重新打开', 'main')}</div>` : ''), 'teal')
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')
@@ -198,7 +199,7 @@ export function initMenu(ctx) {
     m.innerHTML = `<div class="gm-page gm-${tab}">${PAGE[tab]()}</div>`; m.scrollTop = y; $('.gm-title').textContent = TABS.find(t => t[0] === tab)[1]; $('.gm-coin b').textContent = points.balance(); if (tab === 'book') fresh.delete('words'); $$('.gm-tabs button').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.classList.toggle('new', b.dataset.tab === 'book' && fresh.has('words')); }); const fig = m.querySelector('[data-figure]'); if (fig) figure(fig); if ($('.gm-net')) { lines(); drawFaces(); } if (f) m.querySelector(f)?.focus({ preventScroll: true });
   }
   function show(t) { scrollAt[tab] = $('.gm-main').scrollTop; tab = t; paint(); $('.gm-main').scrollTop = scrollAt[t] || 0; }
-  const SET = { stream: v => ctx.setStream(v), text: v => { view.text = +v; }, clock: v => ctx.setClock(v), own: v => mods.rides.setOwn(v), sens: v => { view.sens = +v; }, quality: v => { view.quality = v; } }, sound = () => { S.sound = { all: !A.muted(), music: A.musicOn(), voice: A.voiceOn() }; };
+  const SET = { stream: v => ctx.setStream(v), text: v => { view.text = +v; }, clock: v => ctx.setClock(v), own: v => mods.rides.setOwn(v), sens: v => { view.sens = +v; }, pace: v => { view.pace = +v; }, quality: v => { view.quality = v; } }, sound = () => { S.sound = { all: !A.muted(), music: A.musicOn(), voice: A.voiceOn() }; };
   const SW = { marks: () => { const d = window.__atlas.dialogue; d.setMarks(!d.marks); }, pinyin: () => { view.pinyin = !view.pinyin; }, all: () => { A.toggle(); sound(); }, music: () => { A.setMusic(!A.musicOn()); sound(); }, voice: () => { A.setVoice(!A.voiceOn()); sound(); }, chair: () => mods.rides.setChair(!mods.rides.chair), invert: () => { view.invert = !view.invert; }, calm: () => { view.calm = !calmWant(); }, fps: () => { view.fps = !view.fps; ctx.fps?.(view.fps); } };
   if (ctx.access) { Object.assign(SET, ctx.access.setters); Object.assign(SW, ctx.access.switches); }
   function click(e) { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; tap(); if (d.tab) return show(d.tab); if (d.sub) { sub = d.sub; $('.gm-main').scrollTop = 0; return paint(true); } if (d.who) { who = who === d.who ? '' : d.who; return paint(true); } if (d.region) { openRegion = openRegion === d.region ? '' : d.region; return paint(true); }

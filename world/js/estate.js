@@ -1,10 +1,10 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12262328';
-import { groundAt, FLAT, PATHS } from './world.js?v=12262328';
-import { circles, boxes, movers } from './props.js?v=12262328';
-import { initLod, plain } from './lod.js?v=12262328';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12262328'; // every HDB front, back and end wall
+import { T, G, MAT, Paint, clamp } from './core.js?v=12270040';
+import { groundAt, FLAT, PATHS } from './world.js?v=12270040';
+import { circles, boxes, movers } from './props.js?v=12270040';
+import { initLod, plain } from './lod.js?v=12270040';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270040'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -251,9 +251,9 @@ const signMat = t => { const m = MAT.solid.clone(); m.vertexColors = false; m.ma
 /* ---------- 建筑图鉴: name, pinyin, English, decade, two original sentences, one official page. 待审 ---------- */
 const R0 = 'https://www.roots.gov.sg/places/places-landing/Places/', QT = R0 + 'landmarks/my-queenstown-heritage-trail/', NL = 'https://www.nlb.gov.sg/main/article-detail?cmsuuid=', UR = 'https://www.ura.gov.sg/Corporate/Guidelines/';
 const CARDS = {
-  slab60: ['早期板式组屋', 'zǎoqī bǎnshì zǔwū', 'Early slab block', '1960年代', '一条长长的走廊，把整层楼的人家连在一起。', '那时的设计简单实用，底层也住着人家。', QT + 'the-first-hdb-blocks-the-hdb-terraces'],
-  slab80: ['有底层空地的板式组屋', 'yǒu dǐcéng kòngdì de bǎnshì zǔwū', 'Slab block with void deck', '1970至80年代', '楼下的空地通风又遮阳，邻居常在这里聊天下棋。', '走廊分成几小段，外墙的图画让人一眼就认出自己的家。', NL + 'e342b869-736c-4e4c-a346-47b164663572'],
-  point: ['塔式组屋', 'tǎshì zǔwū', 'Point block', '1970至80年代', '塔式组屋又高又瘦，每层只有几户人家。', '门前少了来往的脚步，住户就多了一点隐私。', QT + 'the-first-point-blocks'],
+  slab60: ['早期的政府组屋', 'zǎoqī de zhèngfǔ zǔwū', 'Early HDB block', '1960年代', '一条长长的走廊，把整层楼的人家连在一起。', '那时的设计简单实用，底层也住着人家。', QT + 'the-first-hdb-blocks-the-hdb-terraces'],
+  slab80: ['政府组屋', 'zhèngfǔ zǔwū', 'HDB block with a void deck', '1970至80年代', '组屋底层通风又遮阳，邻居常在这里聊天下棋。', '走廊分成几小段，外墙的图画让人一眼就认出自己的家。', NL + 'e342b869-736c-4e4c-a346-47b164663572'],
+  point: ['高层组屋', 'gāocéng zǔwū', 'High-rise HDB block', '1970至80年代', '这种组屋又高又瘦，每层只有几户人家。', '门前少了来往的脚步，住户就多了一点隐私。', QT + 'the-first-point-blocks'],
   curve70: ['弧形组屋', 'húxíng zǔwū', 'Curved block', '1970年代', '整座楼弯成一道弧线，像张开的翅膀。', '从不同的角度看，它的样子都不一样。', QT + 'the-butterfly-block-stirling-view-estate'],
   clover81: ['圆形组屋', 'yuánxíng zǔwū', 'Circular block', '1980年代', '四个圆柱连在一起，从空中看像一片四叶草。', '圆形的屋子很特别，摆家具却要动动脑筋。', R0 + 'landmarks/ang-mo-kio-heritage-trail/block-259-the-clover-block'],
   pitch90: ['斜顶组屋', 'xiédǐng zǔwū', 'Pitched-roof block', '1980至90年代', '红色的斜屋顶，让高高的组屋多了几分家的味道。', '每个市镇都想有自己的样子，屋顶就是其中一个记号。', 'https://www.hdb.gov.sg/-/media/about-us/our-role/plan-and-design-towns/town-design-guides/Pasir-Ris-Town-Design-Guide.pdf'],
@@ -272,7 +272,7 @@ const CARDS = {
   police: ['邻里警岗', 'línlǐ jǐnggǎng', 'Neighbourhood police post', '1980年代至今', '警岗设在住宅区里，居民有事能很快找到帮手。', '警员认识附近的街坊，街坊也认识他们。', 'https://www.police.gov.sg/who-we-are/our-present-and-history'],
   library: ['公共图书馆', 'gōnggòng túshūguǎn', 'Public library', '1970年代至今', '落地窗后面，一排排书架等着人来挑选。', '有人写功课，有人看报纸，安静也是一种陪伴。', QT + 'queenstown-public-library'],
   temple: ['庙宇', 'miàoyǔ', 'Chinese temple', '1800年代至今', '屋脊两端往上翘，像燕子的尾巴。', '早期的移民在这里感谢一路平安，也互相照应。', R0 + 'national-monuments/thian-hock-keng'],
-  mosque: ['清真寺', 'qīngzhēnsì', 'Mosque', '1800年代至今', '圆顶在阳光下发亮，两边是细长的宣礼塔。', '进去参观前要脱鞋，衣着也要整齐。', R0 + 'national-monuments/sultan-mosque'],
+  mosque: ['回教堂', 'huíjiàotáng', 'Mosque', '1800年代至今', '圆顶在阳光下发亮，两边是细长的宣礼塔。', '进去参观前要脱鞋，衣着也要整齐。', R0 + 'national-monuments/sultan-mosque'],
   church: ['教堂', 'jiàotáng', 'Church', '1800年代至今', '尖尖的塔楼指向天空，窗户又高又窄。', '阳光透过彩色玻璃，在地上留下一片柔和的颜色。', R0 + 'national-monuments/saint-andrews-cathedral'],
   hindu: ['兴都庙', 'xīngdūmiào', 'Hindu temple', '1800年代至今', '门楼一层一层往上收，布满彩色的塑像。', '红白相间的围墙，远远就能认出来。', R0 + 'national-monuments/sri-mariamman-temple'],
   gurdwara: ['锡克庙', 'xīkèmiào', 'Gurdwara', '1920年代至今', '白色的圆顶和拱窗，让整座建筑显得宁静。', '庙里的厨房准备素食，谁来都可以坐下一起吃。', NL + 'f59d005d-c9cb-47f5-859e-3eaa60925e0a'],
