@@ -1,12 +1,12 @@
-import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261004';
-import * as W0 from './world.js?v=12261004'; import { initTravel } from './travel.js?v=12261004';
+import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from './core.js?v=12261008';
+import * as W0 from './world.js?v=12261008'; import { initTravel } from './travel.js?v=12261008';
 let travel = null; const W = { ...W0, floorAt: (x, z, y) => travel?.active ? travel.floorAt(x, z, y) : W0.floorAt(x, z, y), groundAt: (x, z) => travel?.active ? travel.groundAt(x, z) : W0.groundAt(x, z) };
-import * as P from './props.js?v=12261004'; import { buildCampus } from './campus.js?v=12261004';
-import { makePerson, umbrella } from './people.js?v=12261004'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261004';
-import * as A from './audio.js?v=12261004';
-import { senseWater } from './music.js?v=12261004';
-import { initExplore } from './explore.js?v=12261004';
-import { initInteriors } from './interiors.js?v=12261004'; import { initPlantbook } from './plantbook.js?v=12261004'; import { initAtmosphere } from './atmosphere.js?v=12261004';
+import * as P from './props.js?v=12261008'; import { buildCampus } from './campus.js?v=12261008';
+import { makePerson, umbrella } from './people.js?v=12261008'; import { initWardrobe, fixAvatar } from './wardrobe.js?v=12261008';
+import * as A from './audio.js?v=12261008';
+import { senseWater } from './music.js?v=12261008';
+import { initExplore } from './explore.js?v=12261008';
+import { initInteriors } from './interiors.js?v=12261008'; import { initPlantbook } from './plantbook.js?v=12261008'; import { initAtmosphere } from './atmosphere.js?v=12261008';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -18,7 +18,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
   for (const k in o) if (!(k in S)) S[k] = o[k]; } catch { } const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 if (/^(G[123]|HCL)$/.test(Q.get('stream') || '')) S.stream = Q.get('stream');
 
-const load = f => fetch('data/' + f + '?v=12261004').then(r => { if (!r.ok) throw Error(f); return r.json(); });
+const load = f => fetch('data/' + f + '?v=12261008').then(r => { if (!r.ok) throw Error(f); return r.json(); });
 const fail = m => { $('#go').textContent = m; };
 let topics, index, words, bots, renderer;
 try { [topics, index, words, bots] = await Promise.all(['topics.json', 'index.json', 'words.json', 'edcafe.json'].map(load)); renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: !touch, powerPreference: 'high-performance' }); }
@@ -131,7 +131,7 @@ const act = () => { const tv = travel.near(); if (tv) { A.sfx.tap(); return tv.r
 const C = h => new T.Color(h), KEYS = [[0, '#4aa6e0', '#aadcee', '#e3efe0', '#fff0cf', 0, '#ffffff'], [.5, '#4aa6e0', '#aadcee', '#e3efe0', '#fff0cf', 0, '#ffffff'], [.64, '#6d8fd0', '#f7c6a8', '#ffdfb0', '#ffc08a', .25, '#ffe3c6'], [.72, '#2c3f7a', '#6b6fae', '#c39fb4', '#9fb0e8', .85, '#a9aede'], [.78, '#18264f', '#33508a', '#6f8bb0', '#93acf0', 1, '#8ea2d8'], [.92, '#18264f', '#33508a', '#6f8bb0', '#93acf0', 1, '#8ea2d8'], [1, '#5fb0e2', '#f5d8c0', '#fdeccb', '#fff0cf', 0, '#ffffff']].map(k => k.map((v, i) => typeof v === 'string' ? C(v) : v)); let day = +(Q.get('day') ?? .12);
 function light() { let i = 0; while (i < KEYS.length - 2 && day > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], t = smooth(a[0], b[0], day), m = (o, k) => o.copy(a[k]).lerp(b[k], t); m(sky.u.top.value, 1); m(sky.u.mid.value, 2); m(sky.u.low.value, 3); m(sun.color, 4); m(U.tint.value, 6); const n = U.night.value = lerp(a[5], b[5], t); scene.fog.color.copy(sky.u.low.value); hemi.color.copy(U.tint.value); hemi.intensity = lerp(1.55, 1.95, n); sun.intensity = lerp(2.5, 1.25, n); const an = lerp(.5, 1.15, day); sky.u.sun.value.set(Math.cos(an * 2.2) * .7, .62, -.62); sky.u.sunC.value.copy(sun.color).multiplyScalar(lerp(1, .45, n)); }
 
-const zctx = { scene, cam, renderer, pos, vel, W, P, S, save, npcs, makePerson, toast, open, close, sfx: A.sfx, say: A.say, puff, burst, tier, calm, touch, put, setMode: m => mode = m, getMode: () => mode, face: (a, b) => { yaw = a; camYaw = b; } };
+const zctx = { scene, cam, renderer, pos, vel, W, P, S, save, npcs, makePerson, toast, open, close, sfx: A.sfx, say: A.say, hush: A.hush, puff, burst, tier, calm, touch, put, setMode: m => mode = m, getMode: () => mode, face: (a, b) => { yaw = a; camYaw = b; } };
 const plantbook = initPlantbook(zctx), interiors = initInteriors(zctx), zone = () => interiors.active ? interiors : null;
 const explore = initExplore({ scene, cam, pos, vel, W, reach, rk, blocked, npcs, goal: () => goal(), mode: () => mode, toast, sfx: A.sfx, puff, burst, tier, calm });
 const atmosphere = initAtmosphere({ scene, cam, renderer, W, U, tier, calm });

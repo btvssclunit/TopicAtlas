@@ -1,8 +1,8 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261004';
-import { OPT, PAL, makePerson as person } from './people.js?v=12261004';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261008';
+import { OPT, PAL, makePerson as person } from './people.js?v=12261008';
 
 const CL = PAL.cloth.length, NUM = { skin: PAL.skin.length, hairC: PAL.hair.length, eyes: 6, brow: 4, mark: 2, topC: CL, lowC: CL, shoeC: CL, bagC: CL, hatC: CL }, IDS = { hair: OPT.hair, glasses: OPT.glasses, outfit: OPT.outfit, bottom: OPT.bottom, shoes: OPT.shoes, bag: OPT.bag, hat: OPT.hat };
 const BASE = { skin: 1, hair: 'short', hairC: 1, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'uniform', topC: 0, bottom: 'shorts', lowC: 8, shoes: 'school', shoeC: 0, bag: 'pack', bagC: 1, hat: 'none', hatC: 3 };
