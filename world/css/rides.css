@@ -1,4 +1,4 @@
-#ridebar{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(92px + env(safe-area-inset-top));z-index:2;width:min(292px,64vw);color:var(--ink);pointer-events:none}
+#ridebar{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(124px + env(safe-area-inset-top));z-index:2;max-width:92vw;color:var(--ink);pointer-events:none;display:flex;flex-direction:column;align-items:flex-end}#ridebar[hidden]{display:none}
 #ridebar>*{pointer-events:auto}
 #ridebar .btns{display:flex;gap:8px;flex-wrap:wrap}
 #ridebar button,.busbar button{min-height:46px;min-width:46px;border-radius:999px;padding:0 17px;font-weight:900;font-size:16px;background:var(--cream);box-shadow:0 3px 0 rgba(120,90,60,.22);white-space:nowrap}
@@ -15,10 +15,12 @@
 .bussign{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;background:#33302f;color:#ffc45a;border-radius:14px;padding:10px 24px;font-weight:900;font-size:19px;white-space:nowrap}
 .bookwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 4px;padding:0;list-style:none}.bookwords li{background:#fff;border-radius:16px;padding:10px 14px;font-size:14.5px;line-height:1.5}.bookwords b{font-size:17px}.bookwords i{font-style:normal;color:#7a6557;margin-left:8px}.bookwords .no{opacity:.55}
 .rulebox{background:#fff;border-radius:20px;padding:12px 18px;margin:0 0 12px}.rulebox h3{margin:0 0 4px;font-size:18px}.rulebox h3 small{font-weight:500;color:#7a6557;margin-left:8px;font-size:14px}.rulebox li{margin:3px 0;line-height:1.6;font-size:15.5px}.rulebox ul{margin:0;padding-left:20px}.rulebox a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#2f7f7d}
-@media (max-height:480px){#ridebar{top:calc(74px + env(safe-area-inset-top))}#ridebar .task{max-width:270px;padding:7px 14px}#ridebar .task p{font-size:14px;padding-top:1px;padding-bottom:1px}}
 @media (max-width:700px){.bussign{font-size:16px;padding:9px 16px}.busbar{gap:8px}.busbar button{padding:0 13px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){#ridebar button,.busbar button{transition:none}}
-#ridebar.in{top:calc(150px + env(safe-area-inset-top))}#ridebar.in .task{display:none}
+#ridebar.in .task{display:none}
 #ridebar .task small,.rulebox h3 small,.bookwords i{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (max-width:700px){#ridebar{top:calc(110px + env(safe-area-inset-top))}#ridebar.in{top:calc(164px + env(safe-area-inset-top))}}
-@media (max-height:480px){#ridebar{top:calc(86px + env(safe-area-inset-top))}#ridebar.in{top:calc(136px + env(safe-area-inset-top))}}
+@media (max-width:700px){#ridebar{top:calc(118px + env(safe-area-inset-top))}#ridebar.in{top:calc(170px + env(safe-area-inset-top))}#ridebar .task{margin-top:52px!important}#ridebar button{min-height:44px;padding:0 14px;font-size:15px}body:has(#ridebar:not([hidden])) #toast{top:calc(172px + env(safe-area-inset-top))}}
+@media (max-height:480px){#ridebar{top:calc(112px + env(safe-area-inset-top))}}
+#ridebar .task{display:flex;gap:10px;align-items:baseline;width:max-content;max-width:100%}#ridebar .task b{margin:0;font-size:14px;color:#2f7f7d;flex:none}#ridebar .task p{padding:0;white-space:nowrap;font-size:15px}#ridebar .task p::before,#ridebar .task p::after{display:none}
+body:has(#toast.on) #ridebar .task{visibility:hidden}
+.ridepy{font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#7a6557;margin-left:10px}

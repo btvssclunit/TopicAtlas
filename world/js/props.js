@@ -1,8 +1,8 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261045';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261045';
-import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261045';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261045';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261055';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261055';
+import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261055';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261055';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -206,7 +206,7 @@ export function buildScenery(scene) {
     const h = groundAt(x, z); lamps.push([x, z]); const sg = z > -34, q = sg ? LP(x, z) : p, G2 = sg ? LG(x, z) : g; if (sg) { q.cyl(C.green2, x, h - .1, z, .11, .07, 3.6, {}, 7).q(C.green2, x + .45, h + 3.45, z, 1.1, .08, .1); G2.q('#fff0c4', x + .85, h + 3.34, z, .7, .11, .24); } else { p.cyl(C.dark, x, h - .1, z, .1, .08, 2.3, {}, 8).box(C.dark, x + .3, h + 2.1, z, .8, .09, .1, .03); lantern(g, x + .6, h + 1.75, z, .95, i % 2 ? '#ffb95e' : C.red); } circles.push([x, z, .16]); }
   scene.add(p.mesh(MAT.solid)); scene.add(g.mesh(MAT.glow, false)); for (const L of [lp, lg]) for (const k in L) { const m = L[k].mesh(L === lp ? MAT.solid : MAT.glow, L === lp); m.geometry.boundingSphere.radius += 8; scene.add(m); }
   // round playground trampolines that bounce you into the air
-  for (const [x, z] of [[-84, 40], [-52, 63], [-98, -2], [-36, 18], [28, 25], [52, 14], [92, -2], [97, 14], [70, -50], [44, -60], [16, -55], [-12, -62], [-68, -14], [8, 36]]) {
+  for (const [x, z] of [[-84, 40], [-52, 63], [-98, -2], [-36, 18], [28, 25], [52, 14], [92, -2], [97, 14], [70, -50], [44, -60], [23.5, -52.5], [-12, -62], [-68, -14], [12.3, 46]]) {
     const q = new Paint(), h = groundAt(x, z); q.add(G.cyl(1, 1, 28), '#34363d', [0, .8, 0], { s: [1, .04, 1] }).add(G.lathe([[.9, .84], [.94, .89], [1.2, .89], [1.24, .84], [1.2, .78], [.92, .78]], 28), C.blue, [0, 0, 0]).add(G.torus(1, .035), '#8b979b', [0, .1, 0], { s: 1.08, r: [PI / 2, 0, 0] }); for (let i = 0; i < 6; i++) { const a = i * 1.0472; q.q('#8b979b', cos(a) * 1.08, 0, sin(a) * 1.08, .08, .8, .08).q(C.gold, cos(a + .52) * 1.07, .885, sin(a + .52) * 1.07, .2, .015, .2, { r: [0, -a - .52, 0] }); } const m = q.mesh(MAT.solid); m.position.set(x, h - .04, z); scene.add(m); drums.push({ m, x, z, y: h + .85, hit: 0 });
   }
   for (const [x, z, s] of [[128, 24, 0], [88, 23, 1], [40, 78, 2], [-128, 14, 3], [118, -72, 4]]) { const b = new Paint(); if (z > -36) { b.add(G.ball(3), C.dark, [0, .15, 0], { s: [2.9, .75, 1.05] }).box(C.red, 0, .45, 0, 4.4, .2, 1.7, .08).box(C.green2, -.4, .6, 0, 2.7, .5, 1.4, .06).box(C.gold, -.4, 1.75, 0, 3.1, .16, 1.75, .05); for (const X of [-1.7, -.4, .9]) for (const Z of [-.62, .62]) b.q(C.white, X, 1.05, Z, .1, .75, .1); for (const Z of [-1, 1]) b.ball(C.white, 2.1, .5, Z * .62, [.24, .24, .08], {}, 1).ball('#2c2a2a', 2.16, .5, Z * .7, [.11, .11, .04], {}, 0); for (let i = 0; i < 4; i++) b.add(G.torus(1, .3), '#3b3b42', [-1.4 + i * .75, .35, 1.02], { s: .2 }); } else { b.add(G.ball(3), C.dark, [0, .1, 0], { s: [2.6, .7, 1] }).add(G.rbox(4.2, .14, 1.4, .06), C.wood, [0, .5, 0]).cyl(C.wood, .2, .5, 0, .08, .06, 4.2, {}, 8); for (let i = 0; i < 4; i++) b.add(G.rbox(2.7 - i * .4, .85, .08, .04), i % 2 ? C.red : C.coral, [.15, 1.6 + i * .86, .12]); } const m = b.mesh(MAT.solid); m.position.set(x, 0, z); m.userData = { x, y: .05, z }; scene.add(m); movers.push({ m, x, z, far: 1, fn: (o, t) => { o.position.y = .05 + sin(t * .9 + s) * .1; o.rotation.z = sin(t * .7 + s) * .05; o.rotation.y = s + sin(t * .1 + s) * .3; o.position.x = x + sin(t * .07 + s) * (s === 1 ? 1.5 : 6); } }); }

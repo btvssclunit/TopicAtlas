@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261045';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261045';
-import { circles, boxes, movers } from './props.js?v=12261045';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12261055';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12261055';
+import { circles, boxes, movers } from './props.js?v=12261055'; import { onRoad } from './solid.js?v=12261055';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -168,7 +168,7 @@ function streets(scene) {
   place(scene, 0, 0, p => { let run = 5; for (const L of PATHS) for (let i = 1; i < L.length; i++) { const [a, b] = L[i - 1], [c, d] = L[i], l = Math.hypot(c - a, d - b), u = (c - a) / l, v = (d - b) / l, ry = Math.atan2(-v, u);
     for (let k = 3; k < l - 3; k += 1) { run++; const X = a + u * k, Z = b + v * k, s = run % 2 ? 1 : -1; if (Z < -33) continue;
       if (run > 7) { const x = X - v * s * .78, z = Z + u * s * .78, y = groundAt(x, z); if (y > .8 && deckAt(x, z) < 0 && far(x, z, 3)) { run = run % 2; const o = { r: [0, ry, 0] }; p.q('#8d877b', x, y - .05, z, 1.15, .085, .46, o); for (let j = -3; j < 4; j++) p.q('#4f4c47', x + u * j * .145, y + .02, z + v * j * .145, .07, .03, .36, o); } }
-      if ((k | 0) % 6 === 4) for (const e of [1, -1]) { const x = X - v * e * 3, z = Z + u * e * 3; if (seats.length < 14 && groundAt(x, z) > .95 && Math.abs(groundAt(x - 1, z) - groundAt(x + 1, z)) < .5 && pathAt(x, z) > 2.7 && far(x, z, 8.5) && seats.every(q => Math.hypot(q[0] - x, q[1] - z) > 15) && circles.every(q => Math.hypot(q[0] - x, q[1] - z) > q[2] + 1.7)) { seats.push([x, z, ry + (e > 0 ? PI : 0)]); break; } } } } }, { y: 0, far: 1 });
+      if ((k | 0) % 6 === 4) for (const e of [1, -1]) { const x = X - v * e * 3, z = Z + u * e * 3; if (seats.length < 14 && !onRoad(x, z, 1.9) && groundAt(x, z) > .95 && Math.abs(groundAt(x - 1, z) - groundAt(x + 1, z)) < .5 && pathAt(x, z) > 2.7 && far(x, z, 8.5) && seats.every(q => Math.hypot(q[0] - x, q[1] - z) > 15) && circles.every(q => Math.hypot(q[0] - x, q[1] - z) > q[2] + 1.7)) { seats.push([x, z, ry + (e > 0 ? PI : 0)]); break; } } } } }, { y: 0, far: 1 });
   place(scene, 0, 0, p => seats.forEach(([x, z, ry], i) => { // one mesh for all of them, so they cost a single draw
     const cs = cos(ry), sn = sin(ry), y = groundAt(x, z), o = { r: [0, ry, 0] }, at = (X, Z) => [x + X * cs + Z * sn, z - X * sn + Z * cs], q = (c, X, Y, Z, w, h, d) => { const a = at(X, Z); p.q(c, a[0], y + Y, a[1], w, h, d, o); };
     q('#c3bcae', 0, -.06, 0, 2.7, .12, 1.3); for (const s of [-1, 1]) { q('#5b5a58', s * .75, .05, -.05, .09, .48, .5); q('#5b5a58', s * .75, .5, -.3, .09, .55, .08); circles.push([...at(s * .5, -.05), .42]); } for (let k = 0; k < 3; k++) { q('#a8693f', 0, .52, .14 - k * .17, 1.9, .06, .13); q('#a8693f', 0, .66 + k * .15, -.33, 1.9, .11, .05); }

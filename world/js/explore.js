@@ -1,6 +1,6 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a petal trail to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12261045';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12261055';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -10,7 +10,7 @@ const HOMES = [
   [-55, -4, 'xiaoyuan'], [-45, -15, 'xiaoyuan'], [-6, -25, 'xiaoyuan'], [-19, -10, 'xiaoyuan'],
   [-27.5, 45, 'shequ'], [45, 8, 'shequ'], [17, 7, 'shequ'], [21, 52, 'shequ'],
   [73, -19, 'guojia'], [80, 33, 'guojia'], [118, -1, 'guojia'], [100, 5, 'guojia'],
-  [24, -48, 'shijie'], [18, -75, 'shijie'], [-14, -56, 'shijie'], [58, -68, 'shijie']
+  [20, -44, 'shijie'], [18, -75, 'shijie'], [-14, -56, 'shijie'], [58, -68, 'shijie']
 ];
 // [x, z, look x, look z, distance back, height]
 const VIEWS = [

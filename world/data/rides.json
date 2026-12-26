@@ -1,7 +1,7 @@
 {
  "status": "待审",
  "ui": {
-  "stand": "借车处",
+  "stand": "共享脚踏车",
   "ride": "骑上 · ",
   "sit": "坐上 · ",
   "off": "下车",
@@ -11,15 +11,11 @@
   "jump": "跳",
   "steep": "这里太陡了",
   "steepMore": "轮子上不去。换一条平坦的路，或者找一找坡道。",
-  "back": "借来的车已经送回借车处了。",
   "inside": "车子停在门口等你。",
-  "chair": "我坐轮椅",
-  "chairOn": "我坐轮椅：开",
-  "chairOff": "我坐轮椅：关",
-  "how": "我怎么走",
+  "how": "我怎么出行",
   "walk": "走路",
   "chairShort": "坐轮椅",
-  "chairSaved": "设定好了。所有话题都可以坐着轮椅完成。",
+  "chairSaved": "所有话题都可以这样完成。",
   "bookSub": "这些提醒根据新加坡陆路交通管理局的规则写成。",
   "words": "出行词语",
   "noWord": "还没学到",
@@ -30,7 +26,12 @@
   "liftUp": "乘电梯上天桥",
   "liftDown": "乘电梯下去",
   "liftTop": "到天桥上了",
-  "liftLow": "到地面了"
+  "liftLow": "到地面了",
+  "standChair": "轮椅借用处",
+  "look": "看看 · ",
+  "pmaShort": "坐电动代步车",
+  "saved": "设定好了",
+  "stop": "巴士站"
  },
  "rides": {
   "bike": {
@@ -98,7 +99,7 @@
    "py": "diàndòng dàibùchē",
    "en": "mobility scooter (a Personal Mobility Aid, PMA)",
    "horn": "喇叭",
-   "hello": "这种车帮助行动不便的人出门。在这里，大家都可以试一试。",
+   "hello": "这种车帮助行动不便的人出门。请慢慢开。",
    "rules": [
     "电动代步车的时速不可以超过 6 公里。",
     "它可以走人行道和脚踏车道，不可以走马路。",
@@ -127,7 +128,7 @@
    "py": "huábǎnchē",
    "en": "kick scooter (no motor)",
    "horn": "铃",
-   "hello": "这是没有马达的滑板车，用脚蹬地就能前进。",
+   "hello": "这是邻居小朋友借给你的。用脚蹬地，就能前进。",
    "rules": [
     "没有马达的滑板车可以走人行道，时速不可以超过 10 公里。",
     "有马达的滑板车不可以走人行道，也不可以上马路。",
@@ -278,5 +279,23 @@
   "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
   "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html",
   "pma": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
+ },
+ "places": {
+  "park": "公园连道旁",
+  "hdb": "108 座楼下",
+  "market": "巴刹旁边",
+  "bay": "海湾步道旁",
+  "world": "世界区小路旁",
+  "school": "学校里",
+  "deck": "116 座楼下",
+  "play": "游乐场旁边",
+  "club": "民众俱乐部门口",
+  "kopi": "咖啡店旁边"
+ },
+ "told": {
+  "lines": [
+   "这辆电动代步车是一位婆婆的。她的膝盖不好，走不了远路，所以每天坐着它来咖啡店吃早餐。",
+   "车子有主人，我们可以看，但是不能骑走。"
+  ]
  }
 }
