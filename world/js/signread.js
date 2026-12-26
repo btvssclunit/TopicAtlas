@@ -1,0 +1,10 @@
+// 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
+import { T } from './core.js?v=12270633';
+const LIST = new Map(), P = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
+// rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
+export const readable = (mesh, rows, o = {}) => { LIST.set(mesh, { rows, ...o }); return mesh; }, forget = mesh => LIST.delete(mesh), initRead = c => { ctx = c; };
+const shown = o => { for (let p = o; p; p = p.parent) { if (!p.visible) return false; if (p.isScene) return true; } return false; };
+export function showSign(q) { const [t, L] = q.title ? [q.title, q.rows] : [q.rows[0], q.rows.slice(1)], zh = (q.title ? L : q.rows).filter(s => /[\u4e00-\u9fff]/.test(s)).join('。').replace(/([。！？])。/g, '$1'); ctx.sfx?.tap?.();
+  const s = ctx.open(`<div class="top"><div><h2>${esc(t)}</h2></div><button class="x" aria-label="关闭">×</button></div><div class="signread">${L.map(r => `<p${/[\u4e00-\u9fff]/.test(r) ? '' : ' class="en" lang="en"'}>${esc(r)}</p>`).join('')}${ctx.canSpeak?.() && zh ? '<button class="say">朗读</button>' : ''}</div>`); s?.querySelector?.('.say')?.addEventListener('click', () => ctx.say(zh, 'f')); }
+export function tapSign(ray) { let b = null, d = 26; for (const [m, q] of LIST) { if (!shown(m)) continue; const h = ray.intersectObject(m, false)[0]; if (h && h.distance < d) { d = h.distance; b = q; } } if (!b || !ctx) return false; showSign(b); return true; }
+export function nearSign(pos) { let b = null, d = 2.4; for (const [m, q] of LIST) { if (!q.near || !shown(m)) continue; P.setFromMatrixPosition(m.matrixWorld); const e = Math.hypot(P.x - pos.x, P.z - pos.z); if (e < d) { d = e; b = q; } } return b && ctx ? { label: '读一读 · ' + (b.title || b.rows[0]), run: () => showSign(b) } : null; }

@@ -7,3 +7,4 @@
 #far-veil{position:fixed;inset:0;z-index:8;background:#4f8fb8;opacity:0;transition:opacity .4s;display:grid;place-items:center;text-align:center;color:#fff8ea}
 #far-veil.on{opacity:1}#far-veil b{display:block;font-size:34px;font-weight:900}#far-veil span{display:block;margin-top:8px;font-size:17px}
 @media (prefers-reduced-motion:reduce){#far-veil{transition:none}}
+.signread p{font-size:clamp(24px,5.4vw,34px);line-height:1.6;font-weight:700;margin:.35em 0}.signread p.en{font-size:20px;font-weight:500}.signread .say{min-height:48px;padding:0 24px;border-radius:99px;background:var(--gold);font-weight:900;font-size:17px;margin-top:10px}
