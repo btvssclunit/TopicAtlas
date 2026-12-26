@@ -3,12 +3,12 @@
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270452';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, pathAt, deckAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270452'; 
-import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270452';
-import { DOORS } from './singapore.js?v=12270452';
-import { SITES, FH, VD } from './estate.js?v=12270452';
-import { NIGHT } from './flats.js?v=12270452'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270507';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, pathAt, deckAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270507'; 
+import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270507';
+import { DOORS } from './singapore.js?v=12270507';
+import { SITES, FH, VD } from './estate.js?v=12270507';
+import { NIGHT } from './flats.js?v=12270507'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -172,7 +172,7 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
     const m = max(2, round(b.w / 3)); if (b.vd > 2) for (let i = 0; i < m; i++) for (const e of [-1, 1]) { const [x, z] = b.out(-b.w / 2 + (i + .5) * b.w / m, e * b.d * .22); glowBox('#f6fbf2', x, b.y + b.vd - .09, z, 1.2, .08, .15, .12 + i * .012, b.ry); } // void deck tubes
     if (core) { const [x, z] = b.out(core[0], zf + core[1] + .06), top = b.vd + b.F * FH; wall(x, b.y + 1.9, z, 3.6, 2.8, [.10, .105, .09], .1, b.ry); wall(x, b.y + top - .4, z + .02, 4.4, 3, [.15, .15, .12], .12, b.ry); } } // lift lobby, and the block number high on the wall
   for (const o of POSTS) { const w = o.kind === 'road'; dot(o.hx, o.hy + (o.kind === 'park' ? .1 : 0), o.hz, w ? 3.6 : 2.9, w ? COOL.map(v => v * .8) : WARM, o.on); }
-  for (const q of ZEBRA) q.posts.forEach(([x, z], i) => dot(x, groundAt(x, z) + 2.72, z, 2.2, AMBER, i ? 2 : 2.5)); // zebra crossing beacons flash in turn
+  for (const q of ZEBRA) if (!q.sig) q.posts.forEach(([x, z], i) => dot(x, groundAt(x, z) + 2.72, z, 2.2, AMBER, i ? 2 : 2.5)); // zebra crossing beacons flash in turn
   for (const q of STOPS) glowBox('#fff1d2', q.x, groundAt(q.x, q.z) + 2.66, q.z, 4.2, .05, .14, .5, q.ry); // tube under each bus shelter roof
   for (const [x, z, h, c] of [[93.5, -21, 11, 0], [91, -26, 8, 1], [103.5, -18, 9, 0], [103, -24, 13, 1], [108, -21, 8, 0], [76.5, -26, 10, 1]]) { const y = groundAt(x, z), q = c ? [.55, .22, 1] : [1, .22, .62]; for (const t of [.12, .4, .68, .93]) dot(x, y + h * t, z, t > .9 ? h * .8 : h * .34 + 1.4, q.map(v => v * (t > .9 ? .34 : .42)), .55 + t * .3); } // great garden trees light from the foot up
   for (let i = 0; i < 20; i++) { const a = i * PI / 10; dot(119, 13, 8.05, 2.1, [[1, .5, .3], [.3, .9, .8], [1, .75, .3], [.7, .5, 1]][i % 4].map(v => v * .5), .6 + i * .015); Object.assign(sheet[sheet.length - 1], { 6: 3, 7: a }); } // wheel cabins, turning with the wheel

@@ -1,7 +1,7 @@
 // Boat trip to 乌敏岛, then the island, 仄爪哇 boardwalk and a 奎笼. Each place is built on arrival and thrown away on leaving. All text is in data/ubin.json.
-import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270452';
-import { G, Paint } from './singapore.js?v=12270452';
-import { FLORA } from './flora.js?v=12270452';
+import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12270507';
+import { G, Paint } from './singapore.js?v=12270507';
+import { FLORA } from './flora.js?v=12270507';
 
 const KEY = 'topicatlas3d.ubin.v1', OX = 900, OZ = 640, FY = 1, { PI, sin, cos, hypot, abs, floor, min, max } = Math;
 const K = { cream: '#fff3d9', white: '#fffaf0', coral: '#e2604d', teal: '#4fb0b0', gold: '#f4bf4b', ink: '#4a3a33', plank: '#b98e63', plank2: '#a67c54', dark: '#7d5a40', grey: '#a89f92', zinc: '#b9b4a8', rust: '#b5714a', granite: '#cbb9a6', granite2: '#ad9c8c', grass: '#8cc063', grass2: '#74ad54', track: '#d9a873', sand: '#eed7a4', mud: '#9b8468', mud2: '#836e57', leaf: '#4f9d4c', blue: '#4b86b4' };
@@ -234,7 +234,7 @@ export function initUbin(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('ub-bar', '<button class="go"></button><button class="li"></button><button class="ex" hidden></button>'), talk = mk('ub-talk'), card = mk('ub-card'), pad = mk('ub-pad'), lineBox = mk('ub-line'), veil = mk('ub-veil', '<i></i><i></i><b></b>'), ex = bar.querySelector('.ex');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) sheet(); }; ex.onclick = () => { if (sail) return land(); if (bk) ring(); };
-  const ready = fetch('data/ubin.json?v=12270452').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('ubin.json', e); });
+  const ready = fetch('data/ubin.json?v=12270507').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('ubin.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
   const extra = t => { ex.hidden = !t; if (t) ex.textContent = t; };

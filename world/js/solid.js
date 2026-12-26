@@ -2,9 +2,9 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270452';
-import * as LAND from './world.js?v=12270452'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12270452'; import { planted } from './flora.js?v=12270452';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270507';
+import * as LAND from './world.js?v=12270507'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12270507'; import { planted } from './flora.js?v=12270507';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -98,6 +98,6 @@ const B = { x: 0, z: 0, s: 0, c: 1, on: false, busy: 0, halt: 0 };
 export function busAt(x, z, yaw, on) { B.x = x; B.z = z; B.s = Math.sin(yaw); B.c = Math.cos(yaw); B.on = on; B.busy = Math.max(0, B.busy - 1); B.halt = Math.max(0, B.halt - 1); return B.halt > 0 ? 2 : B.busy > 0 ? 1 : 0; }
 export function aside(x, z) {
   if (!B.on) return [x, z]; const dx = x - B.x, dz = z - B.z, f = dx * B.s + dz * B.c, o = dx * B.c - dz * B.s, need = 1.75, far = Math.abs(f) - 3.75; if (far > 6 || Math.abs(o) >= need) return [x, z];
-  if (f > 0 && far > .5) { if (Math.abs(o) < 1.8) B.halt = 15; return [x, z]; } // someone is crossing in front: the bus stops, they walk on
+  if (f > 0 && far > .5) { if (Math.abs(o) < 1.8 && roadAt(x, z) < .1) B.halt = 15; return [x, z]; } // someone is crossing in front: the bus stops, they walk on
   if (f > 0) B.busy = 20; const k = clamp((6 - far) / 4.5), t = o >= 0 ? 1 : -1; let best = null; for (const s of [t, -t]) { const m = (s * need - o) * k, X = x + B.c * m, Z = z - B.s * m; if (!hit(X, Z, .2, .4, 1.5) && groundAt(X, Z) > .4) { best = [X, Z]; break; } } return best || [x + B.c * (t * need - o) * k, z - B.s * (t * need - o) * k];
 }

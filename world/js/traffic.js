@@ -1,9 +1,9 @@
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12270452';
-import * as W from './world.js?v=12270452';
-import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12270452';
+import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12270507';
+import * as W from './world.js?v=12270507';
+import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12270507';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
 export const kerb = makeKerb({ road: W.roadAt, ground: W.groundAt, cross: W.ZEBRA.map(q => ({ ...q, half: W.ZEBRA_HALF - .1, reach: 4.3 })) });
@@ -17,10 +17,10 @@ const STOP = 2.55, AMBER = 2.6, WALK = 7, FLASH = 9, MORE = 6, CARS = 8; // metr
 const mid = (i, b) => kerb.world(kerb.cross[i], 0, b), Z0a = mid(0, -4.3), Z0b = mid(0, 4.4), Z0c = mid(0, 6), Z1a = mid(1, -4.3), Z1b = mid(1, 4.6), X0 = [-2.4, 0, 2.4].map(b => mid(0, b)), X1 = [-2.4, 0, 2.4].map(b => mid(1, b)); // straight over the middle of the bars
 export const roadScenes = ({ stu, cast }) => [
   { id: 'rd_school', when: 'MA', way: [[58, 29.4], Z0a, ...X0, Z0b, Z0c, [54, 48]], v: .95, who: [{ c: cast('带孩子的妈妈', 'f', { skin: 3, hair: 'bob', topC: 4, outfit: 'polo' }), side: -.42 }, { c: cast('上小学的哥哥', 'c', { skin: 3, hair: 'short', topC: 7 }), side: .36, back: .05 }, { c: cast('上小学的妹妹', 'c', { skin: 3, hair: 'twin', topC: 10 }), side: -.05, back: 1 }] },
-  { id: 'rd_old', when: 'MDE', way: [[83, 27.5], Z1a, ...X1, Z1b, [83, 49]], v: .55, card: '', plus: 1, who: [{ c: cast('过马路的婆婆', 'of', { skin: 2, hair: 'bun', topC: 9, outfit: 'kurta' }), act2: 'pull', ride: 'trolley' }] },
-  { id: 'rd_dog', when: 'ME', way: [[78, 30], Z1a, ...X1, Z1b, [87, 46]], v: 1.05, who: [{ c: cast('带狗过马路的邻居', 'm', { skin: 5, hair: 'crop', topC: 5, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker' }), act2: 'leash', dog: ['#8a6146', .9] }] },
+  { id: 'rd_old', when: 'MDE', way: [[78, 32], Z1a, ...X1, Z1b, [83, 49]], v: .55, card: '', plus: 1, who: [{ c: cast('过马路的婆婆', 'of', { skin: 2, hair: 'bun', topC: 9, outfit: 'kurta' }), act2: 'pull', ride: 'trolley' }] },
+  { id: 'rd_dog', when: 'ME', way: [[75, 31], Z1a, ...X1, Z1b, [87, 46]], v: 1.05, who: [{ c: cast('带狗过马路的邻居', 'm', { skin: 5, hair: 'crop', topC: 5, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker' }), act2: 'leash', dog: ['#8a6146', .9] }] },
   { id: 'rd_work', when: 'DAEN', way: [[49, 29.6], Z0a, ...X0, Z0b, Z0c, [53.5, 48.5]], v: 1.2, who: [{ c: cast('赶路的上班族', 'f', { skin: 4, hair: 'pony', topC: 1, outfit: 'polo', bag: 'sling' }) }] },
-  { id: 'rd_pair', when: 'DAN', way: [[86, 29], Z1a, ...X1, Z1b, [80, 47]], v: 1.1, who: [{ c: stu('回家的同学', 'm', 2, 'short'), side: -.36 }, { c: stu('一起回家的同学', 'f', 5, 'pony'), side: .36 }] },
+  { id: 'rd_pair', when: 'DAN', way: [[91.5, 31], Z1a, ...X1, Z1b, [80, 47]], v: 1.1, who: [{ c: stu('回家的同学', 'm', 2, 'short'), side: -.36 }, { c: stu('一起回家的同学', 'f', 5, 'pony'), side: .36 }] },
   { id: 'rd_lunch', when: 'DN', way: [[54.5, 48.5], Z0c, Z0b, ...[...X0].reverse(), Z0a, [52, 29]], v: 1, who: [{ c: cast('买午饭的叔叔', 'm', { skin: 1, topC: 8, outfit: 'polo' }), act2: 'bagR', hold: 'lunch' }] }
 ];
 
@@ -54,7 +54,7 @@ export function initTraffic(ctx) {
   const gapTo = (f, me_) => { let g = LEN, q = null; for (const o of all) { if (o === me_ || o === bus && !bus.on) continue; const d = ahead(f, o.s - o.len / 2); if (d < g && d < LEN - 12) { g = d; q = o; } } return [g, q]; };
   { // spread along the road, never on a crossing and never on the bus
     let s = 12; for (const c of cars) { for (let k = 0; k < 40; k++, s += 2) if (LINES.every(l => ahead(s + 5, l.s + 5) > 11 && ahead(l.s, s) > 7)) break; c.s = s % LEN; s += LEN / (n + 1.4); } }
-  const over = i => all.some(c => (c !== bus || bus.on) && LINES.some(l => l.i === i && (ahead(l.s - 2.4, c.s + c.len / 2) < c.len + 4.2)));
+  const over = i => all.some(c => (c !== bus || bus.on) && LINES.some(l => l.i === i && (ahead(l.s - 1.8, c.s + c.len / 2) < c.len + 3.6) /* the same line as in limit: before it a car waits, after it it is on the crossing */));
   // may someone step off the kerb now? Only when no wheel is on the crossing and every car near it stands, or can stop with ease
   const safe = i => !over(i) && all.every(c => c === bus && !bus.on || LINES.every(l => { if (l.i !== i) return true; const f = c.s + c.len / 2, d = ahead(l.s - STOP, f) < STOP - 1.8 ? 0 : ahead(f, l.s - STOP); return d > 30 || c.v < .3 || d > c.v * c.v / 7 + .6; }));
   const open = (i, need = 0) => i === SIG ? L.st === 'walk' && walkLeft() > need && !over(i) : safe(i);
@@ -88,7 +88,7 @@ export function initTraffic(ctx) {
   const town = () => !away() && rides()?.kind !== 'bus', X = (x, z) => kerb.at(x, z), low = (x, z, y) => kerb.on(x, z, y ?? pos.y);
   let block = null; const begin = () => { block = null; };
   // the other places: the same rule, from the roads they hand over (roads and crossings of each place, js/kerb.js)
-  let Pl = null, Pk = '', Pc = null, Pt = -1; const place = () => { const Z = ctx.place?.() || null, now = performance.now(); if (Z !== Pl || now - Pt > 200) { Pl = Z; Pt = now; const r = Z?.roads, key = r?.length ? r.join('|') : ''; if (key !== Pk) { Pk = key; Pc = key ? streetKerb(r, Z.crossings) : null; } } return Pc; }, bars = (x, z) => { const s = place(); return !!s && s.no(x, z); }, step = (x0, z0, x, z) => { const s = place(); if (!s || !s.no(x, z)) return true; const out = s.no(x0, z0); if (out && s.road(x, z) > s.road(x0, z0)) return true; if (!block) block = 'kerb'; return false; };
+  let Pl = null, Pk = '', Pc = null, Pt = -1; const place = () => { const Z = ctx.place?.() || null, now = performance.now(); if (Z !== Pl || now - Pt > 200) { Pl = Z; Pt = now; const r = Z?.roads, key = r?.length ? r.join('|') : ''; if (key !== Pk) { Pk = key; Pc = key ? streetKerb(r, Z.crossings) : null; } } return Pc; }, bars = (x, z) => { const s = place(); return !!s && s.no(x, z); }, step = (x0, z0, x, z) => { const s = place(); if (!s) return true; if (s.road(x, z) < 0 && s.road(x0, z0) >= 0 && s.at(x, z) >= 0 && Pl.crossClear && !Pl.crossClear()) return false; /* a vehicle is still rolling over this crossing: one moment */ if (!s.no(x, z)) return true; const out = s.no(x0, z0); if (out && s.road(x, z) > s.road(x0, z0)) return true; if (!block) block = 'kerb'; return false; };
   // may the student go from (x0, z0) to (x, z)? f is the floor there. Off the road, always; on to it, only at a crossing, and only when it is time
   function may(x0, z0, x, z, f) { if (!kerb.on(x, z, f)) return true; const i = X(x, z), was = kerb.on(x0, z0, pos.y); if (i < 0) { if (was && X(x0, z0) < 0) return true; const l = hypot(x - x0, z - z0) || 1, e = .3, nx = W.roadAt(x0 + e, z0) - W.roadAt(x0 - e, z0), nz = W.roadAt(x0, z0 + e) - W.roadAt(x0, z0 - e), k = hypot(nx, nz) || 1; if (!block && -((x - x0) * nx + (z - z0) * nz) / l / k > .55 && !was) block = 'kerb'; return false; }
     const q = kerb.cross[i], b0 = kerb.local(q, x0, z0)[1], b1 = kerb.local(q, x, z)[1]; if (was && (granted || abs(b0) < 2.2) || abs(b1) >= abs(b0) || abs(b1) > 2.2 && W.roadAt(x, z) > 0) return true; /* the kerb itself is still pavement */ tried = time; want[i] = time + 1.2; if (waitAt !== i) { waitAt = i; waitT = 0; } if (i === SIG && (ctx.auto() || rides()?.active)) press(); // someone being taken there presses by themselves
