@@ -1,6 +1,6 @@
 # Media resource abstracts and preview images
 
-Updated October 31, 2026 by HOD/MTL Mdm Chun Kai Xin
+Updated November 7, 2026 by HOD/MTL Mdm Chun Kai Xin
 
 ## What changed
 
@@ -13,7 +13,11 @@ Updated October 31, 2026 by HOD/MTL Mdm Chun Kai Xin
 
 Each page was fetched and read in full (8world and Zaobao through the HTML; ZBSchools through the browser because the site is a JavaScript application). Abstracts were then written from scratch in the site's own words. A shingle comparison against the fetched page text found no shared run of ten or more characters other than proper names and fixed phrases. Publisher summaries, vocabulary examples, question texts and answers are not reproduced. For the two subscription-gated ZBSchools pieces only the visible opening was read, and the abstract says so.
 
-## Copyright and privacy position for the owner to confirm
+## Owner decision, November 7 2026
+
+The owner chose to keep only the 8world title cards. The 172 ZBSchools and Zaobao preview files were deleted from `assets/media/` and their `img` fields removed; those cards show text only. `assets/media/` now holds the 77 8world cards (1.2 MB).
+
+## Copyright and privacy position (as proposed on October 31)
 
 The preview images are the publishers' own share images, served from the site's own folder so no student request reaches 8world, SPH or Mediacorp servers. The 8world title cards carry the 8world logo and exist for sharing; the ZBSchools and Zaobao thumbnails are editorial photographs. If the department prefers not to reproduce publisher photographs, delete `assets/media/zb-*.webp` and `assets/media/zaobao-*.webp` and remove those `img` fields; the validator and renderer treat `img` as optional. No embeds, scripts or hotlinks were added.
 
