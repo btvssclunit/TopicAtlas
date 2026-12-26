@@ -9,6 +9,7 @@
 #inn-card{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,44vw);background:var(--cream);border-radius:26px;padding:12px 20px 14px;box-shadow:0 5px 0 rgba(120,90,60,.25);z-index:3}
 #inn-card p{margin:6px 0 0;font-size:18px;line-height:1.65}.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hd b{font-size:17px;color:#c14a38;font-weight:900}.hd small{color:#7a6557;font-size:14px}.hd .say{margin-left:auto;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;font-weight:900;box-shadow:0 3px 0 var(--line)}
 #inn-pad .note{font-size:16px;color:#6b584c;line-height:1.55;margin:6px 0 0}#inn-card .note,#inn-pad .hot{font-size:16px;color:#a83f30;font-weight:700}#inn-pad .yes{color:#24695a;font-weight:700}#inn-card.shake{animation:innshake .35s}@keyframes innshake{25%{margin-left:-8px}75%{margin-left:8px}}
+.inn-route #toast{top:48%}
 #inn-pad{position:fixed;z-index:3;background:var(--cream);border-radius:28px;padding:16px 20px;box-shadow:0 6px 0 rgba(120,90,60,.25);touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #inn-pad .need{margin:8px 0 0;font-size:19px;line-height:1.65;font-weight:700}
 #inn-pad.board{right:calc(16px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:min(620px,56vw);max-height:calc(100% - 32px);overflow:auto}

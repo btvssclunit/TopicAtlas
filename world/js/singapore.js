@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12260946';
-import { groundAt } from './world.js?v=12260946';
-import { circles, boxes, movers } from './props.js?v=12260946';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12260953';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT } from './world.js?v=12260953';
+import { circles, boxes, movers } from './props.js?v=12260953';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -64,7 +64,7 @@ export function hdb(p, g, o) {
   const nc = Math.round(w / 3); for (let i = 0; i <= nc; i++) for (const s of [-1, 1]) { const X = x - w / 2 + .3 + i * (w - .6) / nc; p.q(C.white, X, 0, z + s * (d / 2 - .3), .5, vd, .5); if (!solid) circles.push([X, z + s * (d / 2 - .3), .34]); }
   const lx = x + (o.lift ?? w * .5 - 3.4); p.q(c[0], lx, 0, z, 2.6, top + 1.5, d + 1.5).q(wall, lx, top + 1.5, z, 3, .3, d + 1.9); if (!solid) boxes.push([lx - 1.3, lx + 1.3, z - d / 2 - .5, f + .75]);
   for (let k = 0; k < F; k++) {
-    const y = vd + k * H, col = c[k % c.length]; p.q(C.shade, x, y + .6, f + .015, w - .3, H - .72, .05); p.q(col, x, y, f + .62, w, .66, .12); p.q(wall, x, y - .08, f + .34, w, .13, .7);
+    const y = vd + k * H, col = c[k % c.length]; p.q(C.shade, x, y + .6, f + .015, w - .3, H - .72, .05); p.q(col, x, y, f + .62, w, .66, .12); p.q(wall, x, y - .08, f + .34, w, .13, .7).q(C.white, x, y + .8, f + .62, w, .06, .06);
     const n = Math.round(w / 2); for (let i = 0; i < n; i++) { const X = x - w / 2 + 1 + i * (w / n); p.q('#bfe0e6', X, y + .55, z - d / 2 - .02, .95, .7, .06); if (Math.abs(X - lx) < 1.5) continue; p.q([C.wood, C.teal, C.brick, C.navy][(i * 3 + k) % 4], X - .4, y + .1, f + .06, .5, 1.12, .06); ((i * 5 + k * 3) % 3 ? g : p).q((i * 5 + k * 3) % 3 ? '#ffe9ab' : C.navy, X + .35, y + .62, f + .06, .66, .52, .06);
       if ((i * 7 + k * 5) % 6 === 0) p.ball(C.green, X + .1, y + .76, f + .55, [.3, .2, .18], {}, 0).ball(C.mag, X + .25, y + .84, f + .6, .12, {}, 0);
       if ((i * 3 + k * 7) % 5 === 1) { p.bar(C.wood, [X, y + .72, f + .6], [X, y + .8, f + 2.1], .035, 5); for (let j = 0; j < 3; j++) p.q([C.red, C.white, C.blue, C.gold, C.pink][(i + k + j) % 5], X, y + .12 + (j % 2) * .12, f + .95 + j * .42, .05, .6 - (j % 2) * .12, .36); }
@@ -126,6 +126,19 @@ function beyond(scene) {
   movers.push({ m: pm, x: 0, z: 0, far: 1, fn: (o, tm) => { const k = (tm / 62) % 1, x = 210 - k * 420, z = 40 - k * 90; o.position.set(x, 62 + bendAt(x, z) * .6 + 16 * k, z); o.rotation.set(0, PI - .21, -.06); } });
 }
 
+/* ---------- street things seen on neighbourhood paths: drain gratings, slatted benches on concrete, green bins ---------- */
+function streets(scene) {
+  const seats = [], far = (x, z, r) => Object.values(SPOT).every(s => Math.hypot(x - s[0], z - s[1]) > r) && FLAT.every(q => Math.abs(x - q[0]) > q[2] + 1.4 || Math.abs(z - q[1]) > q[3] + 1.4) && !(x > -43 && x < 4 && z > -26 && z < 25);
+  place(scene, 0, 0, p => { let run = 5; for (const L of PATHS) for (let i = 1; i < L.length; i++) { const [a, b] = L[i - 1], [c, d] = L[i], l = Math.hypot(c - a, d - b), u = (c - a) / l, v = (d - b) / l, ry = Math.atan2(-v, u);
+    for (let k = 3; k < l - 3; k += 1) { run++; const X = a + u * k, Z = b + v * k, s = run % 2 ? 1 : -1; if (Z < -33) continue;
+      if (run > 7) { const x = X - v * s * .78, z = Z + u * s * .78, y = groundAt(x, z); if (y > .8 && deckAt(x, z) < 0 && far(x, z, 3)) { run = run % 2; const o = { r: [0, ry, 0] }; p.q('#8d877b', x, y - .05, z, 1.15, .085, .46, o); for (let j = -3; j < 4; j++) p.q('#4f4c47', x + u * j * .145, y + .02, z + v * j * .145, .07, .03, .36, o); } }
+      if ((k | 0) % 6 === 4) for (const e of [1, -1]) { const x = X - v * e * 3, z = Z + u * e * 3; if (seats.length < 14 && groundAt(x, z) > .95 && Math.abs(groundAt(x - 1, z) - groundAt(x + 1, z)) < .5 && pathAt(x, z) > 2.7 && far(x, z, 8.5) && seats.every(q => Math.hypot(q[0] - x, q[1] - z) > 15) && circles.every(q => Math.hypot(q[0] - x, q[1] - z) > q[2] + 1.7)) { seats.push([x, z, ry + (e > 0 ? PI : 0)]); break; } } } } }, { y: 0, far: 1 });
+  place(scene, 0, 0, p => seats.forEach(([x, z, ry], i) => { // one mesh for all of them, so they cost a single draw
+    const cs = cos(ry), sn = sin(ry), y = groundAt(x, z), o = { r: [0, ry, 0] }, at = (X, Z) => [x + X * cs + Z * sn, z - X * sn + Z * cs], q = (c, X, Y, Z, w, h, d) => { const a = at(X, Z); p.q(c, a[0], y + Y, a[1], w, h, d, o); };
+    q('#c3bcae', 0, -.06, 0, 2.7, .12, 1.3); for (const s of [-1, 1]) { q('#5b5a58', s * .75, .05, -.05, .09, .48, .5); q('#5b5a58', s * .75, .5, -.3, .09, .55, .08); circles.push([...at(s * .5, -.05), .42]); } for (let k = 0; k < 3; k++) { q('#a8693f', 0, .52, .14 - k * .17, 1.9, .06, .13); q('#a8693f', 0, .66 + k * .15, -.33, 1.9, .11, .05); }
+    if (i % 2 === 0) { const a = at(1.75, 0); p.cyl('#1f8a63', a[0], y, a[1], .29, .27, .95, {}, 12).cyl('#17694c', a[0], y + .95, a[1], .33, .3, .14, {}, 12); q('#123f31', 1.75, .68, .27, .3, .14, .06); circles.push([...a, .34]); } }), { y: 0 });
+}
+
 /* ---------- everything inside, except the school (js/campus.js) ---------- */
 export const DOORS = { istana: [66, -17.6], club: [54, 28.8], gym: [-84, 71.8] };
 export function buildSingapore(scene) {
@@ -178,5 +191,12 @@ export function buildSingapore(scene) {
     for (let i = 0; i < 9; i++) f.ball(i % 2 ? C.green : C.green2, -12 + i * 2.6, 1.5, 5.2, [.6, .55, .4], {}, 0);
     [[-11, -1, 3, 17], [-7.4, -3.4, 3.6, 25], [-3.8, .2, 3, 20], [-2.6, -4.6, 3.4, 30], [1.4, -1.6, 3.4, 23], [4.6, -4.6, 3, 27]].forEach(([x, z, w, h], i) => { const c = ['#8fcbd6', '#fff1da', '#f4b79c', '#a9d8cf', '#f7d98f', '#b9c9ee'][i], c2 = i === 1 ? '#9cc4d6' : c, n = Math.floor(h / 1.35); p.q(C.white, x, 1, z, w, h, w); for (let k = 0; k < n; k++) (k * 7 + i) % 9 === 4 ? g.q('#ffeab0', x, 1.5 + k * 1.35, z, w + .1, .72, w + .1) : p.q(c2, x, 1.5 + k * 1.35, z, w + .1, .8, w + .1); i % 3 === 0 ? p.q(c, x, 1 + h, z, w * .6, 2.2, w * .6) : i % 3 === 1 ? p.add(G.cyl(0, 1, 4), c, [x, 2.4 + h, z], { s: [w * .7, 2.8, w * .7], r: [0, PI / 4, 0] }) : p.cyl(C.gold, x, 1 + h, z, .12, .05, 3.4, {}, 6); });
     for (let i = 0; i < 4; i++) { const x = 7 + i * 1.95, z = -2.4 - (i % 2) * 2; p.q(C.white, x, 1, z, 1.6, 21, 2.4); for (let k = 0; k < 14; k++) p.q(k % 3 ? '#a9c9d4' : C.coral, x, 1.6 + k * 1.45, z, 1.66, .7, 2.46); } for (const y of [11, 22]) p.q('#8fce69', 9.9, y, -3.4, 8, .4, 1.6); }, { y: 0, far: 1 });
-  beyond(scene); buildBoards(scene);
+  place(scene, 66, .4, (p, g, f) => { // gate at the foot of the drive: tall white grooved piers and open white railings, clipped hedge. No crest.
+    for (const s of [-1, 1]) { for (const [x, h] of [[2.45, 3.5], [4.7, 2.7]]) { p.q(C.white, s * x, 0, 0, .62, h, .62).q('#efe6d3', s * x, 0, 0, .8, .32, .8).q('#efe6d3', s * x, h, 0, .84, .16, .84); for (const e of [-.14, .14]) for (const z of [-1, 1]) p.q('#b9c3c0', s * x + e, .4, z * .315, .07, h - .6, .02); circles.push([s * x, 0, .45]); } p.ball(C.white, s * 2.45, 3.86, 0, .24, {}, 1); g.ball('#fff3c4', s * 4.7, 3.08, 0, .22, {}, 1);
+      p.q('#efe6d3', s * 3.57, 0, 0, 1.7, .5, .3).q('#f4f3ec', s * 3.57, 1.85, 0, 1.7, .07, .07); for (let i = 0; i < 6; i++) p.q('#f4f3ec', s * (2.92 + i * .26), .5, 0, .05, 1.55, .05); boxes.push([Math.min(s * 2.4, s * 4.7), Math.max(s * 2.4, s * 4.7), -.2, .2]);
+      for (let i = 0; i < 7; i++) p.q('#f4f3ec', s * 2.2, .15, -.25 - i * .28, .05, 2 + i * .07, .05); for (const y of [.4, 1.9]) p.q('#f4f3ec', s * 2.2, y, -1.1, .06, .07, 1.9); circles.push([s * 2.25, -.8, .16], [s * 2.25, -1.7, .16]);
+      for (let i = 0; i < 3; i++) f.ball(i % 2 ? C.green : C.green2, s * (3.1 + i * .6), .38, .55, [.44, .4, .32], {}, 0); } });
+  place(scene, 35, 36.2, p => { // road at the bus stop: grey asphalt, kerb, double yellow lines, dashes
+    p.q('#77736f', 0, -.03, 0, 10.6, .07, 3.1).q('#ded8cc', 0, 0, -1.62, 10.6, .15, .18); for (const z of [-1.42, -1.26]) p.q('#f2bf2e', 0, .035, z, 10.4, .012, .075); for (let i = -2; i < 3; i++) p.q('#fbf6ea', i * 2.1, .035, 1.36, 1.1, .012, .09); });
+  streets(scene); beyond(scene); buildBoards(scene);
 }

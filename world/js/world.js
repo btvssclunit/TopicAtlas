@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260946';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12260953';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -16,7 +16,7 @@ export const SPAWN = [-74, 61];
 const DISC = [[-80, 54, 40], [-48, 55, 22], [-90, -9, 25], [-24, 3, 26], [22, 31, 28], [54, 16, 16], [84, 3, 36], [-54, -4, 18], [-18, -30, 18], [-22, -62, 24], [18, -60, 25], [56, -55, 25], [92, -52, 22], [92, -30, 14]];
 const RIVER = [[-62, -52], [-59, -30], [-55, -5], [-49, 18], [-33, 33], [-22, 55], [-16, 104]];
 const POND = [[-98, 45, 6.5], [-59, 79, 6], [83, 20, 12], [-24, -45, 5]];
-const PATHS = [
+export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
   [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70, 14], [83, 34]]
 ];
@@ -145,7 +145,7 @@ export function buildLand(scene, ramp) {
   const mat = new T.MeshLambertMaterial({ map: U.ground.value }); patch(mat, { ground: 1 });
   const C3 = h => ({ value: new T.Color(h) }), before = mat.onBeforeCompile;
   mat.onBeforeCompile = s => {
-    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#f6f0e2'), cDrain: C3('#b9b1a2'), cStrip: C3('#e59a7e'), cSlab: C3('#eadfcb'), cSlab2: C3('#dccfb7'), cJoint: C3('#b7a98f'), cTrack: C3('#c9503c') });
+    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#f6f0e2'), cDrain: C3('#b9b1a2'), cStrip: C3('#e59a7e'), cSlab: C3('#ded8cc'), cSlab2: C3('#cfc8ba'), cJoint: C3('#a39b8b'), cTrack: C3('#c9503c') });
     s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform vec3 cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack;
       float band(float v, float a, float b, float w){ return smoothstep(a - w, a + w, v) * smoothstep(b + w, b - w, v); }
       void main() {`).replace('#include <map_fragment>', `#include <map_fragment>

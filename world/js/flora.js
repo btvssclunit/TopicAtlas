@@ -1,7 +1,7 @@
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from './core.js?v=12260946';
-import { G, Paint } from './singapore.js?v=12260946';
+import { T, clamp, smooth, lerp } from './core.js?v=12260953';
+import { G, Paint } from './singapore.js?v=12260953';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');
@@ -60,7 +60,7 @@ export const FLORA = {
   // 青龙木: high dome with hanging skirts, yellow blossom that falls after a day
   angsana: make(p => { const bark = '#8d7b69'; trunk(p, [[.55, 0], [.3, .4], [.24, 1.8], [.3, 2.6], [0, 2.8]], bark); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .4; limb(p, bark, [0, 2, 0], [cos(a) * 1.2, 3.6, sin(a) * 1.2], .11, 4); }
     const l = [[0, 4.6, 0, 1.6, .9, 2], [.1, 5.7, .1, 1, .8]]; for (let i = 0; i < 7; i++) { const a = i * .8976; l.push([cos(a) * 1.5, 4 + (i % 2) * .5, sin(a) * 1.5, 1, .95]); if (i % 2) l.push([cos(a) * 2, 3.05, sin(a) * 2, .58, 1.3]); }
-    mass(p, l, { cols: ['#58ac4c', '#6cbd52', '#7fca58'], c: [0, 3.2, 0], e: [2.5, 3.2], span: [2.4, 6.4], tufts: 28 }); blooms(p, l, 30, ['#ffd23f', '#ffe06a'], .13); carpet(p, 26, 2.4, ['#ffd23f', '#ffe27a']); }),
+    mass(p, l, { cols: ['#58ac4c', '#6cbd52', '#7fca58'], c: [0, 3.2, 0], e: [2.5, 3.2], span: [2.4, 6.4], tufts: 28 }); blooms(p, l, 46, ['#ffd23f', '#ffe06a'], .095); carpet(p, 26, 2.4, ['#ffd23f', '#ffe27a']); }),
   // 盾柱木: umbrella crown with upright golden spikes and rusty pods
   yflame: make(p => { const bark = '#9b8a78'; trunk(p, [[.48, 0], [.26, .35], [.2, 1.7], [.26, 2.4], [0, 2.6]], bark); const l = [[0, 4.8, 0, 1.35, .66, 2]]; for (let i = 0; i < 7; i++) { const a = i * .8976, c = cos(a), s = sin(a); if (i % 2) limb(p, bark, [0, 2.1, 0], [c * 1.5, 3.8, s * 1.5], .1, 4); l.push([c * 1.6, 4.2 + (i % 2) * .3, s * 1.6, 1.02, .66]); }
     mass(p, l, { cols: ['#3f9450', '#4da356', '#5bb05c'], c: [0, 2.7, 0], e: [2.7, 2.8], span: [3.4, 5.7], tufts: 24 }); blooms(p, l, 34, ['#ffc928', '#ffdb4d', '#ffc928', '#b5633c'], .17, { tall: .42, low: .35 }); carpet(p, 14, 2, ['#ffd23f']); }),
@@ -75,7 +75,7 @@ export const FLORA = {
   // 粉花风铃木: tiered cone in full pink flower, trumpets lying all round the foot
   trumpet: make(p => { const bark = '#8b7a6c'; trunk(p, [[.4, 0], [.22, .35], [.17, 1.6], [.2, 2.6], [0, 2.8]], bark); for (let i = 0; i < 4; i++) { const a = i * 1.571; limb(p, bark, [0, 2, 0], [cos(a) * 1.1, 3.1, sin(a) * 1.1], .08, 4); }
     const l = [[0, 3.5, 0, 1.25, .75, 2], [.05, 4.7, 0, .95, .8], [0, 5.6, .05, .62, .9]]; for (let i = 0; i < 6; i++) { const a = i * 1.047; l.push([cos(a) * 1.35, 3.1 + (i % 2) * .3, sin(a) * 1.35, .82, .72]); if (i % 2) l.push([cos(a + .5) * .8, 4.25, sin(a + .5) * .8, .66, .75]); }
-    mass(p, l, { cols: ['#f5a3bf', '#fbbdd0', '#f7b0c8'], c: [0, 2.6, 0], e: [2.2, 3], span: [2.3, 6.1], tufts: 36, crease: .16, cool: .98 }); blooms(p, l, 12, ['#7cba5c', '#94ca66'], .15); blooms(p, l, 16, ['#fff0f4', '#ef82aa'], .13); carpet(p, 60, 2.7, ['#f7a6c1', '#fcc6d6', '#ef8bb0'], .13); }),
+    mass(p, l, { cols: ['#f5a3bf', '#fbbdd0', '#f7b0c8'], c: [0, 2.6, 0], e: [2.2, 3], span: [2.3, 6.1], tufts: 10, crease: .16, cool: .98 }); blooms(p, l, 12, ['#7cba5c', '#94ca66'], .15); blooms(p, l, 16, ['#fff0f4', '#ef82aa'], .13); carpet(p, 60, 2.7, ['#f7a6c1', '#fcc6d6', '#ef8bb0'], .13); }),
   // 非洲楝: tall straight grey bole, high round head
   mahogany: make(p => { const bark = '#a5988a'; trunk(p, [[.58, 0], [.33, .5], [.27, 2.2], [.3, 3.4], [0, 3.6]], bark); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .7; limb(p, bark, [0, 2.8, 0], [cos(a) * 1.1, 4.4, sin(a) * 1.1], .12, 4); }
     const l = [[0, 5.4, 0, 1.6, .85, 2], [0, 6.4, .1, 1, .8]]; for (let i = 0; i < 7; i++) { const a = i * .8976; l.push([cos(a) * 1.4, 4.8 + (i % 2) * .5, sin(a) * 1.4, 1, .8]); } mass(p, l, { cols: ['#478f45', '#569f4c', '#68ae54'], c: [0, 3.8, 0], e: [2.4, 3], span: [3.9, 7.1], tufts: 28 }); }),
@@ -128,5 +128,7 @@ export const streetKind = (x, z) => ZONES[zoneAt(x, z)].street;
 export const bedKind = (x, z, n) => { const b = ZONES[zoneAt(x, z)].bed; return b[n % b.length]; };
 export const groveKind = (x, z, h, r) => { if (h < 1.2) return r < .62 ? 'coco' : r < .86 ? 'pongpong' : 'rock'; const g = ZONES[zoneAt(x, z)].grove; return g[r < .5 ? 0 : r < .82 ? 1 : 2]; };
 export const underKind = (x, z, r) => { const u = ZONES[zoneAt(x, z)].under; return u[floor(r * u.length)]; };
+// a few trees worth walking to, placed before everything else: [kind, x, z, size]; each settles on the nearest free ground
+export const FEATURE = [['tembusu', 57, -25, 1.15], ['tembusu', 76, -29, 1.05], ['rain', -66, 58, 1.2], ['mahogany', 46, 38, 1.1], ['traveller', 72, 9, 1.05], ['seaapple', 98, 14, 1.1], ['traveller', 47, 21, 1], ['mahogany', 8, 34, 1.05], ['pongpong', -84, 82, 1], ['pongpong', 92, 28, 1.05], ['pandan', -99, -4, 1.1], ['pandan', -70, -14, 1.1]];
 export const planted = {}; // kind -> [[x, z, size]], filled by plantTrees; use it to find the nearest real specimen
 export const nearestPlant = (id, x, z) => (planted[id] || []).reduce((b, t) => { const d = hypot(t[0] - x, t[1] - z); return !b || d < b.d ? { x: t[0], z: t[1], s: t[2], d } : b; }, null);

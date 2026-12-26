@@ -7,15 +7,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=12260946">
-<link rel="stylesheet" href="css/explore.css?v=12260946">
-<link rel="stylesheet" href="css/interiors.css?v=12260946">
+<link rel="stylesheet" href="css/style.css?v=12260953">
+<link rel="stylesheet" href="css/explore.css?v=12260953">
+<link rel="stylesheet" href="css/travel.css?v=12260953">
+<link rel="stylesheet" href="css/wardrobe.css?v=12260953">
+<link rel="stylesheet" href="css/interiors.css?v=12260953">
 </head>
 <body>
 <canvas id="view" aria-label="可以走动探索的立体世界"></canvas>
 <div id="hud" hidden>
   <div id="place"><b id="pname"></b><span id="pstate"></span></div>
-  <div id="tools"><button id="blook" aria-label="环顾四周">环顾</button><button id="bmap" aria-label="地图">地图</button><button id="balbum">旅程</button><button id="bset" aria-label="设定">设定</button></div>
+  <div id="tools"><button id="blook" aria-label="环顾四周">环顾</button><button id="bmap" aria-label="地图">地图</button><button id="balbum">旅程</button><button id="bwear">衣柜</button><button id="bset" aria-label="设定">设定</button></div>
   <div id="stick"><i></i></div><button id="jump" aria-label="跳跃，按住可以滑翔">跳</button><button id="act"></button>
   <div id="note">原型 · 内容待审</div>
 </div>
@@ -25,9 +27,10 @@
 <div id="intro"><div class="card">
   <img src="art/title.webp" alt="谈天说地"><h1>彩墨世界</h1><p>走进小镇，听听大家的故事。听懂了，这里就会热闹起来。</p>
   <div class="label">我的课程</div><div class="seg" id="streams"><button>G1</button><button>G2</button><button>G3</button><button>HCL</button></div>
-  <div class="label">我的样子</div><div class="seg" id="looks"><button>短发</button><button>马尾</button><button>帽子</button><button>头巾</button></div>
+  <div class="label">我的样子</div><div id="look"></div>
   <button id="go" disabled>正在画世界……</button><small>原型 · 中文内容待老师审核</small>
 </div></div>
-<script type="module" src="js/main.js?v=12260946"></script>
+<script type="module">import { mountPreview } from './js/wardrobe.js?v=12260953'; try { window.__look = mountPreview(document.querySelector('#look')); } catch (e) { console.warn(e); }</script>
+<script type="module" src="js/main.js?v=12260953"></script>
 </body>
 </html>

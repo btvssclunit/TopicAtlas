@@ -1,0 +1,797 @@
+{
+ "status": "待审",
+ "note": "options[0] is always the right answer: shuffle before showing. specimens are a snapshot; use nearestPlant(id,x,z) from js/flora.js to get the live position.",
+ "plants": [
+  {
+   "id": "rain",
+   "name": "雨树",
+   "pinyin": "yǔ shù",
+   "english": "Rain Tree",
+   "scientific": "Samanea saman",
+   "nameChecked": true,
+   "observe": [
+    "树冠又宽又平，像一把撑开的大伞，能遮住整条小路。",
+    "傍晚或阴天时，它的小叶子会慢慢合起来。"
+   ],
+   "question": {
+    "ask": "雨树的树冠最像什么？",
+    "options": [
+     "一把大伞",
+     "一支铅笔",
+     "一座尖塔"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -87.9,
+     "z": 82.4,
+     "region": "个人"
+    },
+    {
+     "x": -48.9,
+     "z": 75.0,
+     "region": "个人"
+    },
+    {
+     "x": -98.3,
+     "z": -16.0,
+     "region": "家庭"
+    },
+    {
+     "x": -49.4,
+     "z": 54.2,
+     "region": "个人"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3106"
+  },
+  {
+   "id": "angsana",
+   "name": "青龙木",
+   "pinyin": "qīng lóng mù",
+   "english": "Angsana",
+   "scientific": "Pterocarpus indicus",
+   "nameChecked": true,
+   "observe": [
+    "枝条从高高的树冠上垂下来，像绿色的帘子。",
+    "黄色的小花开了大约一天就落下，树下好像铺了一层金色的地毯。"
+   ],
+   "question": {
+    "ask": "青龙木落在地上的花是什么颜色？",
+    "options": [
+     "黄色",
+     "蓝色",
+     "紫色"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 36.8,
+     "z": 18.9,
+     "region": "社区"
+    },
+    {
+     "x": 1.4,
+     "z": 29.4,
+     "region": "社区"
+    },
+    {
+     "x": -32.7,
+     "z": 52.7,
+     "region": "社区"
+    },
+    {
+     "x": 9.0,
+     "z": 15.9,
+     "region": "社区"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3093"
+  },
+  {
+   "id": "yflame",
+   "name": "盾柱木",
+   "pinyin": "dùn zhù mù",
+   "english": "Yellow Flame",
+   "scientific": "Peltophorum pterocarpum",
+   "nameChecked": true,
+   "observe": [
+    "一串串黄花直直地立在树顶，远看像点亮的蜡烛。",
+    "花谢以后，树上会挂满扁扁的豆荚，颜色由红慢慢变成褐色。"
+   ],
+   "question": {
+    "ask": "盾柱木的花串朝哪个方向长？",
+    "options": [
+     "向上",
+     "向下",
+     "贴着树干"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -26.6,
+     "z": -31.2,
+     "region": "校园"
+    },
+    {
+     "x": -88.9,
+     "z": 19.4,
+     "region": "家庭"
+    },
+    {
+     "x": -46.3,
+     "z": 2.1,
+     "region": "家庭"
+    },
+    {
+     "x": -78.0,
+     "z": -0.9,
+     "region": "家庭"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3056"
+  },
+  {
+   "id": "seaapple",
+   "name": "海蒲桃",
+   "pinyin": "hǎi pú táo",
+   "english": "Sea Apple",
+   "scientific": "Syzygium grande",
+   "nameChecked": true,
+   "observe": [
+    "树冠又高又密，叶子厚实，颜色深绿。",
+    "它原本长在海边，后来也被种在路旁，白色的花带着香气。"
+   ],
+   "question": {
+    "ask": "和雨树相比，海蒲桃的树冠怎么样？",
+    "options": [
+     "比较窄，比较高",
+     "比较宽，比较平",
+     "没有叶子"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 60.9,
+     "z": 18.3,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 100.9,
+     "z": 23.3,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 98.7,
+     "z": 4.8,
+     "region": "国家（滨海一带）"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3160"
+  },
+  {
+   "id": "tembusu",
+   "name": "香灰莉",
+   "pinyin": "xiāng huī lì",
+   "english": "Tembusu",
+   "scientific": "Cyrtophyllum fragrans",
+   "nameChecked": true,
+   "observe": [
+    "树干上有一道道很深的裂纹，还分成几根粗大的枝干。",
+    "它长得很慢，却可以活一百多年；新加坡的五元钞票上就有它的身影。"
+   ],
+   "question": {
+    "ask": "摸一摸香灰莉的树干，会有什么感觉？",
+    "options": [
+     "粗糙，有深深的裂纹",
+     "光滑得像玻璃",
+     "长满了尖刺"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 57.0,
+     "z": -28.0,
+     "region": "国家（总统府一带）"
+    },
+    {
+     "x": 76,
+     "z": -29,
+     "region": "国家（总统府一带）"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2895"
+  },
+  {
+   "id": "trumpet",
+   "name": "粉花风铃木",
+   "pinyin": "fěn huā fēng líng mù",
+   "english": "Trumpet Tree",
+   "scientific": "Tabebuia rosea",
+   "nameChecked": true,
+   "observe": [
+    "花朵像一个个粉红色的小喇叭，常在一段干旱的日子和一场大雨之后一起开放。",
+    "花落的时候，草地也跟着变成粉红色。"
+   ],
+   "question": {
+    "ask": "粉花风铃木的花像什么？",
+    "options": [
+     "小喇叭",
+     "小星星",
+     "小扇子"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -46.5,
+     "z": 36.4,
+     "region": "个人"
+    },
+    {
+     "x": -84.3,
+     "z": 86.1,
+     "region": "个人"
+    },
+    {
+     "x": -90.8,
+     "z": 55.4,
+     "region": "个人"
+    },
+    {
+     "x": -9.4,
+     "z": -25.5,
+     "region": "校园"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171"
+  },
+  {
+   "id": "mahogany",
+   "name": "非洲楝",
+   "pinyin": "fēi zhōu liàn",
+   "english": "African Mahogany",
+   "scientific": "Khaya senegalensis",
+   "nameChecked": true,
+   "observe": [
+    "树干又直又高，要抬起头才能看见浓密的树冠。",
+    "它来自非洲西部，现在是新加坡路边常见的大树。"
+   ],
+   "question": {
+    "ask": "要看清非洲楝的树冠，你得怎么做？",
+    "options": [
+     "抬起头",
+     "蹲下来",
+     "低头看树根"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 4.6,
+     "z": 37.8,
+     "region": "社区"
+    },
+    {
+     "x": 47.3,
+     "z": 37.3,
+     "region": "社区"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2979"
+  },
+  {
+   "id": "frangipani",
+   "name": "鸡蛋花",
+   "pinyin": "jī dàn huā",
+   "english": "Frangipani",
+   "scientific": "Plumeria rubra",
+   "nameChecked": true,
+   "observe": [
+    "枝条粗粗短短的，叶子大多长在枝头。",
+    "花瓣有白的，也有粉红的，中间是蛋黄一样的黄色，走近就能闻到香味。"
+   ],
+   "question": {
+    "ask": "鸡蛋花的叶子长在哪里？",
+    "options": [
+     "枝条的顶端",
+     "树干的底部",
+     "泥土里"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -66.9,
+     "z": 28.6,
+     "region": "个人"
+    },
+    {
+     "x": -50.8,
+     "z": 32.3,
+     "region": "个人"
+    },
+    {
+     "x": -50.7,
+     "z": 62.6,
+     "region": "个人"
+    },
+    {
+     "x": -78.4,
+     "z": 61.4,
+     "region": "个人"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3074"
+  },
+  {
+   "id": "royal",
+   "name": "大王椰子",
+   "pinyin": "dà wáng yē zi",
+   "english": "Royal Palm",
+   "scientific": "Roystonea regia",
+   "nameChecked": true,
+   "observe": [
+    "灰白色的树干高大笔直，中间微微鼓起，像一根大柱子。",
+    "人们喜欢把它一排排种在大路两旁，看起来很有气势。"
+   ],
+   "question": {
+    "ask": "大王椰子的树干是什么样子？",
+    "options": [
+     "高大笔直，中间微微鼓起",
+     "又细又弯",
+     "长满了绿叶"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 97.9,
+     "z": 11.7,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 108.7,
+     "z": -27.8,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 87.6,
+     "z": 34.4,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 65.2,
+     "z": 8.5,
+     "region": "国家（滨海一带）"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2682"
+  },
+  {
+   "id": "macarthur",
+   "name": "青棕",
+   "pinyin": "qīng zōng",
+   "english": "MacArthur Palm",
+   "scientific": "Ptychosperma macarthurii",
+   "nameChecked": false,
+   "observe": [
+    "几根细长的树干从同一处长出来，像手拉手的一家人。",
+    "果子成熟后变成红色，常常吸引小鸟来吃。"
+   ],
+   "question": {
+    "ask": "青棕是怎么生长的？",
+    "options": [
+     "几根树干长在一起",
+     "只有一根粗树干",
+     "没有树干"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 6.6,
+     "z": 27.6,
+     "region": "社区"
+    },
+    {
+     "x": 32.9,
+     "z": 20.5,
+     "region": "社区"
+    },
+    {
+     "x": -96.0,
+     "z": 11.3,
+     "region": "家庭"
+    },
+    {
+     "x": -47.7,
+     "z": -11.3,
+     "region": "家庭"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2673"
+  },
+  {
+   "id": "coco",
+   "name": "椰子树",
+   "pinyin": "yē zi shù",
+   "english": "Coconut Palm",
+   "scientific": "Cocos nucifera",
+   "nameChecked": true,
+   "observe": [
+    "长长的叶子像巨大的羽毛，海风一吹就沙沙作响。",
+    "它不怕海边的盐分，树干常常斜向一边，好像在看海。"
+   ],
+   "question": {
+    "ask": "椰子树的叶子像什么？",
+    "options": [
+     "大羽毛",
+     "圆盘子",
+     "小针"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -87.7,
+     "z": 89.5,
+     "region": "个人"
+    },
+    {
+     "x": 62.9,
+     "z": 31.7,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 101.8,
+     "z": 29.7,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": -103.0,
+     "z": 29.0,
+     "region": "个人"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5618"
+  },
+  {
+   "id": "traveller",
+   "name": "旅人蕉",
+   "pinyin": "lǚ rén jiāo",
+   "english": "Traveller's Palm",
+   "scientific": "Ravenala madagascariensis",
+   "nameChecked": true,
+   "observe": [
+    "大叶子整齐地排成一个平面，好像一把打开的折扇。",
+    "叶柄的底部会积雨水，所以有口渴的旅人靠它解渴的传说。"
+   ],
+   "question": {
+    "ask": "旅人蕉的叶子排成什么形状？",
+    "options": [
+     "扇形",
+     "方形",
+     "球形"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 99.1,
+     "z": 19.7,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 72.8,
+     "z": 9,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 46.3,
+     "z": 19.7,
+     "region": "社区"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3100"
+  },
+  {
+   "id": "pongpong",
+   "name": "海杧果",
+   "pinyin": "hǎi máng guǒ",
+   "english": "Pong Pong",
+   "scientific": "Cerbera manghas",
+   "nameChecked": true,
+   "observe": [
+    "白色的花很香，果子圆圆硬硬的，有点儿像小杧果。",
+    "这种植物有毒，只能看，千万不要放进嘴里。"
+   ],
+   "question": {
+    "ask": "看见海杧果的果子，应该怎么做？",
+    "options": [
+     "只看不吃",
+     "摘下来尝一口",
+     "喂给小动物"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -45.3,
+     "z": -19.2,
+     "region": "家庭"
+    },
+    {
+     "x": 92,
+     "z": 28,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": -84,
+     "z": 82,
+     "region": "个人"
+    },
+    {
+     "x": 7.3,
+     "z": 9.7,
+     "region": "社区"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2799"
+  },
+  {
+   "id": "bougain",
+   "name": "三角梅",
+   "pinyin": "sān jiǎo méi",
+   "english": "Bougainvillea",
+   "scientific": "Bougainvillea cultivars",
+   "nameChecked": false,
+   "observe": [
+    "颜色鲜艳、薄得像纸的部分其实不是花瓣，而是变了色的叶子。",
+    "真正的花很小，是白色的，藏在正中间。"
+   ],
+   "question": {
+    "ask": "三角梅真正的花在哪里？",
+    "options": [
+     "藏在彩色苞片的中间",
+     "长在树根上",
+     "没有花"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 94.7,
+     "z": -25.8,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": -9.9,
+     "z": -28.0,
+     "region": "校园"
+    },
+    {
+     "x": 96.5,
+     "z": -3.4,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 34.3,
+     "z": 22.5,
+     "region": "社区"
+    }
+   ],
+   "source": "https://biodiversitysg.nparks.gov.sg/our-biodiversity/flowering-plants/shrubs-herbaceous-plants/bougainvillea-cultivars/"
+  },
+  {
+   "id": "helico",
+   "name": "红鸟蕉",
+   "pinyin": "hóng niǎo jiāo",
+   "english": "Heliconia",
+   "scientific": "Heliconia psittacorum",
+   "nameChecked": true,
+   "observe": [
+    "红黄相间的苞片一层层向上排，好像张开的鸟嘴。",
+    "叶子又大又长，长得很像香蕉叶。"
+   ],
+   "question": {
+    "ask": "红鸟蕉彩色的部分像什么？",
+    "options": [
+     "张开的鸟嘴",
+     "圆圆的气球",
+     "一顶帽子"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -103.4,
+     "z": 69.6,
+     "region": "个人"
+    },
+    {
+     "x": 5.6,
+     "z": 34.6,
+     "region": "社区"
+    },
+    {
+     "x": -91.9,
+     "z": 54.9,
+     "region": "个人"
+    },
+    {
+     "x": 6.3,
+     "z": 10.4,
+     "region": "社区"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/4/2/4278"
+  },
+  {
+   "id": "simpoh",
+   "name": "五桠果",
+   "pinyin": "wǔ yā guǒ",
+   "english": "Simpoh Air",
+   "scientific": "Dillenia suffruticosa",
+   "nameChecked": false,
+   "observe": [
+    "大大的黄花只开一天，第二天就谢了。",
+    "果子裂开以后像一颗红色的星星，鸟儿会来吃里面的种子。"
+   ],
+   "question": {
+    "ask": "这种植物的一朵花能开多久？",
+    "options": [
+     "一天",
+     "一个月",
+     "一年"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -60.7,
+     "z": 26.8,
+     "region": "个人"
+    },
+    {
+     "x": -49.0,
+     "z": 35.9,
+     "region": "个人"
+    }
+   ],
+   "source": "https://biodiversitysg.nparks.gov.sg/our-biodiversity/flowering-plants/shrubs-herbaceous-plants/simpoh-air/"
+  },
+  {
+   "id": "pandan",
+   "name": "班兰",
+   "pinyin": "bān lán",
+   "english": "Pandan",
+   "scientific": "Pandanus amaryllifolius",
+   "nameChecked": true,
+   "observe": [
+    "细长的绿叶从中间向四周散开，揉一揉就有一股清香。",
+    "人们用叶汁给蛋糕和娘惹糕点添上香味和绿色。"
+   ],
+   "question": {
+    "ask": "人们常用班兰的哪一部分来做糕点？",
+    "options": [
+     "叶子",
+     "花",
+     "树根"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": -98.3,
+     "z": -2.7,
+     "region": "家庭"
+    },
+    {
+     "x": -70,
+     "z": -14,
+     "region": "家庭"
+    },
+    {
+     "x": -48.8,
+     "z": -14.5,
+     "region": "家庭"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2299"
+  },
+  {
+   "id": "fern",
+   "name": "巢蕨",
+   "pinyin": "cháo jué",
+   "english": "Bird's Nest Fern",
+   "scientific": "Asplenium nidus",
+   "nameChecked": true,
+   "observe": [
+    "长叶子围成一圈，中间空空的，真像一个鸟巢。",
+    "它常常住在大树的枝干上，不过只是借个地方，不会吸大树的养分。"
+   ],
+   "question": {
+    "ask": "除了地面，还可以在哪里找到巢蕨？",
+    "options": [
+     "大树的枝干上",
+     "海水里",
+     "花朵里"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 59.7,
+     "z": 14.6,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 33.9,
+     "z": 22.9,
+     "region": "社区"
+    },
+    {
+     "x": -5.1,
+     "z": -32.9,
+     "region": "校园"
+    },
+    {
+     "x": 73.8,
+     "z": -31.6,
+     "region": "国家（总统府一带）"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/1/5/1541"
+  },
+  {
+   "id": "orchid",
+   "name": "卓锦万代兰",
+   "pinyin": "zhuó jǐn wàn dài lán",
+   "english": "Vanda Miss Joaquim",
+   "scientific": "Papilionanthe Miss Joaquim",
+   "nameChecked": true,
+   "observe": [
+    "紫红色的花瓣向外展开，中间的唇瓣颜色更深。",
+    "它是两种兰花杂交而成的，一九八一年被选为新加坡的国花。"
+   ],
+   "question": {
+    "ask": "卓锦万代兰是哪个国家的国花？",
+    "options": [
+     "新加坡",
+     "日本",
+     "法国"
+    ],
+    "answer": 0
+   },
+   "specimens": [
+    {
+     "x": 69.6,
+     "z": -3.3,
+     "region": "国家（总统府一带）"
+    },
+    {
+     "x": 73.3,
+     "z": -31.3,
+     "region": "国家（总统府一带）"
+    },
+    {
+     "x": 93.5,
+     "z": -1.4,
+     "region": "国家（滨海一带）"
+    },
+    {
+     "x": 67.3,
+     "z": 16.1,
+     "region": "国家（滨海一带）"
+    }
+   ],
+   "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/5/2539"
+  }
+ ]
+}
