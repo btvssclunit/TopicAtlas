@@ -1,6 +1,6 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12261427';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12261454';
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 
@@ -9,9 +9,9 @@ const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)
 export const PAL = {
   skin: ['#f8d8c2', '#f1c8a8', '#e8b58d', '#d9a277', '#c98f65', '#b57c55', '#9c6747', '#805239', '#65402c', '#4e3223'],
   hair: ['#322a29', '#46332c', '#5c4234', '#7c5138', '#ab7a48', '#8a4030', '#4a5a86', '#b9b5b2'],
-  cloth: ['#fffaf0', '#e2604d', '#ef8f5b', '#f4bf4b', '#7dbb63', '#3f8f6d', '#4fb0b0', '#5a9fd0', '#3f5f8a', '#b59be0', '#f6a6b4', '#a8574b', '#8a6f5a', '#4b4a55', '#2c3f73', '#625b3f', '#2a2c36', '#d2a63c']
+  cloth: ['#fffaf0', '#e2604d', '#ef8f5b', '#f4bf4b', '#7dbb63', '#3f8f6d', '#4fb0b0', '#5a9fd0', '#3f5f8a', '#b59be0', '#f6a6b4', '#a8574b', '#8a6f5a', '#4b4a55', '#2c3f73', '#625b3f', '#2a2c36', '#d2a63c', '#64433a', '#2d50ad']
 };
-export const PAL_ZH = { hair: ['黑色', '深棕', '棕色', '浅棕', '金棕', '红棕', '蓝色', '银灰'], cloth: ['米白', '红色', '橙色', '黄色', '绿色', '深绿', '青色', '蓝色', '灰蓝', '紫色', '粉红', '砖红', '棕色', '深灰', '藏青', '橄榄色', '黑色', '金色'] };
+export const PAL_ZH = { hair: ['黑色', '深棕', '棕色', '浅棕', '金棕', '红棕', '蓝色', '银灰'], cloth: ['米白', '红色', '橙色', '黄色', '绿色', '深绿', '青色', '蓝色', '灰蓝', '紫色', '粉红', '砖红', '棕色', '深灰', '藏青', '橄榄色', '黑色', '金色', '校服棕', '宝蓝'] };
 // every item: [id, 中文, English, price (0 = free), rarity 1 to 3, extra]
 const LIST = {
   outfit: [['pe', '学校体育服', 'BVSS PE attire'], ['uniform', '学校校服', 'School uniform'], ['raglan', '插肩T恤', 'Raglan T-shirt'], ['tee', 'T恤', 'T-shirt'], ['polo', 'Polo衫', 'Polo shirt'], ['hoodie', '连帽衣', 'Hoodie'], ['sports', '运动衣', 'Sports top'], ['dress', '连衣裙', 'Dress', 0, 1, { full: true }], ['baju', '马来长衫', 'Baju kurung'], ['cheong', '中式上衣', 'Mandarin-collar top'], ['kurta', '印度长衫', 'Kurta'],
@@ -36,7 +36,7 @@ export const ITEMS = Object.entries(LIST).flatMap(([slot, l]) => l.map(([id, zh,
 export const OPT = Object.fromEntries(Object.entries(LIST).map(([slot, l]) => [slot, l.map(i => i[0])])); OPT.hat = ['none']; // no headgear for students; the empty list only keeps older code working
 // what goes well with an outfit; only for pieces the player owns
 export const SETS = {
-  pe: { topC: 14, bottom: 'shorts', lowC: 16, shoes: 'sneaker', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'none' }, uniform: { topC: 0, bottom: 'trousers', lowC: 15, shoes: 'school', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'pack', bagC: 14 },
+  pe: { topC: 19, bottom: 'shorts', lowC: 16, shoes: 'sneaker', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'none' }, uniform: { topC: 0, bottom: 'trousers', lowC: 18, shoes: 'school', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'pack', bagC: 14 },
   baju: { topC: 6, bottom: 'long', lowC: 6, shoes: 'sandal', shoeC: 12 }, kurta: { topC: 9, bottom: 'trousers', lowC: 0, shoes: 'sandal', shoeC: 12 }, cheong: { topC: 1, bottom: 'long', lowC: 16 },
   raglan: { topC: 1, bottom: 'shorts', lowC: 14, shoes: 'school', shoeC: 0 }, camp: { topC: 15, bottom: 'shorts', lowC: 13, shoes: 'boot', shoeC: 12 }, raincoat: { topC: 3, bottom: 'shorts', lowC: 14, shoes: 'boot', shoeC: 3 }, national: { topC: 1, bottom: 'trousers', lowC: 0, shoes: 'sneaker', shoeC: 0 }, batik: { topC: 11, bottom: 'trousers', lowC: 13 }, kebaya: { topC: 10, bottom: 'long', lowC: 6, shoes: 'sandal', shoeC: 17 }, melayu: { topC: 5, bottom: 'trousers', lowC: 5, shoes: 'sandal', shoeC: 12 }, saree: { topC: 9, shoes: 'sandal', shoeC: 17 }, tang: { topC: 1, bottom: 'trousers', lowC: 16 }, qipao: { topC: 1, shoes: 'sandal', shoeC: 17 },
   football: { topC: 7, bottom: 'shorts', lowC: 0, sockC: 7 }, basket: { topC: 2, bottom: 'shorts', lowC: 2 }, shuttle: { topC: 6, bottom: 'shorts', lowC: 16 }, dance: { topC: 10, shoes: 'sandal', shoeC: 10 }, chef: { topC: 0, bottom: 'trousers', lowC: 13 }, garden: { topC: 3, bottom: 'trousers', lowC: 8, shoes: 'boot', shoeC: 5 }, nurse: { topC: 6, bottom: 'trousers', lowC: 6, shoes: 'sneaker', shoeC: 0 }, engineer: { topC: 8, bottom: 'trousers', lowC: 13, shoes: 'boot', shoeC: 12 }, pilot: { topC: 0, bottom: 'trousers', lowC: 14, shoes: 'school', shoeC: 16 }, station: { topC: 1, bottom: 'trousers', lowC: 13, shoes: 'school', shoeC: 16 },
@@ -44,7 +44,7 @@ export const SETS = {
 };
 // newer outfits are cut from one of the ten basic shapes; what makes each of them its own is added in makePerson under 'details'
 const CUT = { raglan: 'tee', camp: 'uniform', raincoat: 'hoodie', national: 'tee', batik: 'polo', kebaya: 'tee', melayu: 'tee', saree: 'tee', tang: 'cheong', qipao: 'dress', football: 'sports', basket: 'sports', shuttle: 'sports', dance: 'dress', chef: 'cheong', garden: 'tee', nurse: 'tee', engineer: 'polo', pilot: 'uniform', station: 'polo', coat: 'hoodie', explorer: 'uniform', ink: 'hoodie' }, LONGARM = ['kebaya', 'melayu', 'tang', 'chef'];
-export const DEFAULT_AVATAR = { skin: 2, hair: 'crop', hairC: 0, face: 'oval', height: 2, build: 2, nose: 0, mouth: 0, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'pe', topC: 14, bottom: 'shorts', lowC: 16, shoes: 'sneaker', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'none', bagC: 14, watch: 'none', badge: 'none', hold: 'none', clip: 'none' };
+export const DEFAULT_AVATAR = { skin: 2, hair: 'crop', hairC: 0, face: 'oval', height: 2, build: 2, nose: 0, mouth: 0, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'pe', topC: 19, bottom: 'shorts', lowC: 16, shoes: 'sneaker', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'none', bagC: 14, watch: 'none', badge: 'none', hold: 'none', clip: 'none' };
 const col = (v, p) => typeof v === 'string' ? v : PAL[p][v] ?? PAL[p][0];
 
 /* ---------- proportions of the figure, in its own units; other files may read RIG (or person.rig) for hands and feet ---------- */

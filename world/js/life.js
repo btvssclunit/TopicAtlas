@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261427'; import { aside } from './solid.js?v=12261427';
-import { makePerson, RIG } from './people.js?v=12261427'; import { dressAs } from './include.js?v=12261427';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12261454'; import { aside } from './solid.js?v=12261454';
+import { makePerson, RIG } from './people.js?v=12261454'; import { dressAs } from './include.js?v=12261454';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -104,7 +104,7 @@ const SET = {
   gate: (p, x, y, z) => { for (const a of [-.55, .55]) { p.add(G.rbox(.22, .92, 1.1, .05), Cc.steel, [x + a, y + .46, z]).add(G.rbox(.24, .05, 1.12, .02), Cc.dark, [x + a, y + .94, z]); p.add(G.rbox(.16, .03, .2, .01), Cc.teal, [x + a, y + .975, z + .4]); } bx(p, Cc.red, x - .24, y + .6, z, .3, .4, .03); bx(p, Cc.red, x + .24, y + .6, z, .3, .4, .03); }, lamp: (p, x, y, z) => { cy(p, Cc.dark, x, y + .05, z, .13, .13, .1, 0, 10); cy(p, '#ffe9a0', x, y + .24, z, .1, .1, .28, 0, 10); cy(p, Cc.dark, x, y + .42, z, .13, .09, .08, 0, 10); p.add(G.torus(1, .08, PI), Cc.dark, [x, y + .44, z], { s: .1 }); }
 };
 const cast = (name, g, av = {}) => ({ name, g, av });
-const stu = (name, g, skin, hair, bag = 'pack', extra) => cast(name, g, { skin, hair, outfit: 'uniform', topC: 0, bottom: g === 'f' ? 'skirt' : 'trousers', lowC: 13, shoes: 'school', shoeC: 0, bag, bagC: [1, 6, 8, 3][skin % 4], hat: 'none', stache: false, ...extra });
+const stu = (name, g, skin, hair, bag = 'pack', extra) => cast(name, g, { skin, hair, outfit: 'uniform', topC: 0, bottom: g === 'f' ? 'skirt' : 'trousers', lowC: 18, shoes: 'school', shoeC: 0, bag, bagC: [1, 6, 8, 3][skin % 4], hat: 'none', stache: false, ...extra });
 
 /* ---------- one scene as one skinned mesh ---------- */
 const V = new T.Vector3(); let ctxTier = 'high', bodyMat, facesMat, discs, discN = 0;
@@ -257,7 +257,7 @@ const SCENES = [
   { id: 'wheelchair', card: 'wheelchair', when: 'MDE', way: [[-79, 15], [-87, 0], [-75, -6.6]], v: .62, who: [{ c: old('坐轮椅的奶奶', 'f', { skin: 1, topC: 9, outfit: 'polo' }), act: 'handrest', seat: .36, ride: 'chair' }, { c: cast('照顾她的姐姐', 'f', { skin: 4, hair: 'pony', topC: 6, outfit: 'tee' }), back: .82, act2: 'push' }] },
   { id: 'whitecane', when: 'DA', way: [[44, 18], [58, 6], [69, 4]], v: .8, who: [{ c: cast('用白手杖的先生', 'm', { skin: 2, topC: 8, outfit: 'polo', glasses: 'square' }), act2: 'cane', hold: 'wcane' }, { c: cast('同行的朋友', 'f', { skin: 5, hair: 'long', topC: 3 }), side: .75, back: .1 }] },
   { id: 'delivery', when: 'DE', way: [[-64, -6.5], [-74, -7], [-87, -3]], v: 1.5, who: [{ c: cast('送餐的大哥', 'm', { skin: 4, topC: 6, outfit: 'polo' }), act2: 'bagR', hold: 'lunch' }] },
-  { id: 'home', card: 'home', when: 'N', way: [[-64, -6.5], [-74, -7], [-87, -3], [-84, 12]], v: 1, who: [{ c: cast('下班的居民', 'm', { skin: 2, topC: 0, outfit: 'polo', bottom: 'trousers', lowC: 13, shoes: 'school', shoeC: 13 }), act2: 'bagR', hold: 'brief' }] },
+  { id: 'home', card: 'home', when: 'N', way: [[-64, -6.5], [-74, -7], [-87, -3], [-84, 12]], v: 1, who: [{ c: cast('下班的居民', 'm', { skin: 2, topC: 0, outfit: 'polo', bottom: 'trousers', lowC: 18, shoes: 'school', shoeC: 13 }), act2: 'bagR', hold: 'brief' }] },
   { id: 'home2', when: 'N', way: [[70, 4], [58, 6], [44, 18], [28, 32]], v: 1.05, who: [{ c: cast('下班的护士', 'f', { skin: 5, hair: 'bun', topC: 6, outfit: 'polo', bag: 'sling' }) }] }
 ];
 
@@ -265,7 +265,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12261427').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12261454').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 

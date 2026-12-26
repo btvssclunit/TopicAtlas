@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261427';
-import * as P from './people.js?v=12261427';
-import { initPoints } from './points.js?v=12261427'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12261427';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12261454';
+import * as P from './people.js?v=12261454';
+import { initPoints } from './points.js?v=12261454'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12261454';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -12,7 +12,7 @@ const META = {}; { const flat = v => Array.isArray(v) ? v.filter(isObj) : isObj(
 export const SKINS = [0, 2, 3, 4, 6, 8]; /* the six shades students choose from; townspeople keep the full range */ const NUM = { skin: PAL.skin.length, hairC: PAL.hair.length, eyes: OPT.eyes.length, brow: OPT.brow.length, mark: OPT.mark.length }, CL = PAL.cloth.length; for (const k of ['topC', 'lowC', 'shoeC', 'bagC', ...(OPT.socks ? ['sockC'] : [])]) NUM[k] = CL; const FORM = ['nose', 'mouth', 'height', 'build'].filter(k => OPT[k]); for (const k of FORM) NUM[k] = OPT[k].length;
 const IDS = {}; for (const k in OPT) if (!(k in NUM) && OPT[k].every(v => typeof v === 'string')) IDS[k] = OPT[k];
 const AIDS = Object.keys(AID_OPT), EXTRA = Object.keys(IDS).filter(k => !['hair', 'glasses', 'outfit', 'bottom', 'shoes', 'bag'].includes(k)), HAIRY = EXTRA.filter(k => /hair|clip|tie$|pin/i.test(k)), MORE = EXTRA.filter(k => !HAIRY.includes(k));
-const BASE = { skin: 2, hair: 'short', hairC: 1, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'uniform', topC: 0, bottom: 'shorts', lowC: 8, shoes: 'school', shoeC: 0, bag: 'pack', bagC: 1, ...(OPT.socks ? { sockC: 0 } : {}) }; for (const k of FORM) BASE[k] = P.DEFAULT_AVATAR?.[k] ?? 0; if (OPT.socks) BASE.socks = OPT.socks[0]; for (const k of EXTRA) if (k !== 'socks') BASE[k] = IDS[k].includes('none') ? 'none' : IDS[k][0];
+const BASE = { skin: 2, hair: 'short', hairC: 1, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'uniform', topC: 0, bottom: 'trousers', lowC: 18, shoes: 'school', shoeC: 0, bag: 'pack', bagC: 1, ...(OPT.socks ? { sockC: 0 } : {}) }; for (const k of FORM) BASE[k] = P.DEFAULT_AVATAR?.[k] ?? 0; if (OPT.socks) BASE.socks = OPT.socks[0]; for (const k of EXTRA) if (k !== 'socks') BASE[k] = IDS[k].includes('none') ? 'none' : IDS[k][0];
 for (const k of AIDS) IDS[k] = OPT[k] = AID_OPT[k].map(q => q[0]); NUM.aidC = AID_COLOURS.length; // after BASE: a look, a set or a saved outfit never takes a device off
 const KIT = { ...BASE, outfit: 'sports', shoes: 'sneaker', ...(isObj(P.DEFAULT_AVATAR) ? P.DEFAULT_AVATAR : {}) }; delete KIT.hat; delete KIT.hatC; // BVSS PE attire: what every new student starts in
 const LOOKS = [KIT, {}, { hair: 'pony', bottom: 'skirt' }, { skin: 4, hair: 'swept', bottom: 'trousers' }, { ...KIT, skin: 5, hair: 'braid', hairC: 0, eyes: 4 },

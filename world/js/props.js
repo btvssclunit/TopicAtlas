@@ -1,8 +1,8 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261427';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261427';
-import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261427';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261427';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261454';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261454';
+import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261454';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261454';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -194,11 +194,14 @@ export function buildLandmarks(scene) {
 // school block, bridges, lamps, drums and boats
 export function buildScenery(scene) {
   const p = new Paint(), g = new Paint();
-  for (const d of DECKS) { // arched timber bridges with lanterns
-    const c = cos(d.turn), s = sin(d.turn), at = (a, b) => [d.x + a * c + b * s, d.z - a * s + b * c], n = 17;
-    for (let i = 0; i < n; i++) { const a = -d.w / 2 + (i + .5) * d.w / n, h = d.y + d.arch * (1 - (2 * a / d.w) ** 2), [x, z] = at(a, 0); p.add(G.rbox(d.w / n + .04, .16, d.d, .05), i % 2 ? '#f1e2c6' : '#e6d3b0', [x, h - .08, z], { r: [0, d.turn, -Math.atan(-d.arch * 8 * a / d.w / d.w) * -1] });
-      for (const e of [-1, 1]) { const [X, Z] = at(a, e * (d.d / 2 - .1)); if (i % 4 === 0) p.cyl(C.teal, X, h, Z, .1, .1, 1, {}, 8); if (i % 2) for (let k = 0; k < 3; k++) p.ball([C.mag, C.pink, C.green2][k], X + (k - 1) * .3, h + .62 + (k % 2) * .12, Z, [.28, .2, .22], {}, 0); p.add(G.rbox(d.w / n + .1, .11, .13, .05), C.teal, [X, h + .92, Z], { r: [0, d.turn, Math.atan(-d.arch * 8 * a / d.w / d.w)] }); if (i === 0 || i === n - 1) g.ball('#fff0c4', X, h + 1.35, Z, .2, {}, 1); } }
-    for (let a = -d.w / 2; a <= d.w / 2; a += .5) for (const e of [-1, 1]) circles.push([...at(a, e * d.d / 2), .12, 'rail']);
+  for (const d of DECKS) { // park connector bridges: a gentle concrete deck, green steel railings, bougainvillea outside the rails
+    const c = cos(d.turn), s = sin(d.turn), at = (a, b) => [d.x + a * c + b * s, d.z - a * s + b * c], H = a => d.y + d.arch * (1 - (2 * a / d.w) ** 2), n = 14, st = d.w / n, e = d.d / 2, RAIL = '#3f9a6e';
+    for (let i = 0; i < n; i++) { const a = -d.w / 2 + (i + .5) * st, h = H(a), tilt = Math.atan((H(a + st / 2) - H(a - st / 2)) / st), [x, z] = at(a, 0); p.add(G.rbox(st + .06, .3, d.d, .03), '#e6dcc8', [x, h - .15, z], { r: [0, d.turn, tilt] }).add(G.rbox(st + .06, .04, d.d - .5, .01), i % 2 ? '#d3a18b' : '#d9a893', [x, h + .005, z], { r: [0, d.turn, tilt] }); }
+    for (const k of [-1, 1]) { for (let i = 0; i < n; i++) { const a = -d.w / 2 + i * st, b = a + st, A = at(a, k * (e - .12)), B = at(b, k * (e - .12)); for (const y of [.16, 1.02]) p.bar(RAIL, [A[0], H(a) + y, A[1]], [B[0], H(b) + y, B[1]], y > 1 ? .055 : .03, 6); for (let q = 0; q < 3; q++) { const t = a + st * q / 3, [X, Z] = at(t, k * (e - .12)); p.q(RAIL, X, H(t), Z, q ? .04 : .08, 1.02, q ? .04 : .08, { r: [0, d.turn, 0] }); } }
+      const E = at(d.w / 2, k * (e - .12)); p.q(RAIL, E[0], H(d.w / 2), E[1], .08, 1.02, .08, { r: [0, d.turn, 0] });
+      for (const [a, b] of [[-d.w * .3, -d.w * .02], [d.w * .02, d.w * .3]]) { const m = (a + b) / 2, L = b - a, [X, Z] = at(m, k * (e + .2)), y = H(m) - .12; p.add(G.rbox(L, .36, .42, .04), '#f1e8d6', [X, y + .1, Z], { r: [0, d.turn, 0] }); for (let i = 0, N = Math.round(L / .3); i < N; i++) { const t = a + (i + .5) * L / N, w = sin(i * 2.3), [U1, V1] = at(t, k * (e + .24 + .1 * w)), [U2, V2] = at(t, k * (e + .42)); p.ball(i % 2 ? C.green : C.green2, U1, y + .4, V1, [.24, .2, .22], {}, 1).ball([C.mag, C.pink, C.mag, C.green][i % 4], U2, y + .28 - .16 * Math.abs(w), V2, [.17, .19, .15], {}, 1).ball(i % 3 ? C.mag : C.pink, U1, y + .56 + .05 * w, V1, .11, {}, 1); } }
+      for (const a of [-d.w * .24, d.w * .24]) { const [X, Z] = at(a, k * (e - .7)); p.cyl('#d8cdb8', X, -2, Z, .34, .34, H(a) + 1.75, {}, 10); }
+      for (let a = -d.w / 2; a <= d.w / 2; a += .5) circles.push([...at(a, k * e), .12, 'rail']); }
   }
   const lp = {}, lg = {}, zone = (x, z) => `${Math.floor(x / 60)},${Math.floor(z / 60)}`, LP = (x, z) => lp[zone(x, z)] ||= new Paint(), LG = (x, z) => lg[zone(x, z)] ||= new Paint(); buildSingapore(scene);
   reseed(31); for (let i = 0; i < 900; i++) { // lamps beside the path

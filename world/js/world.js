@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261427';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261454';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -20,7 +20,7 @@ const RIVER = [[-62, -52], [-59, -30], [-55, -5], [-49, 18], [-33, 33], [-22, 55
 const POND = [[-98, 45, 6.5], [-59, 79, 6], [83, 20, 12], [-24, -45, 5]];
 export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
-  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70, 14], [83, 34]],
+  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]],
   [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
   [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
 ];
@@ -31,6 +31,7 @@ const nearLine = (x, z, L) => L.reduce((m, s) => { const r = seg(x, z, ...s); re
 // distance to the nearest path: right within 6 units of one, which is all the painting asks. Only the paths near each 8-unit square are looked at
 let NEARL = null; const nearD = (x, z) => { const X = Math.floor((x - WORLD.x0) / 8), Z = Math.floor((z - WORLD.z0) / 8), k = Z * 64 + X; NEARL ||= []; return flatD(x, z, NEARL[k] ||= LINES.filter(s => flatD(WORLD.x0 + X * 8 + 4, WORLD.z0 + Z * 8 + 4, [s]) < 12)); };
 for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES); LINES.push([x, z + 4, n[1], n[2]]); } // a small track to every landmark
+const WAYS = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b])); // main footpaths only: the land always carries them
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
@@ -54,8 +55,9 @@ export function buildFields() {
   for (let j = 0; j < NZ; j++) { const Z = WORLD.z0 + j, shore = rowFbm(Z * .07), hill = rowFbm(Z * .045); for (let i = 0; i < NX; i++) {
     const x = WORLD.x0 + i, z = Z, k = j * NX + i;
     let e = 0; for (const [a, b, r] of DISC) e += Math.exp(-(Math.sqrt((x - a) * (x - a) + (z - b) * (z - b)) - r) / 4.5);
-    const d = -4.5 * Math.log(Math.max(e, 1e-9)) + (shore(x * .07) - .5) * 9; // smooth union of discs, wobbly shore
-    const pd = flatD(x, z, LINES); let sd = 1e18; for (const s of spots) sd = Math.min(sd, (x - s[0]) * (x - s[0]) + (z - s[1]) * (z - s[1])); sd = Math.sqrt(sd);
+    let d = -4.5 * Math.log(Math.max(e, 1e-9)) + (shore(x * .07) - .5) * 9; // smooth union of discs, wobbly shore
+    const pd = flatD(x, z, LINES); if (d > -5 && pd < 13) d = Math.min(d, lerp(-5, 9, smooth(4, 13 + (shore(x * .07) - .5) * 4, flatD(x, z, WAYS)))); // a footpath never runs into the sea
+    let sd = 1e18; for (const s of spots) sd = Math.min(sd, (x - s[0]) * (x - s[0]) + (z - s[1]) * (z - s[1])); sd = Math.sqrt(sd);
     let h = lerp(-4, 1.3, smooth(5, -5, d));
     const inland = smooth(-3, -13, d), free = smooth(3, 13, pd) * smooth(8, 17, sd);
     h += inland * free * (hill(x * .045 + 3) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
@@ -80,7 +82,7 @@ export const groundAt = (x, z) => {
 export const pathAt = (x, z) => bil(PTH, x, z);
 // bridges and platforms: {x, z, w, d, y, arch, turn}
 export const DECKS = [
-  { x: -55, z: -5, w: 13, d: 3.6, y: 1.55, arch: 1.2, turn: 0 }, { x: -27.6, z: 44.2, w: 13, d: 3.6, y: 1.5, arch: 1.2, turn: .36 }
+  { x: -55, z: -5, w: 16.4, d: 3.8, y: 1.28, arch: .6, turn: -.2 }, { x: -27.6, z: 44.2, w: 15, d: 3.8, y: 1.42, arch: .6, turn: .36 }
 ];
 export function deckAt(x, z) {
   let best = -99;
