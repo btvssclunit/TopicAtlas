@@ -476,7 +476,7 @@
     "thanks": "信息发出去了！她回答说：一看就懂，不见不散！"
    },
    "fact": [
-    "白沙浮广场把马来街、海南街和马拉峇街三条旧街道包进商场里。它们是新加坡最早装有冷气的街道。",
+    "白沙浮广场把三条旧街道包进商场里。它们是新加坡最早装有冷气的街道。",
     "https://eresources.nlb.gov.sg/infopedia/articles/SIP_297_2004-12-20.html"
    ],
    "stamp": [
@@ -593,7 +593,7 @@
   },
   "esplanade": {
    "zh": "滨海艺术中心",
-   "en": "Esplanade – Theatres on the Bay",
+   "en": "Esplanade, Theatres on the Bay",
    "station": "滨海中心",
    "tip": "抬头看看屋顶上的三角形遮阳板。",
    "kind": "match",

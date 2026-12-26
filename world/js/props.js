@@ -1,8 +1,8 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261019';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261019';
-import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261019';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261019';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12261038';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12261038';
+import { SPOT, REGION, DECKS, FLAT, groundAt, pathAt, noise } from './world.js?v=12261038';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12261038';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -202,7 +202,7 @@ export function buildScenery(scene) {
   }
   const lp = {}, lg = {}, zone = (x, z) => `${Math.floor(x / 60)},${Math.floor(z / 60)}`, LP = (x, z) => lp[zone(x, z)] ||= new Paint(), LG = (x, z) => lg[zone(x, z)] ||= new Paint(); buildSingapore(scene);
   reseed(31); for (let i = 0; i < 900; i++) { // lamps beside the path
-    const x = WORLD.x0 + rnd() * WORLD.w, z = WORLD.z0 + rnd() * WORLD.d, d = pathAt(x, z); if (d < 2 || d > 2.5 || groundAt(x, z) < .9 || lamps.some(l => Math.hypot(l[0] - x, l[1] - z) < 13) || Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1]) < 7)) continue;
+    const x = WORLD.x0 + rnd() * WORLD.w, z = WORLD.z0 + rnd() * WORLD.d, d = pathAt(x, z); if (z > -34 || d < 2 || d > 2.5 || groundAt(x, z) < .9 || lamps.some(l => Math.hypot(l[0] - x, l[1] - z) < 13) || Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1]) < 7)) continue;
     const h = groundAt(x, z); lamps.push([x, z]); const sg = z > -34, q = sg ? LP(x, z) : p, G2 = sg ? LG(x, z) : g; if (sg) { q.cyl(C.green2, x, h - .1, z, .11, .07, 3.6, {}, 7).q(C.green2, x + .45, h + 3.45, z, 1.1, .08, .1); G2.q('#fff0c4', x + .85, h + 3.34, z, .7, .11, .24); } else { p.cyl(C.dark, x, h - .1, z, .1, .08, 2.3, {}, 8).box(C.dark, x + .3, h + 2.1, z, .8, .09, .1, .03); lantern(g, x + .6, h + 1.75, z, .95, i % 2 ? '#ffb95e' : C.red); } circles.push([x, z, .16]); }
   scene.add(p.mesh(MAT.solid)); scene.add(g.mesh(MAT.glow, false)); for (const L of [lp, lg]) for (const k in L) { const m = L[k].mesh(L === lp ? MAT.solid : MAT.glow, L === lp); m.geometry.boundingSphere.radius += 8; scene.add(m); }
   // round playground trampolines that bounce you into the air

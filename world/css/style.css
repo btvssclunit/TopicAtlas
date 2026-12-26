@@ -63,3 +63,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a
 #hud #place b{font-size:15px;overflow:hidden;text-overflow:ellipsis}#hud #place span{font-size:12.5px;flex:none}
 #toast{padding:9px 18px!important;font-size:16px;border-radius:18px!important;box-shadow:0 3px 0 rgba(120,90,60,.2)!important}#toast small{font-size:13.5px}
 @media(max-width:700px) and (orientation:portrait){#tools{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))!important;justify-content:space-between}#hud #place{top:calc(66px + env(safe-area-inset-top));max-width:62vw}#ridebar,#ridebar.in{top:calc(108px + env(safe-area-inset-top))}#toast{top:23%}}
+/* walking control: bottom middle, with an arrow that turns. On a phone held sideways it stays under the left thumb. */
+#stick{left:50%;margin-left:-65px}#stick i{display:grid;place-items:center}#stick svg{width:30px;height:30px;fill:var(--coral)}
+.touch #act{bottom:calc(174px + env(safe-area-inset-bottom))!important}
+@media(max-height:480px){#stick{left:calc(26px + env(safe-area-inset-left));margin-left:0}.touch #act{bottom:30px!important}}
