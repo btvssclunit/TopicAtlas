@@ -1,0 +1,125 @@
+// Shared look: soft toon light, gently curved world, wind, ink-to-colour, and a builder for rounded painted shapes.
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js';
+export { T };
+
+export const WORLD = { x0: -140, z0: -105, w: 280, d: 210 };
+export const U = {
+  time: { value: 0 }, focus: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, bend: { value: .0013 },
+  paint: { value: null }, field: { value: null }, ground: { value: null }, night: { value: 0 }, wind: { value: 1 },
+  tint: { value: new T.Color(1, 1, 1) }
+};
+const box4 = `vec4(${WORLD.x0.toFixed(1)}, ${WORLD.z0.toFixed(1)}, ${WORLD.w.toFixed(1)}, ${WORLD.d.toFixed(1)})`;
+export const GLSL = {
+  uni: `uniform float uTime, uBend, uWind; uniform vec3 uFocus, uEye;`,
+  bend: `vec3 q_ = wp.xyz - uFocus; wp.y -= dot(q_.xz, q_.xz) * uBend;`,
+  ink: `uniform sampler2D uPaint; uniform float uNight; varying vec3 vWp;
+    vec2 wuv(vec2 p){ vec4 b = ${box4}; return (p - b.xy) / b.zw; }
+    vec3 inkwash(vec3 c, vec2 p){ float l = dot(c, vec3(.3,.55,.15)); return clamp(mix(vec3(l), c, 1.14), 0., 1.); } // the land is in full colour from the start
+    vec3 inkmark(vec3 c, vec2 p){ // only a landmark waiting for its stories is still ink
+      float k = texture2D(uPaint, wuv(p)).r; float l = dot(c, vec3(.3,.55,.15));
+      vec3 ink = mix(vec3(.30,.40,.41), vec3(.95,.91,.82), smoothstep(.05,.9,l)); vec3 rich = clamp(mix(vec3(l), c, 1.16), 0., 1.);
+      return mix(mix(ink, c, .22), rich, k); }`
+};
+const ramp = (() => { // three soft steps
+  const n = 64, d = new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const x = i / (n - 1), s = (a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const v = .42 + .28 * s(.38, .54) + .3 * s(.6, .8); d.set([v * 255, v * 255, v * 255, 255], i * 4);
+  }
+  const t = new T.DataTexture(d, n, 1); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
+})();
+
+// opt: wind (GLSL weight), see (dither away when between camera and player), glow (lit at night), plain (skip ink)
+export function soft(opt = {}, base = {}) {
+  const m = opt.glow ? new T.MeshBasicMaterial({ vertexColors: true, ...base }) : new T.MeshToonMaterial({ vertexColors: true, gradientMap: ramp, ...base });
+  return patch(m, opt);
+}
+export function patch(m, opt) {
+  m.customProgramCacheKey = () => JSON.stringify(opt);
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind });
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;`)
+      .replace('#include <project_vertex>', `
+        vec4 wp = vec4(transformed, 1.);
+        #ifdef USE_INSTANCING
+          wp = instanceMatrix * wp;
+        #endif
+        wp = modelMatrix * wp;
+        ${opt.wind ? `{ float k_ = ${opt.wind}; float a_ = uTime * 1.5 + wp.x * .22 + wp.z * .17;
+          wp.xz += uWind * k_ * vec2(sin(a_) + .45 * sin(a_ * 2.3 + 1.), .6 * cos(a_ * .9)) ; wp.y += k_ * .25 * sin(a_ * 2.7 + position.x * 3.); }` : ''}
+        vWp = wp.xyz; ${GLSL.bend}
+        vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}`)
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
+          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float f_ = smoothstep(1.2, 2.4, r_);
+          if (f_ < fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))))) discard; } }` : ''}`)
+      .replace('#include <fog_fragment>', `${opt.glow ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb * .82, min(gl_FragColor.rgb * 1.5 + .12, vec3(1.)), uNight);' : ''}
+        ${opt.ink ? 'gl_FragColor.rgb = inkmark(gl_FragColor.rgb, vWp.xz);' : opt.plain ? '' : 'gl_FragColor.rgb = inkwash(gl_FragColor.rgb, vWp.xz);'}\n#include <fog_fragment>`);
+  };
+  return m;
+}
+
+/* ---------- rounded painted shapes ---------- */
+let seed = 11; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; export const reseed = n => { seed = n; };
+const geo = {}, keep = (k, f) => geo[k] ||= f();
+const flat = g => g.index ? g.toNonIndexed() : g;
+export const G = {
+  ball: (d = 3) => keep('b' + d, () => flat(new T.SphereGeometry(1, [6, 8, 12, 18, 28][d], [4, 6, 9, 13, 20][d]))),
+  dome: () => keep('dome', () => flat(new T.SphereGeometry(1, 22, 10, 0, 6.2832, 0, 1.5708))),
+  cyl: (a = 1, b = 1, n = 18) => keep(`c${a},${b},${n}`, () => flat(new T.CylinderGeometry(a, b, 1, n))),
+  cap: (r, h) => keep(`p${r.toFixed(3)},${h.toFixed(3)}`, () => flat(new T.CapsuleGeometry(r, h, 5, 12))),
+  torus: (r, t, a = 6.2832) => keep(`t${r},${t},${a}`, () => flat(new T.TorusGeometry(r, t, 8, 30, a))),
+  lathe: (pts, n = 22) => keep('l' + JSON.stringify(pts) + n, () => flat(new T.LatheGeometry(pts.map(p => new T.Vector2(...p)), n))),
+  rbox(w, h, d, r = .08) { // box with rounded edges
+    r = Math.min(r, w / 2.01, h / 2.01, d / 2.01);
+    return keep(`r${[w, h, d, r].map(v => v.toFixed(2))}`, () => {
+      const g = new T.BoxGeometry(1, 1, 1, 5, 5, 5), p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3();
+      const H = [w / 2, h / 2, d / 2], m = (t, a) => { const i = Math.round((t + .5) * 5), s = H[a]; return [-s, -s + r * .3, -s + r, s - r, s - r * .3, s][i]; };
+      for (let i = 0; i < p.count; i++) {
+        v.set(m(p.getX(i), 0), m(p.getY(i), 1), m(p.getZ(i), 2));
+        c.set(Math.max(-H[0] + r, Math.min(H[0] - r, v.x)), Math.max(-H[1] + r, Math.min(H[1] - r, v.y)), Math.max(-H[2] + r, Math.min(H[2] - r, v.z)));
+        v.sub(c); if (v.lengthSq() < 1e-9) v.set(n.getX(i), n.getY(i), n.getZ(i)); v.normalize(); n.setXYZ(i, v.x, v.y, v.z);
+        v.multiplyScalar(r).add(c); p.setXYZ(i, v.x, v.y, v.z);
+      }
+      return flat(g);
+    });
+  }
+};
+const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), N3 = new T.Matrix3(), C1 = new T.Color();
+export class Paint {
+  constructor(ox = 0, oy = 0, oz = 0) { this.p = []; this.n = []; this.c = []; this.o = [ox, oy, oz]; this.k = 1; }
+  // o: s scale, r rotation, puff centre for cloud-like shading, grad [bottom, top] brightness, j colour variation
+  add(g, color, pos, o = {}) {
+    const s = o.s ?? 1, sc = Array.isArray(s) ? s : [s, s, s], [ox, oy, oz] = this.o;
+    M.compose(V.set(pos[0] + ox, pos[1] + oy, pos[2] + oz), Q.setFromEuler(E.set(...(o.r || [0, 0, 0]))), new T.Vector3(...sc)); N3.getNormalMatrix(M);
+    const a = g.attributes.position, b = g.attributes.normal, base = C1.set(color).clone(), jit = 1 + (rnd() - .5) * 2 * (o.j ?? .03), gr = o.grad || [.86, 1.06], v = new T.Vector3(), n = new T.Vector3();
+    let lo = 1e9, hi = -1e9; const at = this.p.length;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(M); n.fromBufferAttribute(b, i).applyMatrix3(N3).normalize();
+      if (o.puff) n.lerp(new T.Vector3(v.x - ox - o.puff[0], v.y - oy - o.puff[1], v.z - oz - o.puff[2]).normalize(), .7).normalize();
+      this.p.push(v.x, v.y, v.z); this.n.push(n.x, n.y, n.z); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
+    }
+    if (o.span) [lo, hi] = [o.span[0] + oy, o.span[1] + oy];
+    for (let i = at; i < this.p.length; i += 3) { const t = Math.max(0, Math.min(1, (this.p[i + 1] - lo) / (hi - lo + 1e-5))), k = (gr[0] + (gr[1] - gr[0]) * t) * jit; this.c.push(base.r * k, base.g * k, base.b * k); }
+    return this;
+  }
+  box(c, x, y, z, w, h, d, r = .08, o) { return this.add(G.rbox(w, h, d, r), c, [x, y + h / 2, z], o); }
+  cyl(c, x, y, z, r0, r1, h, o, n = 18) { return this.add(G.cyl(r1 / Math.max(r0, r1), r0 / Math.max(r0, r1), n), c, [x, y + h / 2, z], { ...o, s: [Math.max(r0, r1), h, Math.max(r0, r1)] }); }
+  ball(c, x, y, z, s, o, d = 3) { return this.add(G.ball(d), c, [x, y, z], { ...o, s }); }
+  geometry() {
+    const g = new T.BufferGeometry(), f = a => new T.Float32BufferAttribute(a, 3);
+    g.setAttribute('position', f(this.p)); g.setAttribute('normal', f(this.n)); g.setAttribute('color', f(this.c)); g.computeBoundingSphere(); return g;
+  }
+  mesh(mat, shadow = true) { const m = new T.Mesh(this.geometry(), mat); m.castShadow = shadow; m.receiveShadow = true; return m; }
+}
+export const MAT = {};
+export function initMaterials() {
+  MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.leaf = soft({ see: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
+  MAT.flag = soft({ wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }); MAT.glow = soft({ glow: 1 });
+  MAT.reed = soft({ wind: 'position.y * position.y * .035' });
+}
+export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const bendAt = (x, z) => { const f = U.focus.value; return ((x - f.x) ** 2 + (z - f.z) ** 2) * U.bend.value; };

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>谈天说地 · 彩墨世界</title>
+<meta name="claude:search" content="谈天说地 Topic Atlas as a 3D world to explore, for secondary school Chinese learners. Students walk through six regions and 37 topics, listen to three views at each place, collect words, complete sentences and then give their own spoken view. Prototype: all Chinese content is awaiting vetting.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+<canvas id="view" aria-label="可以走动探索的立体世界"></canvas>
+<div id="hud" hidden>
+  <div id="place"><b id="pname"></b><span id="pstate"></span></div>
+  <div id="tools"><button id="bmap" aria-label="地图">地图</button><button id="balbum">旅程</button><button id="bset" aria-label="设定">设定</button></div>
+  <div id="stick"><i></i></div><button id="jump" aria-label="跳跃，按住可以滑翔">跳</button><button id="act"></button>
+  <div id="note">原型 · 内容待审</div>
+</div>
+<div id="toast" role="status"></div>
+<div id="talk" hidden><div class="who"></div><div class="ask"></div><p></p><div class="row"><button class="say">朗读</button><button class="next">继续</button></div></div>
+<div id="panel" hidden role="dialog" aria-modal="true"></div>
+<div id="intro"><div class="card">
+  <img src="art/title.webp" alt="谈天说地"><h1>彩墨世界</h1><p>走进小镇，听听大家的故事。听懂了，这里就会热闹起来。</p>
+  <div class="label">我的课程</div><div class="seg" id="streams"><button>G1</button><button>G2</button><button>G3</button><button>HCL</button></div>
+  <div class="label">我的样子</div><div class="seg" id="looks"><button>短发</button><button>马尾</button><button>帽子</button><button>头巾</button></div>
+  <button id="go" disabled>正在画世界……</button><small>原型 · 中文内容待老师审核</small>
+</div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
