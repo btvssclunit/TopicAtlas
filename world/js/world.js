@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261139';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12261151';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -24,10 +24,12 @@ export const PATHS = [
   [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
   [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
 ];
+const flatD = (x, z, L) => { let m = 1e18; for (const s of L) { const u = s[2] - s[0], v = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * u + (z - s[1]) * v) / (u * u + v * v))), a = x - s[0] - u * t, b = z - s[1] - v * t, d = a * a + b * b; if (d < m) m = d; } return Math.sqrt(m); };
 const LINES = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b]));
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return [Math.hypot(x - a - u * t, z - b - v * t), a + u * t, b + v * t]; };
 const nearLine = (x, z, L) => L.reduce((m, s) => { const r = seg(x, z, ...s); return r[0] < m[0] ? r : m; }, [1e9]);
-const nearD = (x, z) => { let m = 1e9; for (const s of LINES) { const u = s[2] - s[0], v = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * u + (z - s[1]) * v) / (u * u + v * v))), a = x - s[0] - u * t, b = z - s[1] - v * t, d = a * a + b * b; if (d < m) m = d; } return Math.sqrt(m); };
+// distance to the nearest path: right within 6 units of one, which is all the painting asks. Only the paths near each 8-unit square are looked at
+let NEARL = null; const nearD = (x, z) => { const X = Math.floor((x - WORLD.x0) / 8), Z = Math.floor((z - WORLD.z0) / 8), k = Z * 64 + X; NEARL ||= []; return flatD(x, z, NEARL[k] ||= LINES.filter(s => flatD(WORLD.x0 + X * 8 + 4, WORLD.z0 + Z * 8 + 4, [s]) < 12)); };
 for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES); LINES.push([x, z + 4, n[1], n[2]]); } // a small track to every landmark
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
@@ -35,32 +37,34 @@ const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
   [36.3, 36.2, 10.2, 1.7, 'pave'], [40, 39.5, 6.8, 1.6, 'green'], [47, 32.8, 5, 1.6, 'green'], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave']];
 const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
-const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0); }; // signed distance to a plot edge
-const plot = (x, z, q) => Math.hypot(Math.max(0, Math.abs(x - q[0]) - q[2]), Math.max(0, Math.abs(z - q[1]) - q[3]));
+const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 && b > 0 ? Math.sqrt(a * a + b * b) : Math.max(a, b); }; // signed distance to a plot edge
+const plot = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 ? b > 0 ? Math.sqrt(a * a + b * b) : a : b > 0 ? b : 0; };
 
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return lerp(lerp(h2(i, j), h2(i + 1, j), u), lerp(h2(i, j + 1), h2(i + 1, j + 1), u), v); };
+// the same noise along one row (y fixed): each corner value is worked out once, not once for every point
+const rowNoise = y => { const j = Math.floor(y), g = y - j, v = g * g * (3 - 2 * g), A = new Map(); let I = null, a = 0, b = 0, c = 0, d = 0; const at = i => { let q = A.get(i); if (!q) A.set(i, q = [h2(i, j), h2(i, j + 1)]); return q; }; return x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); if (i !== I) { I = i; const p = at(i), q = at(i + 1); a = p[0]; c = p[1]; b = q[0]; d = q[1]; } const m = a + (b - a) * u; return m + (c + (d - c) * u - m) * v; }; };
+const rowFbm = y => { const a = rowNoise(y), b = rowNoise(y * 2.1), c = rowNoise(y * 4.3 + 7); return x => a(x) * .55 + b(x * 2.1 + 9) * .3 + c(x * 4.3) * .15; };
 const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1 + 9, y * 2.1) * .3 + noise(x * 4.3, y * 4.3 + 7) * .15;
 
 /* ---------- fields: height, land, path distance on a 1-unit grid ---------- */
 const NX = WORLD.w + 1, NZ = WORLD.d + 1, HGT = new Float32Array(NX * NZ), LAND = new Float32Array(NX * NZ), PTH = new Float32Array(NX * NZ);
 export function buildFields() {
   const spots = Object.values(SPOT);
-  for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
-    const x = WORLD.x0 + i, z = WORLD.z0 + j, k = j * NX + i;
-    let e = 0; for (const [a, b, r] of DISC) e += Math.exp(-(Math.hypot(x - a, z - b) - r) / 4.5);
-    const d = -4.5 * Math.log(Math.max(e, 1e-9)) + (fbm(x * .07, z * .07) - .5) * 9; // smooth union of discs, wobbly shore
-    const pd = nearLine(x, z, LINES)[0]; let sd = 1e9; for (const s of spots) sd = Math.min(sd, Math.hypot(x - s[0], z - s[1]));
+  for (let j = 0; j < NZ; j++) { const Z = WORLD.z0 + j, shore = rowFbm(Z * .07), hill = rowFbm(Z * .045); for (let i = 0; i < NX; i++) {
+    const x = WORLD.x0 + i, z = Z, k = j * NX + i;
+    let e = 0; for (const [a, b, r] of DISC) e += Math.exp(-(Math.sqrt((x - a) * (x - a) + (z - b) * (z - b)) - r) / 4.5);
+    const d = -4.5 * Math.log(Math.max(e, 1e-9)) + (shore(x * .07) - .5) * 9; // smooth union of discs, wobbly shore
+    const pd = flatD(x, z, LINES); let sd = 1e18; for (const s of spots) sd = Math.min(sd, (x - s[0]) * (x - s[0]) + (z - s[1]) * (z - s[1])); sd = Math.sqrt(sd);
     let h = lerp(-4, 1.3, smooth(5, -5, d));
     const inland = smooth(-3, -13, d), free = smooth(3, 13, pd) * smooth(8, 17, sd);
-    h += inland * free * (fbm(x * .045 + 3, z * .045) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
+    h += inland * free * (hill(x * .045 + 3) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
     h += smooth(-22, -39, z) * smooth(2, -8, d) * 5.5;                       // the high north: 世界
-    h += smooth(26, 46, Math.hypot(x + 78, z - 52)) * 0;
-    const rd = nearLine(x, z, RL)[0]; h = lerp(-1.7, h, smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd));
+    const rd = flatD(x, z, RL); h = lerp(-1.7, h, smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd));
     for (const [a, b, r] of POND) h = lerp(z < -35 ? h - 1.6 : -1.5, h, smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2));
     for (const q of FLAT) { const o = plot(x, z, q); if (o < 3.5 && d < 5) h = lerp(1.3, h, smooth(0, 3.5, o)); }
     HGT[k] = h; LAND[k] = d; PTH[k] = pd;
-  }
+  } }
 }
 const bil = (A, x, z) => {
   const fx = clamp(x - WORLD.x0, 0, NX - 1.001), fz = clamp(z - WORLD.z0, 0, NZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * NX + i;
@@ -102,12 +106,14 @@ export const floorAt = (x, z, y = 99) => {
 /* ---------- textures made from the fields ---------- */
 const half = T.DataUtils.toHalfFloat;
 let paintData, paintTex, edgeTex; const PW = 140, PD = 105;
-export function buildTextures() {
+export async function buildTextures(rest) { // rest: called about every 14 ms, so the start card keeps moving
+  let t0 = performance.now(); const pause = async () => { await rest(); t0 = performance.now(); };
   const f = new Uint16Array(NX * NZ * 4);
+  const spots = Object.values(SPOT), one = half(1); let patchy = null;
   for (let k = 0; k < NX * NZ; k++) {
-    const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k];
-    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, fbm(x * .09 + 4, z * .09)) * (Object.values(SPOT).some(s => Math.hypot(x - s[0], z - s[1] - 1.5) < 7.2) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
-    f.set([half(h), half(grass), half(PTH[k]), half(1)], k * 4);
+    const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k]; if (k % NX === 0) patchy = rowFbm(z * .09); if (h <= .75) { f[k * 4] = half(h); f[k * 4 + 2] = half(PTH[k]); f[k * 4 + 3] = one; continue; }
+    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, patchy(x * .09 + 4)) * (spots.some(s => (x - s[0]) ** 2 + (z - s[1] - 1.5) ** 2 < 51.84) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
+    f.set([half(h), half(grass), half(PTH[k]), one], k * 4);
   }
   const ft = new T.DataTexture(f, NX, NZ, T.RGBAFormat, T.HalfFloatType); ft.minFilter = ft.magFilter = T.LinearFilter; ft.needsUpdate = true; U.field.value = ft;
 
@@ -115,36 +121,42 @@ export function buildTextures() {
   const S = 6, W = WORLD.w * S, D = WORLD.d * S, px = new Uint8Array(W * D * 4);
   const col = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
   const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#e8d9b5'), wet = col('#c7b994'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#e9ddc6'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), track = col('#dd6b52');
-  for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) {
-    const x = WORLD.x0 + (i + .5) / S, z = WORLD.z0 + (j + .5) / S, h = groundAt(x, z), p = pathAt(x, z);
-    const n = fbm(x * .065, z * .065), m = noise(x * 1.7, z * 1.7), wob = (noise(x * .8, z * .8) - .5) * .7;
-    let c = mix(mix(g1, g2, smooth(.35, .7, n)), g3, smooth(.55, .8, fbm(x * .06 + 20, z * .06)) * .7); c = mix(c, g2, smooth(.7, .9, m) * .35);
-    const slope = Math.hypot(groundAt(x + .8, z) - groundAt(x - .8, z), groundAt(x, z + .8) - groundAt(x, z - .8)) / 1.6; c = mix(c, rock, smooth(.85, 1.3, slope) * .8);
-    c = mix(sand, c, smooth(.55, 1.05, h + wob * .5)); c = mix(wet, c, smooth(-.05, .4, h)); 
-    if (z > -36 && h < 1.5 && h > -.6) { const rd = nearLine(x, z, RL)[0]; if (rd < 9) c = mix(c, ((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
-    c = mix(deep, c, smooth(-2.2, -.2, h));
+  let R = 0, Gn = 0, Bl = 0; const over = (c, t) => { R += (c[0] - R) * t; Gn += (c[1] - Gn) * t; Bl += (c[2] - Bl) * t; }, under = (c, t) => { R = c[0] + (R - c[0]) * t; Gn = c[1] + (Gn - c[1]) * t; Bl = c[2] + (Bl - c[2]) * t; };
+  for (let j = 0; j < D; j++) { if (rest && performance.now() - t0 > 14) await pause();
+    const z = WORLD.z0 + (j + .5) / S, nA = rowFbm(z * .065), nB = rowFbm(z * .06), nM = rowNoise(z * 1.7), nW = rowNoise(z * .8), near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] <= .5), mz = ((z % 1.5 + 1.5) % 1.5 < .09), bz = Math.floor(z / 1.5);
+    for (let i = 0; i < W; i++) {
+    const x = WORLD.x0 + (i + .5) / S, h = groundAt(x, z), m = nM(x * 1.7); let o4 = (j * W + i) * 4;
+    if (h <= -2.2) { R = deep[0]; Gn = deep[1]; Bl = deep[2]; } else { // the deep sea is one colour
+    const p = pathAt(x, z), n = nA(x * .065), wob = (nW(x * .8) - .5) * .7;
+    if (h + wob * .5 > .55) { // above the beach
+      R = g1[0]; Gn = g1[1]; Bl = g1[2]; over(g2, smooth(.35, .7, n)); over(g3, smooth(.55, .8, nB(x * .06 + 20)) * .7); over(g2, smooth(.7, .9, m) * .35);
+      const sx = groundAt(x + .8, z) - groundAt(x - .8, z), sz = groundAt(x, z + .8) - groundAt(x, z - .8), slope = Math.sqrt(sx * sx + sz * sz) / 1.6; if (slope > .85) over(rock, smooth(.85, 1.3, slope) * .8);
+    } under(sand, smooth(.55, 1.05, h + wob * .5)); under(wet, smooth(-.05, .4, h));
+    if (z > -36 && h < 1.5 && h > -.6) { const rd = flatD(x, z, RL); if (rd < 9) over(((h * 5 + .1) % 1 < .16) ? canal2 : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
+    under(deep, smooth(-2.2, -.2, h));
     if (h > .3) {
-      for (const q of FLAT) { if (SOFT(q)) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
-        let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.hypot(a + 1, b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || (z % 1.5 + 1.5) % 1.5 < .09) ? joint : (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; c = mix(c, t, e); }
+      for (const q of near) { if (Math.abs(x - q[0]) - q[2] > .5) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
+        let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.sqrt((a + 1) * (a + 1) + b * b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || mz) ? joint : (Math.floor(x / 1.5) + bz) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; over(t, e); }
       if (z > -34 || x < -46) { // paved footpath: slabs, a coloured edge strip and a pale kerb
-        const q = p < 2.8 ? nearD(x, z) : p, gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1, sl = gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8)));
-        c = mix(c, kerb, smooth(1.95, 1.8, q)); c = mix(c, canal2, smooth(1.74, 1.68, q)); c = mix(c, pcn, smooth(1.66, 1.6, q)); c = mix(c, sl, smooth(1.24, 1.18, q));
-      } else {
+        const q = p < 2.8 ? nearD(x, z) : p; if (q < 1.95) { const gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1;
+        over(kerb, smooth(1.95, 1.8, q)); over(canal2, smooth(1.74, 1.68, q)); over(pcn, smooth(1.66, 1.6, q)); if (q < 1.24) over(gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8))), smooth(1.24, 1.18, q)); }
+      } else if (p + wob < 1.75) {
       // rounded cobbles along the path
-      const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.hypot(fx, fz));
-      const s = mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55); c = mix(c, s, smooth(1.75, 1.25, p + wob)); }
-      if (x > -41 && x < 2 && z > -9 && z < 20) { const e = smooth(0, 1.2, Math.min(x + 41, 2 - x, z + 9, 20 - z) + wob); c = mix(c, (Math.floor(x / 1.5) + Math.floor(z / 1.5)) % 2 ? court : court2, e * .95); }
-    }
-    const v = .955 + m * .05 + h2(i, j) * .03; px.set([Math.min(255, c[0] * v), Math.min(255, c[1] * v), Math.min(255, c[2] * v), 255], (j * W + i) * 4);
-  }
+      const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.sqrt(fx * fx + fz * fz));
+      over(mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55), smooth(1.75, 1.25, p + wob)); }
+      if (x > -41 && x < 2 && z > -9 && z < 20) { const e = smooth(0, 1.2, Math.min(x + 41, 2 - x, z + 9, 20 - z) + wob); over((Math.floor(x / 1.5) + bz) % 2 ? court : court2, e * .95); }
+    } }
+    const v = .955 + m * .05 + h2(i, j) * .03; px[o4] = Math.min(255, R * v); px[o4 + 1] = Math.min(255, Gn * v); px[o4 + 2] = Math.min(255, Bl * v); px[o4 + 3] = 255;
+  } }
   const gt = new T.DataTexture(px, W, D); gt.colorSpace = T.SRGBColorSpace; gt.minFilter = T.LinearMipmapLinearFilter; gt.magFilter = T.LinearFilter; gt.generateMipmaps = true; gt.anisotropy = 4; gt.needsUpdate = true; U.ground.value = gt;
 
   // sharp edges: distance to the nearest path and to the nearest plot, 3 texels a unit; the ground shader draws every kerb from these, so edges stay clean at any zoom
   const E = 3, ew = WORLD.w * E, ed = WORLD.d * E, ef = new Uint16Array(ew * ed * 4);
-  for (let j = 0; j < ed; j++) for (let i = 0; i < ew; i++) {
-    const x = WORLD.x0 + (i + .5) / E, z = WORLD.z0 + (j + .5) / E, p = pathAt(x, z); let sd = 9, pv = 9; for (const q of FLAT) if (!SOFT(q)) { const d = inside(x, z, q); sd = Math.min(sd, d); if (q[4] === 'pave' || q[4] === 'drive') pv = Math.min(pv, d); }
-    ef.set([half(p < 4 ? nearD(x, z) : p), half(sd), half(pv), half(1)], (j * ew + i) * 4);
-  }
+  const nine = half(9);
+  for (let j = 0; j < ed; j++) { if (rest && performance.now() - t0 > 14) await pause(); const z = WORLD.z0 + (j + .5) / E, near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] < 9); for (let i = 0; i < ew; i++) {
+    const x = WORLD.x0 + (i + .5) / E, p = pathAt(x, z), k = (j * ew + i) * 4; let sd = 9, pv = 9; for (const q of near) { if (Math.abs(x - q[0]) - q[2] >= 9) continue; const d = inside(x, z, q); if (d < sd) sd = d; if (d < pv && (q[4] === 'pave' || q[4] === 'drive')) pv = d; }
+    ef[k] = half(p < 4 ? nearD(x, z) : p); ef[k + 1] = sd === 9 ? nine : half(sd); ef[k + 2] = pv === 9 ? nine : half(pv); ef[k + 3] = one;
+  } }
   edgeTex = new T.DataTexture(ef, ew, ed, T.RGBAFormat, T.HalfFloatType); edgeTex.minFilter = edgeTex.magFilter = T.LinearFilter; edgeTex.needsUpdate = true;
 
   paintData = new Uint8Array(PW * PD * 4); paintTex = new T.DataTexture(paintData, PW, PD); paintTex.minFilter = paintTex.magFilter = T.LinearFilter; paintTex.needsUpdate = true; U.paint.value = paintTex;
