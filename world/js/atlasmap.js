@@ -1,7 +1,7 @@
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from './ports.js?v=12270610';
+import * as Ports from './ports.js?v=12270627';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -20,10 +20,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12270610').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12270627').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12270610').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12270627').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -178,7 +178,7 @@ export function initAtlasMap(ctx) {
     const goBtn = f => { const c = whereAmI(); if (c.away || c.bus) return [`<p class="wait">${c.bus ? '你在巴士上。下了车，就可以出发。' : `你现在在${esc(c.zh || '外地')}。先回新加坡，再去别的地方。`}</p>`, () => { }]; return ['<button class="go">出发</button>', () => { card.querySelector('.go').onclick = f; }]; };
     const backTo = q => q ? `<button class="bs" type="button">‹ ${esc(q.zh)}站</button>` : '', wireBack = (q, b) => { const e = card.querySelector('.bs'); if (e) e.onclick = () => station(q, b, true); };
     function place(q, b, st) {
-      const c = q.info ? q : info(q.m, q.id), here = me.id === q.id, T = q.m === 'topic' && TOPIC[q.tp], [H, on] = goBtn(() => travelTo(q.m, q.id)); show(backTo(st) + head(q.ic, c.zh, q.py, c.en, !q.info && c.got, '', q.id) + about(q.id, q.t) + (q.info ? `<p class="un">相关话题：<b>${esc(TOPIC[q.tp]?.name || '')}</b></p><p class="only">只看资料</p>` : how(q.h) + (T ? `<p class="un">话题：<b>${esc(T.name)}</b>${S.done[T.id] ? ' ✓' : ''}</p>` + tags(T.doors) : tags(units(q.m, q.id))) + (here ? '<p class="wait">你就在这里。</p>' : H) + (q.also ? `<button class="go also">去话题 · ${esc(TOPIC[q.also].name)}</button>` : '')), b); { const e = card.querySelector('.also'); if (e) e.onclick = () => toTopic(q.also); } card.classList.toggle('inf', !!q.info); if (!q.info && !here) on(); wireBack(st, b); if (L === 'sg') { if (v.k < FARLOD || st) showAll([q.p, stOf(q.s).p], 1.6, .7); else see(q.p); } else see(b && items.find(i => i.e === b)?.p || [v.x, v.y]);
+      const c = q.info ? q : info(q.m, q.id), here = me.id === q.id, T = q.m === 'topic' && TOPIC[q.tp], [H, on] = goBtn(() => travelTo(q.m, q.id)); show(backTo(st) + head(q.ic, c.zh, q.py, c.en, !q.info && c.got, '', q.id) + about(q.id, q.t) + (q.info ? `<p class="un">相关话题：<b>${esc(TOPIC[q.tp]?.name || '')}</b></p><p class="only">只看资料</p>` : how(q.h) + (T ? `<p class="un">话题：<b>${esc(T.name)}</b>${S.done[T.id] ? ' ✓' : ''}</p>` + tags(T.doors) : tags(units(q.m, q.id))) + (here ? '<p class="wait">你就在这里。</p>' : H) + (q.also && D.trip[q.also] !== q.id ? `<button class="go also">去话题 · ${esc(TOPIC[q.also].name)}</button>` : '')), b); { const e = card.querySelector('.also'); if (e) e.onclick = () => toTopic(q.also); } card.classList.toggle('inf', !!q.info); if (!q.info && !here) on(); wireBack(st, b); if (L === 'sg') { if (v.k < FARLOD || st) showAll([q.p, stOf(q.s).p], 1.6, .7); else see(q.p); } else see(b && items.find(i => i.e === b)?.p || [v.x, v.y]);
     }
     function topic(t, b) { const tr = D.trip[t.id], tp = tr && D.places.find(p => p.id === tr), wd = tr && D.world.places[tr], q = D.topics[t.id] || [], [H, on] = goBtn(() => toTopic(t.id)), U = t.doors; show(head('star', t.name, q[0], q[1], false) + `<p class="tx">${S.done[t.id] ? '这个话题完成了。可以回去再聊一聊。' : S.seen[t.id] ? '你到过这里，话题还没完成。' : '听三个人说说他们的看法，再说说你的想法。'}</p>` + (tr ? how(tp?.h || wd.h) : '') + tags(U) + H, b); card.classList.remove('inf'); on(); see(tp ? tp.p : wd ? wd.p : W.SPOT[t.id] && L !== 'school' ? W.SPOT[t.id] : Sch.PLAN[t.id]); }
     function station(q, b, stay) { // the places near a station; the map glides in to them
