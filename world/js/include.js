@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270633'; import { makePerson } from './people.js?v=12270633';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12270635'; import { makePerson } from './people.js?v=12270635';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -35,13 +35,13 @@ const chroma = (r, g, b) => { const s = r + g + b + 1e-5; return [r / s, g / s];
 const heads = new Map();
 // where the ears are, and the outside of the hair, for any head
 export function measureHead(me) {
-  const a = me.avatar || {}, key = [a.hair, a.face, a.hat, a.clip, a.skin, a.hairC, me.mesh.geometry.attributes.position.count].join(); if (heads.has(key)) return heads.get(key);
+  const a = me.avatar || {}, key = [!!me.own, a.hair, a.face, a.hat, a.clip, a.skin, a.hairC, me.mesh.geometry.attributes.position.count].join(); if (heads.has(key)) return heads.get(key);
   const s = skinOf(me, [me.head, ...(me.mesh.skeleton.bones.filter(b => b.parent === me.head))]), nose = hit(s, V(.02, -.13, 3), V(0, 0, -1)), sc = nose ? chroma(s.col[nose.i * 3], s.col[nose.i * 3 + 1], s.col[nose.i * 3 + 2]) : [.4, .33], sl = nose ? s.col[nose.i * 3] : 1;
   const isSkin = i => { const c = chroma(s.col[i], s.col[i + 1], s.col[i + 2]); return Math.hypot(c[0] - sc[0], c[1] - sc[1]) < .012 && Math.abs(s.col[i] / sl - 1) < .16; };
   let xm = 0; const q = []; for (let i = 0; i < s.pos.length; i += 3) if (isSkin(i) && Math.abs(s.pos[i + 1]) < .3 && s.pos[i] > 0) { q.push(i); xm = Math.max(xm, s.pos[i]); }
   const tip = q.filter(i => s.pos[i] > xm - .012), mean = (l, k) => l.reduce((n, i) => n + s.pos[i + k], 0) / Math.max(1, l.length), cy = mean(tip, 1), cz = mean(tip, 2), half = (d, k, c) => Math.max(0, ...q.filter(i => s.pos[i] > xm - d && Math.hypot(s.pos[i + 1] - cy, s.pos[i + 2] - cz) < .16).map(i => Math.abs(s.pos[i + k] - c))), big = half(.04, 1, cy), wide = big > .1, ry = clamp(wide ? half(.02, 1, cy) : big, .066, .1), rz = clamp((wide ? half(.02, 2, cz) : half(.04, 2, cz)) * .9, .04, .07); // a cheek as wide as the ear is not part of it
-  const ear = tip.length && xm > .15 ? { x: xm, y: cy, z: cz, ry, rz } : me.rig ? { x: .33, y: -.1, z: 0, ry: .07, rz: .045 } : { x: .5, y: -.02, z: 0, ry: .092, rz: .06 };
-  const r = { s, ear, scarf: a.hat === 'scarf', eye: me.anchor?.eye || (me.rig ? [.115, -.112, .082] : [.166, .02, .09]) }; heads.set(key, r); if (heads.size > 60) heads.delete(heads.keys().next().value); return r;
+  const ear = me.own ? me.own.ear : tip.length && xm > .15 ? { x: xm, y: cy, z: cz, ry, rz } : me.rig ? { x: .33, y: -.1, z: 0, ry: .07, rz: .045 } : { x: .5, y: -.02, z: 0, ry: .092, rz: .06 };
+  const r = { s, ear, side: me.own?.side, scarf: a.hat === 'scarf', eye: me.anchor?.eye || (me.rig ? [.115, -.112, .082] : [.166, .02, .09]) }; heads.set(key, r); if (heads.size > 60) heads.delete(heads.keys().next().value); return r;
 }
 
 /* ---------- shapes ---------- */
@@ -90,11 +90,11 @@ function earAid(p, H, side, kind, colour, rm) {
       wire.push(leave); p.add(rod(wire, [k * .058, k * .058], { n: 6, m: 22 }), dark, [0, 0, 0], SELF);
 }
 function eyeAid(p, H, kind) {
-  const { s, eye: [ex, ey, er], ear: e } = H, on = (x, y, up) => { const h = hit(s, V(x, y, 2), V(0, 0, -1)); return V(x, y, (h ? h.p.z : .3) + up); }, oval = (cx, cy, rx, ry, up, q = 1, m = 28) => Array.from({ length: m }, (_, i) => { const a = i / m * 2 * PI, pw = v => Math.sign(v) * Math.abs(v) ** q; return on(cx + rx * pw(Math.cos(a)), cy + ry * pw(Math.sin(a)), up); });
+  const { s, side, eye: [ex, ey, er], ear: e } = H, on = (x, y, up) => { const h = hit(s, V(x, y, 2), V(0, 0, -1)); return V(x, y, (h ? h.p.z : .3) + up); }, oval = (cx, cy, rx, ry, up, q = 1, m = 28) => Array.from({ length: m }, (_, i) => { const a = i / m * 2 * PI, pw = v => Math.sign(v) * Math.abs(v) ** q; return on(cx + rx * pw(Math.cos(a)), cy + ry * pw(Math.sin(a)), up); });
   const loop = (l, r, c) => p.add(new T.TubeGeometry(new T.CatmullRomCurve3(l, true), 32, r, 6, true).toNonIndexed(), c, [0, 0, 0], FLAT), face = (l, z, c, o) => { const P = [], I = [], m = V(0, 0, 0); l.forEach(q => m.addScaledVector(q, 1 / l.length)); m.z += z; const k = l.length, r1 = l.map(q => q.clone().lerp(m, .45).add(V(0, 0, z * .75))); for (const q of [...l, ...r1, m]) P.push(q.x, q.y, q.z); for (let i = 0; i < k; i++) { const j = (i + 1) % k; I.push(i, j, k + i, j, k + j, k + i, k + i, k + j, 2 * k); } p.add(shape(P, I), c, [0, 0, 0], o); };
   if (kind === 'patchL' || kind === 'patchR') { const x = (kind === 'patchL' ? 1 : -1) * ex, l = oval(x, ey + er * .05, er * 1.12, er * 1.25, .03); face(l, .012, '#e8c3a0', SELF); loop(l, .006, '#cf9f78'); return; } // a stick-on patch, worn on the skin
   const dark = kind === 'dark', c = dark ? '#26262e' : '#34405e', r = dark ? .0085 : .011; for (const q of [-1, 1]) { const l = oval(q * (ex + .002), ey - .004, er * 1.12, er * (dark ? .92 : 1.0), .024, dark ? .72 : .85); loop(l, r, c); if (dark) face(l, .012, '#2d2d38', { grad: [.9, 1.5], j: 0 }); else { loop(oval(q * (ex + .002), ey - .004, er * .97, er * .85, .034, .85), .0034, '#b9d2e2'); } // the edge of a thick lens shows inside the rim
-    const a = on(q * (ex + er * 1.13), ey + er * .2, .024), arm = [a]; for (let i = 1; i <= 6; i++) { const t = i / 6, z = lerp(a.z, e.z - e.rz * .2, t), y = lerp(a.y, e.y + e.ry * .95, t), h = hit(s, V(q * 2, y, z), V(-q, 0, 0)); arm.push(V(q * Math.max(h ? Math.abs(h.p.x) + .008 : 0, t < .4 ? Math.abs(a.x) : 0), y, z)); } p.add(rod(arm, [r * .85, r * .8], { n: 6, m: 14 }), c, [0, 0, 0], FLAT); }
+    const a = on(q * (ex + er * 1.13), ey + er * .2, .024), arm = [a]; for (let i = 1; i <= 6; i++) { const t = i / 6, z = lerp(a.z, e.z - e.rz * .2, t), y = lerp(a.y, e.y + e.ry * .95, t), h = side ? null : hit(s, V(q * 2, y, z), V(-q, 0, 0)); arm.push(V(q * Math.max(side ? side(y, z) + .005 : h ? Math.abs(h.p.x) + .008 : 0, t < .4 ? Math.abs(a.x) : 0), y, z)); } p.add(rod(arm, [r * .85, r * .8], { n: 6, m: 14 }), c, [0, 0, 0], FLAT); }
   p.add(rod([on(-ex + er * 1.0, ey + er * .2, .026), on(0, ey + er * .36, .02), on(ex - er * 1.0, ey + er * .2, .026)], [r, r], { n: 6, m: 8 }), c, [0, 0, 0], FLAT);
 }
 

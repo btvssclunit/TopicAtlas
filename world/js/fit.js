@@ -1,7 +1,7 @@
 // Carries every piece of clothing, hair, glasses and bag from the body it was made on (the town's figure, models/figures.glb) to 云帆's own body (models/yunfan.glb).
 // The numbers were measured on both bodies and travel inside yunfan.glb: [height or distance before, now, sizes before, sizes now]. What lay on the skin lies on the skin again; thickness of cloth stays the same.
 // The same rules in Python: blender/fit.py
-import { lerp, clamp, smooth } from './core.js?v=12270633';
+import { lerp, clamp, smooth } from './core.js?v=12270635';
 const at = (T, i, v) => { let k = 1; while (k < T.length - 1 && T[k][i] < v) k++; return [T[k - 1], T[k], clamp((v - T[k - 1][i]) / (T[k][i] - T[k - 1][i]))]; }, mixT = ([a, b, t], c) => a[c] + (b[c] - a[c]) * t;
 export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { rig, armAngle } of the town's figure
   const R = X.rig, O = OLD.rig, H0 = O.head, H1 = R.head, Ao = OLD.armAngle, An = X.armAngle, SO = [O.shoulderX, O.shoulderY], SN = [R.shoulderX, R.shoulderY], { trunk: TR, arm: AR, shoe: SH, skull: SK } = X;
@@ -22,6 +22,7 @@ export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { ri
   const SHOE = /^(upper|sole|tongue|laces|swoosh|heeltab|straps|sandsole|sandals|boot|bootsole)$/;
   return {
     trunk, arm, head,
+    side(y, z) { let x = .18; for (let k = 0; k < 8; k++) { const r = Math.hypot(x, y, z), q = rad(SK.n, Math.atan2(x, z), Math.acos(clamp(y / r, -1, 1))); x = Math.sqrt(Math.max(1e-4, q * q - y * y - z * z)); } return x; }, // how far out the skin is at the side of the head
     // one part of the town's library: all its points on 云帆's body. Kept, because clothes change often
     part(m, w, names) { const k = '_y' + (w.head ? 'h' : ''); if (m[k]) return m[k]; const Q = new Float32Array(m.n * 3), P = m.P, f = w.n.startsWith('glasses_') ? glasses : w.n.startsWith('hair_') ? hair : w.head ? head : SHOE.test(w.n) ? shoe : null, isArm = w.n === 'arm'; for (let i = 0; i < m.n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let q; if (f) q = f(x, y, z); else { const a = isArm ? 1 : clamp(armOf(m.J, m.W, i, names)); q = a >= 1 ? arm(x, y, z) : mixP(trunk(x, y, z), a > 0 ? arm(x, y, z) : null, a); } if (w.n === 'boot' || w.n === 'leg') { const s = smooth(.14, .2, y); if (s > 0) q = mixP(shoe(x, y, z), trunk(x, y, z), s); } Q.set(q, i * 3); } return m[k] = Q; },
     // and backwards: where a point of 云帆's own clothes would lie on the town's figure. Patterns, the crest and all rules about lengths are written for that figure
