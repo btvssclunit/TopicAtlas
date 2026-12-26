@@ -1,5 +1,5 @@
 // Opening a personal link (…/world/#go=CODE) puts that progress on this device before the game starts. The code after # never leaves the browser.
-import { openSave, join } from './menu.js?v=12270209';
+import { openSave, join } from './menu.js?v=12270219';
 const MAIN = 'topicatlas3d.v2', read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 export function carry(hash = location.hash) {
   const m = /^#go=(.+)$/.exec(hash); if (!m) return ''; let code = m[1]; try { code = decodeURIComponent(code); } catch { } const got = openSave(code); let ok = 'bad';

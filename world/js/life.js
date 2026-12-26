@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270209'; import { aside, force as claimed, raster } from './solid.js?v=12270209'; import { boxes } from './props.js?v=12270209';
-import { makePerson, RIG } from './people.js?v=12270209'; import { dressAs } from './include.js?v=12270209';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270219'; import { aside, force as claimed, raster } from './solid.js?v=12270219'; import { boxes } from './props.js?v=12270219';
+import { makePerson, RIG } from './people.js?v=12270219'; import { dressAs } from './include.js?v=12270219';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -340,7 +340,7 @@ const TRIO = {
   s1u6: [['彩凤阿姨', 'wipe', -2.2, 4, .5, 'cloth', { set: 'table' }], ['家伟', 'tray', .5, 5, .3, 'tray'], ['阿都叔叔', 'cook', 2.8, 3.4, -.3, 'wok', { set: 'wokstand' }]],
   s2u2: [['小雨', 'pet', -1.4, 4.2, .4, 0, { set: 'cat', child: '妈妈' }], ['罗先生', 'sweep', 2.7, 4.6, -.6, 'broom'], ['普丽雅', 'feed', .8, 3.4, .1, 'dishcat', { set: 'cat2' }]],
   s3u3: [['莉莉阿姨', 'bags', -1.7, 4, .9, ['bagsR', 'bagsL']], ['承恩', 'strap', .4, 5.4, 'c'], ['沙林叔叔', 'hold', 1.9, 3.8, -.8, 'paperpile']],
-  s4G25: [['小杰', 'point', -1.9, 4.6, .8, 0, { child: '爸爸' }], ['美华阿姨', 'clasp', .7, 3.8, -.5, 0, { pals: [{ name: '美华阿姨的女儿', g: 'c', av: { skin: 2, hair: 'bob', topC: 6, outfit: 'tee', bottom: 'shorts', bag: 'none' }, act: 'clasp', hold: 'phones', x: .72, z: -.05, ry: .15 }] }], ['耀宗', 'sittalk', 2.7, 4.6, -.8]],
+  s4G25: [['小杰', 'point', -8.2, -2.4, .8, 0, { child: '爸爸' }], ['美华阿姨', 'clasp', -5.8, -.6, -.5, 0, { pals: [{ name: '美华阿姨的女儿', g: 'c', av: { skin: 2, hair: 'bob', topC: 6, outfit: 'tee', bottom: 'shorts', bag: 'none' }, act: 'clasp', hold: 'phones', x: .72, z: -.05, ry: .15 }] }], ['耀宗', 'sittalk', 2.7, 4.6, -.8]],
   s4G31: [['凯琳', 'dig', -2.1, 3.8, .3, 'trowel', { set: 'bed' }], ['俊贤', 'carry', .5, 5, -.3, 'seedlings'], ['蒂娜阿姨', 'water', 2.5, 3.6, .3, 'can']],
   s1u3: [['佩珊', 'photo', -1.7, 5, PI - .3, 'phone'], ['德明叔叔', 'leancar', 11.35, 5.05, -2.214, 'kopi', { in: 1, sign: ['德士站', 'TAXI', 93.1, .75, 17.55, -2.214, '#2f7f86'] }], ['艾伦', 'read', .6, 5.6, .2, 'map']],
   s2u5: [['志远', 'sittalk', -2.3, 4.2, 1.1], ['颖思', 'hold', .4, 4.8, .2, 'cup', { ride: 'case' }], ['马丁伯伯', 'stick', 2.6, 4, -.3, 'stick']],
@@ -429,7 +429,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12270209').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12270219').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
