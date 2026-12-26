@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12270424';
+import { initMusic } from './music.js?v=12270452';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 export function start() {
   if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
@@ -21,6 +21,7 @@ export const sfx = {
   step: () => noise(ac.currentTime, .06, 500 + Math.random() * 300, .16), jump: () => { pluck(f(8), ac.currentTime, .12, master, .3); }, land: () => noise(ac.currentTime, .12, 260, .35), splash: () => noise(ac.currentTime, .5, 1100, .5),
   drum: () => { const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(58, t + .22); g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g); g.connect(master); o.start(t); o.stop(t + .55); noise(t, .08, 900, .3); },
   blip: p => { if (sounding()) return; /* no typing sounds over a voice */ const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(p * (.94 + Math.random() * .16), t); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.07, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + .07); o.connect(g); g.connect(master); o.start(t); o.stop(t + .08); },
+  tick: (v = 1, go) => { const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = go ? 1900 : 950; g.gain.setValueAtTime(.045 * v, t); g.gain.exponentialRampToValueAtTime(.0004, t + .035); o.connect(g); g.connect(master); o.start(t); o.stop(t + .05); }, // the crossing with lights
   tap: () => pluck(f(9), ac.currentTime, .12, master, .4), get: () => [7, 9, 12].forEach((n, i) => pluck(f(n), ac.currentTime + i * .07, .22)), no: () => pluck(f(2), ac.currentTime, .16, master, .4), bloom: () => [5, 7, 8, 10, 12, 14, 15].forEach((n, i) => pluck(f(n), ac.currentTime + i * .1, .24, master, 2.4)),
   // small sounds of things in the hand: a clap, a camera, water, a zip, china, a broom
   clap: () => { noise(ac.currentTime, .09, 1500, .7); noise(ac.currentTime + .012, .07, 900, .5); }, snap: () => { noise(ac.currentTime, .04, 3200, .4); noise(ac.currentTime + .09, .05, 2200, .4); }, pour: () => { for (let i = 0; i < 9; i++) noise(ac.currentTime + i * .085, .13, 700 + i * 90, .13); }, zip: () => { for (let i = 0; i < 14; i++) noise(ac.currentTime + i * .05, .04, 2400 + i * 130, .14); }, clink: () => { pluck(f(17), ac.currentTime, .1, master, .35); }, swish: () => noise(ac.currentTime, .3, 1900, .16)

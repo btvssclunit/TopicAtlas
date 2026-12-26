@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270424';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270452';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -38,7 +38,7 @@ const laneNear = (x, z) => { let m = 1e9, b = 0; for (let i = 0; i < 4200; i++) 
 // bus stops: s is the place of the bus on the lane, x and z the shelter on the pavement, to the left of the bus
 export const STOPS = [['shequ', 35, 36.1], ['library', 61.4, 34.6], ['guojia', 97.2, 23.6], ['library', 76.9, 38.2]].map(([id, x, z]) => { const k = laneNear(x, z), p = laneAt(k), [a, b] = p.at(p.w + 1.12); return { id, s: k * LANEC.getLength(), bx: p.x, bz: p.z, x: a, z: b, ry: Math.atan2(-p.u[1], p.u[0]), back: x === 76.9 }; });
 // zebra crossings: u runs along the road, posts are the two amber beacons
-export const ZEBRA_HALF = 1.5; export const ZEBRA = [55, 83].map(x => { let b = 0; for (let i = 1; i < AXIS.length; i++) if (AXIS[i][0] < x) b = i; const p = laneAt(laneNear(x, lerp(AXIS[b][1], AXIS[b + 1][1], (x - AXIS[b][0]) / (AXIS[b + 1][0] - AXIS[b][0])) - 1.4)), c = p.at(-HALFGAP), [u, v] = p.u; return { x: c[0], z: c[1], u: p.u, posts: [-1, 1].map(s => [c[0] + u * s * 1.75 - v * s * 3.5, c[1] + v * s * 1.75 + u * s * 3.5]) }; });
+export const ZEBRA_HALF = 1.5; export const ZEBRA = [55, 83].map(x => { let b = 0; for (let i = 1; i < AXIS.length; i++) if (AXIS[i][0] < x) b = i; const p = laneAt(laneNear(x, lerp(AXIS[b][1], AXIS[b + 1][1], (x - AXIS[b][0]) / (AXIS[b + 1][0] - AXIS[b][0])) - 1.4)), c = p.at(-HALFGAP), [u, v] = p.u; return { x: c[0], z: c[1], u: p.u, sig: x === 83, /* 83 has lights and a push button, 55 is a zebra with beacons */ posts: [-1, 1].map(s => [c[0] + u * s * 1.75 - v * s * 3.5, c[1] + v * s * 1.75 + u * s * 3.5]) }; });
 // signed distance to the asphalt edge (minus on the road), kept on a .5-unit grid
 const RG = { x: 12, z: 2, w: 220, d: 118 }, RD = (() => { const A = new Float32Array(RG.w * RG.d); for (let j = 0; j < RG.d; j++) for (let i = 0; i < RG.w; i++) { const x = RG.x + i * .5, z = RG.z + j * .5; let m = 99; for (const p of LANEP) { const a = x - p[0], b = z - p[1]; if (a > m + 3 || a < -m - 3) continue; const d = Math.sqrt(a * a + b * b) - p[2]; if (d < m) m = d; } A[j * RG.w + i] = m; } return A; })();
 export const roadAt = (x, z) => { const a = (x - RG.x) * 2, b = (z - RG.z) * 2; if (a < 0 || b < 0 || a >= RG.w - 1 || b >= RG.d - 1) return 9; const i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * RG.w + i; return lerp(lerp(RD[k], RD[k + 1], u), lerp(RD[k + RG.w], RD[k + RG.w + 1], u), v); };

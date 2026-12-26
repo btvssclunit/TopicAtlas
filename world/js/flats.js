@@ -1,7 +1,7 @@
 // 组屋: fronts, backs and end walls of every HDB block. See docs/20261226_组屋外观研究.md for the study behind it.
 // One drawn picture (the sheet) holds every window, gate, bicycle, plant and shirt, so a whole window costs two triangles near or far.
 // Nothing here blocks a walker: posts and walls (k.post, k.solid) stay exactly where they were in js/estate.js.
-import { T, G, MAT, soft } from './core.js?v=12270424';
+import { T, G, MAT, soft } from './core.js?v=12270452';
 
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, round = Math.round;
 const H = (a, b = 0, c = 0) => { const s = sin(a * 12.9898 + b * 78.233 + c * 37.719 + 4.7) * 43758.5453; return s - Math.floor(s); };
