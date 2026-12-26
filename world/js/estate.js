@@ -1,9 +1,9 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12261703';
-import { groundAt, FLAT, PATHS } from './world.js?v=12261703';
-import { circles, boxes, movers } from './props.js?v=12261703';
-import { initLod, plain } from './lod.js?v=12261703';
+import { T, G, MAT, Paint, clamp } from './core.js?v=12261926';
+import { groundAt, FLAT, PATHS } from './world.js?v=12261926';
+import { circles, boxes, movers } from './props.js?v=12261926';
+import { initLod, plain } from './lod.js?v=12261926';
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
