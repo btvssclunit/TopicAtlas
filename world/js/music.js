@@ -38,7 +38,7 @@ const DESK = { pluck: [.66, -.28, .3], box: [.36, .34, .5], marimba: [.66, .22, 
 // beds of air, water, people, insects for each region at full strength
 const BED = { geren: [.7, .2, 0, 1], jiating: [.45, .15, .03, .8], xiaoyuan: [.45, .1, .22, .5], shequ: [.3, .12, .8, .35], guojia: [.5, .35, .16, .5], shijie: [.9, .3, .04, .6] };
 const BIRDS = { geren: 1, jiating: .7, xiaoyuan: .6, shequ: .35, guojia: .5, shijie: .8 };
-const PLACE = { s1u6: { people: 1 }, s3u3: { people: 1 }, s2u2: { birds: 1.3 }, s2u5: { train: 1 }, s1u3: { water: .5 }, s2u3: { air: 1, birds: 1.4 }, s4G33: { water: .5 }, s3u2: { water: .4 } };
+const PLACE = { s1u6: { people: 1 }, s3u3: { people: 1 }, s2u2: { birds: 1.3 }, s2u5: { water: .5 }, s1u3: { water: .5 }, s4G13: { water: .6 }, s2u3: { air: 1, birds: 1.4 }, s4G33: { birds: 1.2 }, s3u2: { water: .4 } };
 
 // how much water is near a point: pass the world's own ground height function
 export const senseWater = (groundAt, x, z) => { let w = 0; for (const [r, k] of [[2, .3], [6, .4], [11, .3]]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + r; if (groundAt(x + Math.cos(a) * r, z + Math.sin(a) * r) < 0) w += k / 4; } return clamp(w); };

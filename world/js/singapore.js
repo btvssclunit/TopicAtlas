@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270608';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270608';
-import { circles, boxes, movers } from './props.js?v=12270608'; import { onRoad } from './solid.js?v=12270608'; import { buildRoad } from './road.js?v=12270608'; import { buildBridgeLifts } from './bridge_lift.js?v=12270608'; import { buildTownland } from './townland.js?v=12270608'; import { buildCanal, buildGreens } from './canal.js?v=12270608';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270610';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270610';
+import { circles, boxes, movers } from './props.js?v=12270610'; import { onRoad } from './solid.js?v=12270610'; import { buildRoad } from './road.js?v=12270610'; import { buildBridgeLifts } from './bridge_lift.js?v=12270610'; import { buildTownland } from './townland.js?v=12270610'; import { buildCanal, buildGreens } from './canal.js?v=12270610';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -39,7 +39,7 @@ function buildBoards(scene) {
   }
   if (cy > 2048 - R) console.error('boards: picture is full', cy);
   const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const f = (a, n) => new T.Float32BufferAttribute(a, n); set.forEach(({ P, N, Q }, i) => { if (!P.length) return; const geo = new T.BufferGeometry(); geo.setAttribute('position', f(P, 3)); geo.setAttribute('normal', f(N, 3)); geo.setAttribute('uv', f(Q, 2));
-  const m = new T.Mesh(geo, soft({ board: 1, see: 1, ...(i ? { city: 1 } : {}) }, { vertexColors: false, map: t, polygonOffset: true, polygonOffsetFactor: -2 })); m.frustumCulled = false; scene.add(m); if (i) city(m); });
+  const m = new T.Mesh(geo, soft({ board: 1, see: 1, ...(i ? { city: 1 } : {}) }, { vertexColors: false, map: t, polygonOffset: true, polygonOffsetFactor: -2 })); m.frustumCulled = false; scene.add(m); });
 }
 
 /* ---------- a place: its own group, so it is skipped when off screen ---------- */
@@ -125,7 +125,7 @@ export function supertree(p, g, f, x, z, h, c = C.mag) {
   p.add(G.torus(1, .025), c, [x, h, z], { s: r, r: [PI / 2, 0, 0] }).add(G.torus(1, .03), C.lilac, [x, h * .9, z], { s: r * .55, r: [PI / 2, 0, 0] }); g.add(G.torus(1, .022), '#ffd6f0', [x, h * .955, z], { s: r * .78, r: [PI / 2, 0, 0] }).add(G.torus(1, .05), '#fff0a8', [x, h * .3, z], { s: .56, r: [PI / 2, 0, 0] });
   for (let i = 0; i < 26; i++) { const a = i * 2.4, y = .3 + (i / 26) * h * .72, q = .5 + (y < 1.5 ? .25 : 0); f.ball([C.green, C.green2, '#a2d95f', C.mag, C.green, C.gold][i % 6], x + cos(a) * q, y, z + sin(a) * q, [.36, .42, .36], { j: .07 }, 0); } circles.push([x, z, 1]);
 }
-const durian = (p, g, x, z, rx, ry, rz) => { p.add(G.dome(), '#9db9b4', [x, 1, z], { s: [rx, ry, rz], grad: [.8, 1.1] }); g.q('#ffe9ab', x, .9, z + rz * .72, rx * 1.1, .8, .1); for (let j = 0; j < 9; j++) { const e = .1 + j * .155, n = Math.round(26 * cos(e)) + 3; for (let i = 0; i < n; i++) { const a = (i + (j % 2) * .5) / n * PI * 2, X = cos(a) * cos(e), Z = sin(a) * cos(e), l = 1.03; p.add(G.cyl(0, 1, 4), (i + j) % 3 ? '#e2c16f' : '#f2d88f', [x + X * rx * l, 1 + sin(e) * ry * l, z + Z * rz * l], { s: [.34, .62, .34], r: [0, -a, e - PI / 2], grad: [.8, 1.12] }); } } };
+export const durian = (p, g, x, z, rx, ry, rz) => { p.add(G.dome(), '#9db9b4', [x, 1, z], { s: [rx, ry, rz], grad: [.8, 1.1] }); g.q('#ffe9ab', x, .9, z + rz * .72, rx * 1.1, .8, .1); for (let j = 0; j < 9; j++) { const e = .1 + j * .155, n = Math.round(26 * cos(e)) + 3; for (let i = 0; i < n; i++) { const a = (i + (j % 2) * .5) / n * PI * 2, X = cos(a) * cos(e), Z = sin(a) * cos(e), l = 1.03; p.add(G.cyl(0, 1, 4), (i + j) % 3 ? '#e2c16f' : '#f2d88f', [x + X * rx * l, 1 + sin(e) * ry * l, z + Z * rz * l], { s: [.34, .62, .34], r: [0, -a, e - PI / 2], grad: [.8, 1.12] }); } } };
 
 /* ---------- viaducts ---------- */
 function beyond(scene) { // the town around the walking area is in js/townland.js; here only the plane high above
@@ -215,7 +215,7 @@ export const FIXTURES = [
 ];
 
 /* ---------- everything inside, except the school (js/campus.js) ---------- */
-export const DOORS = { istana: [66, -17.6], club: [54, 28.8], gym: [-84, 71.8] };
+export const DOORS = { club: [54, 28.8], gym: [-84, 71.8] };
 export function buildSingapore(scene) {
   if (!MAT.far) { MAT.far = soft({ plain: 1, far: 1, see: 1 }); const before = MAT.far.onBeforeCompile; // distant towns keep their colour: haze stops at two thirds
     MAT.far.onBeforeCompile = s => { before(s); s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, min(smoothstep(fogNear, fogFar, vFogDepth) * .8, .56));'); }; }
@@ -248,48 +248,15 @@ export function buildSingapore(scene) {
   linkway(scene, 6.4, 20.6, 11.4, 25.7, C.gold);
   place(scene, 44.5, 37.7, (p, g, f) => footbridge(p, g, f, { L: 13, pier: 3.75, turn: [1, 1], lift: 1 })); buildBridgeLifts(scene); // over the road, both ends on pavement; the lifts are in js/bridge_lift.js
   place(scene, 33, 4.9, (p, g) => { for (const s of [-1, 1]) p.box(C.stone, 0, 7, s * 2.8, 15, .5, 2.1, .06).q(C.gold, 0, 7.5, s * 1.85, 15, .03, .16); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) p.q(C.white, -6.6 + i * 3.3, 7.5, s * 3.6, .22, 3, .22); for (const s of [-1, 1]) p.add(rbox(16, .22, 4.5, .08), C.white, [0, 10.9, s * 2.1], { r: [s * .16, 0, 0] }).q(C.teal, 0, 10.32, s * 4.32, 16, .3, .12); for (const x of [-6, 6]) for (const s of [-1, 1]) p.cyl(C.cream, x, -2, s * 3, .4, .4, 9, {}, 10); p.q(C.red, 0, 8.1, 3.86, 4.3, 1.25, .1); board('地铁站', 0, 8.72, 3.94, 4, 1.05, { bg: C.red }); g.q('#fff0c0', 0, 9.75, 2.7, 13, .08, .3); }, { y: 0 }) // the line itself is landRail in js/townland.js
-  /* 国家: the bay */
-  city(place(scene, 66, -21, (p, g, f) => { // Istana: white, arcaded, on a lawn
-    const w = C.white; p.box('#f3e7cf', 0, 0, .2, 13, .4, 6.4, .06).box(w, 0, .4, 0, 12.4, 5, 5.2, .08).box(w, 0, .4, .5, 4.6, 7.6, 5.4, .08).box(w, 0, 5.3, 0, 13, .35, 5.8, .06).box(w, 0, 7.9, .5, 5.2, .35, 6, .06).box(w, 0, 8.2, .5, 2.6, 1.7, 2.6, .08).add(G.cyl(0, 1, 4), '#8f9aa0', [0, 10.7, .5], { s: [2.2, 1.6, 2.2], r: [0, PI / 4, 0] }); for (const s of [-1, 1]) p.add(G.cyl(.55, 1, 4), '#8f9aa0', [s * 4.3, 6.2, 0], { s: [2.6, 1, 2.6], r: [0, PI / 4, 0] });
-    for (let k = 0; k < 2; k++) for (let i = 0; i < 11; i++) { const x = -5.5 + i * 1.1, y = .6 + k * 2.45, z = Math.abs(x) < 2.3 ? 3.22 : 2.62; if (!k && i === 5) continue; p.q('#7e9aa2', x, y, z, .66, 1.35, .05).add(G.cyl(1, 1, 12), '#7e9aa2', [x, y + 1.35, z], { s: [.33, .05, .33], r: [PI / 2, 0, 0] }).q(w, x + .55, y - .15, z + .14, .16, 2.25, .24); } for (let i = 0; i < 3; i++) g.q('#ffe9ab', -1.2 + i * 1.2, 5.9, 3.24, .7, 1.2, .05);
-    p.q(C.dark, 0, .4, 3.25, 1.2, 2.2, .08).box('#f3e7cf', 0, 0, 3.6, 3, .22, 1, .04); p.cyl(w, 0, 9.9, .5, .05, .04, 4, {}, 6); board('总统府', 0, 3.05, 3.48, 1.9, .55, { bg: C.white, fg: C.ink, city: 1 }); boxes.push([-6.5, 6.5, -3, 3.1]); for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) f.ball(i % 2 ? C.green : C.green2, s * (3.3 + i * .95), .55, 4.4, [.62, .55, .5], {}, 1); bloomBox(p, f, s * 5, 0, 5.2, 2.6); circles.push([s * 3.5, 4.5, .7], [s * 4.8, 4.7, .7], [s * 6, 4.7, .7]); } }));
-  const grove = [[93.5, -21, 11, C.mag], [91, -26, 8, '#c65fd0'], [103.5, -18, 9, '#d85a7f'], [103, -24, 13, C.mag], [108, -21, 8, '#c65fd0'], [76.5, -26, 10, C.mag]]; city(place(scene, 96, -22, (p, g, f) => { for (const t of grove) { const dy = groundAt(t[0], t[1]) - groundAt(96, -22); for (const q of [p, g, f]) q.o = [0, dy, 0]; supertree(p, g, f, t[0] - 96, t[1] + 22, t[2], t[3]); } })); // one group, so the garden costs three draws
-  city(place(scene, 53, -14, (p, g) => { p.box(C.cream, 0, -1.5, 0, 14, 2.4, 9, .2).q(C.white, 0, .8, 4.3, 14, .5, .3); durian(p, g, -3.2, -.4, 3.5, 3.4, 3.2); durian(p, g, 3.4, -.6, 3.6, 3.8, 3.3); boxes.push([-7, 7, -4.5, 4.5]); }, { y: 0 }));
-  city(place(scene, 119, 8, (p, g, f, A) => { // big wheel by the sea
-    p.box(C.cream, 0, -1.4, 0, 9, 2.6, 7, .2).box(C.white, 0, 1.1, 0, 6.4, 1.9, 4, .2).q(C.teal, 0, 2.9, 0, 6.8, .3, 4.4); g.q('#ffe9ab', 0, 1.6, 2.02, 5.4, .9, .06); for (const s of [-1, 1]) p.bar(C.white, [-4, 0, s * 2.6], [0, 13, s * .9], .26, 8).bar(C.white, [4, 0, s * 2.6], [0, 13, s * .9], .26, 8); boxes.push([-4.5, 4.5, -3.5, 3.5]);
-    const w = new Paint(); for (const s of [-.55, .55]) w.add(G.torus(1, .018), C.white, [0, 0, s], { s: 10.4 }); w.cyl(C.stone2, 0, -.5, 0, .7, .7, 1, {}, 12); for (let i = 0; i < 20; i++) { const a = i * PI / 10, X = cos(a), Y = sin(a); w.bar(C.white, [0, 0, 0], [X * 10.4, Y * 10.4, 0], .035, 4).add(G.ball(1), [C.coral, C.teal, C.gold, C.lilac][i % 4], [X * 11.1, Y * 11.1, 0], { s: [.75, .62, .85] }); } const m = A(w, MAT.solid, [0, 13, 0], (o, t) => { o.rotation.z = t * .06; }); m.geometry.boundingSphere.radius += 8; }, { y: 0, far: 1 }));
-  city(place(scene, 138, 24, (p, g, f) => { // downtown across the water, facing the bay promenade: quay, shophouses, office towers and linked blocks
-    p.box('#f0dfc0', 0, -2, -1, 27, 3, 13, .3); boxes.push([-5.5, 7.5, -13.5, 13.5]); for (let i = 0; i < 9; i++) { const x = -11.6 + i * 2.05, h = 2.5 + (i % 3) * .3, c = [C.coral, C.teal, C.gold, C.lilac, C.pink, C.blue][i % 6]; p.q(c, x, 1, 3.6, 1.98, h, 2).q(C.brick, x, 1 + h, 3.6, 2.02, .35, 1.5).q(C.white, x, 2.2, 4.62, 1.9, .14, .2); for (const s of [-.5, .5]) g.q('#ffe9ab', x + s, 2.5, 4.62, .5, .75, .05); p.q(C.navy, x, 1.05, 4.62, 1.3, .95, .05); }
-    for (let i = 0; i < 9; i++) f.ball(i % 2 ? C.green : C.green2, -12 + i * 2.6, 1.5, 5.2, [.6, .55, .4], {}, 0);
-    [[-11, -1, 3, 17], [-7.4, -3.4, 3.6, 25], [-3.8, .2, 3, 20], [-2.6, -4.6, 3.4, 30], [1.4, -1.6, 3.4, 23], [4.6, -4.6, 3, 27]].forEach(([x, z, w, h], i) => { const c = ['#8fcbd6', '#fff1da', '#f4b79c', '#a9d8cf', '#f7d98f', '#b9c9ee'][i], c2 = i === 1 ? '#9cc4d6' : c, n = Math.floor(h / 1.35); p.q(C.white, x, 1, z, w, h, w); for (let k = 0; k < n; k++) (k * 7 + i) % 9 === 4 ? g.q('#ffeab0', x, 1.5 + k * 1.35, z, w + .1, .72, w + .1) : p.q(c2, x, 1.5 + k * 1.35, z, w + .1, .8, w + .1); i % 3 === 0 ? p.q(c, x, 1 + h, z, w * .6, 2.2, w * .6) : i % 3 === 1 ? p.add(G.cyl(0, 1, 4), c, [x, 2.4 + h, z], { s: [w * .7, 2.8, w * .7], r: [0, PI / 4, 0] }) : p.cyl(C.gold, x, 1 + h, z, .12, .05, 3.4, {}, 6); });
-    for (let i = 0; i < 4; i++) { const x = 7 + i * 1.95, z = -2.4 - (i % 2) * 2; p.q(C.white, x, 1, z, 1.6, 21, 2.4); for (let k = 0; k < 14; k++) p.q(k % 3 ? '#a9c9d4' : C.coral, x, 1.6 + k * 1.45, z, 1.66, .7, 2.46); } for (const y of [11, 22]) p.q('#8fce69', 9.9, y, -3.4, 8, .4, 1.6); }, { y: 0, far: 1, ry: -PI / 2 }));
-  city(place(scene, 66, .4, (p, g, f) => { // gate at the foot of the drive: tall white grooved piers and open white railings, clipped hedge. No crest.
-    for (const s of [-1, 1]) { for (const [x, h] of [[2.45, 3.5], [4.7, 2.7]]) { p.q(C.white, s * x, 0, 0, .62, h, .62).q('#efe6d3', s * x, 0, 0, .8, .32, .8).q('#efe6d3', s * x, h, 0, .84, .16, .84); for (const e of [-.14, .14]) for (const z of [-1, 1]) p.q('#b9c3c0', s * x + e, .4, z * .315, .07, h - .6, .02); circles.push([s * x, 0, .45]); } p.ball(C.white, s * 2.45, 3.86, 0, .24, {}, 1); g.ball('#fff3c4', s * 4.7, 3.08, 0, .22, {}, 1);
-      p.q('#efe6d3', s * 3.57, 0, 0, 1.7, .5, .3).q('#f4f3ec', s * 3.57, 1.85, 0, 1.7, .07, .07); for (let i = 0; i < 6; i++) p.q('#f4f3ec', s * (2.92 + i * .26), .5, 0, .05, 1.55, .05); boxes.push([Math.min(s * 2.4, s * 4.7), Math.max(s * 2.4, s * 4.7), -.2, .2]);
-      for (let i = 0; i < 7; i++) p.q('#f4f3ec', s * 2.2, .15, -.25 - i * .28, .05, 2 + i * .07, .05); for (const y of [.4, 1.9]) p.q('#f4f3ec', s * 2.2, y, -1.1, .06, .07, 1.9); circles.push([s * 2.25, -.8, .16], [s * 2.25, -1.7, .16]);
-      for (let i = 0; i < 3; i++) f.ball(i % 2 ? C.green : C.green2, s * (3.1 + i * .6), .38, .55, [.44, .4, .32], {}, 0); } }));
   estateLife(scene);
-  { const at = (x, z) => CITY.find(o => o.position.x === x && o.position.z === z); city(join([at(66, -21), at(66, .4), at(53, -14)])); city(join([at(119, 8), at(138, 24)])); }
-  buildCanal(scene); buildGreens(scene); waterfront(scene); streets(scene); beyond(scene); buildBoards(scene); cityWatch(scene);
+  buildCanal(scene); buildGreens(scene); parkCorners(scene); streets(scene); beyond(scene); buildBoards(scene);
 }
 
-/* ---------- city landmarks: they belong to the bay in 国家 and are not seen from the neighbourhood ---------- */
-const CITY = [], city = o => { CITY.push(o); return o; };
-// bay districts: east of the market and north of the road, or anywhere in the world region. Everywhere else is Bukit Batok
-export const inCity = (x, z) => (x > 50 && z < 33) || (z < -35 && x > 0);
-function cityWatch(scene) {
-  for (const id of ['s1u3', 's2u5', 's4G13']) { const o = scene.children.find(q => q.isGroup && q.position.x === SPOT[id][0] && q.position.z === SPOT[id][1]); if (o) CITY.push(o); }
-  const to = new Map([[MAT.solid, MAT.citySolid], [MAT.mark, MAT.cityMark], [MAT.leaf, MAT.cityLeaf], [MAT.flag, MAT.cityFlag], [MAT.glow, MAT.cityGlow]]); for (const o of CITY) o.traverse(m => { if (m.isMesh && to.has(m.material)) { if (m.material === MAT.glow || m.material === MAT.leaf && o.position.x > 90) m.castShadow = false; m.material = to.get(m.material); } });
-  let was = null, last = 0; const tick = new T.Object3D(); movers.push({ m: tick, x: 0, z: 0, far: 1, fn: (o, t) => { const p = U.focus.value, dt = Math.min(.1, Math.abs(t - last)); last = t; const edge = was ? 3 : -1, want = inCity(p.x + edge, p.z - edge) ? 1 : 0, jump = was === null || Math.hypot(p.x - o.position.x, p.z - o.position.z) > 6; was = want; o.position.copy(p); const k = U.city.value; U.city.value = jump ? want : k + clamp(want - k, -dt / 1.6, dt / 1.6); const on = U.city.value > .004; for (const q of CITY) if (q.visible !== on) q.visible = on; } });
-}
-/* ---------- the square under the lion ---------- */
-// standing pieces of several groups become one mesh for each material, so a whole waterfront costs a few draws
-function join(groups) { const by = new Map(), M3 = new T.Matrix3(), v = new T.Vector3(), moving = new Set(movers.map(m => m.m)); for (const o of groups) { o.updateMatrixWorld(true); for (const m of o.children.slice()) { if (!m.isMesh || moving.has(m)) continue; const q = by.get(m.material) || by.set(m.material, { p: [], n: [], c: [], cast: false }).get(m.material), a = m.geometry.attributes; M3.getNormalMatrix(m.matrixWorld); q.cast ||= m.castShadow; for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); q.p.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(M3).normalize(); q.n.push(v.x, v.y, v.z); q.c.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); } o.remove(m); } }
-  const home = new T.Group(); for (const [mat, q] of by) { const g = new T.BufferGeometry(); for (const [k, l] of [['position', q.p], ['normal', q.n], ['color', q.c]]) g.setAttribute(k, new T.Float32BufferAttribute(l, 3)); g.computeBoundingSphere(); g.boundingSphere.radius += 6; const m = new T.Mesh(g, mat); m.castShadow = q.cast; m.receiveShadow = true; home.add(m); } groups[0].parent.add(home); return home; }
-function waterfront(scene) {
-  const quay = (p, x0, z0, w, d) => { for (const [n, ax, s] of [[w, 0, -1], [w, 0, 1], [d, 1, -1], [d, 1, 1]]) { const N = Math.round(n * 2 / 1.4); for (let i = 0; i < N; i++) { const t = -n + (i + .5) * n * 2 / N, X = ax ? s * w : t, Z = ax ? t : s * d, out = groundAt(x0 + X + (ax ? s * 1.6 : 0), z0 + Z + (ax ? 0 : s * 1.6)); if (out > .9) continue; const l = n * 2 / N + .02; p.q('#cfc6b4', X, -2.6, Z, ax ? .5 : l, 2.62, ax ? l : .5).q('#efe6d3', X, .02, Z, ax ? .56 : l, .07, ax ? l : .56); if (i % 2) { p.cyl('#5d6b70', X, .06, Z, .11, .09, .5, {}, 8).ball('#5d6b70', X, .6, Z, .13, {}, 0); circles.push([X, Z, .14]); } } } };
-  const w0 = place(scene, 83, 12.8, p => { quay(p, 83, 12.8, 8.4, 5.2); for (const [x, ry] of [[-6.4, PI / 2], [6.8, -PI / 2]]) armBench(p, x, .6, ry); });
-  const w1 = place(scene, 90, 31.6, (p, g, f) => { for (const [x, z, h] of [[-3.4, .2, 5.4], [0, .5, 6.2], [3.2, -.9, 5.2]]) { p.cyl('#7d5b43', x, 0, z, .26, .17, h * .6, {}, 7); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = i ? 1.15 : 0; f.ball(['#5aab4c', '#4c9f49', '#6fbb58'][i % 3], x + cos(a) * r, h * .72 + (i % 3) * .55, z + sin(a) * r, [1.25, 1, 1.25], { grad: [.75, 1.1] }, 1); } circles.push([x, z, .3]); } }); // shade trees beside the road
-  const w2 = place(scene, 94, 24, p => quay(p, 94, 24, 1.5, 4.4));
-  join([w0, w1, w2]);
+/* ---------- corners of the town with nothing to read: a ball court and two rest shelters ---------- */
+function parkCorners(scene) {
+  place(scene, 83, 13.4, p => { // half a basketball court with a low fence at the back
+    const w = '#fffaf0'; for (const [x, z, a, b] of [[0, -4.6, 13.6, .1], [0, 4.6, 13.6, .1], [-6.8, 0, .1, 9.3], [6.8, 0, .1, 9.3], [4.7, -1.8, 4.2, .1], [4.7, 1.8, 4.2, .1], [2.6, 0, .1, 3.7]]) p.q(w, x, .02, z, a, .015, b);
+    p.cyl('#5d6b70', 7.2, 0, 0, .12, .1, 3.3, {}, 8).bar('#5d6b70', [7.2, 3.2, 0], [6.3, 3.4, 0], .06, 6).q(w, 6.25, 2.75, 0, .08, 1.05, 1.7).q(C.red, 6.2, 2.95, 0, .06, .45, .6).add(G.torus(1, .08), C.coral, [5.95, 2.9, 0], { s: .28, r: [PI / 2, 0, 0] }); circles.push([7.2, 0, .3]);
+    for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) p.cyl('#4c9a72', s * (1.6 + i * 1.6), 0, 5.1, .05, .05, 1.2, {}, 5); for (const y of [.4, .8, 1.18]) p.q('#4c9a72', s * 4, y, 5.1, 4.8, .05, .05); boxes.push([Math.min(s * 1.6, s * 6.4), Math.max(s * 1.6, s * 6.4), 5, 5.2]); } }); // the way in from the covered walk is in the middle
+  for (const [x, z] of [[58, -47], [106, -45]]) place(scene, x, z, p => { p.q('#d8cdb8', 0, -.4, 0, 5, .46, 4); for (const a of [-1, 1]) for (const b of [-1, 1]) { p.q(C.wood, a * 2, 0, b * 1.5, .2, 2.7, .2); circles.push([a * 2, b * 1.5, .2]); } for (const s of [-1, 1]) p.add(rbox(5.6, .16, 2.7, .05), s > 0 ? C.teal : '#4aa79f', [0, 3.05, s * 1.15], { r: [s * .38, 0, 0] }); for (const s of [-.9, .9]) { p.q('#a8693f', s, .42, -.9, 1.6, .09, .5); for (const e of [-.6, .6]) p.q('#8d877b', s + e, .06, -.9, .12, .38, .42); } boxes.push([-1.8, 1.8, -1.2, -.6]); });
 }

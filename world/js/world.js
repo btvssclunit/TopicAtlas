@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270608';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270610';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -8,8 +8,8 @@ export const SPOT = {
   s1u2: [-90, 0], s2u1: [-105, -12], s3u6: [-78, -19],
   s1u1: [-11, 15], s3u1: [-35, 9], s3u4: [-8, -2], s4HCL4: [-25, -5],
   s1u6: [18, 41], s2u2: [48, 50], s3u3: [20, 17], s4G25: [42, 26], s4G31: [2, 45],
-  s1u3: [83, 10], s2u5: [84, -7], s4G13: [110, 18], s4G14: [56, -3], s4G23: [107, -9],
-  s1u5: [58, -47], s2u3: [83, -61], s2u6: [106, -45], s4G32: [30, -67], s4G33: [5, -51], s4G34: [-24, -66]
+  s4G14: [56, -3], s4G23: [107, -9], // 相约狮城, 心系家园, 情牵小红点, 创新与改变 and 与世界相连 are places of their own (js/farstage.js)
+  s2u3: [83, -61], s4G32: [30, -67], s4G33: [5, -51], s4G34: [-24, -66]
 };
 export const REGION = { geren: [-78, 52, 40], jiating: [-90, -10, 24], xiaoyuan: [-22, 5, 26], shequ: [22, 32, 28], guojia: [86, 5, 34], shijie: [40, -56, 60] };
 export const SPAWN = [-74, 61];
@@ -18,16 +18,17 @@ const DISC = [[24, -20, 19], [38, -10, 14], [4, -27, 11], [6, -8, 11], [14, 2, 1
   [8, 70, 17], [30, 72, 20], [54, 68, 20], [78, 60, 22], [102, 62, 22], [118, 60, 18], [10, 90, 14], [34, 90, 15], [58, 90, 16], [82, 88, 17], [106, 86, 18], [122, 80, 16], [122, -24, 14], [-58, 88, 11], [-42, 74, 10]];
 // The storm canal: upright concrete walls, 5.2 from wall to wall (a two-lane road is 6), straight runs with wide bends. It comes out of one culvert and goes into another.
 // js/canal.js draws the channel, its rails and what stands beside it; here is only its line and what the ground does along it.
-export const CANAL = (() => { const L = [[-56.7, -17], [-55, -5], [-51, 18], [-28, 40], [-17, 101]], P = [L[0]], R = 12; for (let i = 1; i < L.length - 1; i++) { const [a, b, c] = [L[i - 1], L[i], L[i + 1]], u = Math.atan2(b[1] - a[1], b[0] - a[0]), v = Math.atan2(c[1] - b[1], c[0] - b[0]), t = R * Math.tan(Math.abs(v - u) / 2), A = [b[0] - Math.cos(u) * t, b[1] - Math.sin(u) * t], B = [b[0] + Math.cos(v) * t, b[1] + Math.sin(v) * t]; for (let k = 0; k <= 6; k++) { const s = k / 6, q = 1 - s; P.push([q * q * A[0] + 2 * q * s * b[0] + s * s * B[0], q * q * A[1] + 2 * q * s * b[1] + s * s * B[1]]); } } P.push(L[L.length - 1]); return P; })();
+export const CANAL = (() => { const L = [[-56.7, -17], [-55, -5], [-51, 18], [-28, 40], [-17.13, 100.3]], P = [L[0]], R = 12; for (let i = 1; i < L.length - 1; i++) { const [a, b, c] = [L[i - 1], L[i], L[i + 1]], u = Math.atan2(b[1] - a[1], b[0] - a[0]), v = Math.atan2(c[1] - b[1], c[0] - b[0]), t = R * Math.tan(Math.abs(v - u) / 2), A = [b[0] - Math.cos(u) * t, b[1] - Math.sin(u) * t], B = [b[0] + Math.cos(v) * t, b[1] + Math.sin(v) * t]; for (let k = 0; k <= 6; k++) { const s = k / 6, q = 1 - s; P.push([q * q * A[0] + 2 * q * s * b[0] + s * s * B[0], q * q * A[1] + 2 * q * s * b[1] + s * s * B[1]]); } } P.push(L[L.length - 1]); return P; })();
 export const CANAL_W = { wall: 2.6, rail: 2.85, foot: 3.35, walk: 4.9, top: 1.4 }; // distances from the middle of the water
 const POND = [[-59, 79, 6]]; // the one pond, in the park: lotus on one side, the viewing deck on the other
 export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
-  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]], [[102.5, 9.5], [101.8, 12.9]],
+  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [112, 10.6]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]], [[102.5, 9.5], [101.8, 12.9]],
   [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
   [[-66, 6.6], [-59.4, 9.5], [-57.4, 18.6], [-52.6, 25.4], [-41.4, 36], [-34.6, 43.6], [-31, 60], [-32.6, 70.4], [-39, 72.6]], [[-39, 72.6], [-46.6, 80.6], [-51, 88.4], [-59, 91], [-66, 87.4], [-68, 79], [-74, 66]], // the park connector beside the canal, and the loop round the pond
-  [[-90, 58], [-97, 50.6]], [[83, 34], [83.9, 32.2], [83, 30], [83, 17.6]], // to the football court; from the crossing to the square
-  [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
+  [[-90, 58], [-97, 50.6]], [[83, 34], [83.9, 32.2], [83, 30], [83, 17.6]], // to the football court; from the crossing to the ball court
+  [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]], // the new town
+  [[84, 1], [84, -7]], [[70, 4], [66, -13]], [[84, 1], [83.4, 7]] // to the doors of blocks 123 and 121, and to the ball court
 ];
 // The one road for vehicles, separate from every footpath. Buses keep LEFT: LANE is the middle of the bus's own lane, clockwise,
 // out along one side and back along the other, with a planted turning island at each end. js/rides.js drives exactly along it.
@@ -62,8 +63,8 @@ const CG = { x: -72, z: -30, w: 146, d: 290 }; let CD = null; // the same on a h
 export const canalAt = (x, z) => { const a = (x - CG.x) * 2, b = (z - CG.z) * 2; if (a < 0 || b < 0 || a >= CG.w - 1 || b >= CG.d - 1) return 99; if (!CD) { CD = new Float32Array(CG.w * CG.d); for (let j = 0; j < CG.d; j++) for (let i = 0; i < CG.w; i++) CD[j * CG.w + i] = canalD(CG.x + i / 2, CG.z + j / 2); } const i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * CG.w + i; return lerp(lerp(CD[k], CD[k + 1], u), lerp(CD[k + CG.w], CD[k + CG.w + 1], u), v); };
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
-export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 32.9, 5.6, 1.9, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
-  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave'], [-114, 60.6, 5.6, 5, 'pave'],
+export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -18.5, 10.5, 6.5, 'pave'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 32.9, 5.6, 1.9, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
+  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 13.4, 7.6, 5.4, 'rubber', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave'], [-114, 60.6, 5.6, 5, 'pave'], [114, 5, 8.8, 5.6, 'pave'], [83, -61.2, 6, 5.2, 'pave'], [30, -68, 5.6, 5.6, 'pave'], [5, -52, 5.6, 5.4, 'pave'], [-24, -69, 7.6, 6.6, 'pave'], [56, -5, 7.8, 5.6, 'pave'], 
   [83, 24, 11.5, 7.5, 'green', 2], [76.6, 23.4, 4.4, 3.8, 'rubber', 1.2], [-97.6, 45, 6, 4.4, 'pave'], [-59, 89.4, 4.4, 2.6, 'pave', 2]];
 const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
 const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 && b > 0 ? Math.sqrt(a * a + b * b) : Math.max(a, b); }; // signed distance to a plot edge

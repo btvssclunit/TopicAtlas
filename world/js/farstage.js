@@ -1,9 +1,9 @@
-// 世界 topics on small stages of their own, far beyond the main land. First: 与世界相连 (s2u6) at the container port of 巴西班让.
+// Topics on small stages of their own, far beyond the main land, because they need the sea or the city: 与世界相连 (s2u6) at the container port of 巴西班让 is drawn here, four more in js/farbay.js.
 // The topic keeps its id, so its three people, words, quests, seal and saved progress are the same as before; only the ground under them is new.
 // Floors and walls are plain numbers, known from the start (main.js asks for them before anything is drawn). The shapes are made on the first visit.
 // Words are in data/farstage.json. See docs/farstage_integration.md.
-import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270608';
-import { FLORA } from './flora.js?v=12270608';
+import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270610';
+import { FLORA } from './flora.js?v=12270610'; import { bayStages } from './farbay.js?v=12270610';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hypot = Math.hypot, FY = 1, HALF = 180;
 
 /* ---------- where things are: [x0, x1, z0, z1] in stage places; the topic stands at [0, 0] and the sea is towards -z ---------- */
@@ -11,10 +11,17 @@ export const STAGES = {
   s2u6: { ox: -1700, spawn: [0, 23], exit: [0, 27], area: [-20.5, 20.5, -9.6, 28],
     walls: [[-16.2, -8.2, 10.1, 10.6], [8.6, 16.4, 15.6, 16], [8.8, 9.2, 15.6, 22.6], [15.8, 16.2, 15.6, 22.6], [10.6, 14.4, 17.5, 18.9], [-16.6, -13.4, 17.6, 18.4], [-16.6, -13.4, 22.6, 23.4], [-7.2, 7.2, -9.8, -9.4], [-7.25, -7, -9.6, -2.4], [7, 7.25, -9.6, -5.9], [-3.8, 7.2, -6.1, -5.85], [-4, -3.75, -6, -2.4], [17.2, 20.5, 3, 9], [-5.8, -5.4, 8, 8.4], [-20.1, -17.1, 9, 17.4], [17.2, 20.2, 18.3, 26.9], [-13.6, -5.6, 25.2, 27.6], [6.4, 14.4, 25.2, 27.6]],
     decks: [[-7.1, 7.1, -9.6, -6, 1.2, 1.2], [-7.1, -3.9, -6, -2.4, 1.2, 0]] } // a low platform to look over the fence, and its ramp (height at z0, height at z1)
+  , s1u3: { ox: -2100, spawn: [0, 19], exit: [0, 25], area: [-18, 18, -10, 26], decks: [], walls: [[-2.5, 2.5, -4, 1], [-16.3, -14.9, 6.6, 14.4], [14.9, 16.3, 6.6, 9.4], [-16.9, -14.3, -.3, 2.3], [14.3, 16.9, -.3, 2.3], [14.3, 16.9, 12.7, 15.3], [9.2, 14, 20.75, 22.7]] }, // the last one is the taxi
+  s2u5: { ox: -2500, spawn: [0, 19], exit: [0, 26], area: [-19, 19, -7, 27], decks: [], walls: [[15.1, 19, -.5, 12.5], [-16.8, -16, 1.8, 10.2], [-17, -16.2, -3.4, -2.6], [-17, -16.2, 14.6, 15.4], [-17, -16.2, 21.6, 22.4], [16.2, 17, 17.6, 18.4], [16.2, 17, 23.6, 24.4]] },
+  s4G13: { ox: -2900, spawn: [0, 19], exit: [0, 25.6], area: [-14, 14, -6.2, 26.4], decks: [], walls: [[-2.6, 2.6, -4, 1], [11.4, 12.2, 4.8, 13.2], [-12.2, -11.4, 12.8, 15.2]] },
+  s1u5: { ox: -3300, spawn: [0, 19], exit: [0, 25], area: [-16.4, 16.4, -8.4, 26], decks: [], walls: [[-4.4, 4.4, -8, 1.4], [3.3, 4.3, 1.1, 2.1], [-14.8, -12, -4.4, 5], [12, 14.8, -4.4, -1.6], [-14.8, -12, 8.6, 11.4], [12, 14.8, 8.6, 16], [-14.8, -12, 17.6, 20.4], [12, 14.8, 17.6, 20.4]] }
 };
 export const STATION = [33, 7]; // the 地铁站 of the town: where the way to these topics begins
-const IDS = Object.keys(STAGES), stageAt = (x, z) => { if (x > -1500 || abs(z) > HALF) return null; for (const id of IDS) if (abs(x - STAGES[id].ox) < HALF) return id; return null; };
+const IDS = Object.keys(STAGES); for (const id of IDS) if (id !== 's2u6') STAGES[id].board = [5.6, -1.2];
+const stageAt = (x, z) => { if (x > -1500 || abs(z) > HALF) return null; for (const id of IDS) if (abs(x - STAGES[id].ox) < HALF) return id; return null; };
 export const has = id => id in STAGES, inside = (x, z) => !!stageAt(x, z), SPOTS = Object.fromEntries(IDS.map(id => [id, [STAGES[id].ox, 0]])), seeds = IDS.map(id => [STAGES[id].ox + STAGES[id].spawn[0], STAGES[id].spawn[1]]);
+// solid places that arrive later, for example the things of a quest: [x0, x1, z0, z1] in world places. False when they are not on a stage
+export const addWalls = (x, z, L) => { const s = STAGES[stageAt(x, z)]; if (!s) return false; for (const b of L) s.walls.push([b[0] - s.ox, b[1] - s.ox, b[2], b[3]]); return true; };
 const high = (s, x, z) => { let y = 0; for (const d of s.decks) if (x >= d[0] && x <= d[1] && z >= d[2] && z <= d[3]) y = Math.max(y, lerp(d[4], d[5], (z - d[2]) / (d[3] - d[2]))); return y; };
 export const groundAt = (x, z) => { const s = STAGES[stageAt(x, z)]; return FY + (s ? high(s, x - s.ox, z) : 0); }, floorAt = groundAt;
 export const blocked = (x, z, r = .4) => { const s = STAGES[stageAt(x, z)]; if (!s) return true; x -= s.ox; const a = s.area; if (x < a[0] + r || x > a[1] - r || z < a[2] + r || z > a[3] - r) return true; for (const b of s.walls) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; return false; };
@@ -108,6 +115,7 @@ const BUILD = {
       for (const q of R.lifts) { const u = ((t + q.ph * 13) / 26) % 1, e = (a, b) => smooth(a, b, u), z = lerp(-16.6, -45, e(.16, .4) - e(.62, .88)), low = u > .3 && u < .75 ? 14.5 : 3.6, y = lerp(low, 17.4, clamp(e(.05, .16) - e(.4, .52) + e(.54, .64) - e(.88, 1))); q.trolley.position.z = z; q.t.position.set(q.x, y, z + sin(t * 1.1) * .08); q.box.visible = u > .04 && u < .53; for (let i = 0; i < 4; i++) { const L = 23.4 - y - 3.2; M4.makeScale(.07, L, .07).setPosition(q.x + (i % 2 ? 1.5 : -1.5), y + 3.2 + L / 2, z + (i > 1 ? .9 : -.9)); q.ropes.setMatrixAt(i, M4); } q.ropes.instanceMatrix.needsUpdate = true; } };
   }
 };
+Object.assign(BUILD, bayStages({ bx, many, seaMat, cargo: CARGO }));
 const M4 = new T.Matrix4(), LAMP = new T.Color('#ffe2ae');
 function helmet(c) { const p = new Paint(); p.add(G.dome(), c, [0, .15, -.02], { s: [.35, .25, .38] }).add(G.cyl(1, 1, 22), c, [0, .155, .03], { s: [.38, .03, .43] }).add(G.rbox(.05, .03, .5, .012), '#fffaf0', [0, .39, -.03], { j: 0 }); return p.mesh(MAT.body); }
 
@@ -118,7 +126,7 @@ let VEST; const vest = () => { if (!VEST) { // a plain safety vest with bright b
 /* ---------- while playing ---------- */
 export function initFar(ctx) {
   const { cam, hemi, sun, scene, pos, vel, put, face, toast, sfx, setMode, getMode, calm, tier, makePerson, land, LM, loading, touch } = ctx, built = {}, home = [-74, 61]; let D = null, here = '', R = null, hidden = [], was = null, busy = false, bend = .0013;
-  const ready = fetch('data/farstage.json?v=12270608').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
+  const ready = fetch('data/farstage.json?v=12270610').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
   const bar = document.createElement('div'); bar.id = 'far-bar'; bar.hidden = true; bar.innerHTML = '<button type="button"></button>'; document.body.append(bar); bar.firstChild.onclick = () => { sfx.tap?.(); leave(); };
   const veil = document.createElement('div'); veil.id = 'far-veil'; veil.hidden = true; veil.innerHTML = '<div><b></b><span></span></div>'; document.body.append(veil); const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(a, b, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.hidden = !a; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 420); loading?.()?.(true, 'far'); await later(40); try { mid(); } catch (e) { console.error('farstage', e); } await later(calm ? 60 : 450); loading?.()?.(false, 'far'); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }

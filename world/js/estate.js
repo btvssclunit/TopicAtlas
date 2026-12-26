@@ -1,10 +1,10 @@
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { T, G, MAT, Paint, clamp } from './core.js?v=12270608';
-import { groundAt, FLAT, PATHS } from './world.js?v=12270608';
-import { circles, boxes, movers } from './props.js?v=12270608';
-import { initLod, plain } from './lod.js?v=12270608';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270608'; // every HDB front, back and end wall
+import { T, G, MAT, Paint, clamp } from './core.js?v=12270610';
+import { groundAt, FLAT, PATHS } from './world.js?v=12270610';
+import { circles, boxes, movers } from './props.js?v=12270610';
+import { initLod, plain } from './lod.js?v=12270610';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from './flats.js?v=12270610'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -229,6 +229,7 @@ export const SITES = [
   { id: 'library', x: 65, z: 46, c: 's' }, { id: 'school', x: 102, z: 45.6, c: 's' }, { id: 'fire', x: 125, z: 46.4, c: 's' }, { id: 'police', x: 14, z: 51.4, c: 's' },
   { id: 'church', x: 11, z: 65.4, c: 's', o: { d: 11.6 } }, { id: 'centre', x: 29, z: 65.6, c: 's', o: { w: 19 } }, { id: 'gurdwara', x: 49, z: 66.2, c: 's' }, { id: 'polyclinic', x: 70, z: 66, c: 's' }, { id: 'hindu', x: 96, z: 65.6, c: 's' }, { id: 'mosque', x: 115.5, z: 65.6, c: 's' },
   { id: 'clover81', x: 14, z: 86, c: 's' }, { id: 'mscp', x: 32.6, z: 86, c: 's', o: { w: 15, d: 12 } }, { id: 'bto', x: 60, z: 84.4, c: 's' }, { id: 'hospital', x: 97.6, z: 85, c: 's', o: { w: 22 } }, { id: 'condo', x: 119.6, z: 84.6, c: 's', o: { s: 5.4, F: 15 } },
+  { id: 'slab80b', type: 'slab80', x: 66, z: -20.5, c: 'b', o: { bare: 1, w: 18, d: 7, F: 11, num: '121' } }, { id: 'pointb', type: 'point', x: 84, z: -14.5, c: 'b', o: { bare: 1, w: 12, d: 8.6, F: 14, num: '123' } }, { id: 'pitch90b', type: 'pitch90', x: 114, z: 3.6, c: 'b', o: { bare: 1, w: 15.6, d: 7.6, F: 8, num: '125' } },
   { id: 'business', x: 122, z: -34.5, c: 'x' }, { id: 'factory', x: 124, z: -13, ry: PI, c: 'x', o: { d: 10 } },
 ].filter((s, i) => LAND || i < 4);
 

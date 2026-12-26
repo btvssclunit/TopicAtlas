@@ -1,9 +1,9 @@
 // Walk-in places: 总统府, 民众俱乐部, 健身房. Each room is built when entered and thrown away on leaving. All text is in data/interiors.json.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270608';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12270610';
 
 const KEY = 'topicatlas3d.interiors.v1', OX = 0, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#fbecd0', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', brass: '#dda63c', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#e6ddcb', ink: '#4a3a33' };
-const PLACES = { istana: { zones: ['garden', 'hall'], door: [66, -17.6], col: '#6fb0a6' }, cc: { zones: ['lobby', 'studio'], door: [54, 28.8], col: K.teal }, gym: { zones: ['gym'], door: [-84, 71.8], col: K.gold } };
+const PLACES = { istana: { zones: ['garden', 'hall'], door: [33, 7.4], col: '#6fb0a6' }, cc: { zones: ['lobby', 'studio'], door: [54, 28.8], col: K.teal }, gym: { zones: ['gym'], door: [-84, 71.8], col: K.gold } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = `"Kaiti SC","STKaiti","KaiTi",${FONT}`, angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
 
@@ -165,7 +165,7 @@ const SEAL = { istana: '<svg viewBox="0 0 60 60"><g fill="#c77fd0"><circle cx="3
 
 /* ================================================================ */
 export function initInteriors(ctx) {
-  const { scene, cam, pos, vel, W, S, makePerson, toast, open, sfx, say, puff, burst, calm, touch, put, getMode } = ctx, setMode = m => { if (m === 'inn') document.querySelector('#toast')?.classList.remove('on'); ctx.setMode(m); }, ids = Object.keys(PLACES);
+  const { scene, cam, pos, vel, W, S, makePerson, toast, open, sfx, say, puff, burst, calm, touch, put, getMode } = ctx, setMode = m => { if (m === 'inn') document.querySelector('#toast')?.classList.remove('on'); ctx.setMode(m); }, ids = Object.keys(PLACES), TRIP = ['istana']; // TRIP: reached by train from the map, so no door in the town
   let D = null, room = null, here = null, zone = null, busy = false, dead = false, act = null, dlg = null, shot = null, stand = null, shotK = 0, was = null, time = 0, hidden = null;
   const people = [], orbs = [], face = (yaw, view) => ctx.face?.(yaw, view), sites = {}; for (const id of ids) { const q = ctx.doors?.[id] || ctx.doors?.[id === 'cc' ? 'club' : id] || PLACES[id].door; sites[id] = { door: [q[0], q[1] + 1.1] }; }
   const places = ids.map(id => ({ id, name: '', region: '', x: sites[id].door[0], z: sites[id].door[1] }));
@@ -175,13 +175,13 @@ export function initInteriors(ctx) {
   const hush = () => ctx.hush ? ctx.hush() : window.speechSynthesis?.cancel();
   const hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name));
   // a soft gold ring marks each door on the island
-  { const p = new Paint(); p.add(G.torus(1, .07), '#ffd36b', [0, 0, 0], { s: [.85, .85, .5], r: [PI / 2, 0, 0] }); for (const id of ids) { const m = p.mesh(MAT.glow, false), [x, z] = sites[id].door; m.position.set(x, W.floorAt(x, z) + .1, z); scene.add(m); sites[id].ring = m; } }
+  { const p = new Paint(); p.add(G.torus(1, .07), '#ffd36b', [0, 0, 0], { s: [.85, .85, .5], r: [PI / 2, 0, 0] }); for (const id of ids) { if (TRIP.includes(id)) continue; const m = p.mesh(MAT.glow, false), [x, z] = sites[id].door; m.position.set(x, W.floorAt(x, z) + .1, z); scene.add(m); sites[id].ring = m; } }
 
   /* ---------- page elements ---------- */
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('inn-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('inn-talk'), card = mk('inn-card'), pad = mk('inn-pad'), veil = mk('inn-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) list(); };
-  const ready = fetch('data/interiors.json?v=12270608').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
+  const ready = fetch('data/interiors.json?v=12270610').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
@@ -257,7 +257,7 @@ export function initInteriors(ctx) {
 
   /* ---------- what is close by ---------- */
   function near() {
-    if (busy || dead || !D) return null; if (!here) { let b = null, bd = 2.3; for (const id of ids) { const s = sites[id], d = Math.hypot(s.door[0] - pos.x, s.door[1] - pos.z); if (d < bd) { bd = d; b = id; } } return b && { label: `${D.ui.enter} · ${D.places[b].name}`, run: () => enter(b) }; } if (!room) return null;
+    if (busy || dead || !D) return null; if (!here) { let b = null, bd = 2.3; for (const id of ids) { if (TRIP.includes(id)) continue; const s = sites[id], d = Math.hypot(s.door[0] - pos.x, s.door[1] - pos.z); if (d < bd) { bd = d; b = id; } } return b && { label: `${D.ui.enter} · ${D.places[b].name}`, run: () => enter(b) }; } if (!room) return null;
     const x = pos.x - OX, z = pos.z - OZ, d = D.places[here], guiding = act?.kind === 'route'; let best = null, bs = 1; const tryit = (px, pz, r, o) => { const k = Math.hypot(px - x, pz - z) / r; if (k < bs) { bs = k; best = o; } };
     for (const s of room.spots) { if (s.kind === 'door' && !guiding) tryit(s.x, s.z, s.r, { label: s.label, run: () => s.to ? enter(here, s.to) : leave() }); if (s.kind === 'act') tryit(s.x, s.z, s.r, { label: d.activity.label, run: here === 'cc' ? notices : drill }); if (s.kind === 'item') { const it = d.activity.items[s.id]; tryit(s.x, s.z, s.r, guiding ? { label: D.ui.here, run: () => arrive(s.id) } : { label: `${D.ui.look} · ${it[0]}`, run: () => { sfx.get?.(); const [py, en] = gloss(it[1], it[2]); toast(it[0] + py, en); } }); } }
     if (!guiding) for (const n of people) if (n.reach) tryit(n.x, n.z, n.reach, n.id === 'visitor' ? { label: d.activity.label, run: route } : { label: `${D.ui.talk} · ${n.d.name}`, run: () => speakTo(n, n.d.lines, n.d.ask, n.d.opts, n.d.end) }); return best;
@@ -270,7 +270,7 @@ export function initInteriors(ctx) {
   const v = new T.Vector3();
   function update(dt, t) {
     time = t; if (dead || !D) return;
-    if (!here) { for (const id of ids) { const s = sites[id], d = Math.hypot(s.door[0] - pos.x, s.door[1] - pos.z); s.ring.visible = d < 90; s.ring.scale.setScalar(1 + sin(t * 2.4) * .07); if (d < 6 && !s.hi && getMode() === 'play') { s.hi = 1; toast(D.places[id].name, D.places[id].hello); } } return; }
+    if (!here) { for (const id of ids) { if (TRIP.includes(id)) continue; const s = sites[id], d = Math.hypot(s.door[0] - pos.x, s.door[1] - pos.z); s.ring.visible = d < 90; s.ring.scale.setScalar(1 + sin(t * 2.4) * .07); if (d < 6 && !s.hi && getMode() === 'play') { s.hi = 1; toast(D.places[id].name, D.places[id].hello); } } return; }
     if (!room) return; if (Math.hypot(pos.x - OX, pos.z - OZ) > 70) { if (!busy) { restore(); if (getMode() === 'inn') setMode('play'); } return; } // the map moved the player away
     document.body.classList.toggle('inn-route', !card.hidden); const lx = pos.x - OX, lz = pos.z - OZ, playing = getMode() === 'play' && !busy;
     for (const o of scene.children) { if (o.isHemisphereLight) { o.intensity = room.outdoor ? 1.6 : 1.75; o.color.set('#fff8ec'); } else if (o.isDirectionalLight) { o.intensity = room.outdoor ? 2.4 : 2; o.color.set('#fff0d6'); } else if (o !== room.g && !o.isPoints && !o.isLight && o.visible && o.position.distanceToSquared(pos) > 1e-6) { o.visible = false; hidden.add(o); } }

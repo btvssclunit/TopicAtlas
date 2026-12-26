@@ -3,12 +3,12 @@
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270608';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270608'; 
-import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270608';
-import { DOORS } from './singapore.js?v=12270608';
-import { SITES, FH, VD } from './estate.js?v=12270608';
-import { NIGHT } from './flats.js?v=12270608'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270610';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270610'; 
+import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270610';
+import { DOORS } from './singapore.js?v=12270610';
+import { SITES, FH, VD } from './estate.js?v=12270610';
+import { NIGHT } from './flats.js?v=12270610'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -24,8 +24,7 @@ export const AREAS = [
   [55.8, 30.6, 5.6, 3, 0, .8, .1, 3, .54], [-83, 73.2, 5, 3, 0, .55, .35, 3.4, .12],                  // club porch, gym front
   [-15.2, -9.8, 4.6, 3, 0, .3, .6, 3.6, .42], [-26, -11.6, 5.6, 1.8, 0, .15, .55, 2.7, .4], [-7.4, -11.6, 4.6, 1.8, 0, .15, .55, 2.7, .44], [-37.2, -9.2, 4.8, 4.8, 0, .2, .75, 3.4, .38], // school porch, walkways, canteen
   [-95.9, 8.8, 3.6, 2.8, 0, .85, 0, 2.7, .2],                                                        // tiled shelter
-  [66, -17, 8, 3.4, 0, .85, 0, 9, .6], [133.2, 24, 2.6, 13, 0, .9, 0, 4.4, .66],                      // white house front, shophouses on the quay
-  [33, 6.4, 8, 5, 0, .35, .5, 9.6, .5], [119, 12.4, 5, 3, 0, .5, .2, 5, .7], [66, 1.8, 6, 3, 0, .7, 0, 4, .6]
+  [33, 6.4, 8, 5, 0, .35, .5, 9.6, .5]
 ];
 
 /* ---------- posts ---------- */
@@ -174,8 +173,6 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
   for (const o of POSTS) { const w = o.kind === 'road'; dot(o.hx, o.hy + (o.kind === 'park' ? .1 : 0), o.hz, w ? 3.6 : 2.9, w ? COOL.map(v => v * .8) : WARM, o.on); }
   for (const q of ZEBRA) if (!q.sig) q.posts.forEach(([x, z], i) => dot(x, groundAt(x, z) + 2.72, z, 2.2, AMBER, i ? 2 : 2.5)); // zebra crossing beacons flash in turn
   for (const q of STOPS) glowBox('#fff1d2', q.x, groundAt(q.x, q.z) + 2.66, q.z, 4.2, .05, .14, .5, q.ry); // tube under each bus shelter roof
-  for (const [x, z, h, c] of [[93.5, -21, 11, 0], [91, -26, 8, 1], [103.5, -18, 9, 0], [103, -24, 13, 1], [108, -21, 8, 0], [76.5, -26, 10, 1]]) { const y = groundAt(x, z), q = c ? [.55, .22, 1] : [1, .22, .62]; for (const t of [.12, .4, .68, .93]) dot(x, y + h * t, z, t > .9 ? h * .8 : h * .34 + 1.4, q.map(v => v * (t > .9 ? .34 : .42)), .55 + t * .3); } // great garden trees light from the foot up
-  for (let i = 0; i < 20; i++) { const a = i * PI / 10; dot(119, 13, 8.05, 2.1, [[1, .5, .3], [.3, .9, .8], [1, .75, .3], [.7, .5, 1]][i % 4].map(v => v * .5), .6 + i * .015); Object.assign(sheet[sheet.length - 1], { 6: 3, 7: a }); } // wheel cabins, turning with the wheel
   for (const [x, z] of lanterns) if (z < -34) dot(x + .6, groundAt(x, z) + 1.75, z, 0, WARM, 0); // already have a halo in atmosphere.js
 
   const pm = p.mesh(MAT.solid, tier !== 'low'); pm.frustumCulled = false; root.add(pm);
