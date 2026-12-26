@@ -56,3 +56,4 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a
 .txt summary{cursor:pointer;font-weight:700;text-align:center;padding:10px}.txt p{font-size:18px;line-height:1.7}
 @media(max-width:600px){#place{max-width:42vw}.sheet>.row:last-child:not(:empty){bottom:-20px}.touch #act{bottom:calc(168px + env(safe-area-inset-bottom))}}
 .stats{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+.passage{background:#fff;border-radius:20px;padding:14px 18px;text-align:left;max-height:38vh;overflow:auto}.passage p,.txt p{white-space:pre-line;line-height:1.85;margin:.4em 0;font-size:18px}#tools .on{background:var(--coral);color:#fff}@media(max-width:600px){#tools{gap:5px}#tools button{padding:0 10px}#place{max-width:36vw}}

@@ -27,5 +27,13 @@ const voice = () => { const v = (window.speechSynthesis?.getVoices() || []).filt
 export const canSpeak = () => !!voice(); window.speechSynthesis?.getVoices();
 // the first request for voices is often empty, so give the device a moment
 export const voicesReady = () => canSpeak() || !window.speechSynthesis ? Promise.resolve(canSpeak()) : new Promise(ok => { const t0 = Date.now(), t = setInterval(() => { if (canSpeak() || Date.now() - t0 > 1500) { clearInterval(t); ok(canSpeak()); } }, 100); });
-let sayT; export function say(t) { const v = voice(); if (!v) return; clearTimeout(sayT); speechSynthesis.cancel(); sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .9; speechSynthesis.speak(u); }, 50); }
-export const hush = () => { clearTimeout(sayT); window.speechSynthesis?.cancel(); };
+// g: m man, f woman, om older man, of older woman, c child. A recorded clip wins if the game has one; otherwise the closest voice on this device.
+const MAN = /reed|rocko|eddy|grandpa|li-?mu|binbin|han\b|yun(xi|yang|jian|feng|hao|ye|ze|jie|xia)|kangkang|zhiwei|male(?!.*fe)/i, WOMAN = /tingting|ting-ting|meijia|mei-jia|yu-?shu|lili|flo|shelley|sandy|grandma|xiao|huihui|yaoyao|hanhan|google/i;
+function pick(g) { const L = (window.speechSynthesis?.getVoices() || []).filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name)), man = g === 'm' || g === 'om';
+  const mark = v => (/natural|neural|premium|enhanced|online/i.test(v.name) ? 6 : 0) + (/SG|CN|Hans/i.test(v.lang) ? 2 : 0) + ((man ? MAN : WOMAN).test(v.name) ? 20 : 0) + (g === 'om' && /grandpa/i.test(v.name) ? 4 : 0) + (g === 'of' && /grandma/i.test(v.name) ? 1 : 0) + (g === 'm' && /reed|yunxi/i.test(v.name) ? 2 : 0) + (!man && /tingting|ting-ting|xiaoxiao/i.test(v.name) ? 3 : 0);
+  const v = L.sort((a, b) => mark(b) - mark(a))[0]; return v && { v, match: (man ? MAN : WOMAN).test(v.name) }; }
+let sayT, clip, clips = {}; export const setClips = c => { clips = c || {}; };
+export function say(t, g = 'f', key) { hush(); if (key && clips[key]) { clip = new Audio('audio/' + clips[key]); clip.play().catch(() => device(t, g)); return; } device(t, g); }
+function device(t, g) { const p = pick(g); if (!p) return; sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = { om: .84, of: .84, c: 1 }[g] || .92;
+  u.pitch = p.match ? { om: .9, of: .92, c: 1.3 }[g] || 1 : { m: .62, om: .5 }[g] || 1; speechSynthesis.speak(u); }, 60); } // no man's voice on this device: speak lower
+export const hush = () => { clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };
