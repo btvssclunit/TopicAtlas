@@ -20,7 +20,7 @@ const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, P
 
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12270040').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12270103').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || (q.info ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
   const CITY = { shenzhen: 'Shenzhen', dubai: 'Dubai', beijing: 'Beijing', greatwall: 'The Great Wall', copenhagen: 'Copenhagen', kyoto: 'Kyoto' }, INN = { istana: ['总统府', 'The Istana'], cc: ['民众俱乐部', 'Community club'], gym: ['健身房', 'Public gym'] };

@@ -1,7 +1,7 @@
 // Near things in full, far things simple. js/estate.js starts this; no other file has to know about it.
 // It finds what stands still (landmarks, places, campus, trees), makes a plain copy of each in small steps,
 // and joins the plain copies into a few big meshes, so a far street costs a handful of draws.
-import { T, MAT } from './core.js?v=12270040';
+import { T, MAT } from './core.js?v=12270103';
 const hash32 = (x, y, z) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >>> 0, chance = i => { const q = Math.sin(i * 12.9898 + 4.1) * 43758.5; return q - Math.floor(q); };
 
 /* A plain copy: every separate piece (a box, a ball, a leaf) is pulled together onto a few points of its own.

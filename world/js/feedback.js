@@ -2,9 +2,9 @@
 // Nothing leaves the device while CONFIG.live is false. No name, no account, no device id is ever part of an item.
 const VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 export const CONFIG = {
-  live: false,          // the owner turns this on, nobody else
+  live: true,           // turned on by the owner on 27 Dec 2026; nobody else changes this
   adapter: 'inbox',     // which sender in ADAPTERS is used when live is true
-  inbox: { auth: '', token: '', db: '', project: '', key: '', school: '', perDay: 20 }, // filled in when it goes live; empty means it cannot send
+  inbox: { auth: 'https://identitytoolkit.googleapis.com', token: 'https://securetoken.googleapis.com', db: 'https://firestore.googleapis.com', project: 'vocabsummit', key: 'AIzaSyBX-U43naSZRjDNdjQBnwVO7ArJhZipifY', school: '', perDay: 20 }, // a public web key; the database rules decide who may read
   perDay: 5, gap: 20, max: 300, picBytes: 60000, keep: 40,
 };
 export const KINDS = [['wrong', '有错误'], ['unclear', '看不懂'], ['chinese', '中文有问题'], ['idea', '有个想法'], ['like', '我喜欢']];
