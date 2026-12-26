@@ -1,5 +1,5 @@
 // Ways to get around: bicycle, wheelchair, mobility scooter, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12270259'; import { onRoad, force, busAt, hit } from './solid.js?v=12270259';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from './core.js?v=12270313'; import { onRoad, force, busAt, hit } from './solid.js?v=12270313';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -201,7 +201,7 @@ export function initRides(z) {
   addEventListener('keydown', e => { if (e.repeat || !cur || !playing() || cur === 'bus') return; if (e.code === 'KeyR' && cur !== store.own) { e.preventDefault(); stop(); } if (e.code === 'KeyB') horn(); });
   document.addEventListener('click', e => { const b = e.target.closest?.('.ridechair'); if (b) { sfx.tap?.(); setOwn(b.dataset.own); if (store.own) toast(D.ui.saved, D.ui.chairSaved); } if (e.target.closest?.('.ridebook')) book(); }); addEventListener('pagehide', keep);
   function intro() { const go = $('#intro #go'); if (!go) return; const a = document.createElement('div'), s = document.createElement('div'); a.className = 'label'; a.textContent = D.ui.how; s.className = 'seg'; s.setAttribute('role', 'radiogroup'); s.innerHTML = ownHTML(); go.before(a, s); }
-  const ready = fetch(new URL('../data/rides.json', import.meta.url)).then(r => r.json()).then(d => { D = d; sign(); intro(); startBus?.(); }).catch(e => console.warn('rides', e));
+  const ready = fetch(new URL('../data/rides.json', import.meta.url)).then(r => r.json()).then(d => { D = d; sign(); store.own = ''; /* the start card no longer asks how you get around: everybody starts on foot */ startBus?.(); }).catch(e => console.warn('rides', e));
   let startBus = null;
   /* ---------- the public bus ---------- */
   startBus = () => {
