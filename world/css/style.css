@@ -67,3 +67,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a
 #stick{left:50%;margin-left:-65px}#stick i{display:grid;place-items:center}#stick svg{width:30px;height:30px;fill:var(--coral)}
 .touch #act{bottom:calc(174px + env(safe-area-inset-bottom))!important}
 @media(max-height:480px){#stick{left:calc(26px + env(safe-area-inset-left));margin-left:0}.touch #act{bottom:30px!important}}
+
+/* zoom buttons: for a mouse or keyboard; tablets and phones pinch */
+#zoom{position:absolute;right:calc(28px + env(safe-area-inset-right));top:50%;display:flex;flex-direction:column;gap:8px;transform:translateY(-50%)}#zoom button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,248,234,.92);color:var(--ink);font:900 24px/1 inherit;font-family:inherit;box-shadow:0 3px 0 rgba(120,90,60,.22);pointer-events:auto;cursor:pointer}.touch #zoom{display:none}
+.seg.atlas{justify-content:flex-start;flex-wrap:wrap;margin:6px 0 12px;gap:8px}.seg.atlas button{min-height:44px;padding:0 18px}#mapbox button.dim{width:16px;height:16px;border-width:3px;opacity:.75}#mapbox button.dim::before{content:'';position:absolute;inset:-14px}

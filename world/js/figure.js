@@ -1,6 +1,6 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12262055';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12262102';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];

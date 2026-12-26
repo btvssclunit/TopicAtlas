@@ -60,7 +60,8 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     let L = null; if (!r?.n) { L = g.f; if (!L) return null; if (L[0][1] === 'school2' && !school) L = g.a; } else { const now = [['l', gap > 4 * 864e5], ['n', w.night], ['s', school && !w.night], ['m', w.morning], ['h', w.hot]].filter(([k, ok]) => ok && k !== skip && g[k]).map(x => x[0]); const k = now.find(k => k === 'l') || (now.length && Math.random() < .6 ? now[Math.random() * now.length | 0] : ''); L = (k ? g[k] : g.a).filter(x => school || x[1] !== 'school2'); if (!L.length) L = g.a; }
     { const ok = L.filter(x => !SAME[x[1]]?.test(rest)), any = ok.length ? ok : g.a.filter(x => !SAME[x[1]]?.test(rest)); if (any.length) L = any; } // never ask the same thing twice in one chat
     const c = isO(r?.hi) ? r.hi : r ? r.hi = {} : {}, x = lru(c, L, q => hash(q[0])), a = H.ask[x[1]], U = /[您]/.test(PP[name]?.call || '') || /elder|teacher|principal|staff|neighbour|leader|volunteer|service|shop|stall|transport/.test(PP[name]?.type) || /叔叔|阿姨|伯|爷爷|奶奶|教练|师傅|先生|博士|姑姑|姨|老师/.test(name) ? '您' : '你';
-    return [{ say: called(x[0]) }, ...(a ? [{ pick: a.map(s => ({ k: '问候', r: s.replace('{U}', U), a: [] })) }] : [])];
+    const b = H.back?.[x[1]], re = b && b[U === '您' ? 'e' : 'f'], said = re ? [re[parseInt(hash(name + x[1]), 16) % re.length]] : []; // 寒暄 goes both ways: the student answers, asks back, and hears an answer
+    return [{ say: called(x[0]) }, ...(a ? [{ pick: a.map(s => ({ k: '问候', r: (s + (b ? b.q : '')).replaceAll('{U}', U), a: said })) }] : [])];
   }
   const txt = L => L.flatMap(t => t.p).join('');
   const greeted = q => HI.test(q?.say || '');
