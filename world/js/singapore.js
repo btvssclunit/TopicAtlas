@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270529';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270529';
-import { circles, boxes, movers } from './props.js?v=12270529'; import { onRoad } from './solid.js?v=12270529'; import { buildRoad } from './road.js?v=12270529'; import { buildBridgeLifts } from './bridge_lift.js?v=12270529'; import { buildTownland } from './townland.js?v=12270529';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12270557';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12270557';
+import { circles, boxes, movers } from './props.js?v=12270557'; import { onRoad } from './solid.js?v=12270557'; import { buildRoad } from './road.js?v=12270557'; import { buildBridgeLifts } from './bridge_lift.js?v=12270557'; import { buildTownland } from './townland.js?v=12270557'; import { buildCanal, buildGreens } from './canal.js?v=12270557';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -149,7 +149,7 @@ function streets(scene) {
 
 /* ---------- neighbourhood life: playground, fitness corner, coffee shop, shelter, racks and bins ---------- */
 const RING = (() => { let g; return () => g ||= flat(new T.TorusGeometry(1, .09, 4, 12)); })();
-const armBench = (p, x, z, ry) => { const c = cos(ry), s = sin(ry), q = (col, X, y, Z, w, h, d) => p.q(col, x + X * c + Z * s, y, z - X * s + Z * c, w, h, d, { r: [0, ry, 0] }); q('#b77a48', 0, .48, 0, 2, .08, .5); q('#b77a48', 0, .72, -.27, 2, .3, .06); for (const X of [-.95, 0, .95]) { q('#4d5a58', X, 0, 0, .07, .76, .46); q('#4d5a58', X, .74, .02, .1, .06, .52); } for (const X of [-.55, .55]) circles.push([x + X * c, z - X * s, .4]); };
+export const armBench = (p, x, z, ry) => { const c = cos(ry), s = sin(ry), q = (col, X, y, Z, w, h, d) => p.q(col, x + X * c + Z * s, y, z - X * s + Z * c, w, h, d, { r: [0, ry, 0] }); q('#b77a48', 0, .48, 0, 2, .08, .5); q('#b77a48', 0, .72, -.27, 2, .3, .06); for (const X of [-.95, 0, .95]) { q('#4d5a58', X, 0, 0, .07, .76, .46); q('#4d5a58', X, .74, .02, .1, .06, .52); } for (const X of [-.55, .55]) circles.push([x + X * c, z - X * s, .4]); };
 const pebble = (p, x, z, i, y = .07) => p.add(G.cyl(.55, 1, 5), ['#8f8a80', '#c9c0ae', '#6f7f83', '#b98f6d', '#e6dfd0'][i % 5], [x, y, z], { s: [.1 + (i % 3) * .02, .09, .085], r: [0, i * 1.7, 0] });
 const vivid = (p, k = 1.5) => { const c = p.c; for (let i = 0; i < c.length; i += 3) { const l = c[i] * .3 + c[i + 1] * .59 + c[i + 2] * .11; for (let j = 0; j < 3; j++) c[i + j] = Math.max(.004, Math.min(1, l + (c[i + j] - l) * k)); } }; // playground paint is bright
 function estateLife(scene) {
@@ -226,11 +226,11 @@ export function buildSingapore(scene) {
     for (const s of [-1, 1]) { p.q(C.teal, s * 4.52, 0, 0, .06, 1, 5.3).q(C.gold, s * 4.53, 1, 0, .06, .18, 5.3); for (let i = 0; i < 3; i++) g.q('#bfeef0', s * 4.52, 1.8, -1.6 + i * 1.6, .06, 1.5, 1.2); board('健身房', s * 4.58, .5, 0, 2.6, .8, { bg: C.teal, ry: s * PI / 2 }); }
     board('健身房', 1.2, 3.55, 2.86, 3.6, 1, { bg: C.teal }); p.bar(C.stone2, [2.6, .95, 3.5], [4.2, .95, 3.5], .05); for (const s of [2.7, 4.1]) p.add(G.cyl(1, 1, 14), C.navy, [s, .95, 3.5], { s: [.42, .16, .42], r: [0, 0, PI / 2] }); p.q(C.stone2, 3.4, 0, 3.5, .5, .9, .3); bloomBox(p, f, -3.4, 0, 3.7, 2.2); boxes.push([-4.6, 4.6, -2.9, 2.95]); circles.push([3.4, 3.5, .8], [-3.4, 3.7, .9]);
   });
-  place(scene, -63, 65, (p, g, f) => {
+  const climb = (p, g, f) => {
     for (const [x, z] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) p.cyl(C.gold, x, 0, z, .12, .12, 4, {}, 8); p.box(C.blue, 0, 1.6, 0, 2.6, .18, 2.6, .05).add(G.cyl(0, 1, 4), C.coral, [0, 4.6, 0], { s: [2.2, 1.3, 2.2], r: [0, PI / 4, 0] }).box(C.red, 0, 1.8, -1.2, 2.4, .7, .1, .04);
     p.add(rbox(1, .14, 3.3, .05), C.gold, [0, .95, 2.65], { r: [.52, 0, 0] }); for (const s of [-.5, .5]) p.add(rbox(.13, .4, 3.3, .05), C.red, [s, 1.05, 2.65], { r: [.52, 0, 0] }); for (let i = 0; i < 5; i++) p.bar(C.lilac, [-2.3 + i * .22, .2 + i * .34, -.5], [-2.3 + i * .22, .2 + i * .34, .5], .05);
     p.bar(C.lilac, [-2.4, 0, -.5], [-1.2, 1.9, -.5], .06).bar(C.lilac, [-2.4, 0, .5], [-1.2, 1.9, .5], .06); circles.push([0, 0, 1.7], [0, 2.6, .7], [0, 3.6, .6], [-2, 0, .7]); for (const [x, c] of [[3.2, C.red], [3.9, C.teal]]) { p.cyl(C.stone2, x, 0, x - 5, .14, .1, .5, {}, 8).ball(c, x, .85, x - 5, [.28, .3, .55]).bar(C.white, [x - .3, 1.15, x - 4.8], [x + .3, 1.15, x - 4.8], .04); circles.push([x, x - 5, .45]); } vivid(p);
-  });
+  }; place(scene, -63, 65, climb); place(scene, 76.6, 22.6, climb); // two playgrounds of the same kind
   place(scene, -69.3, 57.5, p => { p.cyl(C.green2, 0, 0, 0, .09, .09, 2.7, {}, 8).box(C.green2, 0, 2.2, 0, 2.1, .7, .14, .06); board('公园连道', 0, 2.55, .08, 1.95, .58, { bg: '#2f9e62' }); board('公园连道', 0, 2.55, -.08, 1.95, .58, { bg: '#2f9e62', ry: PI }); circles.push([0, 0, .14]); });
   place(scene, -47.5, 57.8, (p, g, f) => { for (let i = 0; i < 4; i++) { const x = (i % 2) * 2.6, z = (i >> 1) * 2; p.box(C.brick, x, 0, z, 2, .5, 1, .06).q('#7a5a42', x, .45, z, 1.8, .08, .8); for (let k = 0; k < 5; k++) { f.ball(k % 2 ? C.green : '#9bd65f', x - .7 + k * .35, .72, z, [.24, .28, .3], {}, 0); if (i % 2) f.ball([C.red, C.gold][i >> 1], x - .7 + k * .35, .86, z + .2, .1, {}, 0); } boxes.push([x - 1, x + 1, z - .5, z + .5]); } p.q(C.dark, 1.3, 0, -1.06, .12, 1.3, .08).q(C.wood, 1.3, 1.1, -1.06, 2.2, .7, .06); board('社区园圃', 1.3, 1.45, -1.02, 2.1, .6, { bg: '#2f9e62' }); });
   /* 家庭: three blocks with open void decks */
@@ -270,7 +270,7 @@ export function buildSingapore(scene) {
       for (let i = 0; i < 3; i++) f.ball(i % 2 ? C.green : C.green2, s * (3.1 + i * .6), .38, .55, [.44, .4, .32], {}, 0); } }));
   estateLife(scene);
   { const at = (x, z) => CITY.find(o => o.position.x === x && o.position.z === z); city(join([at(66, -21), at(66, .4), at(53, -14)])); city(join([at(119, 8), at(138, 24)])); }
-  waterfront(scene); streets(scene); beyond(scene); buildBoards(scene); cityWatch(scene);
+  buildCanal(scene); buildGreens(scene); waterfront(scene); streets(scene); beyond(scene); buildBoards(scene); cityWatch(scene);
 }
 
 /* ---------- city landmarks: they belong to the bay in 国家 and are not seen from the neighbourhood ---------- */
@@ -282,15 +282,14 @@ function cityWatch(scene) {
   const to = new Map([[MAT.solid, MAT.citySolid], [MAT.mark, MAT.cityMark], [MAT.leaf, MAT.cityLeaf], [MAT.flag, MAT.cityFlag], [MAT.glow, MAT.cityGlow]]); for (const o of CITY) o.traverse(m => { if (m.isMesh && to.has(m.material)) { if (m.material === MAT.glow || m.material === MAT.leaf && o.position.x > 90) m.castShadow = false; m.material = to.get(m.material); } });
   let was = null, last = 0; const tick = new T.Object3D(); movers.push({ m: tick, x: 0, z: 0, far: 1, fn: (o, t) => { const p = U.focus.value, dt = Math.min(.1, Math.abs(t - last)); last = t; const edge = was ? 3 : -1, want = inCity(p.x + edge, p.z - edge) ? 1 : 0, jump = was === null || Math.hypot(p.x - o.position.x, p.z - o.position.z) > 6; was = want; o.position.copy(p); const k = U.city.value; U.city.value = jump ? want : k + clamp(want - k, -dt / 1.6, dt / 1.6); const on = U.city.value > .004; for (const q of CITY) if (q.visible !== on) q.visible = on; } });
 }
-/* ---------- the bay promenade under the lion, and a small deck where the pond path bends ---------- */
+/* ---------- the square under the lion ---------- */
 // standing pieces of several groups become one mesh for each material, so a whole waterfront costs a few draws
 function join(groups) { const by = new Map(), M3 = new T.Matrix3(), v = new T.Vector3(), moving = new Set(movers.map(m => m.m)); for (const o of groups) { o.updateMatrixWorld(true); for (const m of o.children.slice()) { if (!m.isMesh || moving.has(m)) continue; const q = by.get(m.material) || by.set(m.material, { p: [], n: [], c: [], cast: false }).get(m.material), a = m.geometry.attributes; M3.getNormalMatrix(m.matrixWorld); q.cast ||= m.castShadow; for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); q.p.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(M3).normalize(); q.n.push(v.x, v.y, v.z); q.c.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); } o.remove(m); } }
   const home = new T.Group(); for (const [mat, q] of by) { const g = new T.BufferGeometry(); for (const [k, l] of [['position', q.p], ['normal', q.n], ['color', q.c]]) g.setAttribute(k, new T.Float32BufferAttribute(l, 3)); g.computeBoundingSphere(); g.boundingSphere.radius += 6; const m = new T.Mesh(g, mat); m.castShadow = q.cast; m.receiveShadow = true; home.add(m); } groups[0].parent.add(home); return home; }
 function waterfront(scene) {
   const quay = (p, x0, z0, w, d) => { for (const [n, ax, s] of [[w, 0, -1], [w, 0, 1], [d, 1, -1], [d, 1, 1]]) { const N = Math.round(n * 2 / 1.4); for (let i = 0; i < N; i++) { const t = -n + (i + .5) * n * 2 / N, X = ax ? s * w : t, Z = ax ? t : s * d, out = groundAt(x0 + X + (ax ? s * 1.6 : 0), z0 + Z + (ax ? 0 : s * 1.6)); if (out > .9) continue; const l = n * 2 / N + .02; p.q('#cfc6b4', X, -2.6, Z, ax ? .5 : l, 2.62, ax ? l : .5).q('#efe6d3', X, .02, Z, ax ? .56 : l, .07, ax ? l : .56); if (i % 2) { p.cyl('#5d6b70', X, .06, Z, .11, .09, .5, {}, 8).ball('#5d6b70', X, .6, Z, .13, {}, 0); circles.push([X, Z, .14]); } } } };
   const w0 = place(scene, 83, 12.8, p => { quay(p, 83, 12.8, 8.4, 5.2); for (const [x, ry] of [[-6.4, PI / 2], [6.8, -PI / 2]]) armBench(p, x, .6, ry); });
-  const w1 = place(scene, 90, 31.6, (p, g, f) => { for (const [x, z, h] of [[-3.4, .2, 5.4], [0, .5, 6.2], [3.2, -.9, 5.2]]) { p.cyl('#7d5b43', x, 0, z, .26, .17, h * .6, {}, 7); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = i ? 1.15 : 0; f.ball(['#5aab4c', '#4c9f49', '#6fbb58'][i % 3], x + cos(a) * r, h * .72 + (i % 3) * .55, z + sin(a) * r, [1.25, 1, 1.25], { grad: [.75, 1.1] }, 1); } circles.push([x, z, .3]); } }); // shade trees between the water and the road
+  const w1 = place(scene, 90, 31.6, (p, g, f) => { for (const [x, z, h] of [[-3.4, .2, 5.4], [0, .5, 6.2], [3.2, -.9, 5.2]]) { p.cyl('#7d5b43', x, 0, z, .26, .17, h * .6, {}, 7); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = i ? 1.15 : 0; f.ball(['#5aab4c', '#4c9f49', '#6fbb58'][i % 3], x + cos(a) * r, h * .72 + (i % 3) * .55, z + sin(a) * r, [1.25, 1, 1.25], { grad: [.75, 1.1] }, 1); } circles.push([x, z, .3]); } }); // shade trees beside the road
   const w2 = place(scene, 94, 24, p => quay(p, 94, 24, 1.5, 4.4));
-  const w3 = place(scene, 73, 21, (p, g, f) => { for (let i = 0; i < 22; i++) p.q(i % 2 ? '#b98a5c' : '#a97b50', 0, 0, -4.1 + i * .39, 3.7, .06, .36); quay(p, 73, 21, 2, 4.4); armBench(p, -.7, -2, PI / 2); armBench(p, -.7, 2, PI / 2); for (const [x, z, w] of [[4.4, -2.6, 1], [5.2, -1.2, .7], [4, 3, .9], [5.4, 2, 1.1], [6.3, .4, .8]]) f.cyl('#5f9d57', x, -1.36, z, w * .55, w * .55, .04, {}, 9); for (const [x, z] of [[4.6, -2.3], [5.3, 2.3]]) for (let k = 0; k < 6; k++) f.ball(C.pink, x + cos(k * 1.05) * .16, -1.12, z + sin(k * 1.05) * .16, [.12, .18, .12], {}, 0); });
-  join([w0, w1, w2, w3]);
+  join([w0, w1, w2]);
 }

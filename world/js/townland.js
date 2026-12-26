@@ -1,10 +1,10 @@
 // The town around the walking area: land to the horizon, roads, HDB precincts on their own ground, the wooded hill, the MRT line and the hedge.
 // Every builder is a function of its own and can run by itself, in any order. Nothing here can be walked on.
-import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12270529';
-import { groundAt, homeAt, pathAt, deckAt, roadAt, noise, SPOT } from './world.js?v=12270529';
-import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12270529';
-import { circles, boxes, movers } from './props.js?v=12270529';
-import { G, Paint, C } from './singapore.js?v=12270529';
+import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12270557';
+import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from './world.js?v=12270557';
+import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12270557';
+import { circles, boxes, movers } from './props.js?v=12270557';
+import { G, Paint, C } from './singapore.js?v=12270557';
 const { PI, sin, cos, abs, hypot, floor, round, min, max } = Math;
 
 const landY = (x, z) => inWorld(x, z) ? groundAt(x, z) : farY(x, z);
@@ -95,7 +95,7 @@ export function landRail(scene) {
   const N = round(S / 5); let last = -99; for (let i = 0; i < N; i++) { const A = at(i / N), B = at((i + 1) / N), l = hypot(B[0] - A[0], B[2] - A[2]), dx = (B[0] - A[0]) / l, dz = (B[2] - A[2]) / l, ry = Math.atan2(-dz, dx), rz = Math.atan2(B[1] - A[1], l), x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2, z = (A[2] + B[2]) / 2, L = l + .22;
     const bar = (c, o, h, w, H) => p.add(BOX, c, [x + dz * o, y + h, z - dx * o], { s: [L, H, w], r: [0, ry, rz], grad: [.92, 1.04], j: .01 }); bar('#efe6d2', 0, -.3, 3.3, .5); bar('#cfc6b4', 0, -.85, 1.7, .7); for (const s of [-1, 1]) bar('#fff8e8', s * 1.66, .05, .16, .9); for (const s of [-1, 1]) bar('#8f8a80', s * .5, -.02, .1, .09); }
   // columns: about 15 apart, moved along the line until the foot stands on free, dry ground
-  const free = (x, z) => { const g = landY(x, z); if (g < (inWorld(x, z) ? .9 : 1) || townRoadAt(x, z) < 1.4 || inWorld(x, z) && (homeAt(x, z) > .16 && pathAt(x, z) < 2.7 || roadAt(x, z) < 1.8 || deckAt(x, z) > -50)) return false; return circles.every(c => hypot(c[0] - x, c[1] - z) > c[2] + .95) && boxes.every(b => x < b[0] - .9 || x > b[1] + .9 || z < b[2] - .9 || z > b[3] + .9) && Object.values(SPOT).every(s => hypot(s[0] - x, s[1] + 1 - z) > 5); };
+  const free = (x, z) => { const g = landY(x, z); if (g < (inWorld(x, z) ? .9 : 1) || canalAt(x, z) < 5.8 || townRoadAt(x, z) < 1.4 || inWorld(x, z) && (homeAt(x, z) > .16 && pathAt(x, z) < 2.7 || roadAt(x, z) < 1.8 || deckAt(x, z) > -50)) return false; return circles.every(c => hypot(c[0] - x, c[1] - z) > c[2] + .95) && boxes.every(b => x < b[0] - .9 || x > b[1] + .9 || z < b[2] - .9 || z > b[3] + .9) && Object.values(SPOT).every(s => hypot(s[0] - x, s[1] + 1 - z) > 5); };
   for (let s = 4; s < S - 4; s += .5) { if (s - last < 14.5) continue; const q = at(s / S); if (hypot(q[0] - 33, q[2] - 4.9) < 9) continue; if (!free(q[0], q[2])) continue; last = s; COLUMNS.push([q[0], q[2]]); const g = landY(q[0], q[2]), h = q[1] - 1.2 - g + .5, ry = Math.atan2(-q[5], q[4]);
     p.add(CYL, '#e6dcc8', [q[0], g - .5 + h / 2, q[2]], { s: [.62, h, .62], grad: [.9, 1.02] }).add(BOX, '#e6dcc8', [q[0], q[1] - 1.45, q[2]], { s: [1.5, .55, 3], r: [0, ry, 0] }); if (inWorld(q[0], q[2]) && homeAt(q[0], q[2]) > .1) circles.push([q[0], q[2], .75]); }
   add(scene, p);
@@ -108,18 +108,16 @@ export function landRail(scene) {
 }
 const BOX = (() => { const g = new T.BoxGeometry(1, 1, 1).toNonIndexed(); return g; })(), PUFF = new T.SphereGeometry(1, 6, 3).toNonIndexed(), CYL = new T.CylinderGeometry(1, 1, 1, 8, 1, true).toNonIndexed();
 
-/* ---------- 6. the edge of the walking area: a clipped hedge on dry land, a railing on the canal bank, a headwall where the canal goes under ---------- */
+/* ---------- 6. the edge of the walking area: a clipped hedge on dry land, a railing round the pond. The canal has its own in js/canal.js ---------- */
 export function landEdge(scene) {
   const h = new Paint(), rail = new Paint(), st = 2, X0 = WORLD.x0, Z0 = WORLD.z0, lv = .13, out = [];
   const cut = (ax, az, bx, bz) => { const a = homeAt(ax, az) - lv, b = homeAt(bx, bz) - lv; if ((a > 0) === (b > 0)) return null; const t = a / (a - b); return [ax + (bx - ax) * t, az + (bz - az) * t]; };
-  for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut(x, z, x + st, z), cut(x + st, z, x + st, z + st), cut(x + st, z + st, x, z + st), cut(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, l = hypot(a[0] - b[0], a[1] - b[1]); if (l < .05 || deckAt(mx, mz) > -50) continue; const g = groundAt(mx, mz); out.push([mx, mz]);
+  for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut(x, z, x + st, z), cut(x + st, z, x + st, z + st), cut(x + st, z + st, x, z + st), cut(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, l = hypot(a[0] - b[0], a[1] - b[1]); if (l < .05 || deckAt(mx, mz) > -50 || canalAt(mx, mz) < 5.4) continue; const g = groundAt(mx, mz); out.push([mx, mz]);
     if (g > .95) h.add(BOX, (floor(mx / 7) + floor(mz / 7)) % 3 ? '#5f9d4a' : '#6fab55', [mx, g + .42, mz], { s: [l + .5, .95, .8], r: [0, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), 0], grad: [.72, 1.16], j: .05 }); } }
-  add(scene, h); // canal and pond: green rails on the bank, just outside the feet
+  add(scene, h); // pond: green rails on the bank, just outside the feet
   const G2 = '#3f9a6e', lvl = 1; const cut2 = (ax, az, bx, bz) => { const a = groundAt(ax, az) - lvl, b = groundAt(bx, bz) - lvl; if ((a > 0) === (b > 0)) return null; const t = a / (a - b); return [ax + (bx - ax) * t, az + (bz - az) * t]; };
-  for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut2(x, z, x + st, z), cut2(x + st, z, x + st, z + st), cut2(x + st, z + st, x, z + st), cut2(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; if (deckAt(mx, mz) > -50 || deckAt(mx + 1, mz) > -50 || deckAt(mx - 1, mz) > -50 || deckAt(mx, mz - 1) > -50 || deckAt(mx, mz + 1) > -50 || Object.values(SPOT).some(s => hypot(s[0] - mx, s[1] - mz) < 5)) continue;
+  for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut2(x, z, x + st, z), cut2(x + st, z, x + st, z + st), cut2(x + st, z + st, x, z + st), cut2(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; if (canalAt(mx, mz) < 6 || deckAt(mx, mz) > -50 || deckAt(mx + 1, mz) > -50 || deckAt(mx - 1, mz) > -50 || deckAt(mx, mz - 1) > -50 || deckAt(mx, mz + 1) > -50 || Object.entries(SPOT).some(([k, s]) => hypot(s[0] - mx, s[1] - mz) < (k === 's4G11' ? 3 : 5))) continue;
     const l = hypot(a[0] - b[0], a[1] - b[1]) + .06, r = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); for (const y of [.95, .5]) rail.add(BOX, G2, [mx, lvl + y, mz], { s: [l, .08, .08], r: [0, r, 0], grad: [1, 1], j: 0 }); rail.add(BOX, G2, [a[0], lvl + .45, a[1]], { s: [.1, 1.1, .1], grad: [1, 1], j: 0 }); } }
-  // headwalls
-  for (const [x, z, w, ry] of [[-16.4, 101, 13, 0], [-62.4, -55.6, 11, 0]]) rail.add(BOX, '#d8cdb8', [x, .3, z], { s: [w, 3.4, .7], r: [0, ry, 0] }).add(BOX, '#3b3b42', [x, -.55, z + (z > 0 ? -.4 : .4)], { s: [4.4, 1.5, .1], r: [0, ry, 0] });
   add(scene, rail); return out;
 }
 export function buildTownland(scene) { landGround(scene); landRoads(scene); landRail(scene); landBlocks(scene); landGreen(scene); landEdge(scene); }

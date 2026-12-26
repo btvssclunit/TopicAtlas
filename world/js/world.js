@@ -1,9 +1,9 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270529';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12270557';
 
 // topic id -> [x, z]
 export const SPOT = {
-  s1u4: [-76, 45], s2u4: [-108, 36], s3u2: [-57, 53], s3u5: [-93, 69], xwzj: [-91, 27], s4G11: [-98, 51], s4G12: [-114, 60], s4G15: [-61, 34], s4G21: [-76, 81],
+  s1u4: [-76, 45], s2u4: [-108, 36], s3u2: [-57, 53], s3u5: [-93, 69], xwzj: [-91, 27], s4G11: [-59, 85], s4G12: [-114, 60], s4G15: [-61, 34], s4G21: [-76, 81],
   s4G22: [-41, 66], s4HCL1: [-59, 73], s4HCL2: [-42, 47], s4HCL3: [-107, 77], s4HCL5: [-73, 19],
   s1u2: [-90, 0], s2u1: [-105, -12], s3u6: [-78, -19],
   s1u1: [-11, 15], s3u1: [-35, 9], s3u4: [-8, -2], s4HCL4: [-25, -5],
@@ -15,13 +15,18 @@ export const REGION = { geren: [-78, 52, 40], jiating: [-90, -10, 24], xiaoyuan:
 export const SPAWN = [-74, 61];
 const DISC = [[24, -20, 19], [38, -10, 14], [4, -27, 11], [6, -8, 11], [14, 2, 10], [50, -24, 9], [39, 4, 8], [-80, 54, 40], [-48, 55, 22], [-90, -9, 25], [-24, 3, 26], [22, 31, 28], [54, 16, 16], [84, 3, 36], [-54, -4, 18], [-18, -30, 18], [-22, -62, 24], [18, -60, 25], [56, -55, 25], [92, -52, 22], [92, -30, 14],
   [-80, -52, 24], [-110, -50, 22], [-58, -66, 16], [-80, -77, 20], [-106, -77, 20], [-122, -72, 15], [-123, -85, 13], [-66, -85, 13], [-64, -26, 8],
-  [8, 70, 17], [30, 72, 20], [54, 68, 20], [78, 60, 22], [102, 62, 22], [118, 60, 18], [10, 90, 14], [34, 90, 15], [58, 90, 16], [82, 88, 17], [106, 86, 18], [122, 80, 16], [122, -24, 14]];
-const RIVER = [[-62, -52], [-59, -30], [-55, -5], [-49, 18], [-33, 33], [-22, 55], [-16, 104]];
-const POND = [[-98, 45, 6.5], [-59, 79, 6], [83, 20, 12]]; // only water that a place needs: the viewing deck, the lotus pond, the Merlion front
+  [8, 70, 17], [30, 72, 20], [54, 68, 20], [78, 60, 22], [102, 62, 22], [118, 60, 18], [10, 90, 14], [34, 90, 15], [58, 90, 16], [82, 88, 17], [106, 86, 18], [122, 80, 16], [122, -24, 14], [-58, 88, 11], [-42, 74, 10]];
+// The storm canal: upright concrete walls, 5.2 from wall to wall (a two-lane road is 6), straight runs with wide bends. It comes out of one culvert and goes into another.
+// js/canal.js draws the channel, its rails and what stands beside it; here is only its line and what the ground does along it.
+export const CANAL = (() => { const L = [[-56.7, -17], [-55, -5], [-51, 18], [-28, 40], [-17, 101]], P = [L[0]], R = 12; for (let i = 1; i < L.length - 1; i++) { const [a, b, c] = [L[i - 1], L[i], L[i + 1]], u = Math.atan2(b[1] - a[1], b[0] - a[0]), v = Math.atan2(c[1] - b[1], c[0] - b[0]), t = R * Math.tan(Math.abs(v - u) / 2), A = [b[0] - Math.cos(u) * t, b[1] - Math.sin(u) * t], B = [b[0] + Math.cos(v) * t, b[1] + Math.sin(v) * t]; for (let k = 0; k <= 6; k++) { const s = k / 6, q = 1 - s; P.push([q * q * A[0] + 2 * q * s * b[0] + s * s * B[0], q * q * A[1] + 2 * q * s * b[1] + s * s * B[1]]); } } P.push(L[L.length - 1]); return P; })();
+export const CANAL_W = { wall: 2.6, rail: 2.85, foot: 3.35, walk: 4.9, top: 1.4 }; // distances from the middle of the water
+const POND = [[-59, 79, 6]]; // the one pond, in the park: lotus on one side, the viewing deck on the other
 export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
   [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]], [[102.5, 9.5], [101.8, 12.9]],
   [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
+  [[-66, 6.6], [-59.4, 9.5], [-57.4, 18.6], [-52.6, 25.4], [-41.4, 36], [-34.6, 43.6], [-31, 60], [-32.6, 70.4], [-39, 72.6]], [[-39, 72.6], [-46.6, 80.6], [-51, 88.4], [-59, 91], [-66, 87.4], [-68, 79], [-74, 66]], // the park connector beside the canal, and the loop round the pond
+  [[-90, 58], [-97, 50.6]], [[83, 34], [83.9, 32.2], [83, 30], [83, 17.6]], // to the football court; from the crossing to the square
   [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
 ];
 // The one road for vehicles, separate from every footpath. Buses keep LEFT: LANE is the middle of the bus's own lane, clockwise,
@@ -50,11 +55,16 @@ const nearLine = (x, z, L) => L.reduce((m, s) => { const r = seg(x, z, ...s); re
 let NEARL = null; const nearD = (x, z) => { const X = Math.floor((x - WORLD.x0) / 8), Z = Math.floor((z - WORLD.z0) / 8), k = Z * 64 + X; NEARL ||= []; return flatD(x, z, NEARL[k] ||= LINES.filter(s => flatD(WORLD.x0 + X * 8 + 4, WORLD.z0 + Z * 8 + 4, [s]) < 12)); };
 for (const [x, z] of Object.values(SPOT)) { const n = nearLine(x, z + 4, LINES); LINES.push([x, z + 4, n[1], n[2]]); } // a small track to every landmark
 const WAYS = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b])); // main footpaths only: the land always carries them
-const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
+const RL = CANAL.slice(1).map((b, i) => [...CANAL[i], ...b]);
+// distance to the middle of the canal; 99 when it is far away or underground
+const canalD = (x, z) => { if (x < -72 || x > 0 || z < -30 || z > 114) return 99; for (const [a, b] of [[CANAL[0], CANAL[1]], [CANAL[CANAL.length - 1], CANAL[CANAL.length - 2]]]) if ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1]) < 0 && Math.hypot(x - a[0], z - a[1]) < 12) return 99; return flatD(x, z, RL); };
+const CG = { x: -72, z: -30, w: 146, d: 290 }; let CD = null; // the same on a half-unit grid, for everything that asks often
+export const canalAt = (x, z) => { const a = (x - CG.x) * 2, b = (z - CG.z) * 2; if (a < 0 || b < 0 || a >= CG.w - 1 || b >= CG.d - 1) return 99; if (!CD) { CD = new Float32Array(CG.w * CG.d); for (let j = 0; j < CG.d; j++) for (let i = 0; i < CG.w; i++) CD[j * CG.w + i] = canalD(CG.x + i / 2, CG.z + j / 2); } const i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * CG.w + i; return lerp(lerp(CD[k], CD[k + 1], u), lerp(CD[k + CG.w], CD[k + CG.w + 1], u), v); };
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
 export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 32.9, 5.6, 1.9, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
-  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [73, 21, 2, 4.4, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave'], [-114, 60.6, 5.6, 5, 'pave']];
+  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [93.2, 15.6, 2, 2.2, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave'], [-114, 60.6, 5.6, 5, 'pave'],
+  [83, 24, 11.5, 7.5, 'green', 2], [76.6, 23.4, 4.4, 3.8, 'rubber', 1.2], [-97.6, 45, 6, 4.4, 'pave'], [-59, 89.4, 4.4, 2.6, 'pave', 2]];
 const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
 const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 && b > 0 ? Math.sqrt(a * a + b * b) : Math.max(a, b); }; // signed distance to a plot edge
 const plot = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 ? b > 0 ? Math.sqrt(a * a + b * b) : a : b > 0 ? b : 0; };
@@ -66,7 +76,6 @@ const rowNoise = y => { const j = Math.floor(y), g = y - j, v = g * g * (3 - 2 *
 const rowFbm = y => { const a = rowNoise(y), b = rowNoise(y * 2.1), c = rowNoise(y * 4.3 + 7); return x => a(x) * .55 + b(x * 2.1 + 9) * .3 + c(x * 4.3) * .15; };
 const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1 + 9, y * 2.1) * .3 + noise(x * 4.3, y * 4.3 + 7) * .15;
 
-export const CULVERT = 101; // z where the canal ends in a headwall
 /* ---------- fields: height, land, path distance on a 1-unit grid ---------- */
 const NX = WORLD.w + 1, NZ = WORLD.d + 1, HGT = new Float32Array(NX * NZ), HOME = new Float32Array(NX * NZ), LAND = new Float32Array(NX * NZ), PTH = new Float32Array(NX * NZ);
 export function buildFields() {
@@ -84,7 +93,8 @@ export function buildFields() {
     h += inland * free * (hill(x * .045 + 3) * 8.5 - 1.2) * lerp(.42, 1, smooth(-20, -36, z));
     h += smooth(-22, -39, z) * smooth(2, -8, d) * 5.5;                       // the high north: 世界
     h -= 1.3 * smooth(10, 4, Math.abs(x - 43)) * smooth(-28, -36, z) * smooth(-55, -49, z); // a shallow cutting, so there is room to walk under the MRT line
-    let H = h - dip; const rd = flatD(x, z, RL), cut = smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd); h = lerp(-1.7, h, cut); H = lerp(-1.7, H, z > CULVERT ? 1 : cut); // the canal goes under the ring road in a culvert
+    { const rd = canalD(x, z); if (rd < 13) h = lerp(1.3 + dip, h, smooth(6, 13, rd)); } // level ground along the canal; the channel itself is cut below, in land()
+    let H = h - dip;
     for (const [a, b, r] of POND) { const s = smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2); h = lerp(z < -35 ? h - 1.6 : -1.5, h, s); H = lerp(z < -35 ? H - 1.6 : -1.5, H, s); }
     const ro = roadAt(x, z); if (ro < 8) { const s = smooth(3, 8, ro); h = lerp(1.3, h, s); H = lerp(1.3, H, s); }
     for (const q of FLAT) { const o = plot(x, z, q), s = q[5] || 3.5; if (o < s && d < 5) { const t = smooth(0, s, o); h = lerp(1.3, h, t); H = lerp(1.3, H, t); } }
@@ -96,19 +106,20 @@ const bil = (A, x, z) => {
   return lerp(lerp(A[k], A[k + 1], u), lerp(A[k + NX], A[k + NX + 1], u), v);
 };
 // heights exactly as the land is drawn (triangles of STEP), so feet, benches and wheels meet the picture and not a smoother sum
-const STEP = 1.25, MX = Math.ceil(WORLD.w / STEP) + 2, MZ = Math.ceil(WORLD.d / STEP) + 2, LANDH = new Float32Array(MX * MZ), HOMEH = new Float32Array(MX * MZ); let landed = false; const land = () => { landed = true; for (let j = 0; j < MZ; j++) for (let i = 0; i < MX; i++) { LANDH[j * MX + i] = bil(HGT, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); HOMEH[j * MX + i] = bil(HOME, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); } };
+const STEP = 1.25, MX = Math.ceil(WORLD.w / STEP) + 2, MZ = Math.ceil(WORLD.d / STEP) + 2, LANDH = new Float32Array(MX * MZ), HOMEH = new Float32Array(MX * MZ); let landed = false; const land = () => { landed = true; for (let j = 0; j < MZ; j++) for (let i = 0; i < MX; i++) { { const x = WORLD.x0 + i * STEP, z = WORLD.z0 + j * STEP; LANDH[j * MX + i] = canalD(x, z) < CANAL_W.wall + .85 ? -.45 : bil(HGT, x, z); } HOMEH[j * MX + i] = bil(HOME, WORLD.x0 + i * STEP, WORLD.z0 + j * STEP); } };
 const onLand = A => (x, z) => {
   if (!landed) land();
   const fx = clamp((x - WORLD.x0) / STEP, 0, MX - 1.001), fz = clamp((z - WORLD.z0) / STEP, 0, MZ - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * MX + i, b = A[k + 1], c = A[k + MX];
   if (u + v < 1) { const a = A[k]; return a + (b - a) * u + (c - a) * v; } const d = A[k + MX + 1]; return d + (c - d) * (1 - u) + (b - d) * (1 - v);
 };
-export const groundAt = onLand(LANDH);
+const drawn = onLand(LANDH), dryAt = onLand(HOMEH);
+export const groundAt = (x, z) => { const c = canalAt(x, z); return c < CANAL_W.wall ? -.45 : c < CANAL_W.walk ? Math.max(CANAL_W.top, drawn(x, z)) : drawn(x, z); }; // beside the water the feet are on the concrete edge, not on the soil under it
 // the part students can walk in: above .16 inside it, minus outside. The hedge of js/townland.js stands on this line
-export const homeAt = onLand(HOMEH);
+export const homeAt = (x, z) => canalAt(x, z) < CANAL_W.foot ? -1.7 : dryAt(x, z);
 export const pathAt = (x, z) => bil(PTH, x, z);
 // bridges and platforms: {x, z, w, d, y, arch, turn}
 export const DECKS = [
-  { x: -55, z: -5, w: 16.4, d: 3.8, y: 1.28, arch: .6, turn: -.2 }, { x: -27.6, z: 44.2, w: 15, d: 3.8, y: 1.42, arch: .6, turn: .36 }
+  { x: -55, z: -5, w: 12.4, d: 3.8, y: 1.42, arch: .32, turn: -.2 }, { x: -27.3, z: 44.1, w: 11.6, d: 3.8, y: 1.42, arch: .32, turn: .36 }
 ];
 export function deckAt(x, z) {
   let best = -99;
@@ -139,8 +150,8 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   const f = new Uint16Array(NX * NZ * 4);
   const spots = Object.values(SPOT), one = half(1); let patchy = null;
   for (let k = 0; k < NX * NZ; k++) {
-    const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k]; if (k % NX === 0) patchy = rowFbm(z * .09); if (h <= .75) { f[k * 4] = half(h); f[k * 4 + 2] = half(PTH[k]); f[k * 4 + 3] = one; continue; }
-    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, patchy(x * .09 + 4)) * (spots.some(s => (x - s[0]) ** 2 + (z - s[1] - 1.5) ** 2 < 51.84) || (x > -41 && x < 2 && z > -9 && z < 20) || roadAt(x, z) < 1.9 || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
+    const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), cn = canalAt(x, z), h = cn < 2.8 ? -.45 : HGT[k]; if (k % NX === 0) patchy = rowFbm(z * .09); if (h <= .75) { f[k * 4] = half(h); f[k * 4 + 2] = half(PTH[k]); f[k * 4 + 3] = one; continue; }
+    const grass = (cn < 5.8 ? 0 : 1) * smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, patchy(x * .09 + 4)) * (spots.some(s => (x - s[0]) ** 2 + (z - s[1] - 1.5) ** 2 < 51.84) || (x > -41 && x < 2 && z > -9 && z < 20) || roadAt(x, z) < 1.9 || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
     f.set([half(h), half(grass), half(PTH[k]), one], k * 4);
   }
   const ft = new T.DataTexture(f, NX, NZ, T.RGBAFormat, T.HalfFloatType); ft.minFilter = ft.magFilter = T.LinearFilter; ft.needsUpdate = true; U.field.value = ft;
@@ -160,7 +171,6 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
       R = g1[0]; Gn = g1[1]; Bl = g1[2]; over(g2, smooth(.35, .7, n)); over(g3, smooth(.55, .8, nB(x * .06 + 20)) * .7); over(g2, smooth(.7, .9, m) * .35);
       const sx = groundAt(x + .8, z) - groundAt(x - .8, z), sz = groundAt(x, z + .8) - groundAt(x, z - .8), slope = Math.sqrt(sx * sx + sz * sz) / 1.6; if (slope > .85) over(rock, smooth(.85, 1.3, slope) * .8);
     } under(sand, smooth(.55, 1.05, h + wob * .5)); under(wet, smooth(-.05, .4, h));
-    if (z > -36 && h < 1.5 && h > -.6) { const rd = flatD(x, z, RL); if (rd < 9) over(((h * 5 + .1) % 1 < .16) ? edge : canal, smooth(9, 7.6, rd) * smooth(1.45, 1.2, h)); } // stepped canal banks
     under(deep, smooth(-2.2, -.2, h));
     if (h > .3) {
       for (const q of near) { if (Math.abs(x - q[0]) - q[2] > .5) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
@@ -237,8 +247,8 @@ export function buildLand(scene, ramp) {
   for (let tz = WORLD.z0; tz < WORLD.z0 + WORLD.d; tz += tile) for (let tx = WORLD.x0; tx < WORLD.x0 + WORLD.w; tx += tile) {
     const n = tile / step, pos = [], uv = [], nor = [], idx = []; let top = -9;
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
-      const x = tx + i * step, z = tz + j * step, y = groundAt(x, z); top = Math.max(top, y); pos.push(x, y, z); uv.push((x - WORLD.x0) / WORLD.w, (z - WORLD.z0) / WORLD.d);
-      const v = new T.Vector3(groundAt(x - 1, z) - groundAt(x + 1, z), 2, groundAt(x, z - 1) - groundAt(x, z + 1)).normalize(); nor.push(v.x, v.y, v.z);
+      const x = tx + i * step, z = tz + j * step, y = drawn(x, z); top = Math.max(top, y); pos.push(x, y, z); uv.push((x - WORLD.x0) / WORLD.w, (z - WORLD.z0) / WORLD.d);
+      const v = new T.Vector3(drawn(x - 1, z) - drawn(x + 1, z), 2, drawn(x, z - 1) - drawn(x, z + 1)).normalize(); nor.push(v.x, v.y, v.z);
     }
     if (top < -2.2) continue;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; idx.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2); }
@@ -246,7 +256,7 @@ export function buildLand(scene, ramp) {
     const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   }
 
-  // canal and ponds share one painted sheet, hidden under the land everywhere else
+  // canal and pond share one painted sheet, hidden under the land everywhere else
   const wg = new T.PlaneGeometry(210, 170, 28, 22).rotateX(-Math.PI / 2);
   const water = new T.Mesh(wg, new T.ShaderMaterial({
     fog: true, uniforms: { ...uni(), ...FOG },

@@ -3,12 +3,12 @@
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270529';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270529'; 
-import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270529';
-import { DOORS } from './singapore.js?v=12270529';
-import { SITES, FH, VD } from './estate.js?v=12270529';
-import { NIGHT } from './flats.js?v=12270529'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12270557';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12270557'; 
+import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12270557';
+import { DOORS } from './singapore.js?v=12270557';
+import { SITES, FH, VD } from './estate.js?v=12270557';
+import { NIGHT } from './flats.js?v=12270557'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -38,7 +38,7 @@ export const KIND = {
 export const POSTS = []; // { x, z, y, ry, kind, on, hx, hy, hz }: ry points the arm at the way
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return hypot(x - a - u * t, z - b - v * t); };
 function clear(x, z, o = {}) {
-  if (homeAt(x, z) < .85 || deckAt(x, z) > 0 || hypot(x - SPAWN[0], z - SPAWN[1]) < 3 || roadAt(x, z) < .45) return false;
+  if (homeAt(x, z) < .85 || canalAt(x, z) < 3.8 || deckAt(x, z) > 0 || hypot(x - SPAWN[0], z - SPAWN[1]) < 3 || roadAt(x, z) < .45) return false;
   for (const [a, b] of Object.values(SPOT)) { if (hypot(x - a, z - b) < 5.6) return false; const f = z - b - 2.6; if (f > 0 && f < 10 && (abs(x - a - 3.9) < 1 + f * .22 || abs(x - a) < 1.6)) return false; } // never between a reader and a topic board, nor in front of the place itself
   for (const [a, b] of Object.values(DOORS)) if (hypot(x - a, z - b) < 5) return false;
   for (const S of WALKS) for (const q of S.w) if (seg(x, z, q[0], q[1], q[2], q[3]) < q[4] + 1.1) return false; // ramps, stairs and bridge decks
