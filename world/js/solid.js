@@ -2,15 +2,13 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12262003';
-import * as LAND from './world.js?v=12262003'; const { groundAt, floorAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12262003'; import { planted } from './flora.js?v=12262003';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12262007';
+import * as LAND from './world.js?v=12262007'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12262007'; import { planted } from './flora.js?v=12262007';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
-let bits = null, base = null, road = null, pads = null, flat = false;
-// The bus road, there and back, with a turning circle at each end. js/rides.js drives along these points; everything else keeps off them.
-export const BUS = { half: [[11, 29.4], [14.5, 29], [19, 29.5], [25.5, 30.2], [30.5, 29.4], [33.6, 25.7], [37, 21.7], [39.5, 20], [43.8, 18], [46.4, 15.6], [48.7, 12.7], [53.4, 8.9], [57, 7.4], [60.6, 5.7], [65.1, 4.6], [73.7, 3], [82, 2.1], [90, 2.1], [95, 0.4], [98.2, -4], [98.4, -10], [97.6, -17], [97.4, -24], [96.4, -30.3], [93.4, -36.9], [86, -44.8], [79.4, -50.3], [69.3, -54.4], [60, -56.2], [53.6, -56.5], [43.8, -57], [29.1, -56.8], [22, -57.7]],
-  north: [[16.2, -58.3], [13.5, -57.1], [12.8, -54.8], [14.2, -52.6], [16.6, -52.1], [18.9, -53.4], [20.4, -55.6]], south: [[7.6, 28.8], [4.6, 28.3], [2, 30.2], [2, 33], [4.6, 34.8], [7.4, 33.6], [8.8, 31.2]] };
+let bits = null, base = null, pads = null, flat = false;
+// The road for vehicles is LANE in js/world.js. js/rides.js drives along it; everything else keeps off it.
 const at = (x, z) => { const i = (x - WORLD.x0) * CS | 0, j = (z - WORLD.z0) * CS | 0; return i < 0 || j < 0 || i >= NX || j >= NZ ? -1 : j * NX + i; };
 const mark = (x, y, z) => { const k = at(x, z); if (k < 0) return; const h = y - base[k]; if (h > .04 && h < TOP) bits[k] |= 1 << (h / SL | 0); if (flat && h > -.1 && h < .3 && pads) { const e = y - groundAt(x, z); if (e > .02 && e < .2) pads[k] = Math.max(pads[k], e * 200 | 0); } };
 // all slices between two heights above ground, as a mask
@@ -36,11 +34,9 @@ export function inside(x, y, z, r = .25) { if (!bits) return false; for (const [
 
 /* ---------- places already taken, for anything put down later ---------- */
 const taken = [];
-// every column the bus body passes over, with a hand's width to spare
-function sweepRoad(m = .3) { road = new Uint8Array(NX * NZ); const c = new T.CatmullRomCurve3([...BUS.half, ...BUS.north, ...BUS.half.slice(0, -1).reverse(), ...BUS.south].map(p => new T.Vector3(p[0], 0, p[1])), true, 'centripetal'), a = new T.Vector3(), b = new T.Vector3(); c.arcLengthDivisions = 1200; const L = c.getLength();
-  for (let q = 0; q < L; q += .4) { c.getPointAt((q + 2.3) / L % 1, a); c.getPointAt((q - 2.3 + L) / L % 1, b); const l = Math.hypot(a.x - b.x, a.z - b.z), s = (a.x - b.x) / l, k = (a.z - b.z) / l, X = (a.x + b.x) / 2, Z = (a.z + b.z) / 2; for (let u = -3.75 - m; u <= 3.75 + m; u += .24) for (let v = -1.2 - m; v <= 1.2 + m; v += .24) { const i = at(X + s * u + k * v, Z + k * u - s * v); if (i >= 0) road[i] = 1; } } }
-export const onRoad = (x, z, r = 0) => { if (!road) sweepRoad(); const n = Math.ceil(r * CS); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { if (i * i + j * j > (r * CS + .5) ** 2) continue; const k = at(x + i / CS, z + j / CS); if (k >= 0 && road[k]) return true; } return false; };
-// true when a round thing of radius r fits here: no solid shape, no earlier claim, not on the bus road (o.road true allows the road)
+// on the asphalt, with r to spare
+export const onRoad = (x, z, r = 0) => roadAt(x, z) < r + .3;
+// true when a round thing of radius r fits here: no solid shape, no earlier claim, not on the road (o.road true allows the road)
 export function ask(x, z, r = .5, o = {}) {
   if (o.water !== true && groundAt(x, z) < .3) return false; if (!o.road && onRoad(x, z, r)) return false; if (hit(x, z, r, .15, o.h || 2)) return false;
   for (const c of circles) if ((c[0] - x) ** 2 + (c[1] - z) ** 2 < (c[2] + r) ** 2) return false; for (const b of boxes) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return false;
@@ -52,12 +48,12 @@ export function free(owner = '') { for (let i = taken.length; i--;) if (taken[i]
 export function find(x, z, r = .5, owner, far = 6, o) { for (let d = 0; d <= far; d += .5) for (let i = 0, n = d ? Math.ceil(d * 5) : 1; i < n; i++) { const X = x + Math.cos(i / n * 6.2832) * d, Z = z + Math.sin(i / n * 6.2832) * d; if (ask(X, Z, r, o)) { if (owner !== undefined) force(X, Z, r, owner); return [X, Z]; } } return null; }
 
 let known = new WeakSet();
-function scan(root, skip, info) { const moving = new Set([...movers.map(m => m.m), ...skip]), ok = new Set([MAT.solid, MAT.mark, MAT.body, MAT.pass, MAT.glow, MAT.flag]);
+function scan(root, skip, info) { const moving = new Set([...movers.map(m => m.m), ...skip]), ok = new Set([MAT.solid, MAT.mark, MAT.body, MAT.pass, MAT.glow, MAT.flag, MAT.citySolid, MAT.cityMark, MAT.cityGlow, MAT.cityFlag]);
   const walk = o => { if (moving.has(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && o.geometry && ok.has(o.material) && !known.has(o)) { known.add(o); info.meshes++; raster(o); } for (const c of o.children) walk(c); }; walk(root); }
 
 /* ---------- built once, after the scenery stands and before the walker's grid is made ---------- */
 export function initSolid({ scene, fix = true, skip = [] }) {
-  const t0 = performance.now(), info = { meshes: 0, ms: 0, posts: 0, plants: 0 }; bits = new Uint32Array(NX * NZ); base = new Float32Array(NX * NZ); pads = new Uint8Array(NX * NZ); if (LAND.PAD) LAND.PAD.at = (x, z) => { const k = at(x, z); return k < 0 ? 0 : pads[k] / 200; }; if (!road) sweepRoad();
+  const t0 = performance.now(), info = { meshes: 0, ms: 0, posts: 0, plants: 0 }; bits = new Uint32Array(NX * NZ); base = new Float32Array(NX * NZ); pads = new Uint8Array(NX * NZ); if (LAND.PAD) LAND.PAD.at = (x, z) => { const k = at(x, z); return k < 0 ? 0 : pads[k] / 200; };
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) base[j * NX + i] = Math.max(0, groundAt(WORLD.x0 + (i + .5) / CS, WORLD.z0 + (j + .5) / CS));
   scene.updateMatrixWorld(true); known = new WeakSet();
   scan(scene, skip, info);
@@ -96,10 +92,11 @@ export function arm(o, yaw, pt, D, dt, snap) {
 export function settle(c, look) { const dx = look.x - c.x, dy = look.y - c.y, dz = look.z - c.z, l = Math.hypot(dx, dy, dz); for (let i = 0, n = Math.max(0, l - NEAR) / .2; i < n && inside(c.x, c.y, c.z, .2); i++) { c.x += dx / l * .2; c.y += dy / l * .2; c.z += dz / l * .2; } }
 // a height for something that flies: above any shape and any head near this spot
 export function hover(x, y, z, people = []) { for (let i = 0; i < 12 && inside(x, y, z, .35); i++) y += .3; for (const n of people) { const d = (n.x - x) ** 2 + (n.z - z) ** 2; if (d < 1.7) y = Math.max(y, groundAt(n.x, n.z) + 2.5 - Math.max(0, d - 1) * 1.4); } return y; }
-// the moving bus tells where it is (rides.js); people walking on the same path step to one side of it, and it slows down for them
-const B = { x: 0, z: 0, s: 0, c: 1, on: false, busy: 0 };
-export function busAt(x, z, yaw, on) { B.x = x; B.z = z; B.s = Math.sin(yaw); B.c = Math.cos(yaw); B.on = on; B.busy = Math.max(0, B.busy - 1); return B.busy > 0; }
+// the moving bus tells where it is (rides.js); people walking on the same path step to one side of it, and it stops for them
+const B = { x: 0, z: 0, s: 0, c: 1, on: false, busy: 0, halt: 0 };
+export function busAt(x, z, yaw, on) { B.x = x; B.z = z; B.s = Math.sin(yaw); B.c = Math.cos(yaw); B.on = on; B.busy = Math.max(0, B.busy - 1); B.halt = Math.max(0, B.halt - 1); return B.halt > 0 ? 2 : B.busy > 0 ? 1 : 0; }
 export function aside(x, z) {
   if (!B.on) return [x, z]; const dx = x - B.x, dz = z - B.z, f = dx * B.s + dz * B.c, o = dx * B.c - dz * B.s, need = 1.75, far = Math.abs(f) - 3.75; if (far > 6 || Math.abs(o) >= need) return [x, z];
+  if (f > 0 && far > .5) { if (Math.abs(o) < 1.8) B.halt = 15; return [x, z]; } // someone is crossing in front: the bus stops, they walk on
   if (f > 0) B.busy = 20; const k = clamp((6 - far) / 4.5), t = o >= 0 ? 1 : -1; let best = null; for (const s of [t, -t]) { const m = (s * need - o) * k, X = x + B.c * m, Z = z - B.s * m; if (!hit(X, Z, .2, .4, 1.5) && groundAt(X, Z) > .4) { best = [X, Z]; break; } } return best || [x + B.c * (t * need - o) * k, z - B.s * (t * need - o) * k];
 }

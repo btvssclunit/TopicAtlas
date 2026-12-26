@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12262003';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12262007';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -7,8 +7,8 @@ export const SPOT = {
   s4G22: [-41, 66], s4HCL1: [-59, 73], s4HCL2: [-42, 47], s4HCL3: [-107, 77], s4HCL5: [-73, 19],
   s1u2: [-90, 0], s2u1: [-105, -12], s3u6: [-78, -19],
   s1u1: [-11, 15], s3u1: [-35, 9], s3u4: [-8, -2], s4HCL4: [-25, -5],
-  s1u6: [18, 41], s2u2: [36, 45], s3u3: [20, 17], s4G25: [42, 26], s4G31: [2, 45],
-  s1u3: [73, 21], s2u5: [84, -7], s4G13: [110, 18], s4G14: [56, -3], s4G23: [107, -9],
+  s1u6: [18, 41], s2u2: [48, 50], s3u3: [20, 17], s4G25: [42, 26], s4G31: [2, 45],
+  s1u3: [83, 10], s2u5: [84, -7], s4G13: [110, 18], s4G14: [56, -3], s4G23: [107, -9],
   s1u5: [58, -47], s2u3: [83, -61], s2u6: [106, -45], s4G32: [30, -67], s4G33: [5, -51], s4G34: [-24, -66]
 };
 export const REGION = { geren: [-78, 52, 40], jiating: [-90, -10, 24], xiaoyuan: [-22, 5, 26], shequ: [22, 32, 28], guojia: [86, 5, 34], shijie: [40, -56, 60] };
@@ -20,10 +20,28 @@ const RIVER = [[-62, -52], [-59, -30], [-55, -5], [-49, 18], [-33, 33], [-22, 55
 const POND = [[-98, 45, 6.5], [-59, 79, 6], [83, 20, 12], [-24, -45, 5]];
 export const PATHS = [
   [[-74, 66], [-72, 52], [-70, 40], [-80, 14], [-88, -2], [-74, -7], [-55, -5], [-40, 0], [-26, 9], [-10, 8], [4, 18], [14, 28], [28, 32], [44, 18], [58, 6], [70, 4], [84, 1], [97, -8], [98, -30], [86, -47], [60, -55], [32, -57], [6, -59], [-18, -57], [-8, -32], [1, -12], [4, 18]],
-  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]],
+  [[-72, 52], [-58, 46], [-43, 55], [-27, 44], [-10, 38], [14, 28]], [[-72, 52], [-90, 58], [-107, 66]], [[84, 1], [98, 8], [108, 12]], [[70, 4], [70.5, 14], [70, 28.5], [83, 34]], [[102.5, 9.5], [101.8, 12.9]],
   [[-74, -7], [-64, -14], [-62, -34], [-61, -60], [-61, -82], [-92, -82.5], [-122, -82]], [[-61, -60], [-92, -60], [-124, -60.5], [-122, -82]], // the old town
   [[83, 34], [83, 57], [83, 75], [83, 97]], [[18, 44], [5, 57], [44, 57], [83, 57], [128, 57], [132.6, 60], [132.6, 75]], [[4, 75], [44, 75], [83, 75], [132.6, 75], [132, 97]], [[5, 57], [2.5, 75], [3, 97], [44, 97], [83, 97], [132, 97]], [[98, -24.5], [132, -24.5]] // the new town
 ];
+// The one road for vehicles, separate from every footpath. Buses keep LEFT: LANE is the middle of the bus's own lane, clockwise,
+// out along one side and back along the other, with a planted turning island at each end. js/rides.js drives exactly along it.
+const AXIS = [[44, 37.5], [50, 37.3], [58, 36], [66, 35.9], [72, 36.2], [78, 37], [84, 37.3], [90, 36.6], [94, 34.9]], HALFGAP = 1.4;
+const side = s => AXIS.map((p, i) => { const a = AXIS[Math.max(0, i - 1)], b = AXIS[Math.min(AXIS.length - 1, i + 1)], u = b[0] - a[0], v = b[1] - a[1], l = Math.hypot(u, v); return [p[0] + s * v / l * HALFGAP, p[1] - s * u / l * HALFGAP]; });
+export const LANE = [[33, 36.1], [38.5, 36.1], ...side(1), [96.1, 31.3], [97.2, 27.6], [97.2, 24], [97.2, 20.5], [98.3, 17.8], [101, 16.7], [103.7, 17.8], [104.8, 20.5], [104.8, 24], [104, 28], [101.6, 32], [98.4, 34.8], ...side(-1).reverse(), [42, 38.9], [39.5, 39.4], [37, 41.3], [35.2, 43.2], [33, 43.9], [30.25, 42.75], [29.1, 40], [30.25, 37.25]];
+export const LANEC = new T.CatmullRomCurve3(LANE.map(p => new T.Vector3(p[0], 0, p[1])), true, 'centripetal'); LANEC.arcLengthDivisions = 1200;
+// evenly spaced points: [x, z, half width]; a little wider where the bus turns, because its corners swing out
+export const LANEP = (() => { const n = 420, P = LANEC.getSpacedPoints(n).slice(0, -1), q = i => P[(i + n) % n], ds = LANEC.getLength() / n, bend = P.map((p, i) => { const a = q(i - 3), b = q(i + 3), u = Math.atan2(p.x - a.x, p.z - a.z), v = Math.atan2(b.x - p.x, b.z - p.z); return Math.abs(Math.atan2(Math.sin(v - u), Math.cos(v - u))) / (3 * ds); }); return P.map((p, i) => { let k = 0; for (let j = -9; j <= 9; j++) k += bend[(i + j + n) % n] / 19; return [p.x, p.z, 1.6 + .45 * smooth(.03, .16, k)]; }); })();
+// a place on the lane, k from 0 to 1: at(off) is a point that far to the left, u the way the bus goes, w the half width there
+export const laneAt = k => { k = (k % 1 + 1) % 1; const n = LANEP.length, f = k * n, i = Math.floor(f) % n, j = (i + 1) % n, t = f - Math.floor(f), a = LANEP[i], b = LANEP[j], e = LANEP[(i + n - 1) % n], h = LANEP[(j + 1) % n], x = lerp(a[0], b[0], t), z = lerp(a[1], b[1], t), dx = lerp(b[0] - e[0], h[0] - a[0], t), dz = lerp(b[1] - e[1], h[1] - a[1], t), l = Math.hypot(dx, dz), u = [dx / l, dz / l]; return { x, z, w: lerp(a[2], b[2], t), u, at: o => [x + u[1] * o, z - u[0] * o] }; };
+const laneNear = (x, z) => { let m = 1e9, b = 0; for (let i = 0; i < 4200; i++) { const p = laneAt(i / 4200), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < m) { m = d; b = i / 4200; } } return b; };
+// bus stops: s is the place of the bus on the lane, x and z the shelter on the pavement, to the left of the bus
+export const STOPS = [['shequ', 35, 36.1], ['library', 61.4, 34.6], ['guojia', 97.2, 23.6], ['library', 76.9, 38.2]].map(([id, x, z]) => { const k = laneNear(x, z), p = laneAt(k), [a, b] = p.at(p.w + 1.12); return { id, s: k * LANEC.getLength(), bx: p.x, bz: p.z, x: a, z: b, ry: Math.atan2(-p.u[1], p.u[0]), back: x === 76.9 }; });
+// zebra crossings: u runs along the road, posts are the two amber beacons
+export const ZEBRA_HALF = 1.5; export const ZEBRA = [55, 83].map(x => { let b = 0; for (let i = 1; i < AXIS.length; i++) if (AXIS[i][0] < x) b = i; const p = laneAt(laneNear(x, lerp(AXIS[b][1], AXIS[b + 1][1], (x - AXIS[b][0]) / (AXIS[b + 1][0] - AXIS[b][0])) - 1.4)), c = p.at(-HALFGAP), [u, v] = p.u; return { x: c[0], z: c[1], u: p.u, posts: [-1, 1].map(s => [c[0] + u * s * 1.75 - v * s * 3.5, c[1] + v * s * 1.75 + u * s * 3.5]) }; });
+// signed distance to the asphalt edge (minus on the road), kept on a .5-unit grid
+const RG = { x: 12, z: 2, w: 220, d: 118 }, RD = (() => { const A = new Float32Array(RG.w * RG.d); for (let j = 0; j < RG.d; j++) for (let i = 0; i < RG.w; i++) { const x = RG.x + i * .5, z = RG.z + j * .5; let m = 99; for (const p of LANEP) { const a = x - p[0], b = z - p[1]; if (a > m + 3 || a < -m - 3) continue; const d = Math.sqrt(a * a + b * b) - p[2]; if (d < m) m = d; } A[j * RG.w + i] = m; } return A; })();
+export const roadAt = (x, z) => { const a = (x - RG.x) * 2, b = (z - RG.z) * 2; if (a < 0 || b < 0 || a >= RG.w - 1 || b >= RG.d - 1) return 9; const i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * RG.w + i; return lerp(lerp(RD[k], RD[k + 1], u), lerp(RD[k + RG.w], RD[k + RG.w + 1], u), v); };
 const flatD = (x, z, L) => { let m = 1e18; for (const s of L) { const u = s[2] - s[0], v = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * u + (z - s[1]) * v) / (u * u + v * v))), a = x - s[0] - u * t, b = z - s[1] - v * t, d = a * a + b * b; if (d < m) m = d; } return Math.sqrt(m); };
 const LINES = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b]));
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return [Math.hypot(x - a - u * t, z - b - v * t), a + u * t, b + v * t]; };
@@ -35,8 +53,8 @@ const WAYS = PATHS.flatMap(p => p.slice(1).map((b, i) => [...p[i], ...b])); // m
 const RL = RIVER.slice(1).map((b, i) => [...RIVER[i], ...b]);
 
 // level building plots in the Singapore half: [x, z, half width, half depth, surface]
-export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 34.5, 5.5, 3.4, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
-  [36.3, 36.2, 10.2, 1.7, 'pave'], [40, 39.5, 6.8, 1.6, 'green'], [47, 32.8, 5, 1.6, 'green'], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave']];
+export const FLAT = [[-93, -25.5, 10, 6, 'pave'], [-75, -27.5, 8, 5, 'pave'], [-67.5, 2.5, 8.5, 5, 'pave'], [-84, 71.5, 6, 7.5, 'pave'], [-63, 65, 5.2, 4.6, 'rubber'], [66, -17.5, 7.5, 7.5, 'lawn'], [54, 28, 7, 6.5, 'pave'], [36, 13.5, 5.5, 3.6, 'pave'], [35, 32.9, 5.6, 1.9, 'pave'], [20, 12, 9, 6, 'pave'], [84, -13, 9.5, 7, 'pave'], [18, 38.6, 7.6, 5, 'pave'], [107, -8.5, 5.2, 4.6, 'pave'], [-90, -.7, 4, 3, 'pave'], [-106, -14, 5, 4, 'pave'], [66, -3.6, 1.9, 6.4, 'drive'], [-24.5, 22.4, 12.4, 2, 'track'],
+  [48, 32.4, 6.8, 1.7, 'green'], [47.6, 43.1, 7.4, 1.7, 'green'], [61.4, 31.6, 4, 1.4, 'pave'], [78.2, 41.6, 3.2, 1.3, 'pave'], [94, 24, 1.5, 4.4, 'pave', 1.2], [83, 12.8, 8.4, 5.2, 'pave', 1.2], [73, 21, 2, 4.4, 'pave', 1.2], [64.4, 17.2, 4.9, 4.9, 'pave'], [-91, -14.4, 6.1, 4.1, 'pave'], [-86.5, 47.4, 4.4, 3.4, 'pave'], [-95.5, 9.4, 5.2, 3.1, 'pave']];
 const SOFT = q => q[4] === 'track' || q[4] === 'green'; // levelled, but no kerb of its own
 const inside = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 && b > 0 ? Math.sqrt(a * a + b * b) : Math.max(a, b); }; // signed distance to a plot edge
 const plot = (x, z, q) => { const a = Math.abs(x - q[0]) - q[2], b = Math.abs(z - q[1]) - q[3]; return a > 0 ? b > 0 ? Math.sqrt(a * a + b * b) : a : b > 0 ? b : 0; };
@@ -57,6 +75,7 @@ export function buildFields() {
     let e = 0; for (const [a, b, r] of DISC) e += Math.exp(-(Math.sqrt((x - a) * (x - a) + (z - b) * (z - b)) - r) / 4.5);
     let d = -4.5 * Math.log(Math.max(e, 1e-9)) + (shore(x * .07) - .5) * 9; // smooth union of discs, wobbly shore
     const pd = flatD(x, z, LINES); if (d > -5 && pd < 13) d = Math.min(d, lerp(-5, 9, smooth(4, 13 + (shore(x * .07) - .5) * 4, flatD(x, z, WAYS)))); // a footpath never runs into the sea
+    const rv = roadAt(x, z); if (rv < 9 && d > -5) d = Math.min(d, lerp(-5, 9, smooth(3, 9, rv))); // nor does the road
     let sd = 1e18; for (const s of spots) sd = Math.min(sd, (x - s[0]) * (x - s[0]) + (z - s[1]) * (z - s[1])); sd = Math.sqrt(sd);
     let h = lerp(-4, 1.3, smooth(5, -5, d));
     const inland = smooth(-3, -13, d), free = smooth(3, 13, pd) * smooth(8, 17, sd);
@@ -64,7 +83,8 @@ export function buildFields() {
     h += smooth(-22, -39, z) * smooth(2, -8, d) * 5.5;                       // the high north: 世界
     const rd = flatD(x, z, RL); h = lerp(-1.7, h, smooth(2.1, 6.4 + noise(x * .1, z * .1) * 2, rd));
     for (const [a, b, r] of POND) h = lerp(z < -35 ? h - 1.6 : -1.5, h, smooth(r - 2.2, r + 1.2, Math.hypot(x - a, z - b) + (noise(x * .3, z * .3) - .5) * 2));
-    for (const q of FLAT) { const o = plot(x, z, q); if (o < 3.5 && d < 5) h = lerp(1.3, h, smooth(0, 3.5, o)); }
+    const ro = roadAt(x, z); if (ro < 8) h = lerp(1.3, h, smooth(3, 8, ro));
+    for (const q of FLAT) { const o = plot(x, z, q), s = q[5] || 3.5; if (o < s && d < 5) h = lerp(1.3, h, smooth(0, s, o)); }
     HGT[k] = h; LAND[k] = d; PTH[k] = pd;
   } }
 }
@@ -114,7 +134,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   const spots = Object.values(SPOT), one = half(1); let patchy = null;
   for (let k = 0; k < NX * NZ; k++) {
     const x = WORLD.x0 + k % NX, z = WORLD.z0 + (k / NX | 0), h = HGT[k]; if (k % NX === 0) patchy = rowFbm(z * .09); if (h <= .75) { f[k * 4] = half(h); f[k * 4 + 2] = half(PTH[k]); f[k * 4 + 3] = one; continue; }
-    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, patchy(x * .09 + 4)) * (spots.some(s => (x - s[0]) ** 2 + (z - s[1] - 1.5) ** 2 < 51.84) || (x > -41 && x < 2 && z > -9 && z < 20) || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
+    const grass = smooth(z > -34 ? 1.9 : 1.2, z > -34 ? 2.9 : 2.6, PTH[k]) * (x > -38.5 && x < -10.5 && z > 19 && z < 25.5 ? 0 : 1) * smooth(.75, 1.15, h) * smooth(.15, .45, patchy(x * .09 + 4)) * (spots.some(s => (x - s[0]) ** 2 + (z - s[1] - 1.5) ** 2 < 51.84) || (x > -41 && x < 2 && z > -9 && z < 20) || roadAt(x, z) < 1.9 || FLAT.some(q => plot(x, z, q) < .4) ? 0 : 1);
     f.set([half(h), half(grass), half(PTH[k]), one], k * 4);
   }
   const ft = new T.DataTexture(f, NX, NZ, T.RGBAFormat, T.HalfFloatType); ft.minFilter = ft.magFilter = T.LinearFilter; ft.needsUpdate = true; U.field.value = ft;
@@ -122,7 +142,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   // painted ground, 4 texels a unit
   const S = 6, W = WORLD.w * S, D = WORLD.d * S, px = new Uint8Array(W * D * 4);
   const col = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#e8d9b5'), wet = col('#c7b994'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#e9ddc6'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), track = col('#dd6b52');
+  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#e8d9b5'), wet = col('#c7b994'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#c4b183'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#e9ddc6'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), tar = col('#6d7074'), track = col('#dd6b52');
   let R = 0, Gn = 0, Bl = 0; const over = (c, t) => { R += (c[0] - R) * t; Gn += (c[1] - Gn) * t; Bl += (c[2] - Bl) * t; }, under = (c, t) => { R = c[0] + (R - c[0]) * t; Gn = c[1] + (Gn - c[1]) * t; Bl = c[2] + (Bl - c[2]) * t; };
   for (let j = 0; j < D; j++) { if (rest && performance.now() - t0 > 14) await pause();
     const z = WORLD.z0 + (j + .5) / S, nA = rowFbm(z * .065), nB = rowFbm(z * .06), nM = rowNoise(z * 1.7), nW = rowNoise(z * .8), near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] <= .5), mz = ((z % 1.5 + 1.5) % 1.5 < .09), bz = Math.floor(z / 1.5);
@@ -147,6 +167,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
       const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.sqrt(fx * fx + fz * fz));
       over(mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55), smooth(1.75, 1.25, p + wob)); }
       if (x > -41 && x < 2 && z > -9 && z < 20) { const e = smooth(0, 1.2, Math.min(x + 41, 2 - x, z + 9, 20 - z) + wob); over((Math.floor(x / 1.5) + bz) % 2 ? court : court2, e * .95); }
+      { const r = roadAt(x, z); if (r < 1.7) { over(slab2, smooth(1.7, 1.5, r)); over(tar, smooth(.08, -.08, r)); } }
     } }
     const v = .955 + m * .05 + h2(i, j) * .03; px[o4] = Math.min(255, R * v); px[o4 + 1] = Math.min(255, Gn * v); px[o4 + 2] = Math.min(255, Bl * v); px[o4 + 3] = 255;
   } }
@@ -157,7 +178,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   const nine = half(9);
   for (let j = 0; j < ed; j++) { if (rest && performance.now() - t0 > 14) await pause(); const z = WORLD.z0 + (j + .5) / E, near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] < 9); for (let i = 0; i < ew; i++) {
     const x = WORLD.x0 + (i + .5) / E, p = pathAt(x, z), k = (j * ew + i) * 4; let sd = 9, pv = 9; for (const q of near) { if (Math.abs(x - q[0]) - q[2] >= 9) continue; const d = inside(x, z, q); if (d < sd) sd = d; if (d < pv && (q[4] === 'pave' || q[4] === 'drive')) pv = d; }
-    ef[k] = half(p < 4 ? nearD(x, z) : p); ef[k + 1] = sd === 9 ? nine : half(sd); ef[k + 2] = pv === 9 ? nine : half(pv); ef[k + 3] = one;
+    ef[k] = half(p < 4 ? nearD(x, z) : p); ef[k + 1] = sd === 9 ? nine : half(sd); ef[k + 2] = pv === 9 ? nine : half(pv); ef[k + 3] = half(roadAt(x, z));
   } }
   edgeTex = new T.DataTexture(ef, ew, ed, T.RGBAFormat, T.HalfFloatType); edgeTex.minFilter = edgeTex.magFilter = T.LinearFilter; edgeTex.needsUpdate = true;
 
@@ -184,11 +205,11 @@ export function buildLand(scene, ramp) {
   const mat = new T.MeshLambertMaterial({ map: U.ground.value }); patch(mat, { ground: 1 });
   const C3 = h => ({ value: new T.Color(h) }), before = mat.onBeforeCompile;
   mat.onBeforeCompile = s => {
-    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#eee5ce'), cDrain: C3('#a5a698'), cStrip: C3('#cf967f'), cSlab: C3('#d9cbb2'), cSlab2: C3('#c8bea9'), cJoint: C3('#a7a08e'), cTrack: C3('#c9503c') });
-    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform vec3 cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack;
+    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#eee5ce'), cDrain: C3('#a5a698'), cStrip: C3('#cf967f'), cSlab: C3('#d9cbb2'), cSlab2: C3('#c8bea9'), cJoint: C3('#a7a08e'), cTrack: C3('#c9503c'), cTar: C3('#6d7074') });
+    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform vec3 cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack, cTar;
       float band(float v, float a, float b, float w){ return smoothstep(a - w, a + w, v) * (1. - smoothstep(b - w, b + w, v)); }
       void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
-      { vec2 g_ = vWp.xz; vec3 e_ = texture2D(uEdge, wuv(g_)).rgb; float w_ = clamp(length(fwidth(g_)) * .5, .006, .6), dry_ = smoothstep(.35, .5, vWp.y), q_ = e_.r; vec3 c_ = diffuseColor.rgb;
+      { vec2 g_ = vWp.xz; vec4 e_ = texture2D(uEdge, wuv(g_)); float w_ = clamp(length(fwidth(g_)) * .5, .006, .6), dry_ = smoothstep(.35, .5, vWp.y), q_ = e_.r; vec3 c_ = diffuseColor.rgb;
         vec2 t_ = g_ * .8, f_ = abs(fract(t_ - .5) - .5) / .8, i_ = floor(t_); float r_ = fract(sin(dot(i_, vec2(12.99, 78.23))) * 437.58), j_ = 1. - smoothstep(.03 - w_, .03 + w_, min(f_.x, f_.y));
         vec3 sl_ = mix(cSlab, cSlab2, mix(r_, .5, smoothstep(.15, .5, w_))); sl_ = mix(sl_, cJoint, j_ * .8 * (1. - smoothstep(.1, .4, w_)));
         c_ = mix(c_, sl_, smoothstep(.15 + w_, .15 - w_, e_.b) * dry_);
@@ -201,6 +222,9 @@ export function buildLand(scene, ramp) {
         // running track: red rubber, rounded ends, four white lanes
         vec2 k_ = abs(g_ - vec2(-24.5, 22.4)) - vec2(12.4, 2.) + .9; float d_ = length(max(k_, 0.)) + min(max(k_.x, k_.y), 0.) - .9, z_ = g_.y - 20.4;
         if (d_ < .3) { vec3 tr_ = cTrack; float l_ = abs(fract(z_ - .5) - .5); tr_ = mix(tr_, cKerb, 1. - smoothstep(.045 - w_, .045 + w_, l_) ); tr_ = mix(tr_, cKerb, smoothstep(-.12 - w_, -.12 + w_, d_)); c_ = mix(c_, tr_, smoothstep(w_, -w_, d_) * dry_); }
+        // the road: asphalt, and a strip of pavement on both sides. Kerbs and paint are real shapes in js/singapore.js
+        if (e_.a < 2.2) { float o_ = smoothstep(1.2, 1.3, q_) * smoothstep(.0, .1, e_.b); c_ = mix(c_, cKerb, band(e_.a, 1.42, 1.64, w_) * o_); c_ = mix(c_, sl_, smoothstep(1.46 + w_, 1.46 - w_, e_.a));
+          float n_ = fract(sin(dot(floor(g_ * 9.), vec2(12.99, 78.23))) * 437.58); c_ = mix(c_, cTar * (.97 + .06 * n_ * (1. - smoothstep(.03, .12, w_))), smoothstep(.05 + w_, .05 - w_, e_.a)); }
         diffuseColor.rgb = c_; }`);
   };
   const step = STEP, tile = 35;
@@ -248,11 +272,11 @@ export function buildLand(scene, ramp) {
 }
 
 export function buildSky(scene) {
-  const u = { ...uni(), top: { value: new T.Color() }, mid: { value: new T.Color() }, low: { value: new T.Color() }, sun: { value: new T.Vector3(.4, .5, -.6) }, sunC: { value: new T.Color() } };
+  const u = { ...uni(), uCity: U.city, top: { value: new T.Color() }, mid: { value: new T.Color() }, low: { value: new T.Color() }, sun: { value: new T.Vector3(.4, .5, -.6) }, sunC: { value: new T.Color() } };
   const m = new T.Mesh(new T.SphereGeometry(400, 40, 24), new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, fog: false, uniforms: u,
     vertexShader: `varying vec3 vP, vWp; void main(){ vWp = position; vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w; }`,
-    fragmentShader: `${GLSL.uni} ${GLSL.ink} uniform vec3 top, mid, low, sun, sunC; varying vec3 vP;
+    fragmentShader: `${GLSL.uni} ${GLSL.ink} uniform vec3 top, mid, low, sun, sunC; uniform float uCity; varying vec3 vP;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+1.),f.x), f.y); }
       float fb(vec2 p){ return n2(p)*.60 + n2(p*2.03+3.)*.28 + n2(p*4.1+7.)*.12; }
@@ -277,8 +301,8 @@ export function buildSky(scene) {
         for (int i = 0; i < 3; i++) { float fi = float(i), sc = 2.6 + fi * 1.4;                    // far ink mountains in mist
           vec2 q = vec2(cos(a), sin(a)) * sc + fi * 11.; float r = -.05 + M * .15 - fi * .034 + (fb(q * 1.3) - .45) * (.2 - fi * .045);
           float k = smoothstep(r + .004, r - .004, y); vec3 mt = mix(vec3(.52,.66,.70), vec3(.40,.58,.56), fi * .5) * mix(1., .3, uNight); c = mix(c, mix(low, mt, smoothstep(-.02, r, y) * (.34 + fi * .13)), k * M); }
-        float city = smoothstep(.2, .75, nd.x), S = 1. - M;
-        if (y < .26 && S > .01) { row(c, a, y, 74., .035, mix(.05, .15, city), vec3(.70,.82,.88), .55 * S, 1.); row(c, a, y, 52., .02, mix(.06, .07, city), vec3(.86,.86,.84), .72 * S, 0.); row(c, a, y, 38., .0, .055, vec3(1.), .9 * S, 0.);
+        float city = smoothstep(.2, .75, nd.x) * uCity, S = 1. - M;
+        if (y < .26 && S > .01) { row(c, a, y, 74., .035, mix(.05, .15, city), vec3(.70,.82,.88), .55 * S, city); row(c, a, y, 52., .02, mix(.06, .07, city), vec3(.86,.86,.84), .72 * S, 0.); row(c, a, y, 38., .0, .055, vec3(1.), .9 * S, 0.);
           float tl = -.012 + .03 * fb(nd * 17.) ; c = mix(c, mix(low, vec3(.36,.62,.40) * mix(1., .3, uNight), .8), smoothstep(tl + .003, tl - .003, y) * S); }
         c = mix(low, c, smoothstep(-.05, .03, y)); gl_FragColor = vec4(lookTone(c), 1.);
         #include <colorspace_fragment>

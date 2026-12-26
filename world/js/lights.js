@@ -3,11 +3,11 @@
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12262003';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, pathAt, deckAt } from './world.js?v=12262003'; import { onRoad } from './solid.js?v=12262003';
-import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12262003';
-import { DOORS } from './singapore.js?v=12262003';
-import { SITES, FH, VD } from './estate.js?v=12262003';
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12262007';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, pathAt, deckAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12262007'; 
+import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12262007';
+import { DOORS } from './singapore.js?v=12262007';
+import { SITES, FH, VD } from './estate.js?v=12262007';
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -18,12 +18,12 @@ const homes = () => SITES.filter(s => FLATS[s.type]).map(s => { const o = { vd: 
 // Lit places without a post: [x, z, half width, half depth, turn, warm, cool, lamp height above ground, order 0..1]
 export const AREAS = [
   [-81.25, -4.6, 5.6, 2.6, .327, .75, 0, 2.9, .3], [-71.5, -16.3, 2.6, 6.8, 0, .75, 0, 2.9, .32], [8.9, 23.15, 4.2, 2.6, -.796, .75, 0, 2.9, .5], // covered linkways, 3,000 K
-  [35, 33.6, 4.2, 2.4, 0, .95, .1, 2.8, .55],                                                        // bus shelter, 3,000 K, 30 lux
+  ...STOPS.map(q => [q.x, q.z, 4.2, 2.4, q.ry, .95, .1, 2.8, .55]),                                  // bus shelters, 3,000 K, 30 lux
   [36, 13.4, 6.2, 4, 0, .3, .95, 3.4, .5], [64.6, 17.2, 4.6, 6, 0, .35, .85, 3.9, .52],              // market stalls and coffee shop: white tubes, warm signs
   [55.8, 30.6, 5.6, 3, 0, .8, .1, 3, .54], [-83, 73.2, 5, 3, 0, .55, .35, 3.4, .12],                  // club porch, gym front
   [-15.2, -9.8, 4.6, 3, 0, .3, .6, 3.6, .42], [-26, -11.6, 5.6, 1.8, 0, .15, .55, 2.7, .4], [-7.4, -11.6, 4.6, 1.8, 0, .15, .55, 2.7, .44], [-37.2, -9.2, 4.8, 4.8, 0, .2, .75, 3.4, .38], // school porch, walkways, canteen
   [-95.9, 8.8, 3.6, 2.8, 0, .85, 0, 2.7, .2],                                                        // tiled shelter
-  [66, -17, 8, 3.4, 0, .85, 0, 9, .6], [24, -4.2, 13, 2.6, 0, .9, 0, 4.4, .66],                      // white house front, shophouses on the quay
+  [66, -17, 8, 3.4, 0, .85, 0, 9, .6], [133.2, 24, 2.6, 13, 0, .9, 0, 4.4, .66],                      // white house front, shophouses on the quay
   [33, 6.4, 8, 5, 0, .35, .5, 9.6, .5], [119, 12.4, 5, 3, 0, .5, .2, 5, .7], [66, 1.8, 6, 3, 0, .7, 0, 4, .6]
 ];
 
@@ -37,7 +37,7 @@ export const KIND = {
 export const POSTS = []; // { x, z, y, ry, kind, on, hx, hy, hz }: ry points the arm at the way
 const seg = (x, z, a, b, c, d) => { const u = c - a, v = d - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v)); return hypot(x - a - u * t, z - b - v * t); };
 function clear(x, z, o = {}) {
-  if (groundAt(x, z) < .85 || deckAt(x, z) > 0 || hypot(x - SPAWN[0], z - SPAWN[1]) < 3 || onRoad(x, z, .3)) return false;
+  if (groundAt(x, z) < .85 || deckAt(x, z) > 0 || hypot(x - SPAWN[0], z - SPAWN[1]) < 3 || roadAt(x, z) < .45) return false;
   for (const [a, b] of Object.values(SPOT)) { if (hypot(x - a, z - b) < 5.6) return false; const f = z - b - 2.6; if (f > 0 && f < 10 && (abs(x - a - 3.9) < 1 + f * .22 || abs(x - a) < 1.6)) return false; } // never between a reader and a topic board, nor in front of the place itself
   for (const [a, b] of Object.values(DOORS)) if (hypot(x - a, z - b) < 5) return false;
   for (const S of WALKS) for (const q of S.w) if (seg(x, z, q[0], q[1], q[2], q[3]) < q[4] + 1.1) return false; // ramps, stairs and bridge decks
@@ -49,10 +49,11 @@ function clear(x, z, o = {}) {
 }
 function add(x, z, kind, dx, dz, on) { const k = KIND[kind], ry = atan2(-dz, dx), y = groundAt(x, z); POSTS.push({ x, z, y, ry, kind, on, hx: x + dx * k.arm, hy: y + k.h, hz: z + dz * k.arm }); circles.push([x, z, .16]); }
 // Call once after the buildings are up and before trees are planted. Returns a function to call after the trees: until then each lamp keeps a wide circle free, so no lamp ends up inside a crown.
+const ROADLAMPS = [.06, .16, .27, .36, .46, .6, .72, .83, .92].map(k => { const p = laneAt(k), [x, z] = p.at(p.w + 1.15); return [x, z, -p.u[1], p.u[0]]; }); // tall white lamps on the kerb, arms over the road
 export function plantLamps() {
   if (POSTS.length) return () => {}; const n0 = circles.length;
   const total = 520; let run = 0, next = 6;
-  for (const [x, z, dx, dz] of [[31.4, 38.75, 0, -1], [25.6, 33.65, 0, 1]]) if (clear(x, z, { gap: 5 })) add(x, z, 'road', dx, dz, .5);
+  for (const [x, z, dx, dz] of ROADLAMPS) if (clear(x, z, { gap: 5 })) add(x, z, 'road', dx, dz, .5);
   PATHS.forEach((L, li) => { next = run + (li ? 9 : 6); for (let i = 1; i < L.length; i++) {
     const [a, b] = L[i - 1], [c, d] = L[i], l = hypot(c - a, d - b), u = (c - a) / l, v = (d - b) / l;
     while (next < run + l) { const s0 = next - run; next += 15; if (b + v * s0 < -33) continue; let done = false; // single side, against the edge of the way, about 15 m apart
@@ -112,8 +113,8 @@ function field() {
 /* ---------- teach the existing materials to read the field ---------- */
 const seen = new WeakSet(), ANCHOR = 'outgoingLight = lookTone(outgoingLight);';
 function teach(m) {
-  if (!m || seen.has(m)) return; seen.add(m); if (m.isShaderMaterial || !m.onBeforeCompile || !(m.isMeshToonMaterial || m.isMeshLambertMaterial || m === MAT.glow)) return;
-  const before = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m), glow = m === MAT.glow, kind = key ? key() : ''; if (!kind || kind.includes('disc')) return; // only this game's own patched materials
+  if (!m || seen.has(m)) return; seen.add(m); if (m.isShaderMaterial || !m.onBeforeCompile || !(m.isMeshToonMaterial || m.isMeshLambertMaterial || m === MAT.glow || m === MAT.cityGlow)) return;
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m), glow = m === MAT.glow || m === MAT.cityGlow, kind = key ? key() : ''; if (!kind || kind.includes('disc')) return; // only this game's own patched materials
   const board = kind.includes('board') || kind.includes('"sign"'), face = kind.includes('face');
   m.customProgramCacheKey = () => kind + '|lamps'; m.onBeforeCompile = (s, r) => { before(s, r); if (!s.fragmentShader.includes('varying vec3 vWp')) return; Object.assign(s.uniforms, L);
     s.fragmentShader = s.fragmentShader.replace('void main() {', `${LIT}\n${glow ? 'uniform float uWin; varying vec2 vLit;' : ''}\nvoid main() {`);
@@ -154,7 +155,7 @@ function markWindows(mesh) { // finds every painted window box inside a glowing 
 /* ---------- everything together ---------- */
 export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, hemi }) {
   plantLamps()(); field(); const root = new T.Group(); root.name = 'lights'; scene.add(root); const low = tier === 'low', hi = tier === 'high';
-  const uni = { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uWind: U.wind, uAir: U.air, uNight: U.night, ...L, fogColor: { value: new T.Color() }, fogNear: { value: 1 }, fogFar: { value: 2 } };
+  const uni = { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uWind: U.wind, uAir: U.air, uNight: U.night, uCity: U.city, ...L, fogColor: { value: new T.Color() }, fogNear: { value: 1 }, fogFar: { value: 2 } };
   const FOG = 'uniform vec3 fogColor; uniform float fogNear, fogFar; varying float vF; float haze(){ return smoothstep(fogNear, fogFar, vF); }';
   const shader = (o, extra) => new T.ShaderMaterial({ fog: true, uniforms: uni, ...extra, vertexShader: `${GLSL.uni} uniform float uNight, uOn, uWin; varying float vF; ${o[0]}`, fragmentShader: `uniform float uTime, uNight, uOn, uWin; ${FOG} ${o[1]}` });
 
@@ -174,8 +175,8 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
     const m = max(2, round(b.w / 3)); if (b.vd > 2) for (let i = 0; i < m; i++) for (const e of [-1, 1]) { const [x, z] = b.out(-b.w / 2 + (i + .5) * b.w / m, e * b.d * .22); glowBox('#f6fbf2', x, b.y + b.vd - .09, z, 1.2, .08, .15, .12 + i * .012, b.ry); } // void deck tubes
     if (core) { const [x, z] = b.out(core[0], zf + core[1] + .06), top = b.vd + b.F * FH; wall(x, b.y + 1.9, z, 3.6, 2.8, [.10, .105, .09], .1, b.ry); wall(x, b.y + top - .4, z + .02, 4.4, 3, [.15, .15, .12], .12, b.ry); } } // lift lobby, and the block number high on the wall
   for (const o of POSTS) { const w = o.kind === 'road'; dot(o.hx, o.hy + (o.kind === 'park' ? .1 : 0), o.hz, w ? 3.6 : 2.9, w ? COOL.map(v => v * .8) : WARM, o.on); }
-  for (const s of [-1, 1]) dot(28.1 + s * 1.5, groundAt(36.3, 36.2) + 2.72, 36.2 + s * 1.95, 2.2, AMBER, s > 0 ? 2 : 2.5); // zebra crossing beacons flash in turn
-  { const y = groundAt(35, 33.4); for (const s of [-1, 1]) { glowBox('#fff4d8', 38.83, y + .95, 36.1 + s * .72, .05, .22, .34, .3); glowBox('#ff5a48', 31.17, y + .95, 36.1 + s * .78, .05, .22, .26, .3); dot(38.95, y + .95, 36.1 + s * .72, 1.7, [1, .86, .6], .3); dot(31.1, y + .95, 36.1 + s * .78, .9, [1, .12, .08], .3); } glowBox('#ffb648', 38.84, y + 3.05, 36.1, .05, .26, 1.3, .3); glowBox('#fff1d2', 35, y + 2.66, 33.4, 4.2, .05, .14, .5); } // the waiting bus and its shelter
+  for (const q of ZEBRA) q.posts.forEach(([x, z], i) => dot(x, groundAt(x, z) + 2.72, z, 2.2, AMBER, i ? 2 : 2.5)); // zebra crossing beacons flash in turn
+  for (const q of STOPS) glowBox('#fff1d2', q.x, groundAt(q.x, q.z) + 2.66, q.z, 4.2, .05, .14, .5, q.ry); // tube under each bus shelter roof
   for (const [x, z, h, c] of [[93.5, -21, 11, 0], [91, -26, 8, 1], [103.5, -18, 9, 0], [103, -24, 13, 1], [108, -21, 8, 0], [76.5, -26, 10, 1]]) { const y = groundAt(x, z), q = c ? [.55, .22, 1] : [1, .22, .62]; for (const t of [.12, .4, .68, .93]) dot(x, y + h * t, z, t > .9 ? h * .8 : h * .34 + 1.4, q.map(v => v * (t > .9 ? .34 : .42)), .55 + t * .3); } // great garden trees light from the foot up
   for (let i = 0; i < 20; i++) { const a = i * PI / 10; dot(119, 13, 8.05, 2.1, [[1, .5, .3], [.3, .9, .8], [1, .75, .3], [.7, .5, 1]][i % 4].map(v => v * .5), .6 + i * .015); Object.assign(sheet[sheet.length - 1], { 6: 3, 7: a }); } // wheel cabins, turning with the wheel
   for (const [x, z] of lanterns) if (z < -34) dot(x + .6, groundAt(x, z) + 1.75, z, 0, WARM, 0); // already have a halo in atmosphere.js
@@ -187,9 +188,9 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
 
   /* soft light on corridor walls, then halos: one draw. Low quality stops after the walls */
   const quad = () => { const q = new T.InstancedBufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, -.5, .5, 0, .5, .5, 0], 3)); q.setIndex([0, 1, 2, 2, 1, 3]); return q; };
-  const S = sheet.filter(s => s[4] > 0), walls = S.filter(s => s[6] === 1).length, sq = quad(), at = (geo, k, rows, a, n) => geo.setAttribute(k, new T.InstancedBufferAttribute(new Float32Array(rows.flatMap(r => r.slice(a, a + n))), n)); at(sq, 'aP', S, 0, 4); at(sq, 'aS', S, 4, 4); at(sq, 'aC', S, 8, 3); sq.instanceCount = low ? walls : S.length;
-  const sm = new T.Mesh(sq, shader([`attribute vec4 aP, aS; attribute vec3 aC; varying vec3 vC; varying vec2 vU; varying float vM;
-      void main(){ vU = position.xy * 2.; vM = aS.z; float on = aP.w > 1.5 ? step(.05, uOn) * step(.5, fract(uTime * .8 + aP.w)) : smoothstep(aP.w, aP.w + .06, uOn * 1.08); vC = aC * on * mix(.45, 1., uNight); vec3 c = aP.xyz; vec4 wp;
+  const S = sheet.filter(s => s[4] > 0), walls = S.filter(s => s[6] === 1).length, sq = quad(), at = (geo, k, rows, a, n) => geo.setAttribute(k, new T.InstancedBufferAttribute(new Float32Array(rows.flatMap(r => r.slice(a, a + n))), n)); const inBay = r => (r[0] > 113 && r[2] > 5 && r[2] < 40) || r[2] < -16 && r[2] > -30 && r[0] > 70 && r[0] < 115 && r[5] === r[4] && r[8] > r[9] || (r[0] > 58 && r[0] < 74 && r[2] < -16 && r[2] > -26) ? 1 : 0, bay = (geo, rows) => geo.setAttribute('aBay', new T.InstancedBufferAttribute(new Float32Array(rows.map(inBay)), 1)); at(sq, 'aP', S, 0, 4); bay(sq, S); at(sq, 'aS', S, 4, 4); at(sq, 'aC', S, 8, 3); sq.instanceCount = low ? walls : S.length;
+  const sm = new T.Mesh(sq, shader([`attribute vec4 aP, aS; attribute vec3 aC; attribute float aBay; uniform float uCity; varying vec3 vC; varying vec2 vU; varying float vM;
+      void main(){ vU = position.xy * 2.; vM = aS.z; float on = aP.w > 1.5 ? step(.05, uOn) * step(.5, fract(uTime * .8 + aP.w)) : smoothstep(aP.w, aP.w + .06, uOn * 1.08); vC = aC * on * mix(.45, 1., uNight) * mix(1., uCity, aBay); vec3 c = aP.xyz; vec4 wp;
         if (aS.z > 2.5) { float a = aS.w + uTime * .06; c.xy += vec2(cos(a), sin(a)) * 11.1; }
         if (aS.z > .5 && aS.z < 1.5) { wp = vec4(c + vec3(cos(aS.w) * position.x * aS.x, position.y * aS.y, -sin(aS.w) * position.x * aS.x), 1.); ${GLSL.bend} wp = viewMatrix * wp; }
         else { wp = vec4(c, 1.); float d = length(c - uEye); ${GLSL.bend} wp = viewMatrix * wp; wp.xy += position.xy * aS.xy * (1. + min(d, 90.) * .003); wp.z += .35; }
@@ -198,11 +199,11 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
     { transparent: true, depthWrite: false, blending: T.AdditiveBlending })); sm.frustumCulled = false; sm.renderOrder = 4; root.add(sm);
 
   /* homes and offices whose windows were only painted: far towns, backs of flats, towers by the bay. One draw */
-  [[-11, -1, 3, 17], [-7.4, -3.4, 3.6, 25], [-3.8, .2, 3, 20], [-2.6, -4.6, 3.4, 30], [1.4, -1.6, 3.4, 23], [4.6, -4.6, 3, 27]].forEach(([x, z, w, h]) => { for (let s = 0; s < 4; s++) face(24 + x + sin(s * PI / 2) * (w / 2 + .08), 1.12 + h / 2, -9 + z + cos(s * PI / 2) * (w / 2 + .08), w, floor(h / 1.35) * 1.35, s * PI / 2, .6, 1.35, .62); });
+  [[-11, -1, 3, 17], [-7.4, -3.4, 3.6, 25], [-3.8, .2, 3, 20], [-2.6, -4.6, 3.4, 30], [1.4, -1.6, 3.4, 23], [4.6, -4.6, 3, 27]].forEach(([x, z, w, h]) => { for (let s = 0; s < 4; s++) face(138 - z + sin(s * PI / 2) * (w / 2 + .08), 1.12 + h / 2, 24 + x + cos(s * PI / 2) * (w / 2 + .08), w, floor(h / 1.35) * 1.35, s * PI / 2, .6, 1.35, .62); });
   const M4 = new T.Matrix4(), po = new T.Vector3(), qu = new T.Quaternion(), sc = new T.Vector3(); scene.children.forEach(o => { if (!o.isInstancedMesh || o.material !== MAT.far) return; o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y; if (h < 12) return; const tower = h > 24;
     for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); M4.decompose(po, qu, sc); if (tower) for (let s = 0; s < 4; s++) face(po.x + sin(s * PI / 2) * 2.95 * sc.x, po.y + (1.2 + 12.4) * sc.y, po.z + cos(s * PI / 2) * 2.95 * sc.z, 5.6 * sc.x, 24.75 * sc.y, s * PI / 2, 1.1 * sc.x, 1.65 * sc.y, .6); else for (const s of [1, -1]) face(po.x - 1.6 * (s > 0 ? 1 : 0) * sc.x, po.y + (2.9 + 7.2) * sc.y, po.z + (s > 0 ? 2.2 : -2.12) * sc.z, (s > 0 ? 10 : 13) * sc.x, 14.4 * sc.y, s > 0 ? 0 : PI, 1.67 * sc.x, 1.6 * sc.y, s > 0 ? 1.55 : .6); } });
-  const fq = quad(); at(fq, 'aP', F, 0, 4); at(fq, 'aS', F, 4, 4); at(fq, 'aK', F, 8, 2); fq.instanceCount = F.length;
-  const fm = new T.Mesh(fq, shader([`attribute vec4 aP, aS; attribute vec2 aK; varying vec2 vU, vN, vK; void main(){ vN = max(floor(aS.xy / aS.zw + .5), 1.); vU = (position.xy + .5) * vN; vK = aK; vec4 wp = vec4(aP.xyz + vec3(cos(aP.w) * position.x * aS.x, position.y * aS.y, -sin(aP.w) * position.x * aS.x), 1.); vec3 nn = vec3(sin(aP.w), 0., cos(aP.w)); ${GLSL.bend} vec4 mv = viewMatrix * wp; vF = -mv.z; gl_Position = uNight < .02 || dot(nn, uEye - aP.xyz) < 0. ? vec4(2., 2., 2., 1.) : projectionMatrix * mv; gl_Position.z -= .0004 * gl_Position.w; }`,
+  const fq = quad(); at(fq, 'aP', F, 0, 4); bay(fq, F); at(fq, 'aS', F, 4, 4); at(fq, 'aK', F, 8, 2); fq.instanceCount = F.length;
+  const fm = new T.Mesh(fq, shader([`attribute vec4 aP, aS; attribute vec2 aK; attribute float aBay; uniform float uCity; varying vec2 vU, vN, vK; void main(){ vN = max(floor(aS.xy / aS.zw + .5), 1.); vU = (position.xy + .5) * vN; vK = aK; vec4 wp = vec4(aP.xyz + vec3(cos(aP.w) * position.x * aS.x, position.y * aS.y, -sin(aP.w) * position.x * aS.x), 1.); vec3 nn = vec3(sin(aP.w), 0., cos(aP.w)); ${GLSL.bend} vec4 mv = viewMatrix * wp; vF = -mv.z; gl_Position = uNight < .02 || mix(1., uCity, aBay) < .5 || dot(nn, uEye - aP.xyz) < 0. ? vec4(2., 2., 2., 1.) : projectionMatrix * mv; gl_Position.z -= .0004 * gl_Position.w; }`,
     `varying vec2 vU, vN, vK; float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       void main(){ vec2 id = floor(vU), f = fract(vU); bool one = vN.x < 1.5 && vN.y < 1.5; float h = h1(id + vK.y * 91.), q = fract(h * 7.13 + uTime / (80. + 90. * fract(h * 31.7))), dens = fract(vK.x) * (uWin / .74), on = smoothstep(dens, dens - .02, q);
         float m = one ? 1. : smoothstep(.12, .2, f.x) * smoothstep(.88, .8, f.x) * smoothstep(.24, .32, f.y) * smoothstep(.86, .78, f.y); float cor = vK.x > 1. ? smoothstep(.86, .9, f.y) * .75 : 0.; // corridor line on the front of each far block
@@ -214,7 +215,7 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
     bugs = new T.Points(bg, shader([`attribute float aI; void main(){ float t = uTime * (1.1 + fract(aI * 3.7)) + aI * 9.; vec4 wp = vec4(position + vec3(sin(t * 2.3) * cos(t * .71), .12 + .5 * sin(t * 1.7 + aI), cos(t * 1.9) * sin(t * .53 + 1.)) * (.35 + .5 * fract(aI * 5.3)), 1.); float d = length(position - uEye); ${GLSL.bend} vec4 mv = viewMatrix * wp; vF = -mv.z; gl_Position = d > 34. || uOn < .9 ? vec4(2., 2., 2., 1.) : projectionMatrix * mv; gl_PointSize = clamp(46. / -mv.z, 1.5, 5.); }`,
       'void main(){ float r = length(gl_PointCoord - .5) * 2.; if (r > 1.) discard; gl_FragColor = vec4(1., .90, .66, .75 * (1. - r)); \n#include <colorspace_fragment>\n }'], { transparent: true, depthWrite: false })); bugs.frustumCulled = false; bugs.renderOrder = 5; root.add(bugs); }
 
-  let windows = 0; const scan = first => scene.traverse(o => { if (!o.material || root === o.parent && o !== pm) return; if (o.isMesh && o.material === MAT.glow && !o.geometry.attributes.aLit) windows += markWindows(o); if (o.material.isShaderMaterial) { if (first) teachPainted(o); } else if (Array.isArray(o.material)) o.material.forEach(teach); else teach(o.material); });
+  let windows = 0; const scan = first => scene.traverse(o => { if (!o.material || root === o.parent && o !== pm) return; if (o.isMesh && (o.material === MAT.glow || o.material === MAT.cityGlow) && !o.geometry.attributes.aLit) windows += markWindows(o); if (o.material.isShaderMaterial) { if (first) teachPainted(o); } else if (Array.isArray(o.material)) o.material.forEach(teach); else teach(o.material); });
   for (const k in MAT) teach(MAT[k]); scan(true);
 
   let cloud = 0, ready = false, wait = 0; const api = {

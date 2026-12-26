@@ -9,7 +9,7 @@ export const U = {
   paint: { value: null }, field: { value: null }, ground: { value: null }, night: { value: 0 }, wind: { value: 1 },
   tint: { value: new T.Color(1, 1, 1) },
   // moving air, driven by atmosphere.js: gust strength, gust travel, cloud shadow strength, cloud drift. All zero = still air, no clouds.
-  air: { value: new T.Vector4() }, day: { value: -1 } // day 0..1, set by main.js if it wants dawn and dusk told apart exactly
+  air: { value: new T.Vector4() }, day: { value: -1 }, city: { value: 0 } // day 0..1, set by main.js if it wants dawn and dusk told apart exactly
 };
 const box4 = `vec4(${WORLD.x0.toFixed(1)}, ${WORLD.z0.toFixed(1)}, ${WORLD.w.toFixed(1)}, ${WORLD.d.toFixed(1)})`;
 export const GLSL = {
@@ -73,7 +73,7 @@ export function patch(m, opt) {
   const lit = !m.isMeshBasicMaterial && !opt.disc && !opt.face;
   m.customProgramCacheKey = () => JSON.stringify(opt);
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air, uField: U.field, uPeek: U.peek });
+    Object.assign(s.uniforms, { uTime: U.time, uBend: U.bend, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uWind: U.wind, uAir: U.air, uField: U.field, uPeek: U.peek }); if (opt.city) s.uniforms.uCity = U.city;
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\nvarying vec3 vWp;${opt.see ? '\nattribute vec2 aTall; varying float vHide;' : ''}`)
       .replace('#include <project_vertex>', `
         vec4 wp = vec4(transformed, 1.);
@@ -90,8 +90,9 @@ export function patch(m, opt) {
         #endif` : ''}
         ${GLSL.bend}
         vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.see ? '\nvarying float vHide; uniform float uPeek;' : ''}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.city ? '\nuniform float uCity;' : ''}${opt.see ? '\nvarying float vHide; uniform float uPeek;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        ${opt.city ? 'if (uCity < .999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) >= uCity) discard; // city landmarks fade in only where a city is near' : ''}
         ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
           float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
           if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float w_ = mix(mix(6., 1.9, smoothstep(0., .6, t_)), mix(.28, .85, smoothstep(.05, .7, t_)), uPeek), f_ = min(smoothstep(w_ * .62, w_, r_), smoothstep(mix(1.5, .3, uPeek), mix(2.6, .7, uPeek), length(vWp - a_)) + step(.0, -t_)); f_ = max(f_, 1. - smoothstep(.12, .45, vWp.y - uFocus.y));
@@ -171,6 +172,7 @@ export const MAT = {};
 export function initMaterials() {
   MAT.solid = soft({ see: 1 }); MAT.mark = soft({ see: 1, ink: 1 }); MAT.body = soft({ plain: 1 }); MAT.pass = soft({ plain: 1, see: 1 }); MAT.leaf = soft({ see: 1, leaf: 1, wind: 'smoothstep(1., 6., position.y) * .16' });
   MAT.flag = soft({ see: 1, wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }); MAT.glow = soft({ see: 1, glow: 1 });
+  Object.assign(MAT, { citySolid: soft({ see: 1, city: 1 }), cityMark: soft({ see: 1, ink: 1, city: 1 }), cityLeaf: soft({ see: 1, leaf: 1, city: 1, wind: 'smoothstep(1., 6., position.y) * .16' }), cityFlag: soft({ see: 1, city: 1, wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }), cityGlow: soft({ see: 1, glow: 1, city: 1 }) });
   MAT.reed = soft({ see: 1, wind: 'position.y * position.y * .035' });
 }
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
