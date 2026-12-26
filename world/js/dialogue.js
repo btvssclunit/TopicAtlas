@@ -33,7 +33,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   root.append(box); const $ = q => box.querySelector(q), E = {}; for (const k of ['who', 'mine', 'now', 'sr', 'tip', 'lead', 'picks', 'log', 'skip', 'back', 'say', 'next', 'card']) E[k] = $('.' + k);
   let S = null, from = null; const high = () => /G3|HCL/.test(stream());
   const show = () => { const end = S.i >= S.text.length; E.now.innerHTML = paint(S.seg, S.i, end); };
-  function type(t) { S.text = t; S.seg = split(t, S.id); S.i = calm() ? t.length : 0; S.k = 0; S.key = `${S.id}-${S.name}-${hash(t)}`; S.voiced = A.hasClip(S.key) && A.voiceOn() && !A.muted(); if (onLine) onLine(S.name, t); else E.sr.textContent = S.name + '：' + t; E.now.classList.toggle('long', t.length > 30); show(); E.say.hidden = !A.canSpeak() && !A.hasClip(S.key); if (S.voiced) speak(t, S.g, S.key); else A.hush(); S.log.push([S.name, t]); }
+  function type(t) { S.text = t; S.seg = split(t, S.id); S.i = calm() ? t.length : 0; S.k = 0; S.key = `${S.id}-${S.name}-${hash(t)}`; S.voiced = (A.hasClip(S.key) || A.canSpeak(S.g)) && A.voiceOn() && !A.muted(); if (onLine) onLine(S.name, t); else E.sr.textContent = S.name + '：' + t; E.now.classList.toggle('long', t.length > 30); show(); E.say.hidden = !A.canSpeak(S.g) && !A.hasClip(S.key); if (S.voiced) speak(t, S.g, S.key); else A.hush(); S.log.push([S.name, t]); }
   const focus = b => b?.focus({ preventScroll: true });
   function step() {
     const q = S.q.shift(); if (!q) return finish(); unCard(); E.tip.hidden = true; E.picks.innerHTML = ''; E.lead.hidden = true; E.next.hidden = false; S.pick = null; if (q.pick) return choose(q.pick);
@@ -42,12 +42,16 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   function shown() { show(); if (S.tip) { E.tip.textContent = '语气小提示：' + S.tip; E.tip.hidden = false; S.tip = null; return; } if (S.q[0]?.pick) choose(S.q.shift().pick); }
   function choose(o) {
     S.pick = o; E.next.hidden = true; E.lead.hidden = false; E.lead.textContent = '你会怎么说？先大声说，再选。';
-    E.picks.innerHTML = o.map((x, i) => `<button type="button"${x.k === '做一做' ? ' class="do"' : ''}><i>${i + 1}</i><span>${paint(split(x.r, S.id))}</span>${x.k ? `<small>${esc(x.tip ? '回应' : x.k)}</small>` : ''}</button>`).join(''); [...E.picks.children].forEach((b, i) => b.onclick = () => answer(i)); if (E.log.hidden) focus(E.picks.firstChild);
+    E.picks.innerHTML = o.map((x, i) => `<div class="pk"><button type="button" class="go${x.k === '做一做' ? ' do' : ''}"><i>${i + 1}</i><span>${paint(split(x.r, S.id))}</span>${x.k ? `<small>${esc(x.tip ? '回应' : x.k)}</small>` : ''}</button>${A.canSpeak('c') ? `<button type="button" class="ear" aria-label="听这一句：${esc(x.r)}">📣</button>` : ''}</div>`).join(''); goes().forEach((b, i) => b.onclick = () => answer(i)); E.picks.querySelectorAll('.ear').forEach((b, i) => b.onclick = () => { A.say(o[i].r, 'c'); E.picks.querySelectorAll('.pk').forEach((q, j) => q.classList.toggle('on', j === i)); }); if (E.log.hidden) focus(goes()[0]);
   }
+  const goes = () => [...E.picks.querySelectorAll('.go')];
   function answer(i) {
-    const o = S.pick?.[i]; if (!o) return; S.pick = null; S.chosen++; unCard(); toggleLog(false); A.sfx?.tap?.(); S.log.push(['我', o.k === '做一做' ? `（${o.r}）` : o.r]); E.mine.innerHTML = o.k === '做一做' ? `（${paint(split(o.r, S.id), 1e9, 1)}）` : paint(split(o.r, S.id), 1e9, 1); E.mine.hidden = false; E.picks.innerHTML = ''; E.lead.hidden = true;
-    onReact(S.n, o.m || FEEL[o.k] || 'happy', o); if (o.mem) S.mem = o.mem; if (o.soft) { S.q = [...o.a.map(t => ({ say: t, after: 1 })), { pick: mix(o.soft) }]; return step(); } if (o.go) { S.q = o.go(); return step(); }
-    S.q.unshift(...o.a.map((t, k) => ({ say: t, after: 1, tip: k === o.a.length - 1 ? o.tip : null }))); step();
+    const o = S.pick?.[i]; if (!o) return; S.pick = null; S.chosen++; unCard(); toggleLog(false); A.sfx?.tap?.(); S.log.push(['我', o.k === '做一做' ? `（${o.r}）` : o.r]); E.mine.innerHTML = o.k === '做一做' ? `（${paint(split(o.r, S.id), 1e9, 1)}）` : paint(split(o.r, S.id), 1e9, 1); E.mine.hidden = false; E.picks.innerHTML = ''; E.lead.hidden = true; E.next.hidden = false; E.next.textContent = '继续'; if (E.log.hidden) focus(E.next);
+    onReact(S.n, o.m || FEEL[o.k] || 'happy', o); if (o.mem) S.mem = o.mem; if (o.soft) { S.q = [...o.a.map(t => ({ say: t, after: 1 })), { pick: mix(o.soft) }]; return mine(o); } if (o.go) { S.q = o.go(); return mine(o); }
+    S.q.unshift(...o.a.map((t, k) => ({ say: t, after: 1, tip: k === o.a.length - 1 ? o.tip : null }))); mine(o);
+  }
+  function mine(o) { // the student's own words are spoken first; only then does the other person answer. 继续 goes on at once
+    if (o.k === '做一做') return step(); const s = S, go = () => { if (S !== s || s.wait !== go) return; s.wait = null; step(); }; s.wait = go; A.sayThen(o.r, 'c', 'me-' + hash(o.r), go);
   }
   const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
   const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
@@ -114,14 +118,14 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (!S) return; const s = S, r = need(s.name), enough = !s.left || s.chosen >= 3, fresh = r.day !== today(); A.hush(); unCard(); S = null; box.hidden = true;
     if (enough) { r.n = (+r.n || 0) + 1; r.day = today(); r.last = Date.now(); } if (s.mem) r.mem = s.mem; save(); if (enough) warm(s.name, r.n <= 2 ? 2 : fresh ? 1 : 0); onEnd(s.n, { visits: r.n, heard: enough, left: !!s.left });
   }
-  function next() { if (!S) return; if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) return; if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
+  function next() { if (!S) return; if (S.wait) { A.hush(); return S.wait(); } if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) return; if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
   function leave() { // the red cross: closes at once, with a friendly wave
     if (!S) return; S.left = 1; onReact(S.n, 'happy', { bye: 1 }); finish();
   }
   function toggleLog(on = E.log.hidden) { E.log.hidden = !on; E.back.setAttribute('aria-expanded', String(on)); E.back.textContent = on ? '收起' : '回看'; box.classList.toggle('reading', on); if (on && S) { E.log.innerHTML = S.log.map(([w, t]) => `<li class="${w === '我' ? 'me' : ''}"><b>${esc(w)}</b>${esc(t)}</li>`).join(''); E.log.scrollTop = 1e6; focus(E.log); } }
   /* ---- word card: the talk stays exactly where it was ---- */
   function card(w, at) { const v = V[w]; if (!v || !S) return; from = at; const L = mem.words[S.id] ||= []; if (!L.includes(w)) { L.push(w); save(); onWord(S.id, w); } E.card.innerHTML = `<div><b>${esc(w)}</b><span>${esc(v[0])}</span><em>${esc(v[1])}</em></div><p>${esc(v[2])}</p><p class="en" lang="en">${esc(v[3])}</p><div class="row">${A.canSpeak() ? '<button class="hear" type="button">听读音</button>' : ''}<button class="shut" type="button">知道了</button></div>`; E.card.hidden = false; const hear = E.card.querySelector('.hear'); if (hear) hear.onclick = () => speak(w, 'f'); E.card.querySelector('.shut').onclick = () => unCard(1); focus(E.card.querySelector('.shut')); }
-  function unCard(back) { if (E.card.hidden) return; E.card.hidden = true; if (back) focus(from?.isConnected ? from : E.next.hidden ? E.picks.firstChild : E.next); from = null; }
+  function unCard(back) { if (E.card.hidden) return; E.card.hidden = true; if (back) focus(from?.isConnected ? from : E.next.hidden ? goes()[0] : E.next); from = null; }
   box.addEventListener('click', e => { const w = e.target.closest?.('[data-w]'); if (w) card(w.dataset.w, w); });
   E.next.onclick = next; E.skip.onclick = leave; E.back.onclick = () => toggleLog(); E.say.onclick = () => S && speak(S.text, S.g, S.key);
   function key(e) { // true when the key was used
@@ -129,7 +133,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (!E.card.hidden) { if (e.code === 'Escape' || e.code === 'KeyE') { unCard(1); return use(); } return false; }
     if (on?.dataset?.w && /^(Enter|Space)$/.test(e.code)) { card(on.dataset.w, on); return use(); }
     const i = /^(Digit|Numpad)([1-3])$/.exec(e.code); if (i && S.pick) { answer(i[2] - 1); return use(); }
-    if (/^Arrow(Up|Down|Left|Right)$/.test(e.code) && S.pick && E.log.hidden) { const b = [...E.picks.children], k = b.indexOf(on); focus(b[(k + (/Down|Right/.test(e.code) ? 1 : -1) + b.length) % b.length]); return use(); }
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.code) && S.pick && E.log.hidden) { const b = goes(), k = b.indexOf(on); focus(b[(k + (/Down|Right/.test(e.code) ? 1 : -1) + b.length) % b.length]); return use(); }
     if (e.code === 'KeyE' || (e.code === 'Space' && !box.contains(on))) { if (S.pick && b4(on)) on.click(); else next(); return use(); }
     if (e.code === 'KeyL') { toggleLog(); return use(); } if (e.code === 'Escape') { E.log.hidden ? leave() : toggleLog(false); return use(); } return false;
   }

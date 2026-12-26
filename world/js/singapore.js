@@ -1,7 +1,7 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12262211';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12262211';
-import { circles, boxes, movers } from './props.js?v=12262211'; import { onRoad } from './solid.js?v=12262211'; import { buildRoad } from './road.js?v=12262211';
+import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12262237';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12262237';
+import { circles, boxes, movers } from './props.js?v=12262237'; import { onRoad } from './solid.js?v=12262237'; import { buildRoad } from './road.js?v=12262237'; import { buildBridgeLifts } from './bridge_lift.js?v=12262237';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -69,7 +69,6 @@ function railing(p, a, b, c, o = {}) { const L = Math.hypot(b[0] - a[0], b[2] - 
 // a flight along x: from (x0, y0) to (x1, y1), centre line z, full width w. Every step has a yellow nosing.
 function flight(p, x0, y0, x1, y1, z, w, n, rail) { const dx = (x1 - x0) / n, dy = (y1 - y0) / n; for (let i = 0; i < n; i++) { const X = x0 + dx * (i + .5), top = y0 + dy * (i + 1), full = top < 2.1; p.q(i % 2 ? '#e8dfce' : '#ddd3c0', X, full ? Math.min(0, y0) : top - .5, z, Math.abs(dx) + .01, full ? top - Math.min(0, y0) : .5, w).q('#f2c230', X - dx * .42, top + .002, z, .09, .02, w - .1); }
   walk(x0, z, x1, z, w / 2, y0, y1); for (const s of [-1, 1]) { const Z = z + s * (w / 2 - .06); railing(p, [x0, y0, Z], [x1, y1, Z], rail, { gap: .5, mid: 1 }); } }
-const wheelLift = (p, g, x, z, h, dz) => { p.q('#eef1ee', x, 0, z, 2, h + 3, 1.9).q('#8fb4c0', x, .5, z, 2.04, h + 2, 1.3).q('#8fb4c0', x, 3.4, z, 1.3, h - 1.1, 1.94).q(C.teal, x, h + 3, z, 2.4, .2, 2.3).q('#5d6b70', x, 0, z + dz * .97, 1.3, 2.1, .05); for (const s of [-1, 1]) p.q('#c9d2d4', x + s * .3, .05, z + dz * .99, .56, 1.95, .04); board('@', x, 2.65, z + dz * 1.03, .8, .8, { bg: '#2c6fb8', ry: dz > 0 ? 0 : PI }); tactile(p, x, .01, z + dz * 1.35, 1.4, .5); circles.push([x, z, 1.15]); };
 
 /* ---------- 九重葛: a long trough that spills over both ways ---------- */
 const BRACT = (() => { let g; return () => g ||= (() => { const P = [], N = [], t = (a, b, c) => { for (const q of [a, b, c, a, c, b]) { P.push(...q); N.push(0, .8, .6); } }; for (let i = 0; i < 3; i++) { const a = i * 2.094, b = a - .78, c = a + .78, m = [cos(a) * 1.12, sin(a) * 1.12, .62], u = [cos(b) * .72, sin(b) * .72, .3], v = [cos(c) * .72, sin(c) * .72, .3]; t([0, 0, 0], u, m); t([0, 0, 0], m, v); } /* three broad papery bracts, seen from both sides */ const G2 = new T.BufferGeometry(); G2.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G2.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); return G2; })(); })();
@@ -82,11 +81,12 @@ export function bougTrough(p, f, a, b, y, out, k0 = 0, dense = 1) { // a, b: [x,
 }
 // 行人天桥: deck along z, a flight at each end going off to one side, planters all along. turn[0] is the far end (-z), turn[1] the near end.
 function footbridge(p, g, f, o) {
-  const { L, H = 4.7, run = 6.8, turn = [1, 1], green = '#3f9a6e', lift = [1, 1], pier } = o, e = L / 2, W = 1.35, sw = 2.1; raised(run + e + 4);
+  const { L, H = 4.7, run = 6.8, turn = [1, 1], green = '#3f9a6e', lift, pier } = o, e = L / 2, W = 1.35, sw = 2.1; raised(run + e + 4);
   p.q('#f3ead9', 0, H - .45, 0, W * 2 + .1, .4, L).q('#d9a48c', 0, H - .05, 0, W * 2 - .1, .05, L - .1).q('#c9beaa', 0, H - .8, 0, 1.2, .36, L - 1); walk(0, -e, 0, e, W, H, H);
-  for (const z of [-1, 1]) { const Z = z * (pier || e - 3); p.box('#f3ead9', 0, -.4, Z, .95, H - .3, .8, .12).q('#e3d6bf', 0, H - 1.15, Z, 2.4, .36, .9); circles.push([0, Z, .62]); railing(p, [-W, H, z * e], [W, H, z * e], green); bougTrough(p, f, [-W - .3, z * (e + .3)], [W + .3, z * (e + .3)], H - .12, [0, z], z + 1, .9); }
-  for (const s of [-1, 1]) { const a = turn[0] === s ? -e + sw + .2 : -e, b = turn[1] === s ? e - sw - .2 : e; railing(p, [s * W, H, a], [s * W, H, b], green); bougTrough(p, f, [s * (W + .3), a], [s * (W + .3), b], H - .12, [s, 0], s + 1); }
-  [-1, 1].forEach((z, i) => { const d = turn[i], Z = z * (e - sw / 2 - .1); flight(p, d * (W + run), 0, d * W, H, Z, sw, 18, green); p.bar('#e3d6bf', [d * (W + run - 1.6), 1, Z], [d * W, H - .75, Z], .3, 6); tactile(p, d * (W + run + .5), .0, Z, .6, sw); tactile(p, d * (W - .35), H, Z, .5, sw - .2); if (lift[i]) wheelLift(p, g, -d * (W + 1.75), Z, H - .6, z); g.q('#fff3c4', 0, H + .02, z * (e - .12), 1.6, .1, .06); });
+  for (const z of [-1, 1]) { const Z = z * (pier || e - 3); p.box('#f3ead9', 0, -.4, Z, .95, H - .3, .8, .12).q('#e3d6bf', 0, H - 1.15, Z, 2.4, .36, .9); circles.push([0, Z, .62]); railing(p, [-W, H, z * e], [W, H, z * e], green); bougTrough(p, f, [lift ? -W + .35 : -W - .3, z * (e + .3)], [W + .3, z * (e + .3)], H - .12, [0, z], z + 1, .9); }
+  for (const s of [-1, 1]) { if (lift && turn[0] !== s) { const c = e - sw / 2 - .1; for (const [a, b] of [[-e, -c - 1.05], [-c + 1.05, c - 1.05], [c + 1.05, e]]) if (b > a) railing(p, [s * W, H, a], [s * W, H, b], green); bougTrough(p, f, [s * (W + .3), -c + 1.7], [s * (W + .3), c - 1.7], H - .12, [s, 0], s + 1); continue; } // open at the two lift landings, js/bridge_lift.js
+    const a = turn[0] === s ? -e + sw + .2 : -e, b = turn[1] === s ? e - sw - .2 : e; railing(p, [s * W, H, a], [s * W, H, b], green); bougTrough(p, f, [s * (W + .3), a], [s * (W + .3), b], H - .12, [s, 0], s + 1); }
+  [-1, 1].forEach((z, i) => { const d = turn[i], Z = z * (e - sw / 2 - .1); flight(p, d * (W + run), 0, d * W, H, Z, sw, 18, green); p.bar('#e3d6bf', [d * (W + run - 1.6), 1, Z], [d * W, H - .75, Z], .3, 6); tactile(p, d * (W + run + .5), .0, Z, .6, sw); tactile(p, d * (W - .35), H, Z, .5, sw - .2); g.q('#fff3c4', 0, H + .02, z * (e - .12), 1.6, .1, .06); });
 }
 // many copies of one moving part in a single draw
 function moving(scene, x, z, paint, n, fn) { const m = new T.InstancedMesh(paint.geometry(), MAT.solid, n), mt = new T.Matrix4(), q = new T.Quaternion(), v = new T.Vector3(), one = new T.Vector3(1, 1, 1), at = (i, a, b, c, rx, ry, rz) => m.setMatrixAt(i, mt.compose(v.set(a, b, c), q.setFromEuler(EE.set(rx, ry, rz)), one)); fn(at, 0); m.computeBoundingSphere(); m.boundingSphere.radius += 6; m.receiveShadow = true; scene.add(m); movers.push({ m, x, z, fn: (o, t) => { fn(at, t); m.instanceMatrix.needsUpdate = true; } }); }
@@ -273,7 +273,7 @@ export function buildSingapore(scene) {
     p.q(C.red, 1.9, 2.75, 3.94, 5.4, 1, .1); board('民众俱乐部', 1.9, 3.25, 4.02, 5.2, .92, { bg: C.red }); boxes.push([-5.6, 5.6, -2.7, 2.7]); circles.push([-4, 2.4, .8]); bloomBox(p, f, -4, 0, 3.5, 2.8); circles.push([-4.6, 3.5, .5], [-3.4, 3.5, .5]); });
   buildRoad(scene, { place, board, tactile, C }); // kerbs, lines, crossings, turning islands and the bus stops
   linkway(scene, 6.4, 20.6, 11.4, 25.7, C.gold);
-  place(scene, 44.5, 37.7, (p, g, f) => footbridge(p, g, f, { L: 13, pier: 3.75, turn: [1, 1] })); // over the road, both ends on pavement
+  place(scene, 44.5, 37.7, (p, g, f) => footbridge(p, g, f, { L: 13, pier: 3.75, turn: [1, 1], lift: 1 })); buildBridgeLifts(scene); // over the road, both ends on pavement; the lifts are in js/bridge_lift.js
   place(scene, 0, 0, p => { track(p, LOOP, 72, 7.4, { every: 4 }); }, { y: 0 });
   let stop = 0, best = 1e9; const v = new T.Vector3(); for (let i = 0; i < 400; i++) { LOOP.getPointAt(i / 400, v); const d = Math.hypot(v.x - 42, v.z - 3); if (d < best) { best = d; stop = i / 400; } } train(scene, LOOP, 7.5, { len: 5, n: 4, time: 36, stop, c: C.red });
   place(scene, 33, 4.9, (p, g) => { for (const s of [-1, 1]) p.box(C.stone, 0, 7, s * 2.8, 15, .5, 2.1, .06).q(C.gold, 0, 7.5, s * 1.85, 15, .03, .16); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) p.q(C.white, -6.6 + i * 3.3, 7.5, s * 3.6, .22, 3, .22); for (const s of [-1, 1]) p.add(rbox(16, .22, 4.5, .08), C.white, [0, 10.9, s * 2.1], { r: [s * .16, 0, 0] }).q(C.teal, 0, 10.32, s * 4.32, 16, .3, .12); for (const x of [-6, 6]) for (const s of [-1, 1]) p.cyl(C.cream, x, -2, s * 3, .4, .4, 9, {}, 10); p.q(C.red, 0, 8.1, 3.86, 4.3, 1.25, .1); board('地铁站', 0, 8.72, 3.94, 4, 1.05, { bg: C.red }); g.q('#fff0c0', 0, 9.75, 2.7, 13, .08, .3); }, { y: 0 });

@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12262211';
+import { initMusic } from './music.js?v=12262237';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 export function start() {
   if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
@@ -23,7 +23,8 @@ export const muted = () => !on;
 export function toggle() { on = !on; if (!on) hush(); score?.setVolume(on && music1 ? 1 : 0); if (master) master.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .05); return on; }
 // optional read-aloud with a Mandarin voice that is already on the device
 const voice = () => { const v = (window.speechSynthesis?.getVoices() || []).filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name)); return v.find(x => /SG|CN/i.test(x.lang)) || v[0]; };
-export const canSpeak = () => !!voice(); window.speechSynthesis?.getVoices();
+const heShe = g => g !== 'm' && g !== 'om' || !!pick(g)?.match; // a man is never read out in a woman's voice
+export const canSpeak = g => !!voice() && (!g || heShe(g)); window.speechSynthesis?.getVoices();
 // the first request for voices is often empty, so give the device a moment
 export const voicesReady = () => canSpeak() || !window.speechSynthesis ? Promise.resolve(canSpeak()) : new Promise(ok => { const t0 = Date.now(), t = setInterval(() => { if (canSpeak() || Date.now() - t0 > 1500) { clearInterval(t); ok(canSpeak()); } }, 100); });
 // g: m man, f woman, om older man, of older woman, c child. A recorded clip wins if the game has one; otherwise the closest voice on this device.
@@ -41,6 +42,8 @@ let offNote; export const whenOff = f => { offNote = f; };
 export async function say(t, g = 'f', key, auto) { hush(); if (!on || !voice1) { if (!auto) offNote?.(); return; } const file = key && clips[key], me = ++turn; if (!file || !ac) return device(t, g);
   try { if (!store.has(file)) { const r = await fetch('audio/' + file); if (!r.ok) throw Error(file); const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => ac.decodeAudioData(raw, ok, no)); store.set(file, b); if (store.size > 24) store.delete(store.keys().next().value); }
     if (me !== turn) return; if (rate !== 1) { const a = new Audio('audio/' + file); a.preservesPitch = a.webkitPreservesPitch = true; a.playbackRate = rate; clip = a; a.onended = () => { if (me === turn) clip = null; }; return a.play().catch(() => me === turn && device(t, g)); } const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(master); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; } catch { if (me === turn) device(t, g); } }
-function device(t, g) { const p = pick(g); if (!p) return; sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = ({ om: .84, of: .84, c: 1 }[g] || .92) * rate;
+function device(t, g) { const p = pick(g); if (!p || !heShe(g)) return; t = t.replace(/云帆/g, '匀帆'); /* some devices read 云 with the wrong tone; 匀 is always yún */ sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = ({ om: .84, of: .84, c: 1 }[g] || .92) * rate;
   u.pitch = p.match ? { om: .9, of: .92, c: 1.3 }[g] || 1 : { m: .62, om: .5 }[g] || 1; speechSynthesis.speak(u); }, 60); } // no man's voice on this device: speak lower
+// says a line, then calls f when it is over (or at once when there is no sound); never waits longer than the line could take
+let thenT; export function sayThen(t, g, key, f) { clearInterval(thenT); if (!on || !voice1 || !canSpeak(g) && !clips[key]) return void setTimeout(f, 250); say(t, g, key, 1); const t0 = Date.now(), most = 1600 + t.length * 330, me = turn; let heard = 0; thenT = setInterval(() => { const d = Date.now() - t0; let busy = clip || window.speechSynthesis?.speaking || window.speechSynthesis?.pending; if (turn !== me && !clip) return clearInterval(thenT); if (busy) heard = 1; if (d > most || d > (heard ? 350 : 1700) && !busy) { clearInterval(thenT); f(); } }, 120); }
 export const hush = () => { turn++; clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };

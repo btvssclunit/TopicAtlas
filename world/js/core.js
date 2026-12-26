@@ -91,10 +91,7 @@ export function patch(m, opt) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.city ? '\nuniform float uCity;' : ''}${opt.see ? '\nvarying float vHide; uniform float uPeek;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.city ? 'if (uCity < .999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) >= uCity) discard; // city landmarks fade in only where a city is near' : ''}
-        ${opt.see ? `{ vec3 a_ = uEye, b_ = uFocus + vec3(0., 1., 0.), d_ = b_ - a_; float t_ = dot(vWp - a_, d_) / dot(d_, d_);
-          float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
-          if (t_ < .9) { float r_ = length(vWp - a_ - d_ * clamp(t_, 0., 1.)); float w_ = mix(mix(6., 1.9, smoothstep(0., .6, t_)), mix(.28, .85, smoothstep(.05, .7, t_)), uPeek), f_ = min(smoothstep(w_ * .62, w_, r_), smoothstep(mix(1.5, .3, uPeek), mix(2.6, .7, uPeek), length(vWp - a_)) + step(.0, -t_)); f_ = max(f_, 1. - smoothstep(.12, .45, vWp.y - uFocus.y));
-          if (f_ < n_) discard; } }` : ''}`)
+        ${opt.see ? `{ float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard; }` : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${!opt.plain && !opt.leaf && !opt.board && lit ? `{ float value_ = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
           diffuseColor.rgb = mix(vec3(value_) * vec3(1.025,1.,.96), diffuseColor.rgb, .87); }` : ''}

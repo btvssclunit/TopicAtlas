@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12262211'; import { aside, force as claimed } from './solid.js?v=12262211'; import { boxes } from './props.js?v=12262211';
-import { makePerson, RIG } from './people.js?v=12262211'; import { dressAs } from './include.js?v=12262211';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12262237'; import { aside, force as claimed } from './solid.js?v=12262237'; import { boxes } from './props.js?v=12262237';
+import { makePerson, RIG } from './people.js?v=12262237'; import { dressAs } from './include.js?v=12262237';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -247,7 +247,7 @@ const buf = new Float32Array(N);
 function pose(a, t, dt, att = 0) {
   const p = a.p; if (a.act !== a.was) { a.was = a.act; a.mix = a.q ? .7 : 0; } a.q ||= new Float32Array(N); pack((ACT[a.act] || ACT.idle)(t + (a.off || 0), a), buf);
   if (a.act2) { const b = pack(ACT[a.act2](t + (a.off || 0), a), new Float32Array(N)); for (let i = 0; i < 6; i++) buf[i] = lerp(buf[i], b[i], b[6 + (i / 3 | 0)]); buf[6] = Math.max(buf[6], b[6]); buf[7] = Math.max(buf[7], b[7]); }
-  if (att) { const hold = a.hold ? .35 : .9; buf[6] *= 1 - att * hold; buf[7] *= 1 - att * hold; for (const i of [17, 18, 19, 20, 21, 23]) buf[i] *= 1 - att; if (LOW.test(a.act)) buf[17] = buf[17] / (1 - att || 1e-3) * (1 - att * .4); else if (!a.sits) { buf[14] *= 1 - att; buf[15] *= 1 - att; buf[22] *= 1 - att; } if (a.hold && a.act !== 'crouchphoto') { const c = pack(a.sits ? { a: two(-.55, .1, -.7) } : { a: two(-.45, .1, -1.05) }, new Float32Array(N)); for (let i = 0; i < 6; i++) buf[i] = lerp(buf[i], c[i], att * .8); } }
+  if (att) { const hold = /^bag|trolley/.test(a.act) ? 0 : a.hold ? .35 : .9; /* heavy bags keep hanging down while talking */ buf[6] *= 1 - att * hold; buf[7] *= 1 - att * hold; for (const i of [17, 18, 19, 20, 21, 23]) buf[i] *= 1 - att; if (LOW.test(a.act)) buf[17] = buf[17] / (1 - att || 1e-3) * (1 - att * .4); else if (!a.sits) { buf[14] *= 1 - att; buf[15] *= 1 - att; buf[22] *= 1 - att; } if (a.hold && a.act !== 'crouchphoto') { const c = pack(a.sits ? { a: two(-.55, .1, -.7) } : { a: two(-.45, .1, -1.05) }, new Float32Array(N)); for (let i = 0; i < 6; i++) buf[i] = lerp(buf[i], c[i], att * .8); } }
   if (a.mix > 0) { a.mix -= dt; const k = 1 - Math.exp(-dt * 9); for (let i = 0; i < N; i++) a.q[i] = lerp(a.q[i], buf[i], k); } else a.q.set(buf);
   const q = a.q, wv = p.wave > 0 ? Math.min(1, p.wave * 3) : 0, jo = p.happy > 0 ? 1 : 0, wl = q[6] * (1 - jo), wr = q[7] * (1 - jo) * (1 - wv * (a.hold ? 0 : 1)), wg = q[14], R = (o, k, v, w) => { o.rotation[k] = lerp(o.rotation[k], v, w); };
   R(p.aL, 'x', q[0], wl); R(p.aL, 'z', q[1], wl); R(p.fL, 'x', q[2], wl); R(p.aR, 'x', q[3], wr); R(p.aR, 'z', q[4], wr); R(p.fR, 'x', q[5], wr); if (wr > .5) p.fR.rotation.z = 0;
@@ -370,7 +370,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92, ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12262211').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12262237').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 

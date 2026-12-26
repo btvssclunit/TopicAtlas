@@ -1,8 +1,8 @@
 // 出国流程: buy a ticket, check papers, clear immigration, pass the bag check, listen for the gate, ride, collect an entry stamp.
 // Land route to 新山, ferry to 民丹岛, and the same steps in front of the flights in travel.js and abroad.js.
 // Every hall, ride and place is built on arrival and thrown away on leaving. All text is in data/journeys.json. See docs/journeys_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, smooth, lerp } from './core.js?v=12262211';
-import { PAL } from './people.js?v=12262211';
+import { T, U, G, Paint, MAT, soft, clamp, smooth, lerp } from './core.js?v=12262237';
+import { PAL } from './people.js?v=12262237';
 
 const KEY = 'topicatlas3d.journeys.v1', OX = -900, OZ = -640, FY = 1, { PI, sin, cos, hypot, abs, max, min, floor } = Math;
 const CUT = Symbol('left'), SKIP = Symbol('skipped'), FONT = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif', W = 11, LX = [-6.4, 0, 6.4], LW = [1.4, 1.4, 2.3];
@@ -162,7 +162,7 @@ export function initJourneys(ctx) {
   const store = { v: 1, stamps: {}, words: {}, seals: {}, done: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; for (const k of ['stamps', 'seals', 'done']) if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) for (const i in o[k]) if (o[k][i]) store[k][i] = o[k][i] === true ? 1 : o[k][i]; for (const id in PLACE) if (Array.isArray(o.words?.[id])) store.words[id] = [...new Set(o.words[id].filter(n => Number.isInteger(n) && n >= 0 && n < 3))]; } catch { }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, hcl = () => S.stream === 'HCL', chair = () => /^(chair|pma)$/.test(ctx.ride?.() || ''), $ = (t, c) => { const e = document.createElement('div'); e.id = t; e.hidden = true; e.innerHTML = c || ''; document.body.append(e); return e; };
   const bar = $('jn-bar', '<button class="go"></button><button class="sk"></button><button class="to"></button><button class="ps"></button>'), card = $('jn-card'), cap = $('jn-cap'), veil = $('jn-veil', '<b></b><span></span>'), B = c => bar.querySelector(c); card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite'); cap.setAttribute('role', 'status');
-  const ready = fetch('data/journeys.json?v=12262211').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; const u = D.ui; B('.go').textContent = touch ? u.leave : u.leaveKey; B('.sk').textContent = touch ? u.skip : u.skipKey; B('.to').textContent = touch ? u.go : u.goKey; B('.ps').textContent = u.pass; }).catch(e => { dead = true; console.warn('journeys.json', e); });
+  const ready = fetch('data/journeys.json?v=12262237').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; const u = D.ui; B('.go').textContent = touch ? u.leave : u.leaveKey; B('.sk').textContent = touch ? u.skip : u.skipKey; B('.to').textContent = touch ? u.go : u.goKey; B('.ps').textContent = u.pass; }).catch(e => { dead = true; console.warn('journeys.json', e); });
   const hasVoice = () => ctx.canSpeak ? ctx.canSpeak() : (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang)), quiet = () => ctx.hush?.(), fill = (t, o = {}) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? trip?.[k] ?? '');
 
   /* ---------- waiting on the frame clock, so that leaving or skipping can always stop it ---------- */

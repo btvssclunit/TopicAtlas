@@ -27,3 +27,6 @@
 #dlg .skip,#qtalk .qx{position:absolute;right:-6px;top:-22px;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:#e0483a;color:#fff;border:3px solid #fff;box-shadow:0 4px 0 rgba(120,50,40,.4);display:grid;place-items:center;z-index:3;font-size:28px;font-weight:900;line-height:1}
 #dlg .skip svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
 #dlg .who{max-width:calc(100% - 96px)}
+
+/* every reply can be heard before it is chosen */
+#dlg .pk{display:flex;gap:8px;align-items:stretch;border-radius:22px}#dlg .pk .go{flex:1;min-width:0}#dlg .pk .ear{flex:none;width:58px;justify-content:center;padding:0;font-size:25px;background:#fff3d3}#dlg .pk.on{outline:3px solid var(--gold);outline-offset:2px}
