@@ -2,9 +2,9 @@
 //   coral, three dots  = has something new to say          gold, ! = has a task to give, or is waiting for the player
 //   small and pale     = talked before (small talk)
 // No place draws its own bubble. A place only offers its people in near(all) (see js/tap.js, collect): whoever can be tapped to talk is on that list, so nobody can be forgotten.
-// Bubbles fade out between 20 and 25 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
-import { T, bendAt } from './core.js?v=12270850';
-const FAR = 25, FADE = 20, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
+// Bubbles fade out between 11 and 14 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
+import { T, bendAt } from './core.js?v=12270903';
+const FAR = 14, FADE = 11, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
 const v = new T.Vector3(), q = new T.Vector3();
 /** the place of the crown of a figure (js/people.js) in world numbers; works for people who sit, stand, ride or are children */
 export function crown(p, out = new T.Vector3()) { p.head.getWorldPosition(out); out.y += .5 * (p.root.scale.y || 1); return out; }
@@ -19,12 +19,12 @@ export function initTalkers({ scene, cam, pos, W, calm, people, outside = () => 
   const ring = new T.Mesh(new T.RingGeometry(.5, .62, 28).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#e2604d', transparent: true, opacity: .85, depthWrite: false, fog: false })); ring.visible = false; scene.add(ring);
   const shown = o => { for (; o; o = o.parent) { if (!o.visible) return false; if (o === scene) return true; } return true; }, grow = new WeakMap(); let list = [];
   // a person: { p: figure, state: 'fresh' | 'task' | 'old', key, r: how near one must be }
-  function update(dt, time, on) { list = []; const px = innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360), out = outside();
+  let calmed = 0; function update(dt, time, on, guided = false) { calmed += ((guided ? 1 : 0) - calmed) * (1 - Math.exp(-dt * 5)); /* following the arrows: only the person right here and the one with the task keep a bubble */ list = []; const px = innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360), out = outside();
     if (on) for (const n of people()) { if (!n.p?.head || !shown(n.p.root)) continue; crown(n.p, v); n.d = Math.hypot(v.x - pos.x, v.z - pos.z); if (n.d > FAR) continue; n.x = v.x; n.y = v.y; n.z = v.z; list.push(n); }
     list.sort((a, b) => a.d - b.d); list.length = Math.min(list.length, MOST); const me = list[0] && list[0].d < Math.min(list[0].r || 2.6, 3) ? list[0] : null, boxes = [];
     list.forEach((n, i) => { const want = n === me ? .86 : SIZE[n.state], k0 = grow.get(n.p) ?? want * .4, g1 = k0 + (want - k0) * (1 - Math.exp(-dt * 10)); let k = g1; grow.set(n.p, g1); let y = n.y + .06 + (calm || n.state === 'old' ? 0 : Math.sin(time * 2.4 + i) * .04) - (out ? bendAt(n.x, n.z) : 0);
       q.set(n.x, y, n.z).applyMatrix4(cam.matrixWorldInverse); const dz = -q.z; if (dz > .3) { const s = px / dz, X = q.x * s; k = Math.max(k, (n.state === 'old' ? 17 : 29) / s); /* never too small to see */ let Y = q.y * s; const h = k * s; for (let t = 0; t < 8; t++) { const hit = boxes.find(b => Math.abs(b[0] - X) < (b[2] + h) * .46 && Y < b[1] + b[2] && Y + h > b[1]); if (!hit) break; const up = hit[1] + hit[2] + 3 - Y; Y += up; y += up / s; } boxes.push([X, Y, h]); }
-      at.setXYZW(i, n.x, y, n.z, k); look.setXY(i, FRAME[n.state], (n.state === 'old' && n !== me ? .85 : 1) * Math.max(0, Math.min(1, (FAR - n.d) / (FAR - FADE)))); n.top = y + (out ? bendAt(n.x, n.z) : 0); n.k = k; });
+      at.setXYZW(i, n.x, y, n.z, k); look.setXY(i, FRAME[n.state], (n.state === 'old' && n !== me ? .85 : 1) * Math.max(0, Math.min(1, (FAR - n.d) / (FAR - FADE))) * (n === me || n.state === 'task' ? 1 : 1 - calmed * Math.max(0, Math.min(1, (n.d - 2.6) / 1.2)))); n.top = y + (out ? bendAt(n.x, n.z) : 0); n.k = k; });
     geo.instanceCount = list.length; mesh.visible = list.length > 0; at.needsUpdate = look.needsUpdate = true;
     ring.visible = !!me && !me.next; if (me) { const r = me.p.root; r.getWorldPosition(v); ring.position.set(v.x, v.y + .07 - (out ? bendAt(v.x, v.z) : 0), v.z); const k = calm ? 1 : 1 + Math.sin(time * 4) * .06; ring.scale.set(k, 1, k); } }
   return { update, ring, mesh, meet, met: k => met.has(k), get list() { return list; }, get near() { return list[0] || null; } };

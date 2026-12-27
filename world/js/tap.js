@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12270850';
-import { makeMarker } from './beacon.js?v=12270850'; import { crown } from './talkers.js?v=12270850';
-import { initDoors } from './doors.js?v=12270850'; import { STAGES, STATION } from './farstage.js?v=12270850';
+import { T, bendAt } from './core.js?v=12270903';
+import { makeMarker } from './beacon.js?v=12270903'; import { crown } from './talkers.js?v=12270903';
+import { initDoors } from './doors.js?v=12270903'; import { STAGES, STATION } from './farstage.js?v=12270903';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -177,6 +177,7 @@ export function initTap(ctx) {
   document.addEventListener('click', e => { if (e.isTrusted && e.target.closest?.('.next, .chk, .opts button, .picks button')) helper.learnt('card'); }, true);
 
   return {
+    get guiding() { return lead.on && !!lead.path; },
     touch(e) { if (getMode() !== 'play' || ctx.eyes() || ctx.rides.kind === 'bus') return false; go = null; access.stop(); const x = e.clientX, y = e.clientY, it = pick(x, y), who = person(x, y), mine = who && list.filter(i => i.p?.p === who.f && !i.lock).sort((a, b) => TALK.test(a.label) - TALK.test(b.label))[0]; if (mine) { start(mine); return true; } const sign = it?.p?.p && ctx.talkers.list.find(q => q.p === it.p.p), b = sign && pix(sign.x, sign.top + sign.k * .55, sign.z), onSign = b && hyp(b[0] - x, b[1] - y) < 26; /* the bubble itself was tapped */ if (who && !onSign) { idle = 0; greet(who.f); who.f.root.getWorldPosition(f0); if (it && !it.lock && hyp(it.x - f0.x, it.z - f0.z) < 1.7) start(it); /* somebody who works at a stall: a wave, and then the stall */ return true; } if (!onSign && !(it && it.hit < .45 && !it.self) && ctx.sign?.(x, y)) return true; /* a board under the finger is read, js/signread.js */ const to = it || building(x, y); if (!to) return false; start(to); return true; },
     sees: i => !hidden(i), talkers: ctx.talkers, people, greet, person, figures, used: n => { const i = n && list.find(i => i.p && i.label === (n.n ? '聊天 · ' + n.n.v.name : n.label) && hyp(i.x - pos.x, i.z - pos.z) < i.r * 1.4); used(i); },
     crowd() { const Z = zone(), g = Z ? base(Z) : travel.active && { x: travel.OX, z: TZ, y: 0 }; if (!g) return []; const n0 = Z && test(Z).act?.n; return (Z ? folk(Z) : travel.cur?.people || []).filter(p => p !== n0 && p.x !== undefined && Math.abs((p.y || 0) + (g.y || 0) - pos.y) < 2).map(p => [p.x + g.x, p.z + g.z, .87]).concat(((Z ? room(Z) : travel.cur)?.rounds || []).filter(c => c.length > 2 && pos.y - g.y < 4).map(c => [c[0] + g.x, c[1] + g.z, c[2] + .4])); }, // people in a place, so that the way goes round them

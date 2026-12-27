@@ -2,9 +2,9 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270850';
-import * as LAND from './world.js?v=12270850'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12270850'; import { planted } from './flora.js?v=12270850'; import { thin, fatten } from './kept.js?v=12270850';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12270903';
+import * as LAND from './world.js?v=12270903'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12270903'; import { planted } from './flora.js?v=12270903'; import { thin, fatten } from './kept.js?v=12270903';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -63,7 +63,7 @@ export function initSolid({ scene, fix = true, skip = [], past = null }) {
   info.raster = performance.now() - t0; if (fix) { const n = circles.length, zero = o => { const a = o.instanceMatrix.array, L = []; for (let i = 0; i < o.count; i++) if (!a[i * 16] && !a[i * 16 + 1] && !a[i * 16 + 2] && !a[i * 16 + 5]) L.push(i); return L; }; posts(info); const more = circles.slice(n).flat(); plants(scene, info); const b = thin(bits), d = thin(pads); kept = { base: base.slice(), bitsR: b.runs, bitsV: b.v, padsR: d.runs, padsV: d.v, posts: Float64Array.from(more), gone: Int32Array.from(forest(scene).flatMap((o, k) => zero(o).flatMap(i => [k, i]))) }; } } info.ms = performance.now() - t0; 
   // things built after the start (airport, ride stands, festival stalls) join the field a moment later; give it everything that moves
   const late = (skip = []) => { const t = performance.now(), n = { meshes: 0, posts: 0, plants: 0 }; scene.updateMatrixWorld(true); scan(scene, skip, n); if (n.meshes) plants(scene, n); n.ms = performance.now() - t; return info.late = n; };
-  return { info, late, hit, inside, ask, claim, force, free, find, onRoad, arm, settle, hover, taken };
+  return { info, late, hit, inside, ask, claim, force, free, find, onRoad, arm, seen, turn, settle, hover, taken };
 }
 // everything as it was worked out last time: the same marks, the same small circles, the same shrubs taken out
 function again(scene, skip, info, past) {
@@ -89,10 +89,16 @@ function plants(scene, info) {
 let len = 0, up = 0;
 // how far along this direction before something wide is met. Thin posts are let through: the picture fades those by itself
 function sweep(o, yaw, pt, D) { const s = Math.sin(yaw), c = Math.cos(yaw), h = Math.cos(pt), v = Math.sin(pt); for (let q = 1; q <= D + .3; q += .22) { const x = o.x + s * h * q, y = o.y + v * q, z = o.z + c * h * q; if (inside(x, y, z, .2) && (inside(x + c * .45, y, z - s * .45, .12) || inside(x - c * .45, y, z + s * .45, .12))) return q - .45; } return D; }
+// can the student be seen from there? false when something wider than a lamp post stands in the line of sight
+export function seen(o, yaw, pt, D) { const s = Math.sin(yaw), c = Math.cos(yaw), h = Math.cos(pt), v = Math.sin(pt); for (let q = .9; q <= D; q += .2) { const x = o.x + s * h * q, y = o.y + v * q, z = o.z + c * h * q, w = .2; if (inside(x, y, z, .06) && inside(x + c * w, y, z - s * w, .06) && inside(x - c * w, y, z + s * w, .06)) return false; } return true; }
+// the smallest turn that brings the student back into sight
+export function turn(o, yaw, pt, D, list = [.25, -.25, .5, -.5, .75, -.75, 1.05, -1.05, 1.4, -1.4]) { if (seen(o, yaw, pt, D)) return 0; for (const m of [.2, .1, 0]) for (const a of list) if (seen(o, yaw + a, pt, D) && seen(o, yaw + a + m, pt, D) && seen(o, yaw + a - m, pt, D)) return a; return 0; }
 const NEAR = 3.6; // never closer than this: a head filling the picture is worse than something fading in front of it
 export function arm(o, yaw, pt, D, dt, snap) {
   let best = sweep(o, yaw, pt, D), lift = 0; if (best < D * .72) for (let u = .16; u < .9 && pt + u < 1.25; u += .16) { const h = sweep(o, yaw, pt + u, D); if (h > best + .6) { best = h; lift = u; } if (h > D * .8) break; }
   for (const e of [-.13, .13]) best = Math.min(best, Math.max(sweep(o, yaw + e, pt + lift, D), best * .8)); // feel a wall coming before it arrives
+  // a roof or a bridge close overhead: look from lower down, under it, and never through it
+  if (best < Math.min(D, 6)) for (let u = -.16; pt + u > .1; u -= .16) { const h = sweep(o, yaw, pt + u, D); if (h > best + .4) { best = h; lift = u; } if (h > Math.min(D, 6)) break; }
   best = Math.max(best, NEAR); if (snap || !len) { len = best; up = lift; } else { len = lerp(len, best, 1 - Math.exp(-dt * (best < len ? 13 : 1.8))); up = lerp(up, lift, 1 - Math.exp(-dt * (lift > up ? 7 : 1.8))); }
   let d = Math.min(D, len); const P = pt + up, s = Math.sin(yaw) * Math.cos(P), c = Math.cos(yaw) * Math.cos(P), v = Math.sin(P); for (let i = 0; i < 24 && d > NEAR && inside(o.x + s * d, o.y + v * d, o.z + c * d, .2); i++) d -= .25; // never stop inside anything, thin or wide
   return [d, P];

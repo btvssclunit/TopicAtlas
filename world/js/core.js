@@ -91,10 +91,7 @@ export function patch(m, opt) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL.uni}\n${GLSL.ink}\nuniform sampler2D uField;${opt.city ? '\nuniform float uCity;' : ''}${opt.see ? '\nvarying float vHide; uniform float uPeek;' : ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         ${opt.city ? 'if (uCity < .999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) >= uCity) discard; // city landmarks fade in only where a city is near' : ''}
-        ${opt.see ? `{ float n_ = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (vHide > n_ + .001) discard;
-          vec2 h_ = uFocus.xz - uEye.xz, d_ = vWp.xz - uEye.xz; float L_ = max(length(h_), .01), t_ = dot(d_, h_) / (L_ * L_); // a roof or sign just below the camera, between it and the student, fades: bus stops, covered walkways
-          if (L_ > 3.2 && uEye.y > vWp.y - .2 && smoothstep(1.7, 2.2, vWp.y - uFocus.y) * smoothstep(.86, .7, t_) * smoothstep(-.5, -.3, t_) * smoothstep(5., 4., abs(d_.x * h_.y - d_.y * h_.x) / L_) * .9 > n_ + .001) discard;
-          if (L_ > 2.4 && smoothstep(.5, .8, vWp.y - uFocus.y) * smoothstep(1., 1.5, L_ * (1. - t_)) * smoothstep(-.02, .02, t_) * smoothstep(.8, .5, abs(d_.x * h_.y - d_.y * h_.x) / L_) * .85 > n_ + .001) discard; /* a lamp post or a signal post standing right in the line of sight */ }` : ''}`)
+        ${opt.see ? 'if (vHide > .5) discard; // a whole tree in front of the student steps aside; nothing is ever drawn as dots' : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${!opt.plain && !opt.leaf && !opt.board && lit ? `{ float value_ = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
           diffuseColor.rgb = mix(vec3(value_) * vec3(1.025,1.,.96), diffuseColor.rgb, .87); }` : ''}
