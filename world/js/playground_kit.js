@@ -1,7 +1,7 @@
 // What stands in the playgrounds and the fitness corner: positions, still shapes, and the parts that move.
 // Heights and positions are measured from the middle of each ground. js/singapore.js and js/props.js draw the still shapes with their own places,
 // so they join the scenery they stand in; js/playground.js moves the rest. Looks studied from HDB and NParks playgrounds, nothing copied.
-import { T, G, Paint, clamp, lerp } from './core.js?v=12271924';
+import { T, G, Paint, clamp, lerp } from './core.js?v=12272025';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const F = .08; // top of the rubber floor
 const Y = '#f7c04a', R = '#e2604d', B = '#3c7ec0', GR = '#7ccb5c', T1 = '#3fb3ac', OR = '#f0836a', ST = '#c9d2d4', DK = '#4d5a58', WH = '#fffaf0', FB = '#2f7fb0';
@@ -30,6 +30,13 @@ export const DRAGON = { id: 'dragon', x: 42, z: 26, half: [5.4, 5.4], slides: [s
   nav: [pad(1.32, 1.88, -4.62, -4, F, 'foot'), stairs(1.32, 1.88, -4.02, -2.35, 5, 1.3, 1), pad(1.12, 2.08, -2.4, -1.3, 1.3, 'high')], mouth: { d: [1.6, -1.35] }, foot: { x: 1.6, z: -4.42, yaw: 0 }, way: { d: [[1.6, -4], [1.6, -2.3], [1.6, -1.38]] }, queue: [[1.6, -4.6], [1.05, -4.85], [.45, -4.75], [-.1, -4.9]],
   hoops: [[.05, -2.05, -.75, T1], [-.72, -2.72, -.6, Y], [-1.6, -3.2, -.38, OR], [-2.55, -3.48, -.16, B], [-3.55, -3.55, .06, GR]],
   nodes: { a: [1.6, 2.2], b: [3.35, 1], c: [3.4, -2.2], d: [3, -4.6], e: [1.6, -4.7], g: [.35, .9], h: [-.9, .3], i: [-.35, -4.6] }, edges: 'ab bc cd de ag gh ei' };
+
+// two smaller playgrounds: steps at the back, a high floor, one slide in front and one at the side
+const tower = (id, x, z) => ({ id, x, z, half: [4.4, 4.4], slides: [slide('s', 1, 0, PI / 2, 1.5, GR), slide('t', 0, 1, 0, 1.5, Y)],
+  nav: [pad(-.3, .3, -3.5, -2.85, F, 'foot'), stairs(-.3, .3, -2.87, -.98, 5, 1.5, 1), pad(-.72, .72, -1.02, .8, 1.5, 'high')], mouth: { t: [0, .68], s: [.68, 0] }, foot: { x: 0, z: -3.2, yaw: 0 },
+  way: { s: [[0, -2.85], [0, -.8], [0, 0], [.6, 0]], t: [[0, -2.85], [0, -.8], [0, .6]] }, queue: [[0, -3.5], [-.6, -3.7], [-1.2, -3.6], [-1.8, -3.7]],
+  back: { t: [[1.5, 4], [4.1, 3.4], [4.1, -3.3], [1.2, -3.9]], s: [[4.1, -3.3], [1.2, -3.9]] }, nodes: { a: [1.5, 4], b: [4.1, 3.4], c: [4.1, -3.3], e: [1.2, -3.9] }, edges: 'ab bc ce' });
+export const TOWERS = [tower('tower1', -63, 65), tower('tower2', 76.6, 22.6)];
 
 /* ---------- drawing help ---------- */
 const V1 = new T.Vector3(), UP = new T.Vector3(0, 1, 0), QQ = new T.Quaternion(), EE = new T.Euler(), unit = (() => { let g; return () => g ||= new T.BoxGeometry(1, 1, 1).toNonIndexed(); })();
@@ -86,6 +93,11 @@ export function drawFit(p, k) { const { circles, board, armBench, pebble } = k, 
 }
 
 /* ---------- the dragon: a slide for a tongue, steps up its back and hoops to walk through ---------- */
+export function drawTower(p, D, circles) { const c0 = (x, z, r) => circles.push([x, z, r]), H = 1.5; floor(p, T1, -4.4, 4.4, -4.2, 4.2, F - .012); spot(p, '#f7a3b6', 0, 3.5, .8, F); spot(p, '#8fd06a', 3.5, 0, .8, F); spot(p, OR, 0, -3.3, .7, F);
+  for (const a of [-1, 1]) for (const b of [-1, 1]) { p.add(G.cyl(1, 1, 8), B, [a * .84, 1.9, b * .9 - .05], { s: [.08, 3.8, .08] }); c0(a * .84, b * .9 - .05, .16); } q(p, B, 0, H - .1, -.1, 1.76, .1, 1.9); p.add(G.dome(), R, [0, 3.7, -.05], { s: [1.35, .75, 1.4], grad: [.85, 1.08] }); q(p, WH, 0, 3.64, -.05, 1.9, .08, 2);
+  for (let i = 0; i < 5; i++) q(p, i % 2 ? Y : WH, 0, 0, -2.87 + (i + .5) * .378, .84, (i + 1) * .3, .38); for (const s of [-1, 1]) { bar(p, R, [s * .46, .85, -2.85], [s * .46, 2.35, -1], .035); bar(p, R, [s * .46, 0, -2.85], [s * .46, .85, -2.85], .035); rail(p, Y, [s * .46, H, -1], [s * .84, H, -.95], .85); }
+  rail(p, Y, [-.84, H, -.95], [-.84, H, .85], .85, 7); for (const s of [-1, 1]) { rail(p, Y, [.84, H, s < 0 ? -.95 : .46], [.84, H, s < 0 ? -.46 : .85], .85, 3); rail(p, Y, [s * .84, H, .85], [s * .44, H, .85], .85, 2); }
+  for (const S of D.slides) lane(p, S); for (const z of [-2.5, -1.95, -1.4]) c0(0, z, .42); c0(0, 0, .8); for (const d of [1.35, 1.9, 2.4]) { c0(0, d, .4); c0(d, 0, .4); } }
 export function drawDragon(p, circles) { const D = DRAGON, c0 = (x, z, r) => circles.push([x, z, r]), body = '#e8743b', dark = '#d65f31';
   for (let i = 0; i < 3; i++) p.add(G.cyl(1, 1, 32), '#ecd8ab', [0, D.sand - .03, -1], { s: [5.4 - i * 1.7, .06 + i * .0006, 4.2 - i * 1.3], j: 0, grad: [1, 1] });
   for (let i = 0; i < 5; i++) { q(p, i % 2 ? Y : T1, 1.6, 0, -4.02 + (i + .5) * .334, .84, (i + 1) * .26, .336); } q(p, body, 1.6, 0, -1.72, 1.36, 1.3, 1.34); q(p, WH, 1.6, 1.24, -1.72, 1.4, .07, 1.38);

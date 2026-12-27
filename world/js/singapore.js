@@ -1,8 +1,8 @@
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { PLAY, FIT, drawPlay, drawFit } from './playground_kit.js?v=12271924';
-import { reads } from './signread.js?v=12271924'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12271924';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12271924';
-import { circles, boxes, movers } from './props.js?v=12271924'; import { onRoad } from './solid.js?v=12271924'; import { buildRoad } from './road.js?v=12271924'; import { buildBridgeLifts } from './bridge_lift.js?v=12271924'; import { buildTownland } from './townland.js?v=12271924'; import { buildCanal, buildGreens } from './canal.js?v=12271924';
+import { PLAY, FIT, TOWERS, drawPlay, drawFit, drawTower } from './playground_kit.js?v=12272025';
+import { reads } from './signread.js?v=12272025'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from './core.js?v=12272025';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from './world.js?v=12272025';
+import { circles, boxes, movers } from './props.js?v=12272025'; import { onRoad } from './solid.js?v=12272025'; import { buildRoad } from './road.js?v=12272025'; import { buildBridgeLifts } from './bridge_lift.js?v=12272025'; import { buildTownland } from './townland.js?v=12272025'; import { buildCanal, buildGreens } from './canal.js?v=12272025';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -210,7 +210,7 @@ export function buildSingapore(scene) {
     for (const [x, z] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) p.cyl(C.gold, x, 0, z, .12, .12, 4, {}, 8); p.box(C.blue, 0, 1.6, 0, 2.6, .18, 2.6, .05).add(G.cyl(0, 1, 4), C.coral, [0, 4.6, 0], { s: [2.2, 1.3, 2.2], r: [0, PI / 4, 0] }).box(C.red, 0, 1.8, -1.2, 2.4, .7, .1, .04);
     p.add(rbox(1, .14, 3.3, .05), C.gold, [0, .95, 2.65], { r: [.52, 0, 0] }); for (const s of [-.5, .5]) p.add(rbox(.13, .4, 3.3, .05), C.red, [s, 1.05, 2.65], { r: [.52, 0, 0] }); for (let i = 0; i < 5; i++) p.bar(C.lilac, [-2.3 + i * .22, .2 + i * .34, -.5], [-2.3 + i * .22, .2 + i * .34, .5], .05);
     p.bar(C.lilac, [-2.4, 0, -.5], [-1.2, 1.9, -.5], .06).bar(C.lilac, [-2.4, 0, .5], [-1.2, 1.9, .5], .06); circles.push([0, 0, 1.7], [0, 2.6, .7], [0, 3.6, .6], [-2, 0, .7]); for (const [x, c] of [[3.2, C.red], [3.9, C.teal]]) { p.cyl(C.stone2, x, 0, x - 5, .14, .1, .5, {}, 8).ball(c, x, .85, x - 5, [.28, .3, .55]).bar(C.white, [x - .3, 1.15, x - 4.8], [x + .3, 1.15, x - 4.8], .04); circles.push([x, x - 5, .45]); } vivid(p);
-  }; place(scene, -63, 65, climb); place(scene, 76.6, 22.6, climb); // two playgrounds of the same kind
+  }; void climb; for (const D of TOWERS) place(scene, D.x, D.z, p => { drawTower(p, D, circles); vivid(p); }); // two playgrounds of the same kind
   place(scene, -69.3, 57.5, p => { p.cyl(C.green2, 0, 0, 0, .09, .09, 2.7, {}, 8).box(C.green2, 0, 2.2, 0, 2.1, .7, .14, .06); board('公园连道', 0, 2.55, .08, 1.95, .58, { bg: '#2f9e62' }); board('公园连道', 0, 2.55, -.08, 1.95, .58, { bg: '#2f9e62', ry: PI }); circles.push([0, 0, .14]); });
   place(scene, -47.5, 57.8, (p, g, f) => { for (let i = 0; i < 4; i++) { const x = (i % 2) * 2.6, z = (i >> 1) * 2; p.box(C.brick, x, 0, z, 2, .5, 1, .06).q('#7a5a42', x, .45, z, 1.8, .08, .8); for (let k = 0; k < 5; k++) { f.ball(k % 2 ? C.green : '#9bd65f', x - .7 + k * .35, .72, z, [.24, .28, .3], {}, 0); if (i % 2) f.ball([C.red, C.gold][i >> 1], x - .7 + k * .35, .86, z + .2, .1, {}, 0); } boxes.push([x - 1, x + 1, z - .5, z + .5]); } p.q(C.dark, 1.3, 0, -1.06, .12, 1.3, .08).q(C.wood, 1.3, 1.1, -1.06, 2.2, .7, .06); board('社区园圃', 1.3, 1.45, -1.02, 2.1, .6, { bg: '#2f9e62' }); });
   /* 家庭: three blocks with open void decks */

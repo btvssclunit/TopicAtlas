@@ -1,7 +1,7 @@
 // 组屋: fronts, backs and end walls of every HDB block. See docs/20261226_组屋外观研究.md for the study behind it.
 // One drawn picture (the sheet) holds every window, gate, bicycle, plant and shirt, so a whole window costs two triangles near or far.
 // Nothing here blocks a walker: posts and walls (k.post, k.solid) stay exactly where they were in js/estate.js.
-import { T, G, MAT, soft } from './core.js?v=12271924';
+import { T, G, MAT, soft } from './core.js?v=12272025';
 
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, round = Math.round;
 const H = (a, b = 0, c = 0) => { const s = sin(a * 12.9898 + b * 78.233 + c * 37.719 + 4.7) * 43758.5453; return s - Math.floor(s); };
@@ -221,11 +221,11 @@ export function install(Kit, TYPES, { K0, FH, VD }) {
         for (const x of [-9.5, 9.5]) core(k, x, 5.2, top, { num, w: 3.8, d: 2.6, col: '#a8523d', c: '#e9a58c' }); k.table(-3.2, -.4).table(3.4, .2).letterbox(0, -2.4); k.racks(-1, 2.2, 3); for (let i = 0; i < 7; i++) k.shrub(-6 + i * 2, 6.2, i); for (let i = 0; i < 4; i++) k.post(-6 + i * 4, 6.2, .55); });
     },
     // 1981: four round towers of homes joined like a clover leaf
-    clover81(k, { F = 14, num = '30', r = 4.5, e = 4.7 }) {
-      const top = VD + F * FH, W = '#f6efe0', B = '#c9765a'; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * e, z = sz * e; k.cyl(W, x, VD, z, r, r, F * FH, { n: 20, far: 1 }).cyl(B, x, top, z, r + .35, r + .35, .5, { n: 20, far: 1 }).cyl('#e6dfcf', x, 0, z, 1.1, 1.1, VD, { n: 10 }).cyl('#e6dfcf', x, VD - .02, z, r, r, .03, { n: 20 }); k.post(x, z, 1.15);
-        for (let i = 0; i < 9; i++) { const a = Math.atan2(sx, sz) + (i - 4) * .46; k.at(x + sin(a) * r, 0, z + cos(a) * r, a, () => { const wide = i % 2 === 0, kit = i === 2 || i === 6; for (let f = 0; f < F; f++) { const y = VD + f * FH, q = H(i + sx * 9, f, sz); k.tx(C.brick, 0, y, .07, r * .47, .88, 0, { c: '#d98a6c' }).b(K0.white, 0, y - .1, 0, r * .48, .13, .26, 0, 4); if (wide) { k.wn(kit ? pick(KIT, q) : pick(BED, q), 0, y + 1, .04, 1.5, 1.24, 0, { flip: q > .5 }); if (kit && q < .6) rack(k, 0, y + .92, .06, 0, q, 1.4); else if (!kit && q > .66) cond(k, 0, y + .16, .06, 0); } else k.tx(C.loo, 0, y + 1.35, .04, .62, .7, 0); } if (wide) { k.b(W, 0, 0, -.5, .5, VD, .5); k.post(0, -.5, .36); } else pipe(k, .55, 0, VD, top, 0); }); } }
+    clover81(k, { F = 20, num = '259', r = 4.5, e = 4.7 }) {
+      const top = VD + F * FH, W = '#fbfbf8', B = '#dfe5e8'; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * e, z = sz * e; k.cyl(W, x, VD, z, r, r, F * FH, { n: 20, far: 1 }).cyl(B, x, top, z, r + .35, r + .35, .5, { n: 20, far: 1 }).cyl('#e6dfcf', x, 0, z, 1.1, 1.1, VD, { n: 10 }).cyl('#e6dfcf', x, VD - .02, z, r, r, .03, { n: 20 }); k.post(x, z, 1.15);
+        for (let i = 0; i < 9; i++) { const a = Math.atan2(sx, sz) + (i - 4) * .46; k.at(x + sin(a) * r, 0, z + cos(a) * r, a, () => { const wide = i % 2 === 0, kit = i === 2 || i === 6; for (let f = 0; f < F; f++) { const y = VD + f * FH, q = H(i + sx * 9, f, sz); k.b('#93a9b6', 0, y + .95, 0, r * .47, 1.3, .1, 0, 48).b(K0.white, 0, y - .1, 0, r * .48, .13, .26, 0, 4); if (wide) { k.wn(kit ? pick(KIT, q) : pick(BED, q), 0, y + 1, .04, 1.5, 1.24, 0, { flip: q > .5 }); if (kit && q < .6) rack(k, 0, y + .92, .06, 0, q, 1.4); else if (!kit && q > .66) cond(k, 0, y + .16, .06, 0); } else k.tx(C.loo, 0, y + 1.35, .04, .62, .7, 0); } if (wide) { k.b(W, 0, 0, -.5, .5, VD, .5); k.post(0, -.5, .36); } else pipe(k, .55, 0, VD, top, 0); }); } }
       k.b('#e6dfcf', 0, 0, 0, 5, top + 2.8, 5).b(B, 0, top + 2.8, 0, 5.6, .4, 5.6).solid(-2.5, 2.5, -2.5, 2.5).lift(0, 2.52).tx(C.lift, 0, 0, 2.6, 1.8, 2.25, 0, { far: 0 }); for (let f = 0; f < F; f++) for (const s of [0, 1, 2, 3]) { const [a, b] = out(s); k.tx(s ? C.breeze : C.stair, a * 2.53, VD + f * FH + .4, b * 2.53, 1.1, 1.7, s); if (!s) k.stairAt(0, VD + f * FH + 1.5, 2.56, 1, 1, .05 + (F - f) / F * .3); }
-      for (const [ry, f] of [[0, 0], [PI, 2]]) k.sign(num, 0, top + 1.6, f ? -2.56 : 2.56, 2.6, 1.7, { ry, bg: '#e6dfcf', fg: '#8a4534' }); k.sign(num, 0, 2.8, 2.56, 1.1, .6, { bg: B, fg: '#fffaf0' }); lobby(k, -1.6, 2.56, F, B); k.table(0, 6.6).letterbox(-6.8, 0, PI / 2);
+      for (const [ry, f] of [[0, 0], [PI, 2]]) k.sign(num, 0, top + 1.6, f ? -2.56 : 2.56, 2.6, 1.7, { ry, bg: '#eef2f3', fg: '#4d6470' }); k.sign(num, 0, 2.8, 2.56, 1.1, .6, { bg: '#4d6470', fg: '#fffaf0' }); lobby(k, -1.6, 2.56, F, B); k.table(0, 6.6).letterbox(-6.8, 0, PI / 2);
     },
     // recent towers: tall panes, ledges for condensers and plants, service yards behind, open garden floors part way up, linked by a bridge
     bto(k, { F = 21, num = ['318A', '318B'], gap = 23 }) {
