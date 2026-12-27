@@ -1,6 +1,6 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12272305'; import * as WR from './wear.js?v=12272305'; import { Face2, paint, SPOT } from './face2.js?v=12272305'; import { tudong } from './tudong.js?v=12272305'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12272305'; import { makeFit } from './fit.js?v=12272305';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12272316'; import * as WR from './wear.js?v=12272316'; import { Face2, paint, SPOT } from './face2.js?v=12272316'; import { tudong } from './tudong.js?v=12272316'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12272316'; import { makeFit } from './fit.js?v=12272316';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
