@@ -1,8 +1,8 @@
 // 水从哪里来: two places on the Singapore map that are not topics. 滨海堤坝 (barrage) and 麦里芝蓄水池 (macritchie), on stages of js/farstage.js.
 // place: 1 means no topic, no painted board. Spots are the things to look at; their words and pictures are in data/farstage.json and draw() below.
 // Every exhibit is our own drawing. Facts: docs/20261227_本地社区活动_真实例子.md, part 四.
-import { T, U, G, Paint, MAT, lerp } from './core.js?v=12271131';
-import { FLORA } from './flora.js?v=12271131';
+import { T, U, G, Paint, MAT, lerp } from './core.js?v=12271141';
+import { FLORA } from './flora.js?v=12271141';
 const { PI, sin, cos, abs, hypot } = Math, BOX = new T.BoxGeometry(1, 1, 1).toNonIndexed(), flat = { grad: [1, 1] };
 const GLASS = '#a9cdd8', FRAME = '#e9eceb';
 // a tower in the distance: slabs of glass and pale floor lines
