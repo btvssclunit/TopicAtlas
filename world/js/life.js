@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270810'; import { aside, force as claimed, raster } from './solid.js?v=12270810'; import { boxes } from './props.js?v=12270810';
-import { makePerson, RIG } from './people.js?v=12270810'; import { dressAs } from './include.js?v=12270810';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12270816'; import { aside, force as claimed, raster } from './solid.js?v=12270816'; import { boxes } from './props.js?v=12270816';
+import { makePerson, RIG } from './people.js?v=12270816'; import { dressAs } from './include.js?v=12270816';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -275,7 +275,7 @@ class Troupe {
   // each job adds a piece of geometry; run one per frame while the student is still far away
   bone(o, inv = new T.Matrix4()) { this.bones.push(o); this.inv.push(inv); return this.bones.length - 1; }
   addPerson(a) { const p = a.p, s = p.mesh.skeleton, g = p.mesh.geometry, at = this.bones.length; s.bones.forEach((b, i) => this.bone(b, s.boneInverses[i])); a.sc = p.root.scale.y; a.fixed = p.root; this.jobs.push({ g, at, own: 1 }); a.headBone = at + s.bones.indexOf(p.head); a.grips = []; a.has = 0; p.mesh.removeFromParent(); p.disc.removeFromParent(); p.face.removeFromParent();
-    for (const [h, when] of [...[a.hold || []].flat().map(h => [h, a.late ? 'day' : '']), ...(a.late ? [[a.late, 'late']] : [])]) { const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); if (!q.p.length) continue; let o = new T.Object3D(); // o: where the thing is fastened, in the hand's own space. Never use the skeleton's rest matrices here: they belong to the skin
+    for (const [h, when] of [...[a.hold || []].flat().map(h => [h, a.late ? 'day' : '']), ...(a.late ? [[a.late, 'late']] : [])]) { if (!HOLD[h]) { console.warn('nothing to hold called', h); continue; } const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); if (!q.p.length) continue; let o = new T.Object3D(); // o: where the thing is fastened, in the hand's own space. Never use the skeleton's rest matrices here: they belong to the skin
       if (side === 'S') { a.sway = o; o.position.set(0, .7 - RIG.chest, .33); p.chest.add(o); } else if (side === 'H') p.head.add(o); else if (side === 'B') { o.position.y = (p.rig?.head ?? RIG.head) - (p.rig?.chest ?? RIG.chest) - RIG.head + RIG.chest; p.chest.add(o); }
       else { const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); (a.props ||= {})[h] = o; a.has = a.has === 2 || TWO.test(h) || a.has && a.hasR !== R ? 2 : 1; a.hasR = R; const lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; if (lv) a.grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } }
       if (when) { const w = new T.Object3D(); o.add(w); (a.swap ||= {})[when] = w; o = w; } this.jobs.push({ g: q.geometry(), at: this.bone(o), one: 1 }); }
@@ -428,7 +428,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12270810').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12270816').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -530,7 +530,7 @@ export function initLife(ctx) {
 }
 
 // for people who are not part of a crowd (festival hosts): fasten things to their hands and hold a pose. Call the returned function after p.update
-export function give(p, hold, act = 'hold') { const own = [], grips = []; let has = 0, hasR = false; for (const h of [hold].flat()) { const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r), lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } const o = new T.Mesh(q.geometry(), MAT.solid); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); own.push(o); if (lv) grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); has = has || TWO.test(h) ? 2 : 1; hasR = R; }
+export function give(p, hold, act = 'hold') { const own = [], grips = []; let has = 0, hasR = false; for (const h of [hold].flat()) { if (!HOLD[h]) { console.warn('nothing to hold called', h); continue; } const [side, draw, hang] = HOLD[h], q = new Paint(); draw(q); const R = side === 'R', f = R ? p.fR : p.fL, m = Object.values(p.mounts || {}).find(m => m.bone === f && m.at[1] < -.2 && !m.r), lv = hang ? 'hang' : LEVEL.test(h) ? h : ''; for (const l of [q.p, q.n]) for (let i = 0; i < l.length; i += 3) { const y = l[i + 1], z = l[i + 2]; if (hang) { if (l === q.p) l[i + 1] = y + .41; } else if (!lv) { l[i + 1] = -z; l[i + 2] = y; } } const o = new T.Mesh(q.geometry(), MAT.solid); o.position.set(...(m ? m.at : [0, -(p.rig?.fore ?? .22) - .02, .012])); f.add(o); own.push(o); if (lv) grips.push({ o, h: lv, arm: R ? p.aR : p.aL, f }); has = has || TWO.test(h) ? 2 : 1; hasR = R; }
   const a = { p, act, seed: 1.3, sc: p.root.scale.y || 1, grips, has, hasR }; const step = (dt, t, att = 0) => pose(a, t, dt, att); step.dispose = () => own.forEach(o => { o.removeFromParent(); o.geometry.dispose(); }); return step; }
 
 export { Troupe, pose as strike, HOLD, RIDE, SET }; // the crowd on trains, platforms and buses (transit_crowd.js) is made of the same people

@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12270810';
+import { initMusic } from './music.js?v=12270816';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 export function start() {
   if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;

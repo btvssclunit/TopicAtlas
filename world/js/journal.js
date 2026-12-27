@@ -1,7 +1,7 @@
 // 我的足迹: every finished question becomes a post that looks like a photo feed. Private: kept on this device, nobody else sees it, no likes, no comments.
 // Date, place, picture, question, clues and conclusion fill themselves in. The student only chooses: 我学到了 (one of three sentences and one blank), 我的感受, 我还想知道.
 // No free typing. `own` is kept empty in every post for a text box that a teacher may switch on later: draw it at the line marked OWN.
-import { sign } from './skip.js?v=12270810';
+import { sign } from './skip.js?v=12270816';
 const KEY = 'topicatlas3d.journal.v1', PICS = 'topicatlas3d.photos.v1', MAX = 18, obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FEEL = ['很好奇', '吓了一跳', '很开心', '很佩服', '有点难', '很感动', '想再去一次', '要再想一想'];
