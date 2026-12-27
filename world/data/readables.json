@@ -1084,6 +1084,7 @@
   },
   {
    "id": "w_tap",
+   "play": "water",
    "k": "panel",
    "pl": "barrage",
    "t": "怎样处理自来水？",
