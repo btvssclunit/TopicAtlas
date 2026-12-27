@@ -1,9 +1,9 @@
 // The storm canal of the town, drawn: concrete floor, walls and edges, rails, the two culvert mouths, and what stands beside it.
 // Its line and widths are in js/world.js (CANAL, CANAL_W, canalAt). buildGreens fills the ground that used to be under water.
-import { T, MAT } from './core.js?v=12271031';
-import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from './world.js?v=12271031';
-import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from './singapore.js?v=12271031';
-import { circles, boxes } from './props.js?v=12271031';
+import { T, MAT } from './core.js?v=12271032';
+import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from './world.js?v=12271032';
+import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from './singapore.js?v=12271032';
+import { circles, boxes } from './props.js?v=12271032';
 const { hypot, atan2, PI, cos, sin } = Math;
 
 // points every 2 units along the line, each with its direction [x, z, ux, uz]
