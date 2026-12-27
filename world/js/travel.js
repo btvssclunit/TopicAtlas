@@ -1,6 +1,6 @@
 // 环球旅行: an airport with unlimited tickets, a short flight above the clouds, and small walkable versions of real places.
 // Each place is built only when visited and thrown away on leaving. Text lives in data/travel.json. See docs/travel_integration.md.
-import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from './core.js?v=12270757';
+import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from './core.js?v=12270810';
 const OX = 900, OZ = 0, OY = 1, KEY = 'topicatlas3d.travel.v1', PI = Math.PI, sin = Math.sin, cos = Math.cos, V = (x, y, z) => new T.Vector3(x, y, z);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const C = { cream: '#fff3d9', wall: '#f8e6c4', red: '#e2604d', coral: '#ef8468', teal: '#4fb0b0', blue: '#5a9fd0', navy: '#3f5f8a', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', stone: '#cfc8ba', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', white: '#fffaf0', grey: '#8d8a88', ink: '#4a3a33' };
@@ -211,12 +211,12 @@ export function initTravel(ctx) {
   };
   api.camera = dt => { if (shot) { const k = shot.k >= 99 ? 1 : 1 - Math.exp(-dt * shot.k); shot.p.lerp(shot.a, k); shot.l.lerp(shot.b, k); cam.position.copy(shot.p); cam.lookAt(shot.l); lastPos.copy(shot.p); lastLook.copy(shot.l); mix = 1; } else if (mix > 0 && !calm && lastPos.distanceTo(cam.position) < 40) { mix = Math.max(0, mix - dt * 1.8); cam.position.lerp(lastPos, smooth(0, 1, mix)); } else mix = 0; };
   api.floorAt = (x, z, y) => cur ? cur.floor(x - OX, z - OZ, y == null ? 99 : y - OY) + OY : OY; api.groundAt = (x, z) => { if (!cur) return OY; const h = cur.floor(x - OX, z - OZ, 99); return h > 90 ? OY - 3 : h + OY; };
-  api.near = () => { if (!api.ready || busy || ctx.getMode() !== 'play') return null; if (!api.active) { if (!atPort() || pos.y < port.y - .6) return null; const a = pos.x - port.x, b = pos.z - port.z; if (Math.hypot(a + 5.2, b - .8) < 2.2 || Math.hypot(a - 3.6, b - 2.6) < 3.4) return { label: txt().choose, run: board }; if (Math.hypot(a + 2.4, b + 1) < 2.4) return { label: `${txt().talk} · ${D.airport.staff.name}`, run: greet }; return null; }
+  api.quit = () => onEsc?.(); api.near = () => { if (!api.ready || busy || ctx.getMode() !== 'play') return null; if (!api.active) { if (!atPort() || pos.y < port.y - .6) return null; const a = pos.x - port.x, b = pos.z - port.z; if (Math.hypot(a + 5.2, b - .8) < 2.2 || Math.hypot(a - 3.6, b - 2.6) < 3.4) return { label: txt().choose, run: board }; if (Math.hypot(a + 2.4, b + 1) < 2.4) return { label: `${txt().talk} · ${D.airport.staff.name}`, run: greet }; return null; }
     if (!cur) return null; let r = null, m = 1; for (const s of cur.spots) { const d = Math.hypot(pos.x - OX - s.x, pos.z - OZ - s.z) / s.r; if (d < m) { m = d; r = s; } } return r; };
   const greet = async () => { if (busy) return; busy = true; ctx.setMode('travel'); bsy(true); const st = D.airport.staff; port.staff.wave = 1; onEsc = stopAll; let ok = false; try { for (let i = 0; i < st.lines.length; i++) await ask(st.lines[i], [i < st.lines.length - 1 ? txt().next : txt().choose], { who: st.name, job: st.who, n: { v: st } }); ok = true; } catch { } busy = false; onEsc = null; bsy(false); ctx.setMode('play'); if (ok) board(); };
   Object.assign(api, { stamps: () => Object.keys(store.stamps), words: () => store.words, leave, go, board, passport, OX, info: () => ({ x: port.x, z: port.z, y: port.y, spread: port.spread, ok: port.ok }) }); Object.defineProperties(api, { cur: { get: () => cur }, busy: { get: () => busy }, port: { get: () => port } });
   q('.tvhome').onclick = () => leave(); q('.tvpass').onclick = () => { if (!busy) { sfx.tap(); passport(); } };
-  api.loaded = fetch('data/travel.json?v=12270757').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
+  api.loaded = fetch('data/travel.json?v=12270810').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
   return api;
 }
 

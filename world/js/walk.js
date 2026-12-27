@@ -3,11 +3,11 @@
 // Low things (under about 40 cm) are stepped over, things above the head are walked under, stairs and ramps are climbed.
 // This file answers: is there room to stand here (stops), which way does a blocked step slide (slide), where is the nearest free
 // place (nearest) and what is the way round (path). See docs/solid_integration.md.
-import { T, WORLD, MAT, clamp } from './core.js?v=12270757';
-import * as LAND from './world.js?v=12270757';
-import { also, raster, baseAt } from './solid.js?v=12270757'; import { thin, fatten } from './kept.js?v=12270757';
-import { movers, circles } from './props.js?v=12270757';
-import { planted, SHRUBS } from './flora.js?v=12270757';
+import { T, WORLD, MAT, clamp } from './core.js?v=12270810';
+import * as LAND from './world.js?v=12270810';
+import { also, raster, baseAt } from './solid.js?v=12270810'; import { thin, fatten } from './kept.js?v=12270810';
+import { movers, circles } from './props.js?v=12270810';
+import { planted, SHRUBS } from './flora.js?v=12270810';
 
 const FS = 8, SL = .2, NX = WORLD.w * FS, NZ = WORLD.d * FS; // finer than the .25 m of solid.js: a doorway needs it
 const STEP = .36, HEAD = 1.45; // what the feet pass over, and how high the body reaches above the floor

@@ -25,6 +25,9 @@
 @media(max-width:900px){#abr-card{top:calc(136px + env(safe-area-inset-top));width:min(560px,94vw)}#abr-card p{font-size:17px;line-height:1.6}}
 @media(max-width:600px){#abr-talk{padding:28px 20px 14px}#abr-talk p{font-size:18px}#abr-talk .opts{grid-template-columns:1fr;gap:8px}#abr-talk .opts button{min-height:48px;font-size:16.5px}#abr-pad{padding:12px 13px 14px}#abr-pad .need{font-size:17px;line-height:1.55}#abr-pad .picks{gap:8px;grid-template-columns:1fr 1fr}#abr-pad .picks button{font-size:16px;min-height:54px}#abr-pad .types button{width:56px;height:60px;font-size:30px}#abr-pad .slots span{min-width:48px;height:48px;font-size:26px}#abr-veil b{font-size:25px}#abr-veil div{padding:16px 28px}}
 @media(max-height:480px){#abr-bar{top:calc(66px + env(safe-area-inset-top))}#abr-talk{padding:22px 26px 10px;bottom:6px}#abr-talk p{font-size:17px;min-height:1.7em;line-height:1.55}#abr-card{top:6px;width:44vw;padding:8px 14px}#abr-card p{font-size:15.5px;line-height:1.5}#abr-pad{bottom:6px;max-height:80%}}
+/* the card stays clear of the three buttons at the top right */
+@media(min-width:901px) and (max-width:1320px) and (min-height:481px){#abr-card{top:calc(86px + env(safe-area-inset-top))}}
+@media(max-height:480px){#abr-card{left:calc(14px + env(safe-area-inset-left));transform:none;top:calc(54px + env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){#abr-talk,#abr-card.shake,#abr-pad .shake{animation:none}#abr-veil{transition:none}}
 
 @media (max-aspect-ratio: 1/1) { body.abr #abr-bar { top: 112px; } }
