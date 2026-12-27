@@ -1,6 +1,6 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12272234'; import * as WR from './wear.js?v=12272234'; import { Face2, paint, SPOT } from './face2.js?v=12272234'; import { tudong } from './tudong.js?v=12272234'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12272234'; import { makeFit } from './fit.js?v=12272234';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12272240'; import * as WR from './wear.js?v=12272240'; import { Face2, paint, SPOT } from './face2.js?v=12272240'; import { tudong } from './tudong.js?v=12272240'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12272240'; import { makeFit } from './fit.js?v=12272240';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
@@ -96,13 +96,13 @@ class Face {
 }
 
 /* ---------- different heads and builds: small smooth pushes that move head, hair and face together ---------- */
-const KIND = { oval: {}, round: { wide: .045, tall: -.06, jaw: .07, cheek: .008 }, heart: { jaw: -.15, wide: .035, chin: .02 }, square: { jaw: .15, chin: -.012, cheek: -.006 }, long: { wide: -.07, tall: .075, chin: .022, jaw: -.03 }, full: { cheek: .03, jaw: .12, tall: -.03 } };
+const KIND = { oval: {}, round: { wide: .06, tall: -.065, jaw: .085, cheek: .013 }, heart: { jaw: -.2, wide: .035, top: .035, chin: .03 }, square: { jaw: .21, top: .025, chin: -.02, cheek: -.008 }, long: { wide: -.1, tall: .115, chin: .03, jaw: -.01 }, full: { cheek: .036, jaw: .17, top: -.075, tall: -.035 } }; // top: width of the forehead
 const NOSES = [[1, 1, 1, 0], [.82, .95, 1.1, 0], [1.3, 1, .95, 0], [1, 1.15, 1.35, .5], [1, 1, 1.15, .006], [1.38, 1.2, 1.15, 0]]; // width, height, depth, bridge or tip lift
 const chestAt = (x, y) => Math.exp(-(((y - .872) / (y > .872 ? .066 : .048)) ** 2)) * (Math.exp(-(((x - .056) / .05) ** 2)) + Math.exp(-(((x + .056) / .05) ** 2)));
 function headWarp(a) {
-  const v = a.vary || {}, k = { ...(KIND[a.face] || {}) }; for (const n of ['jaw', 'chin', 'cheek', 'tall']) k[n] = (k[n] || 0) + (v[n] || 0) * ({ cheek: .45, chin: .6 }[n] || 1); const [nw, nh, nd, nl] = NOSES[a.nose] || NOSES[0], W = k.wide || 0, J = k.jaw || 0, H = k.tall || 0, Ch = k.chin || 0, Ck = k.cheek || 0;
+  const v = a.vary || {}, k = { ...(KIND[a.face] || {}) }; for (const n of ['jaw', 'chin', 'cheek', 'tall']) k[n] = (k[n] || 0) + (v[n] || 0) * ({ cheek: .45, chin: .6 }[n] || 1); const [nw, nh, nd, nl] = NOSES[a.nose] || NOSES[0], W = k.wide || 0, J = k.jaw || 0, Tp = k.top || 0, H = k.tall || 0, Ch = k.chin || 0, Ck = k.cheek || 0;
   return p => { let [x, y, z] = p; const low = smooth(.03, -.17, y), fr = smooth(-.05, .12, z), nz = Math.exp(-((x / .032) ** 2 + ((y + .073) / .026) ** 2)) * smooth(.18, .215, z);
-    const s = 1 + W + J * low; p[0] = x * s * (1 + nz * (nw - 1) * .8); p[2] = z * (1 + W * .4 + J * low * .35); p[1] = y * (1 + H) - Ch * smooth(-.1, -.24, y) + nz * (nl === .006 ? .005 : 0) + nz * (y + .073) * (nh - 1);
+    const s = 1 + W + J * low + Tp * smooth(-.02, .16, y); p[0] = x * s * (1 + nz * (nw - 1) * .8); p[2] = z * (1 + W * .4 + J * low * .35); p[1] = y * (1 + H) - Ch * smooth(-.1, -.24, y) + nz * (nl === .006 ? .005 : 0) + nz * (y + .073) * (nh - 1);
     if (nz > .01) { p[2] += nz * .016 * (nd - 1); } if (nl === .5) p[2] += Math.exp(-((x / .016) ** 2 + ((y + .04) / .03) ** 2)) * .009 * fr;
     if (Ck) { const q = Math.exp(-(((Math.abs(x) - .13) / .07) ** 2 + ((y + .1) / .075) ** 2)) * fr; p[0] += Math.sign(x) * Ck * q; p[2] += Ck * q * .6; } };
 }
