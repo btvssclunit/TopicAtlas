@@ -1,6 +1,6 @@
 // 鱼尾狮: one statue for the whole game. It looks along +x, stands on y 0 and is 8.6 units high with its waves (one unit is one metre).
-import { T, G, Paint, MAT, clamp } from './core.js?v=12272256';
-import PACK from './merlion_data.js?v=12272256';
+import { T, G, Paint, MAT, clamp } from './core.js?v=12272301';
+import PACK from './merlion_data.js?v=12272301';
 
 const { sin, cos, PI, hypot, max } = Math, made = {};
 export const HIGH = 8.66, MOUTH = [2.0, 6.62]; // how far forward and how high the water starts
