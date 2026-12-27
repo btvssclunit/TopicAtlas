@@ -2,10 +2,10 @@
 // streets that lead on, two to four parts to walk between, about twenty people, cars that stop at crossings, boards that can be read.
 // Every builder gets k, a building kit (js/heritage.js) with ground, far town, traffic and crowd (js/streets.js); R, the place (Site in js/abroad.js); d, its words (data/abroad.json); got, true when the stamp is there.
 // A place is built on entering and thrown away on leaving. Nothing here is a copy of a map or a logo: real places, own simple shapes.
-import { T, G, Paint, soft, clamp, lerp } from './core.js?v=12272240';
-import { PAVE, GRASS, BRICK, TILE, S, SET, prop } from './streets.js?v=12272240';
-import { house, rand } from './heritage_places.js?v=12272240';
-import { towers, trees, lamps, board, post, bands, planter, passing, BAGS } from './chapter3_town.js?v=12272240';
+import { T, G, Paint, soft, clamp, lerp } from './core.js?v=12272245';
+import { PAVE, GRASS, BRICK, TILE, S, SET, prop } from './streets.js?v=12272245';
+import { house, rand } from './heritage_places.js?v=12272245';
+import { towers, trees, lamps, board, post, bands, planter, passing, BAGS } from './chapter3_town.js?v=12272245';
 
 const PI = Math.PI, H2 = PI / 2, { sin, cos, abs, hypot } = Math;
 
