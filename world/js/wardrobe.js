@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12272359';
-import * as P from './people.js?v=12272359';
-import { initPoints } from './points.js?v=12272359'; import { EYE_N, BROW_N } from './face2.js?v=12272359'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12272359'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12272359'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12272359';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12280004';
+import * as P from './people.js?v=12280004';
+import { initPoints } from './points.js?v=12280004'; import { EYE_N, BROW_N } from './face2.js?v=12280004'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12280004'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12280004'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12280004';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -53,7 +53,7 @@ const setFor = (o, who) => { const w = garb(only({ ...(isObj(P.SETS?.[o]) ? P.SE
 const LOCK = { 'bag:basket': ['done', 8], 'bag:drum': ['scrolls', 10] }, NEED = { done: ['个印章', '印章'], scrolls: ['个卷轴', '卷轴'], spirits: ['个墨灵', '墨灵'] };
 const GOALS = { straw: ['done', 3], crown: ['scrolls', 5] }; // these three gave hats before; now each gives 墨宝, also to students who already had the hat
 // tabs: [name, turn of the figure, rows of [title, key, colour list or none, camera]]
-const TABS = [['样子', .2, [...(YUNFAN_MODEL ? [] : [['发型', 'hair', 0, 'hair']]), ...(YUNFAN_MODEL ? [['眼睛', 'eyeStyle', 0, 'eyes'], ['眉毛', 'browStyle', 0, 'eyes']] : []), ['眼镜', 'glasses', 0, 'face']], 'face'], ['上衣', 0, [['款式', 'outfit', 0, 'body'], ['颜色', 'topC', 'cloth', 'body']], 'shirt'],
+const TABS = [['样子', .2, [...(YUNFAN_MODEL ? [] : [['发型', 'hair', 0, 'hair']]), ...(YUNFAN_MODEL ? [['发型', 'hair', 0, 'hair'], ['眼睛', 'eyeStyle', 0, 'eyes'], ['眉毛', 'browStyle', 0, 'eyes']] : []), ['眼镜', 'glasses', 0, 'face']], 'face'], ['上衣', 0, [['款式', 'outfit', 0, 'body'], ['颜色', 'topC', 'cloth', 'body']], 'shirt'],
   ['下身', .3, [['款式', 'bottom', 0, 'legs'], ['颜色', 'lowC', 'cloth', 'legs'], ['鞋子', 'shoes', 0, 'feet'], ['鞋子颜色', 'shoeC', 'cloth', 'feet']], 'trousers'], ['背包', 2.55, [['款式', 'bag', 0, 'back'], ['颜色', 'bagC', 'cloth', 'back']], 'bag'], ...(MORE.length ? [['配饰', .2, MORE.flatMap(k => [[SLOT[k] || '配饰', k, 0, k === 'socks' ? 'socks' : k], ...(k === 'socks' ? [['袜子颜色', 'sockC', 'cloth', 'socks']] : [])]), 'watch']] : []), ['辅具', 0, [['耳朵', 'aidEar', 0, 'ear'], ['教师麦克风的接收器', 'aidRM', 0, 'ear'], ['眼睛', 'aidEye', 0, 'face'], ['走路', 'aidWalk', 0, 'full'], ['腿和脚', 'aidLeg', 0, 'legs'], ['手', 'aidArm', 0, 'body'], ['颜色', 'aidC', 'aid', 'full']], 'ear'], ['搭配', 0, null, 'heart']];
 const FITS = TABS.length - 1;
 // camera for the little pictures: look height, picture height, turn, sideways
@@ -148,7 +148,7 @@ export function initWardrobe(ctx) {
   function page(i) {
     tab = i; putting = false; $$('.wd-tabs button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); const [, turn, rows] = TABS[i], box = $('.wd-picks'); view.want = turn + Math.round((view.yaw - turn) / 6.2832) * 6.2832; box.innerHTML = ''; box.scrollTop = 0;
     if (i === 1 && OPT.outfit.length > 16) { const f = document.createElement('div'); f.className = 'wd-occ'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', '场合'); for (const [o, n] of OCC) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', o === occ); b.onclick = () => { tap(); occ = o; const x = f.scrollLeft; page(i); const g = $('.wd-occ'); g.scrollLeft = x; g.children[OCC.findIndex(q => q[0] === o)].focus({ preventScroll: true }); }; f.append(b); } box.append(f); }
-    for (const [title, k, pal, cam] of rows || []) { if ((k === 'topC' || k === 'lowC') && !dyed(k, worn()[k === 'topC' ? 'outfit' : 'bottom'])) continue; // the uniform and PE attire have one colour
+    for (const [title, k, pal, cam] of rows || []) { if (k === 'hair' && HAIR_OK[who()].length < 2) continue; if ((k === 'topC' || k === 'lowC') && !dyed(k, worn()[k === 'topC' ? 'outfit' : 'bottom'])) continue; // the uniform and PE attire have one colour
       const h = document.createElement('h3'), g = document.createElement('div'); h.textContent = title; g.dataset.row = k; g.className = 'wd-grid' + (pal ? ' small' : '') + (TALL[k] ? ' wide tall' : ''); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', title); box.append(h, g);
       const L = pal ? PAL[pal].map((c, j) => [c, j]) : (k === 'hair' ? HAIR_OK[who()].filter(v => OPT.hair.includes(v)) : OPT[k]).map(v => [v, OPT[k].indexOf(v)]);
       const LOW = k !== 'bottom' ? null : /^(uniform|pe)$/.test(worn().outfit) ? bottomsFor(who(), worn().outfit) : casual(who());

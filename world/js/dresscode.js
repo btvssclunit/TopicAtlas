@@ -21,14 +21,14 @@ export function bottomFor(who, top, bottom) { const L = bottomsFor(who, top); if
 export const HIDDEN = {
   outfit: 'sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
   shoes: 'boot', bag: 'basket drum', hold: 'book umbrella football basketball racket brush fan lantern',
-  hair: 'swept curly hipony pony short fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
+  hair: 'curly hipony pony fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
 };
 export const hidden = (slot, v) => !!HIDDEN[slot] && HIDDEN[slot].split(' ').includes(v);
 const NEAR = { outfit: { hoodie: 'tee', dress: 'tee', baju: 'polo', kurta: 'polo', melayu: 'polo', tang: 'polo', saree: 'polo', qipao: 'polo', raglan: 'stripe', sports: 'tee', national: 'tee', football: 'tee', basket: 'tee', shuttle: 'tee', cheong: 'polo', camp: 'polo', batik: 'polo', chef: 'polo', garden: 'polo', nurse: 'polo', engineer: 'polo', pilot: 'polo', station: 'polo', raincoat: 'tee', coat: 'tee', explorer: 'tee', ink: 'tee', kebaya: 'polo', dance: 'tee' }, shoes: { boot: 'sneaker' }, bag: { basket: 'pack', drum: 'sling' } };
 export const nearest = o => { const a = { ...o }; for (const k in HIDDEN) if (hidden(k, a[k]) && k !== 'hair') a[k] = NEAR[k]?.[a[k]] || 'none'; return a; };
 // hair that keeps the school rules. Boys: short fringe with bare forehead above the eyebrows, short sides and back, off the ears and the collar. Girls: off the face, long hair tied, nothing hanging before the ears. Anything else becomes the nearest of these
 const SAFE = { b: ['crop', 'swept', 'curly', 'short', 'neat'], g: ['bob', 'hipony', 'pony', 'plait', 'braid', 'bun'] }; // the first is the usual one: boys the short crop, girls the short bob (owner's choice, 27 Dec 2026)
-const TOWN = { b: ['crop', 'swept', 'curly'], g: ['bob', 'hipony', 'pony'] };
+const TOWN = { b: ['crop', 'swept', 'curly', 'short'], g: ['bob', 'hipony', 'pony'] };
 export const HAIR_OK = { b: SAFE.b.filter(h => !hidden('hair', h)), g: SAFE.g.filter(h => !hidden('hair', h)) };
 const NEAREST = { b: { curtain: 'swept', wavyshort: 'curly', coily: 'curly', afro: 'curly' }, g: { bun: 'hipony', halfup: 'hipony', twin: 'hipony', layer: 'pony', long: 'pony', wavy: 'pony', plait: 'pony', braid: 'pony', rows: 'pony', short: 'bob', crop: 'bob', neat: 'bob' } }; // all others: the first of the list
 export const schoolHair = (who, hair) => HAIR_OK[who].includes(hair) ? hair : HAIR_OK[who].includes(NEAREST[who][hair]) ? NEAREST[who][hair] : HAIR_OK[who][0];
