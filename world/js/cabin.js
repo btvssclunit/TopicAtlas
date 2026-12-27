@@ -1,7 +1,7 @@
 // 机舱: the aerobridge, finding the seat, the flight and the people on board. Used by js/journeys.js, which owns the cards, the clock and the way home.
 // Everything is built on boarding and thrown away on leaving. All text is in data/cabin.json. See docs/flight_integration.md.
 // The nose of the plane points to -z. Row numbers grow towards +z. Seats A B C are on the left (-x), D E F on the right (+x).
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271141';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271431';
 
 const { PI, sin, cos, min, max, abs, floor, hypot } = Math, ROWS = [8, 9, 10, 11, 12, 13, 14, 15], P0 = -5.1, PITCH = 1.28, rowZ = r => P0 + (r - 8) * PITCH, SX = { A: -1.99, B: -1.37, C: -.75, D: .75, E: 1.37, F: 1.99 }, TOP = .35, WALL = 2.42, DOOR = -8;
 const K = { shell: '#f6f1e6', shell2: '#e7e0d1', seat: '#2f7f8c', seat2: '#276a76', head: '#f2dfb8', aisle: '#8a6d74', floor: '#a58a8c', trim: '#c9a35d', dark: '#2b3440', steel: '#c4ccd0', cream: '#fff3d9', coral: '#e2604d', gold: '#f4bf4b', teal: '#3a918f' };
