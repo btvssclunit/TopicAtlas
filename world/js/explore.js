@@ -1,6 +1,6 @@
-// Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a petal trail to the next topic, and six viewpoints.
+// Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12271100';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12271109';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -167,7 +167,15 @@ export function initExplore(ctx) {
   };
   const LN = calm ? 0 : low ? 22 : hi ? 84 : 52, lo = new Float32Array(Math.max(1, LN) * 4); for (let i = 0; i < lo.length; i++) lo[i] = Math.random();
   const drift = LN ? petals(LN, new T.InstancedBufferAttribute(lo, 4), false) : null, TN = low ? 18 : 30, tA = new T.InstancedBufferAttribute(new Float32Array(TN * 4), 4); tA.setUsage(T.DynamicDrawUsage);
-  const trail = petals(TN, tA, true); trail.visible = false; trail.material.uniforms.cA.value.set(1, .8, .36); trail.material.uniforms.cB.value.set(.95, .5, .42);
+  const TRN = low ? 56 : 96, RV = 5, rP = new T.BufferAttribute(new Float32Array(TRN * RV * 3), 3), rS = new T.BufferAttribute(new Float32Array(TRN * RV * 4), 4), ph = new Float32Array(400); rP.setUsage(T.DynamicDrawUsage); rS.setUsage(T.DynamicDrawUsage);
+  const trail = (() => { const g = new T.BufferGeometry(), ix = []; for (let i = 0; i < TRN - 1; i++) for (let k = 0; k < RV - 1; k++) { const a = i * RV + k; ix.push(a, a + RV, a + 1, a + 1, a + RV, a + RV + 1); } g.setIndex(ix); g.setAttribute('position', rP); g.setAttribute('ps', rS); // ps: metres along, across -1..1, the side direction
+    const m = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { uTime: calm ? { value: 0 } : U.time, uBend: U.bend, uWind: U.wind, uFocus: U.focus, uEye: U.eye, uPaint: U.paint, uNight: U.night, uFrom: { value: 0 }, uTo: { value: 1 }, uOn: { value: 0 } },
+      vertexShader: `${GLSL.uni} attribute vec4 ps; varying vec2 vU; void main(){ float d = ps.x, v = ps.y, t = uTime; vec3 side = vec3(ps.z, 0., ps.w); float w = .5 + .13 * sin(d * .55 - t * .9), sway = .26 * sin(d * .5 - t * 1.05) + .1 * sin(d * 1.15 - t * 1.7), roll = sin(d * .7 - t * 1.2) * .55;
+        vec3 q = position + side * (v * w * cos(roll) + sway); q.y += .3 + .12 * sin(d * .8 - t * 1.5) + v * w * sin(roll) * .55; vU = vec2(d, v); vec4 wp = vec4(q, 1.); ${GLSL.bend} gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform float uTime, uFrom, uTo, uOn; varying vec2 vU; void main(){ float d = vU.x, v = vU.y, t = uTime, e = 1. - v * v;
+        float run = pow(.5 + .5 * sin(d * .85 - t * 3.2), 5.), silk = .5 + .5 * sin(v * 5. + sin(d * .9 - t * 1.4) * 1.8), core = exp(-9. * pow(v - .35 * sin(d * .6 - t * 1.1), 2.));
+        vec3 c = mix(vec3(1., .62, .14), vec3(1., .83, .34), silk); c = mix(c, vec3(1., .98, .86), clamp(core * .75 + run * .6, 0., 1.));
+        float a = smoothstep(0., .55, e) * (.6 + .12 * silk + .28 * core + .25 * run) * smoothstep(uFrom + .4, uFrom + 2.4, d) * smoothstep(uTo, uTo - 5., d) * uOn; gl_FragColor = vec4(c, clamp(a, 0., .92)); }` })); m.frustumCulled = false; m.renderOrder = 3; root.add(m); return m; })(); trail.visible = false; let step0 = 0;
   const DYES = Object.fromEntries(Object.entries(TINT).map(([k, v]) => [k, v.map(c => new T.Vector3(...srgb(new T.Color(c))))])), SLIM = { geren: 1, jiating: .7, xiaoyuan: .5, shequ: 1.05, guojia: .95, shijie: .62 };
 
   // the way there follows ground that can be walked, so it never leads into the river; the search is spread over many frames
@@ -177,18 +185,19 @@ export function initExplore(ctx) {
   const seek = id => { const s = placeOf(id); gx = s[0]; gz = s[1] + 5; from.fill(-1); qh = qt = 0; const x = Math.round(pos.x) + 140, z = Math.round(pos.z) + 105; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const X = x + a, Z = z + b; if (X < 0 || Z < 0 || X >= GX || Z >= GZ) continue; const k = Z * GX + X; if (walk[k]) { from[k] = k; queue[qt++] = k; } } find = 1; };
   const search = () => {
     for (let n = low ? 900 : 1600; n && qh < qt; n--) { const k = queue[qh++], x = k % GX, z = (k / GX) | 0;
-      if (Math.abs(x - 140 - gx) < 3 && Math.abs(z - 105 - gz) < 3) { let c = k, l = 1; while (from[c] !== c) { c = from[c]; l++; } let i = l - 1; c = k; for (; i >= 0; i--) { if (i < 400) { px[i] = c % GX - 140; pz[i] = ((c / GX) | 0) - 105; } c = from[c]; } plen = Math.min(l, 34); for (let r = 0; r < 5; r++) for (let j = 1; j < plen - 1; j++) { px[j] = (px[j - 1] + px[j] * 2 + px[j + 1]) / 4; pz[j] = (pz[j - 1] + pz[j] * 2 + pz[j + 1]) / 4; } find = 0; if (plen > 5) { show = 11; if (!told) { told = true; toast('跟着花瓣走', '', 3000); } } return; }
+      if (Math.abs(x - 140 - gx) < 3 && Math.abs(z - 105 - gz) < 3) { let c = k, l = 1; while (from[c] !== c) { c = from[c]; l++; } let i = l - 1; c = k; for (; i >= 0; i--) { if (i < 400) { px[i] = c % GX - 140; pz[i] = ((c / GX) | 0) - 105; } c = from[c]; } plen = Math.min(l, 34); for (let r = 0; r < 5; r++) for (let j = 1; j < plen - 1; j++) { px[j] = (px[j - 1] + px[j] * 2 + px[j + 1]) / 4; pz[j] = (pz[j - 1] + pz[j] * 2 + pz[j + 1]) / 4; } find = 0; if (plen > 5) { show = 40; step0 = 0; for (let j = 0; j < plen; j++) ph[j] = Math.max(W.floorAt(px[j], pz[j]), 0); lay(); if (!told) { told = true; toast('跟着光带走', '', 3500); } } return; }
       for (let s = 0; s < 16; s += 2) { const a = STEP[s], b = STEP[s + 1], X = x + a, Z = z + b; if (X < 0 || Z < 0 || X >= GX || Z >= GZ) continue; const m = Z * GX + X; if (!walk[m] || from[m] >= 0 || (a && b && !(walk[z * GX + X] && walk[Z * GX + x]))) continue; from[m] = k; queue[qt++] = m; } }
     if (qh >= qt) find = 0;
   };
+  // the ribbon lies along the route just found
+  function lay() { const L = plen - 1; trail.material.uniforms.uFrom.value = 0; for (let i = 0; i < TRN; i++) { const r = i / (TRN - 1) * L, k = Math.min(L - 1, r | 0), f = r - k, x = lerp(px[k], px[k + 1], f), z = lerp(pz[k], pz[k + 1], f), y = lerp(ph[k], ph[k + 1], f), a = Math.max(0, k - 1), b = Math.min(L, k + 2), tx = px[b] - px[a], tz = pz[b] - pz[a], n = Math.hypot(tx, tz) || 1; for (let v = 0; v < RV; v++) { const o = i * RV + v; rP.setXYZ(o, x, y, z); rS.setXYZW(o, r, v / (RV - 1) * 2 - 1, -tz / n, tx / n); } } rP.needsUpdate = rS.needsUpdate = true; }
   function updateTrail(dt, t, play) {
     if (find) search();
     if (play) { const g = goal(); if (g !== aim) { aim = g; best = 1e9; lost = 0; } if (g) { const s = placeOf(g), d = Math.hypot(s[0] - pos.x, s[1] - pos.z); if (d < best - 5) { best = d; lost = Math.min(lost, 0); } if (d < 13) { lost = 0; show = Math.min(show, 1); } else if (view.on < 0 && (lost += dt) > 20 && !find) { lost = -14; best = d; seek(g); } } } else lost = 0;
-    if (show <= 0) { trail.visible = false; return; } show -= dt; trail.visible = true; const L = plen - 1, f = Math.min(1, show, (11 - show) * 1.2), a = tA.array;
-    const C = 6, A = L + C, ang = Math.atan2(px[Math.min(3, L)] - px[0], pz[Math.min(3, L)] - pz[0]); // one turn around the walker first, so the petals are seen whichever way the camera faces
-    for (let i = 0; i < TN; i++) { const r = (i / TN * A + (calm ? 0 : (11 - show) * 3.6)) % A, o = i * 4, s = Math.max(0, r - C), k = Math.min(L - 1, s | 0), u = s - k, w = Math.sin(r * .9 + i * 2.4) * .5, h = Math.sin(r * .6 + i * 1.9) * .35; let x, y, z;
-      if (r < C) { const b = ang + (C - r) * 1.05, q = 1.75 + w * .3; x = pos.x + Math.sin(b) * q; z = pos.z + Math.cos(b) * q; y = pos.y + .7 + h + r * .06; } else { x = lerp(px[k], px[k + 1], u); z = lerp(pz[k], pz[k + 1], u); y = Math.max(W.floorAt(x, z), 0) + .95 + h; x += w; z -= w * .6; }
-      a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = .4 * clamp(f) * smooth(0, 2, r) * smooth(A, A - 3, r); } tA.needsUpdate = true;
+    if (show <= 0) { trail.visible = false; return; } show -= dt; trail.visible = true; const L = plen - 1, u = trail.material.uniforms;
+    for (let k = step0; k < Math.min(L, step0 + 9); k++) if (Math.hypot(px[k] - pos.x, pz[k] - pos.z) < 1.7) step0 = k + 1; // the part already walked fades
+    if (step0 > L - 7 && !find && aim) { const s = placeOf(aim); if (Math.hypot(s[0] - pos.x, s[1] - pos.z) > 15) seek(aim); }
+    u.uFrom.value += (step0 - u.uFrom.value) * Math.min(1, dt * 4); u.uTo.value = L; u.uOn.value = clamp(Math.min(show, (40 - show) * 1.4));
   }
 
   /* ---------- viewpoints: stand still and the camera drifts back to show the land ---------- */
@@ -216,7 +225,7 @@ export function initExplore(ctx) {
     const play = mode() === 'play'; dn = 0;
     updateSpirits(dt, t, play); updateFlies(dt, t); updateBirds(dt, t); updateFish(dt); updateTrail(dt, t, play); updateView(dt, t, play);
     dg.instanceCount = dn; marks.visible = dn > 0; if (dn) dA.needsUpdate = dB.needsUpdate = true;
-    if (drift) { drift.visible = pos.x > -900; if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
+    if (drift) { drift.visible = pos.x > -900 && !trail.visible; if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
   }
   function dispose() { EV.forEach(n => removeEventListener(n, stop, { capture: true })); chip.remove(); look.remove(); scene.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); o.dispose?.(); }); }
   return { update, dispose, root, spirits: list, views: vs, hint: () => { const g = goal(); if (g) { show = 0; seek(g); } } };
