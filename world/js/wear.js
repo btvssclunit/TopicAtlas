@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12270836';
+import { T, lerp, clamp } from './core.js?v=12270842';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',

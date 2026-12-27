@@ -1,7 +1,7 @@
 // Carries every piece of clothing, hair, glasses and bag from the body it was made on (the town's figure, models/figures.glb) to 云帆's own body (models/yunfan.glb).
 // The numbers were measured on both bodies and travel inside yunfan.glb: [height or distance before, now, sizes before, sizes now]. What lay on the skin lies on the skin again; thickness of cloth stays the same.
 // The same rules in Python: blender/fit.py
-import { lerp, clamp, smooth } from './core.js?v=12270836';
+import { lerp, clamp, smooth } from './core.js?v=12270842';
 const at = (T, i, v) => { let k = 1; while (k < T.length - 1 && T[k][i] < v) k++; return [T[k - 1], T[k], clamp((v - T[k - 1][i]) / (T[k][i] - T[k - 1][i]))]; }, mixT = ([a, b, t], c) => a[c] + (b[c] - a[c]) * t;
 export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { rig, armAngle } of the town's figure
   const R = X.rig, O = OLD.rig, H0 = O.head, H1 = R.head, Ao = OLD.armAngle, An = X.armAngle, SO = [O.shoulderX, O.shoulderY], SN = [R.shoulderX, R.shoulderY], { trunk: TR, arm: AR, shoe: SH, skull: SK } = X;
