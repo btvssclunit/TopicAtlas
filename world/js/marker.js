@@ -1,6 +1,6 @@
 // One marker for "go here", the same in every hall: rings that rise in waves, a soft column of light, a bouncing arrow with the
 // words of the sign, and chevrons on the floor from the student to the place. Stronger when the student stands still; steady in calm mode.
-import { T, G, Paint, lerp } from './core.js?v=12270816';
+import { T, G, Paint, lerp } from './core.js?v=12270823';
 const { PI, sin, max, min, hypot, atan2 } = Math, N = 16, GOLD = '#ffc93c';
 const mat = (o = {}) => new T.MeshBasicMaterial({ color: GOLD, transparent: true, depthWrite: false, fog: false, side: T.DoubleSide, ...o });
 export function makeMarker() {

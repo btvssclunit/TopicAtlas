@@ -2,8 +2,8 @@
 // The topic keeps its id, so its three people, words, quests, seal and saved progress are the same as before; only the ground under them is new.
 // Floors and walls are plain numbers, known from the start (main.js asks for them before anything is drawn). The shapes are made on the first visit.
 // Words are in data/farstage.json. See docs/farstage_integration.md.
-import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270816';
-import { FLORA } from './flora.js?v=12270816'; import { readable } from './signread.js?v=12270816'; import { bayStages } from './farbay.js?v=12270816'; import * as Water from './farstage_water.js?v=12270816'; // 滨海堤坝 and 麦里芝蓄水池: places without a topic
+import { T, U, G, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12270823';
+import { FLORA } from './flora.js?v=12270823'; import { readable } from './signread.js?v=12270823'; import { bayStages } from './farbay.js?v=12270823'; import * as Water from './farstage_water.js?v=12270823'; // 滨海堤坝 and 麦里芝蓄水池: places without a topic
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hypot = Math.hypot, FY = 1, HALF = 180;
 
 /* ---------- where things are: [x0, x1, z0, z1] in stage places; the topic stands at [0, 0] and the sea is towards -z ---------- */
@@ -133,7 +133,7 @@ let VEST; const vest = () => { if (!VEST) { // a plain safety vest with bright b
 /* ---------- while playing ---------- */
 export function initFar(ctx) {
   const { cam, hemi, sun, scene, pos, vel, put, face, toast, sfx, setMode, getMode, calm, tier, makePerson, land, LM, loading, touch } = ctx, built = {}, home = [-74, 61]; let D = null, here = '', R = null, hidden = [], was = null, busy = false, bend = .0013;
-  const ready = fetch('data/farstage.json?v=12270816').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
+  const ready = fetch('data/farstage.json?v=12270823').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
   const bar = document.createElement('div'); bar.id = 'far-bar'; bar.hidden = true; bar.innerHTML = '<button type="button"></button>'; document.body.append(bar); bar.firstChild.onclick = () => { sfx.tap?.(); leave(); };
   const veil = document.createElement('div'); veil.id = 'far-veil'; veil.hidden = true; veil.innerHTML = '<div><b></b><span></span></div>'; document.body.append(veil); const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(a, b, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.hidden = !a; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 420); loading?.()?.(true, 'far'); await later(40); try { mid(); } catch (e) { console.error('farstage', e); } await later(calm ? 60 : 450); loading?.()?.(false, 'far'); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
