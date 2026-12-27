@@ -64,3 +64,10 @@ body:has(.wd) #fbflag{display:none!important}
 #purse-btn{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));min-height:48px;min-width:48px;padding:4px 16px 4px 11px;font-size:20px;font-weight:900;color:var(--ink);z-index:4}
 @media(max-width:700px),(orientation:portrait){#purse-btn{right:calc(78px + env(safe-area-inset-right))}}
 @media(orientation:landscape) and (max-height:480px){#purse-btn{right:12px;min-height:44px;font-size:17px}}
+
+/* the start page: a quiet corner of the neighbourhood, taken from the game itself */
+#intro{background:linear-gradient(rgba(255,250,238,.08),rgba(255,246,226,.30)),#cfe3e4 url(../art/start.webp) 50% 60%/cover no-repeat}
+.pv-stage.path,.wd-stage{background:#cfe3e4 url(../art/start-path.webp) 50% 78%/cover no-repeat}
+.pv-stage.path::before{content:"";position:absolute;left:50%;bottom:52px;width:112px;height:20px;margin-left:-56px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,58,51,.34),rgba(74,58,51,0))}
+#intro .in-en{font:500 14.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#24695a;margin:0 0 6px}#intro .plain+.in-en{margin-top:0;font-size:13px}
+@media(max-width:600px){#intro .card{padding:12px 18px 10px}#intro .in-en{font-size:13px;margin-bottom:3px}#intro .plain{margin-top:0}}

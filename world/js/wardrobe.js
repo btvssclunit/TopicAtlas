@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270903';
-import * as P from './people.js?v=12270903';
-import { initPoints } from './points.js?v=12270903'; import { EYE_N, BROW_N } from './face2.js?v=12270903'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270903'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270903'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270903';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12270914';
+import * as P from './people.js?v=12270914';
+import { initPoints } from './points.js?v=12270914'; import { EYE_N, BROW_N } from './face2.js?v=12270914'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12270914'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12270914'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12270914';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -63,11 +63,11 @@ const COIN = '<i class="wd-coin" aria-hidden="true"></i>', PADLOCK = '<svg class
 const CHEER = ['真精神！', '好看！', '这个颜色很配你。', '我喜欢！', '换个样子，心情也不一样。'], CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- one shared stage: a small renderer that moves to whichever screen needs it ---------- */
-let R, cv, scene, cam, stand, cur = null, users = 0; const pics = new Map(); // finished pictures, kept and reused
+let bare = false; /* on the start page the student stands on the path, not on a stand */ let R, cv, scene, cam, stand, cur = null, users = 0; const pics = new Map(); // finished pictures, kept and reused
 function stageOn() {
   if (R) return; cv = document.createElement('canvas'); cv.tabIndex = 0; cv.className = 'wd-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '我的样子，左右拖动可以转身'); R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setClearColor(0, 0); scene = new T.Scene(); cam = new T.PerspectiveCamera(24, 1, .1, 60);
   const sun = new T.DirectionalLight('#fff0cf', 2.5); sun.position.set(-3, 6, 6); scene.add(new T.HemisphereLight('#fff8ec', '#c9c3a4', 1.6), sun);
-  const p = new Paint(); p.cyl('#f4bf4b', 0, -.17, 0, .88, .8, .15, { grad: [.78, 1.02], j: 0 }, 44).cyl('#e2604d', 0, -.035, 0, .885, .885, .03, { grad: [1, 1], j: 0 }, 44).cyl('#fff8ea', 0, -.02, 0, .77, .77, .025, { grad: [1, 1], j: 0 }, 44); stand = new T.Mesh(p.geometry(), soft({ plain: 1, stand: 1 })); scene.add(stand);
+  const p = new Paint(); p.cyl('#f4bf4b', 0, -.17, 0, .88, .8, .15, { grad: [.78, 1.02], j: 0 }, 44).cyl('#e2604d', 0, -.035, 0, .885, .885, .03, { grad: [1, 1], j: 0 }, 44).cyl('#fff8ea', 0, -.02, 0, .77, .77, .025, { grad: [1, 1], j: 0 }, 44); stand = new T.Mesh(p.geometry(), soft({ plain: 1, stand: 1 })); scene.add(stand); stand.visible = !bare;
   let drag = null, held = 0, spin = 0; cv.addEventListener('pointerdown', e => { drag = e.clientX; held = spin = 0; cv.setPointerCapture(e.pointerId); if (cur) cur.drag = true; }); cv.addEventListener('pointermove', e => { if (drag === null || !cur) return; const d = e.clientX - drag; held += Math.abs(d); drag = e.clientX; spin = d * .012; cur.yaw = cur.want += spin; });
   const up = () => { if (drag === null || !cur) return; drag = null; cur.drag = false; if (held < 6) cur.hello(); else cur.want = cur.yaw + clamp(spin * 9, -1.5, 1.5); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('keydown', e => { if (!cur) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { cur.want += e.key === 'ArrowLeft' ? -.6 : .6; e.preventDefault(); } if (e.key === 'Enter' || e.key === ' ') { cur.hello(); e.preventDefault(); } });
@@ -94,7 +94,7 @@ function viewer(box, avatar, hey, onGone) {
     if (!el.isConnected) return; const key = view + (wide || '') + same(a); let c = pics.get(key); if (!c) { if (P.missingWear?.(a).length) { if ((el.tries = (el.tries || 0) + 1) < 4) P.needWear(a).then(() => { if (el.isConnected) v.jobs.push([el, a, view, wide]); }); return; }
       const n = Math.min(cv.width, cv.height, 230), nw = Math.round(n * (wide ? .8 : 1)), q = R.getPixelRatio(), p = person({ name: '我', avatar: { ...a } }), [y, h, t, x = 0] = VIEW[view]; p.root.rotation.y = t; p.blink = 9; p.pose = 'plain'; const front = view === 'eyes' || view === 'face'; p.steady = front; scene.add(p.root); me.root.visible = stand.visible = false; p.disc.visible = false; for (let i = 0; i < 12; i++) p.update(.05, 1); if (front) for (const b of [p.hip, p.chest, p.head]) b.rotation.set(0, 0, 0); p.root.updateMatrixWorld(true); aim(y * 1.04, h * (wide ? 1 : 1.04), nw / n, x ? x * 1.04 : 0); if (wide) { const d = h / 2 / Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, y + d * .1, d); cam.lookAt(0, y, 0); cam.updateProjectionMatrix(); }
       if (view === 'eyes') { const e = faceAt(p.head); cam.position.set(e.x, e.y, e.z + e.size / 2 / Math.tan(cam.fov * Math.PI / 360)); cam.lookAt(e.x, e.y, e.z); cam.updateProjectionMatrix(); }
-      R.setScissorTest(true); R.setScissor(0, 0, nw / q, n / q); R.setViewport(0, 0, nw / q, n / q); R.clear(); R.render(scene, cam); c = document.createElement('canvas'); c.width = nw; c.height = n; c.getContext('2d').drawImage(cv, 0, cv.height - n, nw, n, 0, 0, nw, n); R.setScissorTest(false); R.setViewport(0, 0, W, H); p.dispose(); me.root.visible = stand.visible = true; pics.set(key, c); if (pics.size > 260) pics.delete(pics.keys().next().value); }
+      R.setScissorTest(true); R.setScissor(0, 0, nw / q, n / q); R.setViewport(0, 0, nw / q, n / q); R.clear(); R.render(scene, cam); c = document.createElement('canvas'); c.width = nw; c.height = n; c.getContext('2d').drawImage(cv, 0, cv.height - n, nw, n, 0, 0, nw, n); R.setScissorTest(false); R.setViewport(0, 0, W, H); p.dispose(); me.root.visible = stand.visible = !bare; pics.set(key, c); if (pics.size > 260) pics.delete(pics.keys().next().value); }
     el.width = c.width; el.height = c.height; el.getContext('2d').drawImage(c, 0, 0); el.classList.add('on'); }
   return v;
 }
@@ -194,9 +194,10 @@ export function mountPreview(el, ctx = {}) {
   const both = [...el.querySelectorAll('.pv-who button')], ring = () => both.forEach(b => { const on = b.dataset.w === whoIs(wardrobe.avatar); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   let gone = false; const view = viewer(el.querySelector('.pv-view'), () => wardrobe.avatar, null, () => dispose()), tap = k => { try { sounds?.[k || 'tap']?.(); } catch { } }; let sounds = ctx.sfx, n = 0;
   both.forEach(b => b.onclick = () => { const g = b.dataset.w === 'g', a = { ...wardrobe.avatar, who: b.dataset.w }; delete a.eyeStyle; delete a.browStyle; tap(); a.hair = HAIR_OK[b.dataset.w][0]; wardrobe.avatar = a; ring(); view.build(['wave', 'happy'][n++ % 2]); }); ring();
-  el.querySelector('.pv-open').onclick = () => { tap(); wardrobe.open(); };
+  el.querySelector('.pv-open').onclick = () => { tap(); bare = false; if (stand) stand.visible = true; wardrobe.open(); };
   wardrobe.after = () => gone ? null : () => { ring(); view.start('happy'); };
-  function dispose() { if (gone) return; gone = true; wardrobe.after = null; view.stop(); el.innerHTML = ''; }
+  function dispose() { if (gone) return; gone = true; bare = false; wardrobe.after = null; view.stop(); el.innerHTML = ''; }
+  el.querySelector('.pv-stage').classList.add('path'); const own0 = view.start, put = () => { bare = true; if (stand) stand.visible = false; }; view.start = r => { put(); own0(r); put(); };
   view.start('wave');
   // the start card shows the present figure at once; the sculpted shapes are fetched only after it has been drawn, then the figure changes over with a wave
   requestAnimationFrame(() => setTimeout(() => P.loadFigures?.().catch(e => console.warn('present figures kept:', e.message)), 60));

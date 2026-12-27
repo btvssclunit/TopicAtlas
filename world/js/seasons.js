@@ -1,8 +1,8 @@
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { reads } from './signread.js?v=12270903'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270903'; import { give } from './life.js?v=12270903';
-import { Paint, G, C } from './singapore.js?v=12270903';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270903';
+import { reads } from './signread.js?v=12270914'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12270914'; import { give } from './life.js?v=12270914';
+import { Paint, G, C } from './singapore.js?v=12270914';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12270914';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -226,7 +226,7 @@ export function initSeasons(ctx) {
   function go() { const H = live?.host; if (!H) return; for (let d = 2.2; d < 5; d += .5) for (let k = 0; k < 12; k++) { const a = PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .5, x = H.x + cos(a) * d, z = H.z + sin(a) * d; if (open_(x, z) && !bad(x, z, .5) && myBoxes.every(b => x < b[0] - .5 || x > b[1] + .5 || z < b[2] - .5 || z > b[3] + .5)) { ctx.put(x, z); ctx.face?.(Math.atan2(H.x - x, H.z - z), Math.atan2(x - H.x, z - H.z)); return; } } }
 
   /* ---------- the activity: hello, choosing, the finished piece, say it, one fact, a stamp ---------- */
-  const noPy = () => ctx.S?.stream === 'HCL', wordsHtml = s => `<div class="ss-words">${s.words.map(w => `<button data-w="${esc(w.w)}"><b>${esc(w.w)}</b>${noPy() ? '' : `<i>${esc(w.py)}</i>`}<span>${esc(w.zh)}</span>${noPy() ? '' : `<small lang="en">${esc(w.en)}</small>`}</button>`).join('')}</div>`;
+  const aid = () => { try { return JSON.parse(localStorage.getItem('topicatlas3d.aids.v1')) || {}; } catch { return {}; } }, noPy = () => !aid().py, noEn = () => !aid().en, wordsHtml = s => `<div class="ss-words">${s.words.map(w => `<button data-w="${esc(w.w)}"><b>${esc(w.w)}</b>${noPy() ? '' : `<i>${esc(w.py)}</i>`}<span>${esc(w.zh)}</span>${noEn() ? '' : `<small lang="en">${esc(w.en)}</small>`}</button>`).join('')}</div>`;
   function play() { const s = byId(id), h = s.host, u = D.ui, v = ctx.open(top(esc(s.act), `${esc(h.name)}　${esc(h.who)}`) + `<p class="ss-talk">${esc(h.line)}</p><h3 class="ss-h">${esc(u.words)}</h3>${wordsHtml(s)}<div class="row"><button class="alt" data-s>${esc(u.say)}</button><button data-go>${esc(u.start)}</button></div>`); v.classList.add('ss'); say(v, h.line, h.g); v.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ctx.say?.(b.dataset.w, 'f')); v.querySelector('[data-go]').onclick = () => step(s, 0, []); }
   const say = (v, t, g) => { const b = v.querySelector('[data-s]'); if (b) b.onclick = () => ctx.say?.(t, g || 'f'); };
   function step(s, i, got) { const R = s.steps[i], u = D.ui; if (!R) return finish(s, got); const opts = mix(R.o.map(o => ({ t: o[0], why: o[1], ok: o[2] }))), v = ctx.open(top(esc(s.act), esc(u.round.replace('{i}', i + 1).replace('{n}', s.steps.length))) + (s.card ? paper(s, got, i) : '') + `<p class="q">${esc(R.q)}</p><p class="hint" role="status">${esc(u.pick)}</p><div class="opts one">${opts.map(o => `<button>${esc(o.t)}</button>`).join('')}</div><div class="row"></div>`), hint = v.querySelector('.hint'); v.classList.add('ss');
@@ -246,6 +246,6 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = all => { const H = live?.host; if (!H || !root.visible) return null; all?.push([H.x, H.z, 3, { label: byId(id).act, kind: 'talk', run: play, who: H }]); return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12270903').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=12270914').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }
