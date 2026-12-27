@@ -1,8 +1,8 @@
 // The four places where one leaves Singapore, open for a visit: 樟宜机场, 兀兰关卡, 丹那美拉渡轮码头 (the halls of js/journeys.js) and the jetty at 樟宜尾.
 // No destination yet: the student walks about, talks to people, reads the board, and chooses at the glowing spot.
-import { T, Paint, MAT } from './core.js?v=12272347';
+import { T, Paint, MAT } from './core.js?v=12272359';
 const { PI, sin, hypot } = Math; export let P = null;
-export const ready = fetch('data/ports.json?v=12272347').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
+export const ready = fetch('data/ports.json?v=12272359').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
 const pad = (p, c, x, y, z, w, h, d, o) => p.box(c, x, y, z, w, h, d, .06, o);
 
 // the board: only places that can really be reached from here, and no invented times
