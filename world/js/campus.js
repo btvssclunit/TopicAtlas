@@ -1,11 +1,11 @@
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12272118';
-import { groundAt } from './world.js?v=12272118';
-import { circles, boxes, movers as shared } from './props.js?v=12272118';
+import { T, G, Paint, MAT, soft } from './core.js?v=12272128';
+import { groundAt } from './world.js?v=12272128';
+import { circles, boxes, movers as shared } from './props.js?v=12272128';
 
-const K = { white: '#eef2f4', shade: '#d3d9da', green: '#1f6b52', leaf: '#5b9c55', leaf2: '#7ab963', court: '#6fa98c', blue: '#5b7fc0', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
+const K = { white: '#f4e9d0', shade: '#dccdae', green: '#94744a', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
 const unit = new T.BoxGeometry(1, 1, 1).toNonIndexed();
 const box = (p, c, x, y, z, w, h, d, o) => p.add(unit, c, [x, y + h / 2, z], { j: .015, grad: [.93, 1.03], ...o, s: [w, h, d] }); // 12 triangles
@@ -21,7 +21,7 @@ function ring(p, c, x, z, r, w, lift, a0 = 0, a1 = PI * 2) {
   for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1) / n; for (const v of [P(a, r - w), P(b, r - w), P(a, r), P(a, r), P(b, r - w), P(b, r)]) { p.p.push(...v); p.n.push(0, 1, 0); p.c.push(col.r, col.g, col.b); } }
 }
 function signTexture() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#f8f6f0'; g.fillRect(0, 0, 1024, 512);
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#f6ecd6'; g.fillRect(0, 0, 1024, 512);
   g.fillStyle = '#1d5c49'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 200px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('百德中学', 512, 262);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }

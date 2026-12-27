@@ -1,8 +1,17 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12272118';
+import { initMusic } from './music.js?v=12272128';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
+// Phones only let sound begin when a finger is lifted or a key is pressed, not when it touches down, and they stop it after a call or another app.
+// So every lift of the finger checks that the sound is really running.
+let woken = 0, looking = 0;
+// a phone can say that the sound is running while its clock stands still, so look at the clock itself; if it cannot be woken, build the sound anew
+const wake = () => { if (document.hidden) return; if (!ac) return start(); forMic1(); if (ac.state !== 'running') ac.resume().catch(() => { }); if (looking) return; const a = ac, t = a.currentTime; looking = setTimeout(() => { looking = 0; if (a !== ac || document.hidden || a.currentTime > t) return; dead++; if (dead > 1) { dead = 0; renew(); } }, 450); };
+let dead = 0, micOn = false; const forMic1 = () => { if (!micOn) forMic(false); };
+function renew() { const old = ac; try { score?.stop(); } catch { } turn++; loading = asked = 0; clip = null; ac = score = null; try { old.close(); } catch { } start(); }
+export function wakeUp() { if (woken) return; woken = 1; for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, wake, { capture: true, passive: true }); document.addEventListener('visibilitychange', () => setTimeout(wake, 300)); }
+export const running = () => ac?.state || 'none';
 export function start() {
-  if (ac) { ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+  if (ac) { if (ac.state !== 'running') ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
   try { ac = new A(); } catch { return; } master = ac.createGain(); master.gain.value = on ? .8 : 0; const c = ac.createDynamicsCompressor(); master.connect(c); c.connect(ac.destination); music = ac.createGain(); music.gain.value = .42; music.connect(master);
   rev = ac.createConvolver(); const n = ac.sampleRate * 1.8, b = ac.createBuffer(2, n, ac.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; } rev.buffer = b; const rg = ac.createGain(); rg.gain.value = .3; rev.connect(rg); rg.connect(master);
   score = initMusic(ac, master); score.setVolume(on && music1 ? 1 : 0); forMic(false);
@@ -45,9 +54,10 @@ let sayT, clip, clips = {}, loading = 0, asked = 0; export const setClips = c =>
 const store = new Map(); let turn = 0, music1 = true, voice1 = true; export const musicOn = () => music1, voiceOn = () => voice1, hasClip = k => !!clips[k];
 export function setMusic(v) { music1 = v; score?.setVolume(on && music1 ? 1 : 0); } export function setVoice(v) { voice1 = v; if (!v) hush(); }
 // iPhones silence web sound when the ring switch is off; this asks for normal playback, and hands the microphone back while recording
-export const forMic = v => { try { if (navigator.audioSession) navigator.audioSession.type = v ? 'play-and-record' : 'playback'; } catch { } };
+export const forMic = v => { micOn = !!v; try { if (navigator.audioSession) navigator.audioSession.type = v ? 'play-and-record' : 'playback'; } catch { } };
 let offNote; export const whenOff = f => { offNote = f; };
 let lastT = ''; export async function say(t, g = 'f', key, auto) { if (auto && t === lastT && asked && Date.now() - asked < 1500) return; /* two parts of the game asked for the same line */ hush(); lastT = t; if (!on || !voice1) { if (!auto) offNote?.(); return; } const file = key && clips[key], me = ++turn; asked = Date.now(); if (!file || !ac) return device(t, g); loading = me;
+  if (ac.state !== 'running') { await Promise.race([ac.resume().catch(() => { }), new Promise(r => setTimeout(r, 350))]); if (me !== turn) return; if (ac.state !== 'running') { loading = 0; return device(t, g); } }
   try { if (!store.has(file)) { const r = await fetch('audio/' + file); if (!r.ok) throw Error(file); const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => ac.decodeAudioData(raw, ok, no)); store.set(file, b); if (store.size > 24) store.delete(store.keys().next().value); }
     if (me !== turn) return; if (rate !== 1) { const a = new Audio('audio/' + file); a.preservesPitch = a.webkitPreservesPitch = true; a.playbackRate = rate; clip = a; loading = 0; a.onended = () => { if (me === turn) clip = null; }; return a.play().catch(() => me === turn && device(t, g)); } const s = ac.createBufferSource(); s.buffer = store.get(file); const v = ac.createGain(); v.gain.value = 1.5; s.connect(v); v.connect(master); s.start(); clip = { pause: () => { try { s.stop(); } catch { } } }; s.onended = () => { if (me === turn) clip = null; }; loading = 0; } catch { loading = 0; if (me === turn) device(t, g); } }
 function device(t, g) { const p = pick(g); if (!p || !heShe(g)) return; t = t.replace(/云帆/g, '匀帆'); /* some devices read 云 with the wrong tone; 匀 is always yún */ sayT = setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.voice = p.v; u.lang = p.v.lang; u.rate = ({ om: .84, of: .84, c: 1 }[g] || .92) * rate;
