@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12272128';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12272134';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -349,7 +349,7 @@ export function buildMeadow(scene, blades, flowers) {
     const m = new T.Mesh(g, new T.ShaderMaterial({
       side: T.DoubleSide, fog: true, uniforms: { ...uni(), ...FOG }, vertexShader: `${GLSL.uni} uniform sampler2D uField, uGround; attribute vec4 off; varying vec3 vWp, vC; varying float vFogDepth;
         vec2 wuv(vec2 p){ return (p - vec2(${WORLD.x0}., ${WORLD.z0}.)) / vec2(${WORLD.w}., ${WORLD.d}.); }
-        void main(){ const float S = ${S.toFixed(1)}; vec2 c = uFocus.xz; vec2 p = c + mod(off.xy - c, S) - S * .5; vec2 uv = wuv(p); vec4 f = texture2D(uField, uv);
+        void main(){ const float S = ${S.toFixed(1)}; vec2 c = uFocus.xz; vec2 p = c + mod(off.xy - c, S) - S * .5; vec2 uv = wuv(p); vec4 f = texture2D(uField, uv); if (min(uv.x, uv.y) < 0. || max(uv.x, uv.y) > 1.) f.g = 0.; /* no grass beyond the land: far places have floors and paving of their own */
           float away = length(p - c), fade = (1. - smoothstep(S * .36, S * .5, away)); ${vert}
           vWp = wp.xyz; ${GLSL.bend} vec4 mv = viewMatrix * wp; vFogDepth = -mv.z; gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `${GLSL.uni} ${GLSL.ink} uniform vec3 fogColor, uTint; uniform float fogNear, fogFar; varying vec3 vC; varying float vFogDepth;
