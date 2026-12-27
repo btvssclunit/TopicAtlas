@@ -2,9 +2,9 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12271032';
-import * as LAND from './world.js?v=12271032'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12271032'; import { planted } from './flora.js?v=12271032'; import { thin, fatten } from './kept.js?v=12271032';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12271036';
+import * as LAND from './world.js?v=12271036'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12271036'; import { planted } from './flora.js?v=12271036'; import { thin, fatten } from './kept.js?v=12271036';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
