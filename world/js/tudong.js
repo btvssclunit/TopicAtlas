@@ -1,5 +1,5 @@
 // The tudong of the town's Malay ladies, shaped on 云帆's head: smooth over the head, close round the face, falling over neck, shoulders and chest.
-import { lerp, clamp, smooth } from './core.js?v=12272159';
+import { lerp, clamp, smooth } from './core.js?v=12272234';
 const { PI, sin, cos, hypot, atan2, acos, min, max } = Math;
 export function tudong(Y, names) {
   const X = Y.X, H = X.rig.head, SK = X.skull, NA = SK.na, NT = SK.nt, iH = names.indexOf('head'), iC = names.indexOf('chest');

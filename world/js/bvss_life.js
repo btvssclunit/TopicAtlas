@@ -1,7 +1,7 @@
 // School life on the campus: small scenes of students doing ordinary things. Places are [x, z] on the campus plan, turned into world places at the end.
 // The look of a figure is one line (stu = uniform, pe = royal blue top); change those two and every scene follows.
-import { G, clamp, smooth, lerp } from './core.js?v=12272159';
-import { OX, FY } from './bvss_kit.js?v=12272159'; import { HUB, HEX } from './bvss.js?v=12272159';
+import { G, clamp, smooth, lerp } from './core.js?v=12272234';
+import { OX, FY } from './bvss_kit.js?v=12272234'; import { HUB, HEX } from './bvss.js?v=12272234';
 const { PI, sin, abs } = Math, HB = PI / 2;
 
 export function schoolLife({ stu, cast, SET, rod }, level) {
