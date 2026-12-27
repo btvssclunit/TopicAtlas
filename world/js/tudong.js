@@ -1,18 +1,21 @@
 // The tudong of the town's Malay ladies, shaped on 云帆's head: smooth over the head, close round the face, falling over neck, shoulders and chest.
-import { lerp, clamp, smooth } from './core.js?v=12280709';
+import { lerp, clamp, smooth } from './core.js?v=12280729';
 const { PI, sin, cos, hypot, atan2, acos, min, max } = Math;
 // The sculpted one (28 Dec 2026, after Google pictures, Codex's drawing and one Tripo run) comes with models/yunfan_hair.glb: folds across the chest, one end over the shoulder. Until that file is here, the simple one below is shown.
 export const sculpted = Y => !!(Y.parts.tudung0 && Y.parts.tudung1 && Y.parts.tudung2);
-function fromFile(Y, names) {
+// Three ways of wearing it that are common here (28 Dec 2026): '' a wrapped shawl, 's' tudung sarung (slip-on, round hem), 'b' bawal (a square, with a point at the back and one longer end in front). s and b were dropped on our figure as real cloth, blender/drape.py.
+export const STYLES = ['s', 'b', '', 's', 'b'], styleOf = a => a.tud ?? STYLES[((a.hatC || 0) * 2 + (a.build || 0) + (a.topC || 0)) % 5];
+function fromFile(Y, names, st = '') {
   const SK = Y.X.skull, H = Y.X.rig.head, iH = names.indexOf('head'), iC = names.indexOf('chest'), rad = (a, t) => { const u = clamp(a / Math.PI) * (SK.na - 1.001), v = clamp(t / SK.t1) * (SK.nt - 1.001), i = u | 0, j = v | 0, p = u - i, q = v - j, g = (m, n) => SK.n[n * SK.na + m] / 10000; return lerp(lerp(g(i, j), g(i + 1, j), p), lerp(g(i, j + 1), g(i + 1, j + 1), p), q); };
-  return [0, 1, 2].map(k => { const S = Y.parts['tudung' + k][0], P = [...S.P], N = [...S.N], C = [], J = [], W = [], I = [...S.I], n0 = S.P.length / 3, cs = S.C.length / n0, top = Math.max(...S.C.filter((_, i) => i % cs === 1)) || 1;
-    for (let i = 0; i < n0; i++) { const h = clamp(S.C[i * cs + 1] / top); C.push(clamp(S.C[i * cs] * 1.2, 0, 1), 0, 0); J.push(iH, iC, 0, 0); W.push(h, 1 - h, 0, 0); }
-    const n = [40, 22, 14][k], m = [9, 5, 4][k], w = n + 1; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const az = -Math.PI + 2 * Math.PI * i / n, th = lerp(.02, .99, j / m), r = rad(Math.abs(az), th) + .007, q = [Math.sin(th) * Math.sin(az), Math.cos(th), Math.sin(th) * Math.cos(az)]; P.push(r * q[0], H + r * q[1], r * q[2]); N.push(...q); C.push(.80, 0, 0); J.push(iH, iC, 0, 0); W.push(1, 0, 0, 0); } // the inner cap: never a gap at the forehead
+  return [0, 1, 2].map(k => { const S = Y.parts['tudung' + st + k][0], P = [...S.P], N = [...S.N], C = [], J = [], W = [], I = [...S.I], m0 = S.P.length / 3, cs = S.C.length / m0, top = Math.max(...S.C.filter((_, i) => i % cs === 1)) || 1;
+    for (const inner of st ? [0, 1] : [0]) for (let i = 0; i < m0; i++) { const h = clamp(S.C[i * cs + 1] / top); if (inner) for (let c = 0; c < 3; c++) { P.push(S.P[i * 3 + c] - S.N[i * 3 + c] * .005); N.push(-S.N[i * 3 + c]); } C.push(clamp(S.C[i * cs] * (inner ? .9 : 1.2), 0, 1), 0, 0); J.push(iH, iC, 0, 0); W.push(h, 1 - h, 0, 0); }
+    if (st) for (let i = 0; i < S.I.length; i += 3) I.push(S.I[i] + m0, S.I[i + 2] + m0, S.I[i + 1] + m0); const n0 = P.length / 3;
+    const n = [40, 22, 14][k], m = [9, 5, 4][k], w = n + 1; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const az = -Math.PI + 2 * Math.PI * i / n, th = lerp(.02, st ? .62 : .99, j / m), r = rad(Math.abs(az), th) + (st ? .002 : .007), q = [Math.sin(th) * Math.sin(az), Math.cos(th), Math.sin(th) * Math.cos(az)]; P.push(r * q[0], H + r * q[1], r * q[2]); N.push(...q); C.push(.80, 0, 0); J.push(iH, iC, 0, 0); W.push(1, 0, 0, 0); } // the inner cap: never a gap at the forehead
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = n0 + j * w + i, b = a + 1, c = a + w, d = c + 1; I.push(a, c, b, b, c, d); }
     return { P: new Float32Array(P), N: new Float32Array(N), C: new Float32Array(C), J: new Uint16Array(J), W: new Float32Array(W), I: new Uint16Array(I), n: P.length / 3 }; });
 }
-export function tudong(Y, names) {
-  if (sculpted(Y)) return Object.assign(fromFile(Y, names), { fit: 1 });
+export function tudong(Y, names, st = '') {
+  if (sculpted(Y)) return Object.assign(fromFile(Y, names, Y.parts['tudung' + st + 0] ? st : ''), { fit: 1 });
   const X = Y.X, H = X.rig.head, SK = X.skull, NA = SK.na, NT = SK.nt, iH = names.indexOf('head'), iC = names.indexOf('chest');
   const rad = (a, t) => { const u = clamp(a / PI) * (NA - 1.001), v = clamp(t / SK.t1) * (NT - 1.001), i = u | 0, j = v | 0, p = u - i, q = v - j, g = (m, n) => SK.n[n * NA + m] / 10000; return lerp(lerp(g(i, j), g(i + 1, j), p), lerp(g(i, j + 1), g(i + 1, j + 1), p), q); };
   const TR = X.trunk, girth = y => { let k = 1; while (k < TR.length - 1 && TR[k][1] < y) k++; const a = TR[k - 1], b = TR[k], t = clamp((y - a[1]) / (b[1] - a[1])); return [5, 6, 7].map(c => lerp(a[c], b[c], t)); };
