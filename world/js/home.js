@@ -1,9 +1,9 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12272322';
-import { ACT, periodOf } from './life.js?v=12272322';
-import { YUNFAN } from './wardrobe.js?v=12272322';
-import { RIG } from './people.js?v=12272322';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12272334';
+import { ACT, periodOf } from './life.js?v=12272334';
+import { YUNFAN } from './wardrobe.js?v=12272334';
+import { RIG } from './people.js?v=12272334';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const DOOR = [-89.1, -21.3]; // in front of the lift of block 108, 家庭
@@ -313,7 +313,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12272322').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12272334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */

@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12272322';
+import { T, lerp, clamp } from './core.js?v=12272334';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -146,11 +146,11 @@ export function feet(A, a, c, cover, low) {
 }
 export function low(A, a, c, cover) {
   const l = lowOf(a), f = a.outfit, add0 = A; if (f !== 'pilot' && f !== 'uniform') A = (n, col, o = {}) => add0(n, col, { ...o, under: 1 }); // the waistband goes under the top
-  if (l === 'none') { if (f === 'dress' || f === 'qipao') A('shorts', '#24201f', { thin: .022, coarse: 1 }); return l; }
+  if (l === 'none') { if (f === 'dress' || f === 'qipao') A('shorts', mix(c.top, .45), { thin: .022, coarse: 1 }); return l; }
   if (l === 'bermudas') { A('bermudas', BV.brown); A('bermpock', mix(BV.brown, .10)); if (f === 'uniform') A('bermbtn', mix(BV.brown, .35, '#e8c9a0')); cover.legTop = .37; return l; } if (l === 'culottes') { A('culottes', BV.brown); A('cuflap', BV.brown, { pat: 39, c2: BV.brown }); cover.legTop = .38; return l; }
   if (l === 'peshorts') { A('sshorts', BV.black); cover.legTop = .39; return l; } if (l === 'slacks') { A('trousers', BV.brown, { pat: 41, c2: mix(BV.brown, .45) }); cover.legTop = .12; cover.legLow = Math.min(cover.legLow, .1); return 'trousers'; }
   if (l === 'long') { A('lskirt', c.low, f === 'baju' ? { pat: 7, c2: other(c.low, .55) } : {}); cover.legTop = .16; } else if (l === 'sarong') { A('sarong', c.low, { pat: 3, c2: other(c.low, .6) }); cover.legTop = .16; }
-  else if (l === 'sshorts') { A('sshorts', c.low, { pat: 33, c2: other(c.low, .6) }); cover.legTop = .39; } else if (l === 'skirt') { A('skirt', c.low); cover.legTop = .39; A('shorts', '#24201f', { thin: .022, coarse: 1 }); } // always shorts under a skirt
+  else if (l === 'sshorts') { A('sshorts', c.low, { pat: 33, c2: other(c.low, .6) }); cover.legTop = .39; } else if (l === 'skirt') { A('skirt', c.low); cover.legTop = .39; A('shorts', mix(c.low, .4), { thin: .022, coarse: 1 }); } // always shorts under a skirt
   else { A(l, c.low); if (l === 'trousers') { cover.legTop = .12; cover.legLow = Math.min(cover.legLow, .1); } } return l;
 }
 export function bags(A, a, c) {
