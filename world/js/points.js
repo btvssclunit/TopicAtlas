@@ -5,7 +5,7 @@
 const KEY = 'topicatlas3d.points.v1', NAME = '金币', isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 export const WORTH = { // reason: [amount, words shown to the student]
   heard: [5, '听完三种看法'], word: [1, '收集词语'], cloze: [2, '一次就填对'], clozeTry: [1, '再想一想，填对了'], topic: [5, '得到印章'], l: [8, '听一听'], s: [12, '说一说'], r: [8, '读一读'], w: [12, '写一写'], brief: [4, '试了一试'],
-  again: [2, '隔天再用学过的词语'], redo: [2, '隔天再练一次'], scroll: [2, '读到一句话'], moling: [1, '找到墨灵'], plant: [3, '认识植物'], place: [10, '帮了大家'], placeWord: [1, '收集词语'], early: [3, '以前的选词填空'], goal: [15, '探索成就'], mend: [0, '修好记录'] };
+  again: [2, '隔天再用学过的词语'], redo: [2, '隔天再练一次'], scroll: [2, '读到一句话'], moling: [1, '找到墨灵'], plant: [3, '认识植物'], place: [10, '帮了大家'], quiz: [2, '一次就答对'], placeWord: [1, '收集词语'], early: [3, '以前的选词填空'], goal: [15, '探索成就'], mend: [0, '修好记录'] };
 const SKILL = ['l', 's', 'r', 'w'], MAX_AGAIN = 3, SPEAK_MS = 15000, GOAL = { G1: 40, G2: 80, G3: 120, HCL: 160 }, ITEM = /^(?!hat:)\w+:[\w-]+$/; // no headgear in this game: anything exchanged for it comes back as points
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, num = (v, hi) => Number.isFinite(v) && v >= 0 && v <= hi, bad = k => k === '__proto__' || k === 'constructor' || k === 'prototype';
 

@@ -2305,7 +2305,8 @@
   "free": "搭地铁逛一逛",
   "freeSub": "想在哪一站下车都可以。",
   "leaveMrt": "离开地铁站",
-  "stepOut": "下车看看"
+  "stepOut": "下车看看",
+  "off": "下车"
  },
  "signs": {
   "reserved": [

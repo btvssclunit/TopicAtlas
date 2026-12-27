@@ -1,6 +1,6 @@
 /* drawn stickers with a white outline on the buttons (art/st-*.webp). Loaded last. Add one line here for a new button. */
-:is(#blook,#bmap,#bmenu,.pv-open,.skip,.jn-skip,button.say,button.hear,button.read,button.jn-hear)::before{content:"";flex:none;display:inline-block;width:34px;height:34px;margin:-5px 6px -5px -6px;vertical-align:middle;background:var(--st) center/contain no-repeat}
-#blook{--st:url(../art/st-look.webp)}#bmap{--st:url(../art/st-map.webp)}#bmenu{--st:url(../art/st-menu.webp)}.pv-open{--st:url(../art/st-shirt.webp)}
+:is(#blook,#bmap,#bquest,#bmenu,.pv-open,.skip,.jn-skip,button.say,button.hear,button.read,button.jn-hear)::before{content:"";flex:none;display:inline-block;width:34px;height:34px;margin:-5px 6px -5px -6px;vertical-align:middle;background:var(--st) center/contain no-repeat}
+#blook{--st:url(../art/st-look.webp)}#bmap{--st:url(../art/st-map.webp)}#bmenu{--st:url(../art/st-gear.webp)}#bquest{--st:url(../art/st-task.webp)}.pv-open{--st:url(../art/st-shirt.webp)}
 button.say,button.hear,button.read,button.jn-hear{--st:url(../art/st-loud.webp)}.jn-skip{--st:url(../art/st-skip.webp)}
 #tools button,.pv-open{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}#tools button::before{width:38px;height:38px;margin:-8px 5px -8px -8px}
 #dlg .skip::before{display:none}/* leaving a talk is the red cross */

@@ -1,8 +1,8 @@
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { reads } from './signread.js?v=12272050'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12272050'; import { give } from './life.js?v=12272050';
-import { Paint, G, C } from './singapore.js?v=12272050';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12272050';
+import { reads } from './signread.js?v=12272118'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from './core.js?v=12272118'; import { give } from './life.js?v=12272118';
+import { Paint, G, C } from './singapore.js?v=12272118';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from './world.js?v=12272118';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -210,7 +210,7 @@ export function initSeasons(ctx) {
   /* ---------- change of season ---------- */
   function strip() { if (!live) return; for (const b of myBoxes) { const i = P.boxes.indexOf(b); if (i >= 0) P.boxes.splice(i, 1); } myBoxes = []; live.host?.act?.dispose(); live.host?.p?.dispose?.(); for (const m of live.own) { m.geometry.dispose(); if (![MAT.solid, LAMP, MAT.leaf, MAT.body, MAT.flag, signMat].includes(m.material)) m.material.dispose(); } root.clear(); signMat.map?.dispose(); signMat.map = null; live = null; }
   function dress(k) { strip(); id = k; live = { own: [], up: [], used: [], host: null, first: null }; const s = byId(k), L = LOOK[k] || LOOK.none, zones = {}, Z = n => zones[n] ||= { p: new Paint(), g: new Paint(), f: new Paint() }, sg = Signs();
-    BUILD[k]?.({ Z, sg, L, s }); live.first ||= live.used[0]; gates(L, Z, sg); flats(L, Z, sg); if (L.moon) moon(); if (L.drizzle) rain(L.drizzle); host(s);
+    BUILD[k]?.({ Z, sg, L, s }); live.first ||= live.used[0]; gates(L, Z, sg); flats(L, Z, sg); if (L.moon) moon(); host(s); /* rain itself comes and goes in js/weather.js */
     for (const n in zones) for (const [q, m, sh] of [[zones[n].p, MAT.solid, true], [zones[n].g, LAMP, false], [zones[n].f, MAT.leaf, false]]) if (q.p.length) { const o = q.mesh(m, sh); o.geometry.boundingSphere.radius += 8; root.add(o); live.own.push(o); }
     const sm = sg.mesh(); if (sm) { root.add(sm); live.own.push(sm); } fade = 0; chip(); dispatchEvent(new CustomEvent('atlas-season', { detail: { id: k, mood: L.mood } })); }
   function set(k, quiet) { if (!D) { S.pick = k; return; } const want = k === 'auto' ? auto() : byId(k) || k === 'none' ? k : 'none'; S.pick = k === 'auto' ? 'auto' : want; save(); if (want === id && live) return want; dress(want); const s = byId(want); if (!quiet) { ctx.sfx?.bloom?.(); if (!calm && ctx.puff) { const cs = (LOOK[want] || LOOK.none).c.map(h => { const c = new T.Color(h).convertLinearToSRGB(); return [c.r, c.g, c.b]; }); for (let i = 0; i < 70; i++) { const a = i * 2.4, r = 1 + i * .13; ctx.puff(pos.x + cos(a) * r, pos.y + 1 + Math.random() * 5, pos.z + sin(a) * r, { vy: 1 + Math.random() * 2, g: 1.6, l: 1.6 + Math.random(), s: .16, c: cs[i % cs.length], sw: 1 }); } } ctx.toast?.(s ? s.zh : D.ui.plain, s ? s.hello : D.ui.plainSub, 4600); } return want; }
@@ -246,6 +246,6 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = all => { const H = live?.host; if (!H || !root.visible) return null; all?.push([H.x, H.z, 3, { label: byId(id).act, kind: 'talk', run: play, who: H }]); return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12272050').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=12272118').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }

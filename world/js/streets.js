@@ -4,8 +4,8 @@
 //  Rig     everything stiff that moves (cars, birds, a kite): one mesh
 //  Traffic cars that keep left, keep their distance and wait at crossings
 //  Folk    fifteen to thirty people: two meshes for each group (see Troupe in js/life.js) and one for all their shadows
-import { T, U, G, Paint, MAT, soft, clamp, lerp } from './core.js?v=12272050';
-import { Troupe, strike as pose, HOLD, SET, periodOf } from './life.js?v=12272050';
+import { T, U, G, Paint, MAT, soft, clamp, lerp } from './core.js?v=12272118';
+import { Troupe, strike as pose, HOLD, SET, periodOf } from './life.js?v=12272118';
 const PI = Math.PI, H2 = PI / 2, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 export { SET };
 const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647, C1 = new T.Color();
