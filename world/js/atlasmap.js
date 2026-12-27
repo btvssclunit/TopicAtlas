@@ -1,7 +1,7 @@
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from './ports.js?v=12280032';
+import * as Ports from './ports.js?v=12280709';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -20,10 +20,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12280032').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12280709').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12280032').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12280709').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));

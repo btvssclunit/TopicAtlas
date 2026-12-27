@@ -4,9 +4,9 @@ const W = 700, H = 400, TOP = 45, PW = 2172, mid = x => Math.max(W / 2, Math.min
 const T1 = [535, 148, 834, 427], T2 = [928, 148, 1226, 427], T3 = [1322, 148, 1619, 427], SAND = 311; // the water in the three tanks, in the picture
 export const STEPS = [
   { x: 241, t: '雨水流进蓄水池。水里有树叶和泥沙，不能直接喝。', b: '送去水厂', d: .9, n: '蓄水池' },
-  { x: 684, t: '水厂让脏东西黏在一起。脏东西变重了，会怎样？', b: '看一看', d: 5, a: '脏东西慢慢沉到水底了！', n: '沉到水底' },
-  { x: 1077, t: '水里还有很小的脏东西。水慢慢流过沙子，会怎样？', b: '让水流过沙子', d: 5, a: '小小的脏东西留在沙子里。这就是过滤。', n: '过滤' },
-  { x: 1470, t: '水变清了，可是还有细菌。细菌太小，我们看不见。', b: '消毒', d: 4, a: '消毒以后，细菌没有了。', n: '消毒' },
+  { x: 684, t: '水厂加入药剂，让泥沙黏成一团。泥沙变重以后，会怎样？', b: '看一看', d: 5, a: '泥沙慢慢沉到水底。这就是沉淀。', n: '沉淀' },
+  { x: 1077, t: '水里还有细小的杂质。让水慢慢流过沙层，会怎样？', b: '让水流过沙层', d: 5, a: '杂质留在沙层里，水变清了。这就是过滤。', n: '过滤' },
+  { x: 1470, t: '清水里还可能有细菌。细菌太小，我们看不见。', b: '消毒', d: 4, a: '消毒可以杀死细菌。', n: '消毒' },
   { x: 1913, t: '水厂还要检验。合格了，才送到我们家里。', b: '打开水喉', d: 3.4, a: '不用煮开，就可以直接喝！', n: '送到家里' }];
 export function waterShow({ open, close, say, hush, canSpeak, sfx = {}, back }) {
   const s = open(`<div class="top"><div><h2>水怎样变干净？</h2><p class="sub">滨海堤坝展览馆</p></div><button class="x" aria-label="关闭">×</button></div><canvas class="ws-pic" width="${W * 2}" height="${H * 2}" role="img" aria-label="水从蓄水池，经过水厂，来到家里"></canvas><ol class="ws-dots">${STEPS.map(q => `<li>${q.n}</li>`).join('')}</ol><p class="ws-t" aria-live="polite"></p><div class="row"><button class="alt" data-prev>上一步</button>${canSpeak ? '<button class="alt say" aria-label="朗读">朗读</button>' : ''}<button data-go></button></div><p class="ws-s">图画是简单的样子。有些水厂用很薄的滤膜，不用沙子。资料：公用事业局</p>`);
