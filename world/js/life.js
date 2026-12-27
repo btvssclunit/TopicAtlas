@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271052'; import { aside, force as claimed, raster } from './solid.js?v=12271052'; import { boxes } from './props.js?v=12271052';
-import { makePerson, RIG } from './people.js?v=12271052'; import { dressAs } from './include.js?v=12271052';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271100'; import { aside, force as claimed, raster } from './solid.js?v=12271100'; import { boxes } from './props.js?v=12271100';
+import { makePerson, RIG } from './people.js?v=12271100'; import { dressAs } from './include.js?v=12271100';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -150,6 +150,7 @@ const PART = { // name: [how much room it takes, draw]. Room 0 can be walked ove
   books: [0, (p, x, y, z, n = 3) => { for (let i = 0; i < n; i++) { const c = [Cc.teal, Cc.gold, Cc.navy, Cc.red][i % 4]; bx(p, c, x + (i % 2) * .015, y + .022 + i * .042, z, .2, .038, .15, [0, i * .2 - .1, 0]); bx(p, Cc.cream, x + .006 + (i % 2) * .015, y + .022 + i * .042, z + .004, .196, .026, .15, [0, i * .2 - .1, 0]); } }],
   flask: [0, (p, x, y, z, c = Cc.teal) => { cy(p, c, x, y + .12, z, .055, .06, .24, 0, 10); cy(p, Cc.cream, x, y + .265, z, .042, .05, .055, 0, 10); }],
   bottle: [0, (p, x, y, z, c = Cc.blue) => { cy(p, c, x, y + .1, z, .045, .045, .2, 0, 8); cy(p, Cc.cream, x, y + .22, z, .026, .026, .05, 0, 7); }],
+  rbag: [.3, (p, x, y, z) => { p.add(G.cyl(1, 1, 18), Cc.teal, [x, y + .05, z], { s: [.17, .07, .2] }); bx(p, Cc.teal, x, y + .05, z + .34, .1, .06, .34); bx(p, Cc.cream, x, y + .088, z + .02, .2, .006, .035); rod(p, Cc.navy, [x - .1, y + .09, z + .1], [x - .02, y + .09, z + .44], .012, 5); }],
   shuttle: [0, (p, x, y, z) => { bl(p, Cc.cream, x, y + .035, z, .032, 0); p.add(G.cyl(.4, 1, 8), '#fffdf6', [x + .045, y + .05, z], { s: [.055, .08, .055], r: [0, 0, -1.25] }); }],
   market: [.24, (p, x, y, z) => { bx(p, Cc.red, x, y + .16, z, .34, .3, .24); bx(p, '#c04a3b', x, y + .3, z, .36, .03, .26); for (const s of [-1, 1]) { rod(p, '#fff3d9', [x - .1, y + .3, z + s * .11], [x - .06, y + .47, z + s * .06], .012, 4); rod(p, '#fff3d9', [x + .1, y + .3, z + s * .11], [x + .06, y + .47, z + s * .06], .012, 4); rod(p, '#fff3d9', [x - .06, y + .47, z + s * .06], [x + .06, y + .47, z + s * .06], .012, 4); } for (let i = 0; i < 4; i++) bl(p, '#f39a3c', x - .1 + i * .06, y + .34 + (i % 2) * .02, z + (i % 2 ? .05 : -.02), .05, 1); for (let i = 0; i < 4; i++) rod(p, i % 2 ? Cc.green : '#7cbf5c', [x + .1, y + .3, z - .04], [x + .13 + i * .03, y + .56 - (i % 2) * .07, z - .1 + i * .04], .018, 5); }],
   plate: [0, (p, x, y, z, c = '#e0b070') => { cy(p, Cc.cream, x, y + .012, z, .11, .075, .024, 0, 12); for (let i = 0; i < 4; i++) cy(p, c, x + cos(i * 1.57) * .042, y + .032 + (i > 2) * .016, z + sin(i * 1.57) * .042, .034, .034, .018, 0, 7); }],
@@ -213,7 +214,7 @@ const KIT = {
   拉妮阿姨: [['pad', 0, .7, 0, 3.9, 3.9, '#cf8a68', '#f0d9b8'], ['shop', 0, 0], ['table', -1.05, .5, 0, 1.15, .6, '#c98d55'], ['sarees', -1.38, .48, TOP], ['tape', -.95, .6, TOP], ['rail', 1.3, .35]],
   嘉豪: [['pad', 0, .3, 0, 2.2, 1.9, '#d8cdb8'], ['table', -.95, .2, 0, .75, .5], ['kuehs', -.95, .2, TOP]],
    阿米娜: [['table', 0, .68], ['papers', .02, .64, TOP, 3], ['books', .32, .74, TOP], ['bottle', -.36, .8, TOP], ['seat', -1.0, .66, 0, '#e2604d']],
-  雨涵: [['shuttle', .55, 1.0], ['bottle', -.6, .25]],
+  雨涵: [['shuttle', .55, 1.0], ['bottle', -.6, .25], ['rbag', .62, .1]],
   王奶奶: [['market', .8, .12]],
   福来爷爷: [['pad', 0, .55, 0, 3.1, 2.4, '#d08a63', '#eccfae'], ['round', 0, .72], ['teapot', .1, .72, TOP], ['cup', -.17, .62, TOP, Cc.cream, '#a8693f'], ['cup', -.12, .9, TOP, Cc.cream, '#a8693f'], ['cup', .2, .97, TOP, Cc.cream, '#a8693f'], ['plate', -.25, .78, TOP], ['chair', -1.02, .74, 0, PI / 2], ['chair', 1.02, .74, 0, -PI / 2]],
   晓彤: [['crate', .72, .32], ['cup', .64, .26, .36, Cc.cream, '#a8693f'], ['tin', .72, .38, .36]],
@@ -318,7 +319,7 @@ const MATE = (skin, hair, topC) => ({ skin, hair, topC, outfit: 'tee', bottom: '
 const TRIO = {
   s1u4: [['明辉', 'drink', -2.3, 4.2, .5, 'bottle'], ['诗婷', 'stretch', -0.5, 7.6, -.4], ['黄伯伯', 'carve', 2.9, 3.6, -.5, 'knife', { late: 'cup' }]],
   s2u4: [['嘉欣', 'serve', -2.8, 2.6, .5, 'lunch'], ['建国叔叔', 'steady', .8, 4.6, 1.2, 0, { pals: [{ name: '建国叔叔的儿子', g: 'c', av: { skin: 2, hair: 'crop', topC: 3, outfit: 'tee', bottom: 'shorts', bag: 'none' }, act: 'perch', ride: 'kidbike', hold: 'kidhelmet', x: .12, z: .74 }] }], ['阿米娜', 'sitwrite', 3.4, 3.4, 0.2, ['notes', 'pen']]],
-  s3u2: [['拉维', 'trot', -2.4, 4.4, .2], ['雨涵', 'racket', 2.7, 5, -.6, 'racket'], ['王奶奶', 'qigong', .2, 3.9, 0]],
+  s3u2: [['拉维', 'trot', -2.4, 4.4, .2], ['雨涵', 'sit', 2.7, 5, -.6], ['王奶奶', 'qigong', .2, 3.9, 0]],
   s3u5: [['福来爷爷', 'tea', -1.7, 3.6, .5, 'kopi', { own: 'chair' }], ['晓彤', 'sitwrite', 1.9, 4, -.6, ['notes', 'pen']], ['丹尼尔', 'listen', 0.2, 8.0, 'c']],
   xwzj: [['立恒', 'sitthink', -2.3, 3.6, .4, 'pen'], ['苏菲', 'sitwrite', .4, 5, -.2, 'tablet'], ['秀英阿姨', 'carry', 2.7, 3.2, 0.1, 'books']],
   s4G11: [['可欣', 'talk', -2.6, 3.8, 'c'], ['哈里斯', 'listen', .7, 5.4, 'c'], ['李老师', 'sitwrite', 2.2, 3.6, 0.3, ['notes', 'pen']]],
@@ -429,7 +430,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12271052').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12271100').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 

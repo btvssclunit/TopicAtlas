@@ -1,5 +1,5 @@
 // 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
-import { T } from './core.js?v=12271052';
+import { T } from './core.js?v=12271100';
 const LIST = new Map(), P = new T.Vector3(), M4 = new T.Matrix4(), A = new T.Vector3(), B = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
 const worth = rows => /[\u4e00-\u9fff].*[\u4e00-\u9fff]/.test(rows.join('')); // a flat number or one letter needs no page of its own
 // one flat board that is a mesh. rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
