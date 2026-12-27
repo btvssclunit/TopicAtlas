@@ -1,0 +1,18 @@
+// Tap to see English: whole sentences of a mission. The Chinese stays as it is; English is a caption drawn by CSS from data-en,
+// so read-aloud, saved notes and other code never see it. It is hidden again on every new card. Text and tests: tools/build_sentence_en.py
+const SEL = 'p,h2,h3,h4,th,td,li,.qh,.who,.qo:not(.qpl) button,.qpl b,.qtip span,.qclue>div,.qask>span,.qstep span,.rpick button,.row button,.qhint button,.qgo,.qwent b,.qbank button,small';
+const NOISE = '.tp-say,.sen-b,.ear,.sg,rt,rp,svg,small,em,.tp-py,i';
+const key = t => t.replace(/[\s“”]*$/g, m => m.includes('”') ? '”' : '').replace(/\s/g, '');
+export function initSentenceEn({ onAsk } = {}) {
+  let C = null, U = null; const parts = s => s.match(/[^。！？…]+(?:[。！？]+|…+)?”?/g) || [];
+  const one = s => { if (C[s]) return [C[s], 1]; if (U[s]) return [U[s], 0]; const n = s.match(/\d+/)?.[0]; if (n) { const p = U[s.replace(n, '#')]; if (p) return [p.replace('#', n), 0]; } const go = s.match(/^(带我去|回到)(.+)$/); if (go && C[go[2]]) return [(go[1] === '回到' ? 'Back to ' : 'Take me to ') + C[go[2]].replace(/^The /, 'the '), 0]; const g = s.match(/^(我猜|一开始，我猜)：(.+)$/); if (g && C[g[2]]) return ['My guess: ' + C[g[2]], 1]; return null; };
+  const find = s => { if (!s || s.length > 220) return null; const a = one(s); if (a) return a; const L = parts(s); if (L.length < 2) return null; const M = L.map(one); return M.every(Boolean) ? [M.map(m => m[0]).join(' '), +M.some(m => m[1])] : null; };
+  const read = e => { const c = e.cloneNode(true); if (e.matches('small')) c.querySelectorAll('.sg,svg').forEach(x => x.remove()); else c.querySelectorAll(NOISE).forEach(x => x.remove()); return key(c.textContent); };
+  function scan(box) { const L = []; let mine = 0; for (const e of box.querySelectorAll(SEL)) { if (e.closest('.sen-b,#pop,.who small') || L.some(x => x[0].contains(e))) continue; const r = find(read(e)); if (r) { L.push([e, r[0]]); mine += r[1]; } } return mine ? L : []; }
+  function dress(box) { const old = box.querySelector('.sen-b'), L = scan(box); if (!L.length) { if (old && !box.classList.contains('sen-on')) old.remove(); return; }
+    let b = old; if (!b) { box.classList.remove('sen-on'); b = document.createElement('button'); b.type = 'button'; b.className = 'sen-b alt'; b.setAttribute('aria-label', '看英文 Show English'); b.setAttribute('aria-pressed', 'false'); b.addEventListener('pointerdown', e => e.stopPropagation());
+      b.onclick = e => { e.stopPropagation(); const on = box.classList.toggle('sen-on'); b.setAttribute('aria-pressed', on); if (on) { dress(box); onAsk?.(read(box.querySelector('p,.qask>span,h2') || box)); } };
+      if (box.id === 'qtalk') { const r = box.querySelector('.row'), s = r?.querySelector('.say'); if (!r) return; s ? s.after(b) : r.prepend(b); } else { const h = box.querySelector('.top h2'); if (!h) return; h.append(b); } }
+    const now = new Set(L.map(x => x[0])); box.querySelectorAll('[data-en]').forEach(e => { if (!now.has(e)) e.removeAttribute('data-en'); }); for (const [e, t] of L) if (e.dataset.en !== t) e.dataset.en = t; }
+  fetch('data/sentence_en.json?v=12271029').then(r => r.json()).then(d => { C = d.c; U = d.u; for (const q of ['#qtalk', '#panel']) { const box = document.querySelector(q); if (!box) continue; let t = 0; const go = () => { t = 0; if (box.hidden) { box.classList.remove('sen-on'); return; } try { dress(box); } catch (e) { console.warn('sentence_en', e); } }; new MutationObserver(() => { if (!t) t = setTimeout(go, 60); }).observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); go(); } }).catch(e => console.warn('sentence_en', e));
+}
