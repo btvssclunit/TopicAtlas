@@ -1,7 +1,8 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { reads } from './signread.js?v=12272025'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12272025';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12272025';
-import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12272025';
+import { want } from './heard.js?v=12272048';
+import { reads } from './signread.js?v=12272048'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12272048';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12272048';
+import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12272048';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
@@ -92,7 +93,7 @@ export function initHeritage(ctx) {
   async function leave() { if (!here || busy) return; const at = was.at; endAll(); setMode('hrt'); await curtain('', () => { restore(); put(...at); face(0, 0); setMode('play'); }); }
 
   /* ---------- glowing words ---------- */
-  function orb(w, k, x, z) { const g = new T.Group(), p = new Paint(); p.ball('#ffe08a', 0, 0, 0, .26, { grad: [1.25, 1.5] }); g.add(p.mesh(M().q, false)); const n = [...w.w].length, c = canvas(70 * n + 70, 112, (g, W, H) => { g.fillStyle = '#fff8ea'; g.strokeStyle = '#e2604d'; g.lineWidth = 6; g.beginPath(); g.roundRect ? g.roundRect(4, 4, W - 8, H - 8, 50) : g.rect(4, 4, W - 8, H - 8); g.fill(); g.stroke(); g.fillStyle = '#4a3a33'; g.font = `900 66px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(w.w, W / 2, H / 2 + 3); }), s = new T.Sprite(new T.SpriteMaterial({ map: texOf(c), fog: false })); s.scale.set(c.width / 112 * .72, .72, 1); s.position.y = .75; g.add(s); g.position.set(x, 1.2, z); R.g.add(g); orbs.push({ g, w, k, x, z, y: R.height?.(x, z) || 0 }); }
+  function orb(w, k) { const at = here; want(w, () => here === at, () => { const q = store.words[at] ||= []; if (!q.includes(k)) q.push(k); keep(); }, () => !!store.stamps?.[at]); } // learnt from the talks here, see js/heard.js
   function getWord(o) { orbs.splice(orbs.indexOf(o), 1); R.g.remove(o.g); o.g.children[1].material.map.dispose(); o.g.children[1].material.dispose(); o.g.children[0].geometry.dispose(); const L = store.words[here] ||= []; L.push(o.k); keep(); sfx.get?.(); burst(OX + o.x, FY + 1.2, OZ + o.z, 16); const [py, en] = gloss(o.w.py, o.w.en); toast(o.w.w + py, [o.w.zh, en, L.length === 3 ? D.ui.allWords : ''].filter(Boolean).join('　'), 5400); }
 
   /* ---------- talking ---------- */

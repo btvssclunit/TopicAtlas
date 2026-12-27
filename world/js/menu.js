@@ -1,8 +1,8 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12272025';
-import { makeWith as makePerson } from './include.js?v=12272025';
-import { initPoints } from './points.js?v=12272025';
+import { T, U } from './core.js?v=12272048';
+import { makeWith as makePerson } from './include.js?v=12272048';
+import { initPoints } from './points.js?v=12272048';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -26,7 +26,7 @@ export function makeSay({ box, getMode, busy = () => false, news }) {
 }
 
 /* ---------- settings that the game itself reads when it starts ---------- */
-export const readView = S => { const v = isObj(S.view) ? S.view : {}; return { quality: ['save', 'clear'].includes(v.quality) ? v.quality : 'auto', calm: typeof v.calm === 'boolean' ? v.calm : null, sens: [.6, 1, 1.6].includes(v.sens) ? v.sens : 1, pace: [.55, 1, 1.4].includes(v.pace) ? v.pace : 1, invert: v.invert === true, text: [1, 2].includes(v.text) ? v.text : 0, pinyin: v.pinyin !== false, fps: v.fps === true }; };
+export const readView = S => { const v = isObj(S.view) ? S.view : {}; return { quality: ['save', 'clear'].includes(v.quality) ? v.quality : 'auto', calm: typeof v.calm === 'boolean' ? v.calm : null, sens: [.6, 1, 1.6].includes(v.sens) ? v.sens : 1, steer: v.steer === 'pad' ? 'pad' : 'finger', pace: [.55, 1, 1.4].includes(v.pace) ? v.pace : 1, invert: v.invert === true, text: [1, 2].includes(v.text) ? v.text : 0, pinyin: v.pinyin !== false, fps: v.fps === true }; };
 
 export const savedView = () => { const o = read(MAIN); return readView(isObj(o) ? o : {}); };
 
@@ -79,6 +79,7 @@ const bar = (a, b, l) => `<i class="gm-bar" role="img" aria-label="${esc(l || ''
 export function initMenu(ctx) {
   const { S, save, index, topic, renderer, wardrobe, sfx = {}, A } = ctx, say_ = ctx.say, points = ctx.points || initPoints(), mods = ctx.mods || {}, root = document.documentElement, panel = document.querySelector('#panel'), scrollAt = {}, texts = {}, acts = {}; let host = null, tab = 'trip', sub = 'words', openRegion = '', back = null, jobs = 0;
   const view = S.view = readView(S), system = matchMedia('(prefers-reduced-motion:reduce)').matches, calmWant = () => view.calm ?? system, start = { quality: view.quality, calm: calmWant() }, tap = k => { try { sfx[k || 'tap']?.(); } catch { } }, noPy = () => !ctx.helper?.py, noEn = () => !ctx.helper?.en;
+  const padShow = () => document.body.classList.toggle('no-pad', view.steer !== 'pad'); padShow();
   const $ = s => host.querySelector(s), $$ = s => [...host.querySelectorAll(s)], all = Object.keys(ctx.spots).map(id => topic[id]).filter(Boolean), my = () => all.filter(ctx.mine), keep = () => { S.view = view; save(); };
 
   /* ---------- settings that work at once ---------- */
@@ -185,13 +186,13 @@ export function initMenu(ctx) {
         + card('声音', sw('all', '全部声音', '', !A.muted()) + sw('music', '音乐', '', A.musicOn()) + sw('voice', '人物说话', '也包括朗读', A.voiceOn()) + tip(A.canSpeak() ? '这台设备有华文朗读声音。' : '这台设备没有华文朗读声音，有录音的人物还是可以听到。') + row(btn('hear', '试听')), 'teal')
         + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.journeys?.modeText?.() ? pick('trip', ...mods.journeys.modeText(), mods.journeys.mode) : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
         + (ctx.access ? card('方便使用', ctx.access.html(pick, sw), 'coral') : '')
-        + card('走路', pick('pace', '走路速度', '', [['0.55', '慢慢散步'], ['1', '快走'], ['1.4', '跑步']], String(view.pace)), 'teal')
+        + card('走路', (ctx.touch ? pick('steer', '怎么走路', '', [['finger', '手指带路'], ['pad', '箭头盘']], view.steer) : '') + pick('pace', '走路速度', '', [['0.55', '慢慢散步'], ['1', '快走'], ['1.4', '跑步']], String(view.pace)), 'teal')
         + card('镜头', pick('sens', '转动速度', '', [['0.6', '慢'], ['1', '标准'], ['1.6', '快']], String(view.sens)) + sw('invert', '上下反转', '往上拖，镜头往下看', view.invert) + row(btn('look', '环顾四周', '', off())))
         + card('画面', pick('quality', '画面质量', '不顺的时候，选“省电”', [['auto', '自动'], ['save', '省电'], ['clear', '清晰']], view.quality) + (window.__atlas?.dialogue ? sw('marks', '课本词语标记', '对话里的课本词语加颜色和下划线', window.__atlas.dialogue.marks) : '') + sw('calm', '动作少一点', '风、花瓣和镜头都会安静下来', calmWant()) + sw('fps', '显示速度', '每秒画几张，给老师检查用', view.fps) + (stale ? `<div class="gm-warn" role="status"><p>要重新打开游戏，新的画面设定才会生效。进度不会丢。</p>${btn('reload', '重新打开', 'main')}</div>` : ''), 'teal')
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')
         + card('更多资源', `<div class="gm-row"><a class="gm-btn" href="https://btvssclunit.github.io/VocabSummit/" target="_blank" rel="noopener">词山学海</a><a class="gm-btn" href="https://btvssclunit.github.io/TopicAtlas/topics.html" target="_blank" rel="noopener">话题资源</a></div>${tip('原型，内容待审。')}`); },
-    help() { const dl = L => `<dl class="gm-dl">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, K = ctx.touch ? [['下面的箭头', '推着它走路'], ['点一点地面', '自己走过去'], ['两根手指', '张开看近，合起来看远；转一转，画面也跟着转；一起上下滑，看高看低'], ['拖动画面', '看四周，也能看上下'], ['环顾', '用自己的眼睛看四面八方'], ['红色按钮', '说话、进门、坐车、看植物']] : [['WASD 或方向键', '走路'], ['拖动鼠标', '看四周'], ['滚轮、＋ 和 －', '看近一点，看远一点'], ['Z 和 C', '看左右'], ['T 和 G', '看上下'], ['空格键', '跳，按住可以撑伞滑翔'], ['Shift', '跑快一点'], ['E 或 Enter', '说话、进门、坐车'], ['F', '环顾四周'], ['M', '地图'], ['Tab 或 Esc', '菜单']];
-      return card('一个话题怎么完成', '<ol class="gm-how"><li>朝着光柱走，到一个地方去。</li><li>听三个人说他们的看法。</li><li>找到三个发光的词语。</li><li>选词填空。</li><li>那里会热闹起来，你也得到一枚印章。</li><li>打开探究本，选一个问题，自己去找答案。</li></ol>', 'coral') + card(ctx.touch ? '手指怎么动' : '键盘和鼠标', dl(K), 'teal') + card('路上会看到', dl([['光柱', '那里是下一个话题'], ['发光的词语', '走过去就能收集'], ['卷轴', '里面有一句名句或谚语'], ['对话泡泡', '头上有泡泡的人，可以聊天'], ['闪光的植物', '走近看，答一题'], ['借车处', '可以骑脚踏车，也可以坐轮椅'], ['门', '可以走进去，帮助里面的人'], ['金币', '学习得到的点数，可以换衣服'], ['小红点', '菜单里有新的收获']]), 'gold') + card('迷路了？', tip('打开地图，点一个地方飞过去。菜单里的任务也可以带你去。')); }
+    help() { const dl = L => `<dl class="gm-dl">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, K = ctx.touch ? [...(view.steer === 'pad' ? [['下面的箭头', '推着它走路'], ['拖动画面', '看四周，也能看上下']] : [['一根手指按住地面', '云帆跟着手指走']]), ['点一点地面', '自己走过去'], ['两根手指', '一起滑，看四周和上下；张开看近，合起来看远'], ['环顾', '用自己的眼睛看四面八方'], ['红色按钮', '说话、进门、坐车、看植物']] : [['WASD 或方向键', '走路'], ['拖动鼠标', '看四周'], ['滚轮、＋ 和 －', '看近一点，看远一点'], ['Z 和 C', '看左右'], ['T 和 G', '看上下'], ['空格键', '跳，按住可以撑伞滑翔'], ['Shift', '跑快一点'], ['E 或 Enter', '说话、进门、坐车'], ['F', '环顾四周'], ['M', '地图'], ['Tab 或 Esc', '菜单']];
+      return card('一个话题怎么完成', '<ol class="gm-how"><li>朝着光柱走，到一个地方去。</li><li>听三个人说他们的看法。</li><li>从他们的话里学三个词语。</li><li>选词填空。</li><li>那里会热闹起来，你也得到一枚印章。</li><li>打开探究本，选一个问题，自己去找答案。</li></ol>', 'coral') + card(ctx.touch ? '手指怎么动' : '键盘和鼠标', dl(K), 'teal') + card('路上会看到', dl([['光柱', '那里是下一个话题'], ['卷轴', '里面有一句名句或谚语'], ['对话泡泡', '头上有泡泡的人，可以聊天'], ['闪光的植物', '走近看，答一题'], ['借车处', '可以骑脚踏车，也可以坐轮椅'], ['门', '可以走进去，帮助里面的人'], ['金币', '学习得到的点数，可以换衣服'], ['小红点', '菜单里有新的收获']]), 'gold') + card('迷路了？', tip('打开地图，点一个地方飞过去。菜单里的任务也可以带你去。')); }
   };
 
   /* ---------- drawing the page and answering taps ---------- */
@@ -201,7 +202,7 @@ export function initMenu(ctx) {
     m.innerHTML = `<div class="gm-page gm-${tab}">${PAGE[tab]()}</div>`; m.scrollTop = y; $('.gm-title').textContent = TABS.find(t => t[0] === tab)[1]; $('.gm-coin b').textContent = points.balance(); if (tab === 'book') fresh.delete('words'); $$('.gm-tabs button').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.classList.toggle('new', b.dataset.tab === 'book' && fresh.has('words')); }); const fig = m.querySelector('[data-figure]'); if (fig) figure(fig); if ($('.gm-net')) { lines(); drawFaces(); } if (f) m.querySelector(f)?.focus({ preventScroll: true });
   }
   function show(t) { if (t === 'wear') return dress(1); /* one wardrobe only: the tab opens it directly */ scrollAt[tab] = $('.gm-main').scrollTop; tab = t; paint(); $('.gm-main').scrollTop = scrollAt[t] || 0; }
-  const SET = { play: v => { mods.quests.mode = v; }, lead: v => { mods.quests.help = v; }, trip: v => { mods.journeys.mode = v; }, stream: v => ctx.setStream(v), text: v => { view.text = +v; }, clock: v => ctx.setClock(v), own: v => mods.rides.setOwn(v), sens: v => { view.sens = +v; }, pace: v => { view.pace = +v; }, quality: v => { view.quality = v; } }, sound = () => { S.sound = { all: !A.muted(), music: A.musicOn(), voice: A.voiceOn() }; };
+  const SET = { play: v => { mods.quests.mode = v; }, lead: v => { mods.quests.help = v; }, trip: v => { mods.journeys.mode = v; }, stream: v => ctx.setStream(v), text: v => { view.text = +v; }, clock: v => ctx.setClock(v), own: v => mods.rides.setOwn(v), sens: v => { view.sens = +v; }, pace: v => { view.pace = +v; }, steer: v => { view.steer = v; padShow(); }, quality: v => { view.quality = v; } }, sound = () => { S.sound = { all: !A.muted(), music: A.musicOn(), voice: A.voiceOn() }; };
   const SW = { marks: () => { const d = window.__atlas.dialogue; d.setMarks(!d.marks); }, pinyin: () => { view.pinyin = !view.pinyin; }, all: () => { A.toggle(); sound(); }, music: () => { A.setMusic(!A.musicOn()); sound(); }, voice: () => { A.setVoice(!A.voiceOn()); sound(); }, chair: () => mods.rides.setChair(!mods.rides.chair), invert: () => { view.invert = !view.invert; }, calm: () => { view.calm = !calmWant(); }, fps: () => { view.fps = !view.fps; ctx.fps?.(view.fps); } };
   if (ctx.access) { Object.assign(SET, ctx.access.setters); Object.assign(SW, ctx.access.switches); } if (ctx.helper) { Object.assign(SET, ctx.helper.setters); Object.assign(SW, ctx.helper.switches); }
   function click(e) { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; tap(); if (d.tab) return show(d.tab); if (d.sub) { sub = d.sub; $('.gm-main').scrollTop = 0; return paint(true); } if (d.who) { who = who === d.who ? '' : d.who; return paint(true); } if (d.region) { openRegion = openRegion === d.region ? '' : d.region; return paint(true); }
@@ -240,7 +241,7 @@ export function initMenu(ctx) {
 
   /* ---------- first visit: one thing at a time, learned by doing it ---------- */
   if (!S.taught && !Object.keys(S.heard).length && ctx.pos) { let at = 0, p0 = null, y0 = 0, t0 = 0, told = -1; const glow = q => { document.querySelectorAll('.teach').forEach(e => e.classList.remove('teach')); if (q) document.querySelector(q)?.classList.add('teach'); };
-    const L = [[ctx.touch ? '#stick' : '', ctx.touch ? ['走一走', '推一推下面的箭头'] : ['走一走', '按方向键或 WASD'], () => Math.hypot(ctx.pos.x - p0[0], ctx.pos.z - p0[1]) > 4], ['', ['看四周', '拖动画面'], () => Math.abs(ctx.yaw() - y0) > .5], ['', ['朝着光柱走', '去听听大家的故事'], () => document.querySelector('#act')?.classList.contains('on')], ['#act', null, () => Object.keys(S.heard).length > 0 || ctx.getMode() === 'talk']];
+    const L = [[ctx.touch && view.steer === 'pad' ? '#stick' : '', ctx.touch ? (view.steer === 'pad' ? ['走一走', '推一推下面的箭头'] : ['走一走', '用一根手指按住地面']) : ['走一走', '按方向键或 WASD'], () => Math.hypot(ctx.pos.x - p0[0], ctx.pos.z - p0[1]) > 4], ['', ['看四周', ctx.touch && view.steer !== 'pad' ? '用两根手指一起滑动' : '拖动画面'], () => Math.abs(ctx.yaw() - y0) > .5], ['', ['朝着光柱走', '去听听大家的故事'], () => document.querySelector('#act')?.classList.contains('on')], ['#act', null, () => Object.keys(S.heard).length > 0 || ctx.getMode() === 'talk']];
     const iv = setInterval(() => { if (ctx.getMode() !== 'play' || document.querySelector('#hud')?.hidden !== false) return; if (!p0) { p0 = [ctx.pos.x, ctx.pos.z]; y0 = ctx.yaw(); t0 = Date.now(); } if (at < L.length && L[at][2]()) { at++; y0 = ctx.yaw(); t0 = Date.now(); glow(); } if (at >= L.length || Object.keys(S.heard).length) { clearInterval(iv); glow(); S.taught = 1; return save(); } if (told !== at && Date.now() - t0 > 900) { const w = L[at][1]; if (!w || say_('step', ...w)) { told = at; glow(L[at][0]); } } }, 300); }
   return { open, close, news, get isOpen() { return !!host; }, places, view, test: { next, aim, placeWords, acts, show, mods } };
 }

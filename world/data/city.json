@@ -1,5 +1,5 @@
 {
-"ui":{"leave":"离开","leaveKey":"离开 Q","next":"继续","say":"朗读","talk":"聊一聊","look":"看一看","round":"第 {i} 题，共 {n} 题","found":"发光的词语 {a}/{b}","stamp":"得到印章","fact":"小知识","ok":"知道了","allWords":"三个词语都找到了！","skip":"跳过","close":"关闭","here":"就是这里","read":"看行李牌","give":"交给{x}","back":"放回去","ask1":"可以问一个问题：","clear":"重来","up":"乘电梯上去","down":"乘电梯下来","flights":"看航班","board":"上车","again":"再做一次"},
+"ui":{"leave":"离开","leaveKey":"离开 Q","next":"继续","say":"朗读","talk":"聊一聊","look":"看一看","round":"第 {i} 题，共 {n} 题","found":"学到的词语 {a}/{b}","stamp":"得到印章","fact":"小知识","ok":"知道了","allWords":"三个词语都学会了！","skip":"跳过","close":"关闭","here":"就是这里","read":"看行李牌","give":"交给{x}","back":"放回去","ask1":"可以问一个问题：","clear":"重来","up":"乘电梯上去","down":"乘电梯下来","flights":"看航班","board":"上车","again":"再做一次"},
 "ride":{"platform":"{x}方向","arrive":"列车进站了，请站在黄线后面。","open":"车门开了，走进车厢吧。","say":"列车开动了，请站稳扶好。下一站：{x}。把座位让给更需要的人，旅途会更温暖。","look":"拖动画面，看看窗外的风景。","near":"{x}快到了，要下车的乘客请准备好。","next":"下一站","prio":"请让座给有需要的人","door":"小心车门"},
 "places":{
 "mrt":{"name": "地铁站","py":"dìtiě zhàn","en":"MRT station","unit":"s1u6","hello":"看清楚指示牌，就不会迷路。",

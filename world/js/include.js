@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12272025'; import { makePerson } from './people.js?v=12272025';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12272048'; import { makePerson } from './people.js?v=12272048';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -199,7 +199,7 @@ const KEY = 'topicatlas3d.include.v1', DEF = { cap: true, cue: false, tasktext: 
 export const readAccess = () => { const o = { ...DEF }; try { const q = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; for (const k in DEF) if (PICK[k] ? PICK[k].includes(q[k]) : typeof q[k] === 'boolean') o[k] = q[k]; } catch { } return o; };
 export const ACCESS = [ // for the menu: [key, name, explanation, choices or none]
   ['cap', '字幕', '用文字显示人物说的话'], ['cue', '声音提示', '有声音的时候，画面上也有文字和图案'], ['tasktext', '听力练习显示文字', '一边听，一边看'], ['slow', '说话速度', '', [['1', '标准'], ['0.85', '慢一点'], ['0.7', '很慢']]],
-  ['contrast', '高对比画面', '字更黑，边线更清楚'], ['big', '大按钮', ''], ['left', '左手模式', '摇杆在右边，其他按钮在左边'], ['hold', '按一次就一直走', '再按一次停下来'], ['guide', '带我去', '自动走到下一个任务。键盘可以按 H'], ['scan', '单键操作', '按钮会轮流亮起，按空格键或点一下画面来选', [['0', '关'], ['2.4', '慢'], ['1.4', '快']]]
+  ['contrast', '高对比画面', '字更黑，边线更清楚'], ['big', '大按钮', ''], ['left', '左手模式', '按钮换到左边'], ['hold', '按一次就一直走', '再按一次停下来'], ['guide', '带我去', '自动走到下一个任务。键盘可以按 H'], ['scan', '单键操作', '按钮会轮流亮起，按空格键或点一下画面来选', [['0', '关'], ['2.4', '慢'], ['1.4', '快']]]
 ];
 const CUE = { get: ['✓', '得到了'], no: ['↺', '再想一想'], yes: ['✓', '答对了'], bloom: ['♪', '音乐响起，这里热闹起来了'], splash: ['≈', '扑通，落水了'], drum: ['●', '咚，鼓声响了'], bell: ['♪', '铃声响了'], horn: ['♪', '喇叭响了'] };
 

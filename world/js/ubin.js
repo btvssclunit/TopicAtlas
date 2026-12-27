@@ -1,7 +1,8 @@
 // Boat trip to 乌敏岛, then the island, 仄爪哇 boardwalk and a 奎笼. Each place is built on arrival and thrown away on leaving. All text is in data/ubin.json.
-import { readable } from './signread.js?v=12272025'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12272025';
-import { G, Paint } from './singapore.js?v=12272025';
-import { FLORA } from './flora.js?v=12272025';
+import { want } from './heard.js?v=12272048';
+import { readable } from './signread.js?v=12272048'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12272048';
+import { G, Paint } from './singapore.js?v=12272048';
+import { FLORA } from './flora.js?v=12272048';
 
 const KEY = 'topicatlas3d.ubin.v1', OX = 900, OZ = 640, FY = 1, { PI, sin, cos, hypot, abs, floor, min, max } = Math;
 const K = { cream: '#fff3d9', white: '#fffaf0', coral: '#e2604d', teal: '#4fb0b0', gold: '#f4bf4b', ink: '#4a3a33', plank: '#b98e63', plank2: '#a67c54', dark: '#7d5a40', grey: '#a89f92', zinc: '#b9b4a8', rust: '#b5714a', granite: '#cbb9a6', granite2: '#ad9c8c', grass: '#8cc063', grass2: '#74ad54', track: '#d9a873', sand: '#eed7a4', mud: '#9b8468', mud2: '#836e57', leaf: '#4f9d4c', blue: '#4b86b4' };
@@ -239,7 +240,7 @@ export function initUbin(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('ub-bar', '<button class="go"></button><button class="li"></button><button class="ex" hidden></button>'), talk = mk('ub-talk'), card = mk('ub-card'), pad = mk('ub-pad'), lineBox = mk('ub-line'), veil = mk('ub-veil', '<i></i><i></i><b></b>'), ex = bar.querySelector('.ex');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); bk ? dismount() : leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) sheet(); }; ex.onclick = () => { if (sail) return land(); if (bk) ring(); };
-  const ready = fetch('data/ubin.json?v=12272025').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('ubin.json', e); });
+  const ready = fetch('data/ubin.json?v=12272048').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; console.warn('ubin.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
   const extra = t => { ex.hidden = !t; if (t) ex.textContent = t; };
@@ -273,7 +274,7 @@ export function initUbin(ctx) {
   function seat(b, ph) { if (!b) return; b.hip.position.y = 0; b.hip.rotation.set(.16, 0, 0); for (const [l, o] of [[b.lL, 0], [b.lR, PI]]) if (l) { l.rotation.set(-1.02 + .34 * sin(ph + o), 0, 0); if (l.children[0]) l.children[0].rotation.x = 1.15 + .3 * cos(ph + o); } for (const [a, s] of [[b.aL, 1], [b.aR, -1]]) if (a) { a.rotation.set(-1.0, 0, s * .06); if (a.children[0]) a.children[0].rotation.set(-.25, 0, 0); } }
 
   /* ---------- glowing words ---------- */
-  function orb(w, k, x, z, top) { const g = new T.Group(), p = new Paint(); p.ball('#ffe08a', 0, 0, 0, .24, { grad: [1.25, 1.5] }); g.add(p.mesh(M().glow, false)); const t = board(w.w, [...w.w].length * .62 + .7, .9, { bg: '#fff8ea', edge: K.coral, r: 56, pad: 34 }), s = new T.Sprite(new T.SpriteMaterial({ map: t, fog: false })); s.scale.set(t.image.width / t.image.height * .62, .62, 1); s.position.y = .68; g.add(s); const y = top ? R.top : max(R.floor(x, z, 2), 0); g.position.set(x, y + 1.2, z); R.g.add(g); orbs.push({ g, w, k, x, z, y }); }
+  function orb(w, k) { const at = here; want(w, () => here === at, () => { const q = store.words[at] ||= []; if (!q.includes(k)) q.push(k); keep(); }, () => !!store.stamps?.[at]); } // learnt from the talks here, see js/heard.js
   function getWord(o) { orbs.splice(orbs.indexOf(o), 1); R.g.remove(o.g); o.g.children[1].material.map.dispose(); o.g.children[1].material.dispose(); o.g.children[0].geometry.dispose(); const L = store.words[here] ||= []; L.push(o.k); keep(); sfx.get?.(); burst(OX + o.x, FY + o.y + 1.2, OZ + o.z, 16); const [py, en] = gloss(o.w.py, o.w.en); toast(o.w.w + py, [o.w.zh, en, L.length === 3 ? D.ui.allWords : ''].filter(Boolean).join('　'), 5200); }
 
   /* ---------- talking ---------- */

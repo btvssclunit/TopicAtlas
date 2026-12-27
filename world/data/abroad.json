@@ -1,6 +1,6 @@
 {
 "status": "待审",
-"ui": { "photo": "拍照", "photoN": "拍了 {a} / {b} 张", "photoAll": "照片都拍齐了！", "leave": "离开", "leaveKey": "离开 Q", "list": "收藏", "say": "朗读", "next": "继续", "close": "关闭", "talk": "聊一聊", "look": "看一看", "here": "就是这里", "fact": "小知识", "found": "找到 {a} / {b} 个词语", "found2": "找到了", "allWords": "这里的词语都找齐了！", "round": "第 {i} 题，共 {n} 题", "asked": "问了 {a} / {b} 人", "step": "第 {a} 步对了，一共 {b} 步。", "stamp": "得到印章", "stampSub": "打开“收藏”，可以看看去过哪些地方。", "noStamp": "还没得到印章", "sheet": "远方的收藏", "sheetSub": "坐飞机去看看世界，和当地人聊一聊，收集印章和词语。" },
+"ui": { "photo": "拍照", "photoN": "拍了 {a} / {b} 张", "photoAll": "照片都拍齐了！", "leave": "离开", "leaveKey": "离开 Q", "list": "收藏", "say": "朗读", "next": "继续", "close": "关闭", "talk": "聊一聊", "look": "看一看", "here": "就是这里", "fact": "小知识", "found": "学到 {a} / {b} 个词语", "found2": "找到了", "allWords": "这里的词语都学会了！", "round": "第 {i} 题，共 {n} 题", "asked": "问了 {a} / {b} 人", "step": "第 {a} 步对了，一共 {b} 步。", "stamp": "得到印章", "stampSub": "打开“收藏”，可以看看去过哪些地方。", "noStamp": "还没得到印章", "sheet": "远方的收藏", "sheetSub": "坐飞机去看看世界，和当地人聊一聊，收集印章和词语。" },
 "places": {
 "tawau": { "name": "斗湖", "py": "Dǒuhú", "en": "Tawau", "tip": "你和家人来斗湖玩，住在小彤家。太阳快下山了，小彤有一个好消息要告诉你！", "stamp": "海边晚餐",
   "areas": [ { "id": "market", "name": "海边市场", "py": "Hǎibiān Shìchǎng", "en": "Seaside Market" }, { "id": "jetty", "name": "码头", "py": "Mǎtóu", "en": "Jetty" }, { "id": "village", "name": "海上人家", "py": "Hǎishàng Rénjiā", "en": "Houses on the Sea" } ],

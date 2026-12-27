@@ -1,4 +1,5 @@
 // 云帆, the player: a boy or a girl on one shared body (models/yunfan.glb), with a face of their own (face2.js).
+export const TOWN_LIKE_YUNFAN = true; // everybody in the town has 云帆's body and face for now (owner, 27 Dec 2026); false: the town's own figures again
 export const YUNFAN_MODEL = true; // false: the player is an ordinary figure again, as before. The same happens by itself if the file cannot be loaded
 // The two faces to begin with, as in the approved drawings; eyes and brows can be changed in the wardrobe (avatar.eyeStyle 0 to 5, avatar.browStyle 0 to 3)
 // browGap: how far the brows sit above the eyes, middle to middle, in hundredths of the head height

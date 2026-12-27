@@ -1,8 +1,9 @@
 // Singapore places to travel to: 地铁站, 星耀樟宜, 植物园, 滨海湾花园, 东海岸公园, and the train ride that takes you there.
 // Each place is built when entered and thrown away on leaving. All text is in data/city.json.
-import { reads } from './signread.js?v=12272025'; import { cityHall } from './transit_cityhall.js?v=12272025'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12272025';
-import { G, Paint, C } from './singapore.js?v=12272025';
-import { FLORA } from './flora.js?v=12272025'; import { Kit } from './heritage.js?v=12272025'; import { Folk, rein } from './streets.js?v=12272025'; import { CITY } from './city_town.js?v=12272025'; // the surroundings and the crowd of 植物园, 滨海湾花园 and 东海岸公园
+import { want } from './heard.js?v=12272048';
+import { reads } from './signread.js?v=12272048'; import { cityHall } from './transit_cityhall.js?v=12272048'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12272048';
+import { G, Paint, C } from './singapore.js?v=12272048';
+import { FLORA } from './flora.js?v=12272048'; import { Kit } from './heritage.js?v=12272048'; import { Folk, rein } from './streets.js?v=12272048'; import { CITY } from './city_town.js?v=12272048'; // the surroundings and the crowd of 植物园, 滨海湾花园 and 东海岸公园
 
 const KEY = 'topicatlas3d.city.v1', OX = 1300, OZ = 640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -236,7 +237,7 @@ export function initCity(ctx) {
   const has = (id, i) => (store.words[id] || []).includes(i), gloss = (py, en) => S.stream === 'HCL' ? ['', ''] : ['　' + py, ''], hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang + v.name));
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('city-bar', '<button class="go"></button>'), talk = mk('city-talk'), card = mk('city-card'), pad = mk('city-pad'), veil = mk('city-veil', '<i></i><i></i><b></b>');
   bar.firstChild.onclick = () => { sfx.tap?.(); here === 'ride' ? endRide() : leave(); };
-  const loaded = fetch('data/city.json?v=12272025').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
+  const loaded = fetch('data/city.json?v=12272048').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j).catch(e => console.warn('city.json', e));
 
   /* ---------- going in and out ---------- */
   async function curtain(col, name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); let hold; try { hold = await mid(); } catch (e) { console.error(e); } await later(hold ? 900 : calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -271,7 +272,7 @@ export function initCity(ctx) {
 
   /* ---------- glowing words ---------- */
   const label = t => { const w = [...t].length * 74 + 66, x = tex(w, 112, (g, W, H) => { g.fillStyle = '#fff8ea'; g.beginPath(); g.roundRect ? g.roundRect(4, 4, W - 8, 100, 50) : g.rect(4, 4, W - 8, 100); g.fill(); g.lineWidth = 6; g.strokeStyle = '#e2604d'; g.stroke(); g.fillStyle = '#4a3a33'; g.font = `900 68px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, W / 2, 57); }), s = new T.Sprite(new T.SpriteMaterial({ map: x, fog: false })); s.scale.set(w / 112 * .72, .72, 1); s.position.y = .75; return s; };
-  function orb(w, k, x, z, y = 0) { const g = new T.Group(), p = new Paint(); p.ball(room.L.night ? '#c9962f' : '#ffe08a', 0, 0, 0, .27, { grad: [1.15, 1.4] }); g.add(p.mesh(MAT.glow, false), label(w.w)); g.position.set(x, y + 1.2, z); room.g.add(g); orbs.push({ g, w, k, x, z, y }); }
+  function orb(w, k) { const at = here; want(w, () => here === at, () => { const q = store.words[at] ||= []; if (!q.includes(k)) q.push(k); keep(); }, () => !!store.stamps?.[at]); } // learnt from the talks here, see js/heard.js
   function getWord(o) { orbs.splice(orbs.indexOf(o), 1); room.g.remove(o.g); o.g.children[1].material.map.dispose(); o.g.children[0].geometry.dispose(); const L = store.words[here] ||= []; L.push(o.k); keep(); sfx.get?.(); burst(OX + o.x, FY + o.y + 1.2, OZ + o.z, 16); const [py, en] = gloss(o.w.py, o.w.en); toast(o.w.w + py, [o.w.zh, en, L.length === 3 ? D.ui.allWords : ''].filter(Boolean).join('　'), 5200); }
 
   /* ---------- talking ---------- */

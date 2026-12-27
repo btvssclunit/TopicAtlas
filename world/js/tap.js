@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12272025';
-import { makeMarker } from './beacon.js?v=12272025'; import { crown } from './talkers.js?v=12272025';
-import { initDoors } from './doors.js?v=12272025'; import { STAGES, STATION } from './farstage.js?v=12272025';
+import { T, bendAt } from './core.js?v=12272048';
+import { makeMarker } from './beacon.js?v=12272048'; import { crown } from './talkers.js?v=12272048';
+import { initDoors } from './doors.js?v=12272048'; import { STAGES, STATION } from './farstage.js?v=12272048';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -22,7 +22,7 @@ const I = {
   flag: '<path d="M6 21V4M6 4.500h11l-2.500 4 2.500 4H6"/>', oar: '<path d="M2.500 14.500h19l-3 5.500H5.500Z"/><path d="M19.500 2.500 9 13.500"/><path d="M10.500 10.500c-2 .2-4.500 2-5.500 5.500 3.500 0 6-1.300 7.500-3.500Z" fill="currentColor"/><circle cx="12" cy="6" r="2"/>'
 }, svg = (k, c = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${c}">${I[k] || I.hand}</svg>`;
 const HAND = '<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M23 6a6.500 6.500 0 0 1 13 0v26l14 3a8 8 0 0 1 6 9l-3 17c-1 7-6 12-13 12H29c-5 0-9-2-12-6L5 49a6 6 0 0 1 9-8l9 7Z" fill="#fffaf0" stroke="#4a3a33" stroke-width="4" stroke-linejoin="round"/></svg>';
-const RULE = [[/^(看一看|看看|再看看|读一读|看布告)/, 'book'], [/船|划/, 'boat'], [/飞机|航班|目的地|登机/, 'plane'], [/电梯|楼层|走楼梯/, 'lift'], [/聊|听一听|问|帮|学|当小|整理|带路|送错|找|做小|参加|分水/, 'talk'], [/骑|车|轮椅|停好/, 'wheel'], [/买|吃|喝|点菜|菜|点心|餐/, 'food'], [/进去|门|出去|回|离开|走到|去/, 'door'], [/看|读|小知识|真的吗|展|牌/, 'book'], [/就是|这里/, 'flag']];
+const RULE = [[/^(看一看|看看|再看看|读一读|看布告)/, 'book'], [/船|划/, 'boat'], [/飞机|航班|目的地|登机/, 'plane'], [/电梯|楼层|走楼梯/, 'lift'], [/聊|听一听|问|帮|学|当小|整理|带路|送错|找|做小|参加|分水/, 'talk'], [/空中出租车/, 'plane'], [/骑|车|轮椅|停好/, 'wheel'], [/买|吃|喝|点菜|菜|点心|餐/, 'food'], [/进去|门|出去|回|离开|走到|去/, 'door'], [/看|读|小知识|真的吗|展|牌/, 'book'], [/就是|这里/, 'flag']];
 const kindOf = (l = '', p) => p ? 'talk' : RULE.find(r => r[0].test(l))?.[1] || 'hand', TALL = { talk: 1.75, boat: 1, door: 2.2, book: 1.6, wheel: 1.1, plane: 2.4, leaf: 1.5, food: 1.4, word: 1.7, flag: 1, lift: 2.2 }, WIDE = { talk: .45, boat: 1.5, door: .9, plane: 2.6, leaf: .8, word: .4, wheel: .7, book: .7 };
 
 export function initTap(ctx) {
