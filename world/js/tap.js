@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12270823';
-import { makeMarker } from './beacon.js?v=12270823'; import { crown } from './talkers.js?v=12270823';
-import { initDoors } from './doors.js?v=12270823'; import { STAGES, STATION } from './farstage.js?v=12270823';
+import { T, bendAt } from './core.js?v=12270830';
+import { makeMarker } from './beacon.js?v=12270830'; import { crown } from './talkers.js?v=12270830';
+import { initDoors } from './doors.js?v=12270830'; import { STAGES, STATION } from './farstage.js?v=12270830';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -106,7 +106,7 @@ export function initTap(ctx) {
   function goal(Z) { const t = test(Z), n = nameOf(Z), k = task(Z), a = t.act, r = rnd(Z), F = folk(Z), sp = spotsOf(Z), done = t.store?.stamps?.[t.here], P = p => p && at(Z, p.x, p.z, { p }), S_ = (s, ask) => s && at(Z, s.x, s.z, { ask }); if (!t.here) return null;
     if (n === 'journeys') return null; if (n === 'ubin' && t.here === 'cross') return t.sail ? null : at(Z, 2.1, 1, { kind: 'boat' }); if (n === 'city' && t.here === 'ride') return null;
     if (a && (!k || k.rounds && !r && !a.last && !/carry|ask|errand/.test(a.kind))) return null;
-    if (a) { if (n === 'abroad') { if (a.kind === 'ask') return a.left?.size ? P(F.filter(p => a.left.has(p.id)).sort((p, q) => dist(Z, p) - dist(Z, q))[0]) : S_(sp.find(s => s.kind === 'shop')); if (a.kind === 'carry') return S_(sp.find(s => s.kind === 'table')); if (a.kind === 'route') return S_(sp.find(s => s.id === r?.to), 1); return null; }
+    if (a) { if (n === 'abroad') { if (a.kind === 'ask') return a.left?.size ? P(F.filter(p => a.left.has(p.id)).sort((p, q) => dist(Z, p) - dist(Z, q))[0]) : S_(sp.find(s => s.kind === 'shop')); if (a.kind === 'carry') return S_(sp.find(s => s.kind === 'table')); if (a.kind === 'route') return a.show ? S_(sp.find(s => s.id === r?.to)) : null; /* look first: the way is shown after a wrong answer or 40 seconds */ return null; }
       if (n === 'heritage') { if (a.kind === 'errand') { if (a.last) return S_(sp.find(s => s.kind === 'last' && s.id === k.last.to), 1); const w = wants(k, a); return w && (w.k ? P(who(Z, w.need.at)) : S_(sp.find(s => s.kind === 'stall' && s.id === w.stall))); } if (a.kind === 'route') return S_(sp.find(s => s.kind === 'site' && s.id === r?.to), 1); return null; }
       if (n === 'city') { if (a.kind === 'match') return S_(sp.find(s => s.kind === 'bag' && s.id === r?.to), 1); if (a.kind === 'go') return S_(sp.find(s => s.id === r?.to), 1); return null; } if (r?.to) return S_(sp.find(s => s.id === r?.to), 1); return null; }
     if (!done) { if (n === 'abroad') return P(who(Z, k.giver)); if (n === 'chapter3') return room(Z).wheel ? at(Z, 0, -9) : P(who(Z, k.who)); if (n === 'heritage') return P(who(Z, k.by)); if (n === 'city') return P(who(Z, k?.giver || k?.follow) || F.find(p => p === room(Z).people?.[k?.giver || k?.follow])); if (n === 'ubin') return P(who(Z, { ubin: 'shop', chekjawa: 'guide', kelong: 'owner' }[t.here])); if (n === 'interiors') { const s = sp.find(s => s.kind === 'act'); if (s) return S_(s); const p = who(Z, 'visitor'); if (p) return P(p); const d = sp.find(s => s.kind === 'door' && s.to); if (d) return S_(d); } }

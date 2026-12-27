@@ -1,6 +1,6 @@
 // 读一读: the full words of signs, noticeboards, screens, menus and labels. All words are in data/readables.json. Same page, button and 朗读 as js/signread.js.
 // Most of them already stand in the world. Eight plain boards are added where one would really stand; they share one mesh and one picture.
-import { T, Paint, MAT, soft, bendAt } from './core.js?v=12270823'; import { addWalls, STAGES } from './farstage.js?v=12270823'; import { reads } from './signread.js?v=12270823';
+import { T, Paint, MAT, soft, bendAt } from './core.js?v=12270830'; import { addWalls, STAGES } from './farstage.js?v=12270830'; import { reads } from './signread.js?v=12270830';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // [x, z, heading, line, colour]; every board faces +z. Three stand in far places (js/farstage.js)
