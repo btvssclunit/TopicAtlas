@@ -1,8 +1,8 @@
 // 小贩中心: a walk-in hawker centre full of people, where the student buys, eats and gives back the tray in Chinese.
 // Words and prices: data/hawker.json (待审). The building itself: hawker_hall.js. Money here is play money only.
-import { T, U, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12272343';
-import { Troupe, strike as bend, HOLD, ACT, periodOf } from './life.js?v=12272343';
-import * as H from './hawker_hall.js?v=12272343';
+import { T, U, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12272347';
+import { Troupe, strike as bend, HOLD, ACT, periodOf } from './life.js?v=12272347';
+import * as H from './hawker_hall.js?v=12272347';
 
 const KEY = 'topicatlas3d.hawker.v1', OX = 450, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max, abs } = Math, { HALL, TOP, SEAT } = H;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), turn = (a, b) => atan2(sin(a - b), cos(a - b)), pick = L => L[Math.random() * L.length | 0];
@@ -60,7 +60,7 @@ export function initHawker(ctx) {
   const bar = mk('hk-bar', '<button class="go"></button><button class="bk"></button><button class="nt"></button><span class="pu" role="status"></span>'), talk = mk('hk-talk'), card = mk('hk-word'), veil = mk('hk-veil', '<i></i><i></i><b></b>'), bub = mk('hk-bub'); talk.setAttribute('role', 'dialog');
   const Bq = q => bar.querySelector(q); Bq('.go').onclick = () => { sfx.tap?.(); leave(); }; Bq('.bk').onclick = () => { if (getMode() === 'play' && !busy) book(); }; Bq('.nt').onclick = () => { if (getMode() === 'play' && !busy) noteSheet(); };
   let ST = {}, words = null, wordRe = null;
-  const ready = fetch('data/hawker.json?v=12272343').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => {
+  const ready = fetch('data/hawker.json?v=12272347').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => {
     D = j; D.stalls.forEach((s, i) => { s.n = i + 1; ST[s.id] = s; for (const d of s.dishes) d.st = s.id; }); words = { ...D.words }; for (const s of D.stalls) for (const d of s.dishes) { words[d.zh] ||= [d.py, '', d.en]; for (const p of d.picks || []) words[p[0]] ||= [p[1], '', p[2]]; } for (const w of D.terms) words[w[0]] ||= [w[1], w[3], w[2]];
     wordRe = new RegExp('(' + Object.keys(words).sort((a, b) => b.length - a.length).join('|') + ')', 'g'); Bq('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; Bq('.go').setAttribute('aria-label', D.ui.leave); Bq('.bk').textContent = D.ui.book; Bq('.nt').textContent = D.ui.note; purse();
   }).catch(e => { dead = true; ring.visible = false; console.warn('hawker.json', e); });

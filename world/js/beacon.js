@@ -1,11 +1,11 @@
 // The one look for "come here": a bright ring that pulses, a soft column of light, a bouncing arrow, and arrows on the floor that lead there.
 // Any module can use it:
-//   import { makeMarker } from './beacon.js?v=12272343';
+//   import { makeMarker } from './beacon.js?v=12272347';
 //   const m = makeMarker(); scene.add(m.g);
 //   m.set(x, y, z, { r: 1.2, path: [[x, z, y], ...] });   world places; without a path nothing is drawn on the floor; m.hide() takes it away
 //   m.update(dt, { x: pos.x, z: pos.z, strong: idle > 10, calm });   every frame
 // Two draw calls while it shows (one when there is no path). calm keeps a steady glow with nothing moving. drop(x, z) may lower it on a curved world.
-import { T } from './core.js?v=12272343';
+import { T } from './core.js?v=12272347';
 
 const COL = `uniform float t, strong, still, up; uniform vec3 c1, c2;`;
 export function makeMarker({ color = '#ffc53d', hot = '#ff7a3d', arrow = true, max = 12, gap = 1.25, drop = () => 0 } = {}) {

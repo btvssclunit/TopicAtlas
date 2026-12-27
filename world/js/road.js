@@ -1,8 +1,8 @@
 // Everything that stands on or beside the road in js/world.js: kerbs, painted lines, zebra crossings, turning islands and bus stops.
 // The asphalt itself is painted into the ground (js/world.js), so it can never float, sink or let grass through.
-import { T } from './core.js?v=12272343';
-import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from './world.js?v=12272343';
-import { circles } from './props.js?v=12272343';
+import { T } from './core.js?v=12272347';
+import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from './world.js?v=12272347';
+import { circles } from './props.js?v=12272347';
 
 const TOPQ = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).toNonIndexed(), { atan2, hypot, min, max, abs, sin, cos, PI } = Math;
 const zebra = (x, z) => { let m = 99; for (const q of ZEBRA) { const a = x - q.x, b = z - q.z; if (abs(-a * q.u[1] + b * q.u[0]) < 6) m = min(m, abs(a * q.u[0] + b * q.u[1])); } return m; }; // distance along the road from the middle of a crossing
