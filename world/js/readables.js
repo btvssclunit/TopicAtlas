@@ -1,6 +1,6 @@
 // 读一读: the full words of signs, noticeboards, screens, menus and labels. All words are in data/readables.json. Same page, button and 朗读 as js/signread.js.
 // Most of them already stand in the world. Eight plain boards are added where one would really stand; they share one mesh and one picture.
-import { T, Paint, MAT, soft, bendAt } from './core.js?v=12271036'; import { addWalls, STAGES } from './farstage.js?v=12271036'; import { reads } from './signread.js?v=12271036';
+import { T, Paint, MAT, soft, bendAt } from './core.js?v=12271052'; import { addWalls, STAGES } from './farstage.js?v=12271052'; import { reads } from './signread.js?v=12271052';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // [x, z, heading, line, colour]; every board faces +z. Three stand in far places (js/farstage.js)
@@ -27,7 +27,7 @@ export function initReadables(ctx) {
   const paint = text => seg(String(text ?? '')).map(([t, w]) => w ? `<button type="button" class="rw" data-w="${esc(w)}">${esc(t)}</button>` : esc(t)).join('');
   const pop = document.createElement('div'); pop.id = 'rcard'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '词语'); document.body.append(pop); pop.addEventListener('pointerdown', e => e.stopPropagation()); let from = null;
   const unword = () => { if (pop.hidden) return false; pop.hidden = true; from?.isConnected && from.focus({ preventScroll: true }); from = null; return true; };
-  function word(w, el) { const v = V[w]; if (!v) return; from = el; pop.innerHTML = `<div><b>${esc(w)}</b><span>${esc(v[0])}</span><em>${esc(v[1])}</em></div><p>${esc(v[2])}</p><p class="en" lang="en">${esc(v[3])}</p><div class="row">${ctx.canSpeak?.() ? '<button class="alt hear">听读音</button>' : ''}<button class="shut">知道了</button></div>`; pop.hidden = false; pop.querySelector('.hear')?.addEventListener('click', () => say?.(w, 'f')); pop.querySelector('.shut').onclick = unword; pop.querySelector('.shut').focus({ preventScroll: true }); }
+  function word(w, el) { const v = V[w]; if (!v) return; from = el; pop.innerHTML = `<div><b>${esc(w)}</b><span>${esc(v[0])}</span><em>${esc(v[1])}</em></div><p>${esc(v[2])}</p><p class="en" lang="en" hidden>${esc(v[3])}</p><div class="row"><button class="alt eng">看英文</button>${ctx.canSpeak?.() ? '<button class="alt hear">听读音</button>' : ''}<button class="shut">知道了</button></div>`; pop.hidden = false; pop.querySelector('.hear')?.addEventListener('click', () => say?.(w, 'f')); pop.querySelector('.eng').onclick = e => { pop.querySelector('.en').hidden = false; e.currentTarget.remove(); }; pop.querySelector('.shut').onclick = unword; pop.querySelector('.shut').focus({ preventScroll: true }); }
   document.addEventListener('click', e => { const w = e.target.closest?.('.rw'); if (w) { e.stopPropagation(); word(w.dataset.w, w); } else if (!pop.hidden && !pop.contains(e.target)) unword(); }, true);
   addEventListener('keydown', e => { if (e.code !== 'Escape') return; if (unword()) { e.stopImmediatePropagation(); return; } if (cur) { e.preventDefault(); shut(); } }, true);
 

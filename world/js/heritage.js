@@ -1,7 +1,7 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { reads } from './signread.js?v=12271036'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12271036';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12271036';
-import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12271036';
+import { reads } from './signread.js?v=12271052'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12271052';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12271052';
+import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12271052';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
@@ -67,7 +67,7 @@ export function initHeritage(ctx) {
   let D = null, R = null, here = null, busy = false, dead = false, act = null, dlg = null, shot = null, stand = null, shotK = 0, was = null, time = 0, intro = 0, hidden = null;
   let folk = null; const people = [], orbs = [], face = (yaw, view) => ctx.face?.(yaw, view);
   let store = { stamps: {}, words: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && typeof o === 'object') for (const id of IDS) { if (o.stamps?.[id] === 1) store.stamps[id] = 1; const w = o.words?.[id]; if (Array.isArray(w)) store.words[id] = [...new Set(w.filter(n => Number.isInteger(n) && n >= 0 && n < 3))]; } } catch { }
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, has = (id, i) => (store.words[id] || []).includes(i), hcl = () => S.stream === 'HCL', gloss = (py, en) => hcl() ? ['', ''] : ['　' + py, en];
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, has = (id, i) => (store.words[id] || []).includes(i), hcl = () => S.stream === 'HCL', gloss = (py, en) => hcl() ? ['', ''] : ['　' + py, ''];
   const hasVoice = () => (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|espeak/i.test(v.lang + v.name));
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hrt-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('hrt-talk'), card = mk('hrt-card'), pad = mk('hrt-pad'), veil = mk('hrt-veil', '<b></b>');
@@ -105,8 +105,8 @@ export function initHeritage(ctx) {
   /* ---------- rewards, the fact board and the list ---------- */
   function reward() { const id = here, d = D.places[id]; store.stamps[id] = 1; keep(); sfx.bloom?.(); act = shot = null; card.hidden = pad.hidden = true; setMode('play'); for (let i = 0; i < 3; i++) setTimeout(() => { if (here === id) burst(pos.x + (i - 1) * 1.4, FY + 2.2, pos.z - 1, 30); }, i * 260); people.forEach(n => n.p.happy = 1.3); toast(`${D.ui.stamp}：${d.stamp[0]}`, d.stamp[1], 6000); }
   const seal = (t, on) => `<div class="mark ${on ? 'on' : ''}"><i>${esc(t)}</i></div>`;
-  function fact() { const f = D.places[here].fact; open(`<div class="top"><div><h2>${esc(D.ui.fact)}</h2><p class="sub">${esc(D.places[here].zh)}</p></div><button class="x" aria-label="${esc(D.ui.close)}">×</button></div><div class="hrt-fact"><p>${esc(f.zh)}</p>${hcl() ? '' : `<p class="en" lang="en">${esc(f.en)}</p>`}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a></div>`); }
-  function sheet() { let h = `<div class="top"><div><h2>${esc(D.ui.sheet)}</h2><p class="sub">${esc(D.ui.sheetSub)}</p></div><button class="x" aria-label="${esc(D.ui.close)}">×</button></div><div class="hrt-list">`; for (const id of [here, ...IDS.filter(i => i !== here)].filter(Boolean)) { const d = D.places[id], got = !!store.stamps[id]; h += `<section>${seal(d.stamp[0], got)}<div><b>${esc(d.zh)}</b><small lang="en">${esc(d.en)}</small><em>${got ? esc(d.stamp[1]) : esc(D.ui.noStamp)}</em></div><ul>${d.words.map((w, i) => has(id, i) ? `<li class="on"><b>${esc(w.w)}</b>${hcl() ? '' : `<i>${esc(w.py)}</i>`}<span>${esc(w.zh)}${hcl() ? '' : '<br>' + esc(w.en)}</span></li>` : `<li><b>？</b><span>${esc(D.ui.noWord)}</span></li>`).join('')}</ul></section>`; } open(h + '</div>', 1); }
+  function fact() { const f = D.places[here].fact; open(`<div class="top"><div><h2>${esc(D.ui.fact)}</h2><p class="sub">${esc(D.places[here].zh)}</p></div><button class="x" aria-label="${esc(D.ui.close)}">×</button></div><div class="hrt-fact"><p>${esc(f.zh)}</p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a></div>`); }
+  function sheet() { let h = `<div class="top"><div><h2>${esc(D.ui.sheet)}</h2><p class="sub">${esc(D.ui.sheetSub)}</p></div><button class="x" aria-label="${esc(D.ui.close)}">×</button></div><div class="hrt-list">`; for (const id of [here, ...IDS.filter(i => i !== here)].filter(Boolean)) { const d = D.places[id], got = !!store.stamps[id]; h += `<section>${seal(d.stamp[0], got)}<div><b>${esc(d.zh)}</b><small lang="en">${esc(d.en)}</small><em>${got ? esc(d.stamp[1]) : esc(D.ui.noStamp)}</em></div><ul>${d.words.map((w, i) => has(id, i) ? `<li class="on"><b>${esc(w.w)}</b>${hcl() ? '' : `<i>${esc(w.py)}</i>`}<span>${esc(w.zh)}</span></li>` : `<li><b>？</b><span>${esc(D.ui.noWord)}</span></li>`).join('')}</ul></section>`; } open(h + '</div>', 1); }
 
   /* ---------- the hands-on tasks. Each place names one kind in data ---------- */
   const T0 = () => D.places[here].task, giver = () => people.find(n => n.id === T0().by);

@@ -1,9 +1,9 @@
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12271036';
-import { groundAt } from './world.js?v=12271036';
-import { circles, boxes, movers as shared } from './props.js?v=12271036';
+import { T, G, Paint, MAT, soft } from './core.js?v=12271052';
+import { groundAt } from './world.js?v=12271052';
+import { circles, boxes, movers as shared } from './props.js?v=12271052';
 
 const K = { white: '#eef2f4', shade: '#d3d9da', green: '#1f6b52', leaf: '#5b9c55', leaf2: '#7ab963', court: '#6fa98c', blue: '#5b7fc0', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;

@@ -7,8 +7,8 @@ const ART = [ // an open book; the letters of pinyin; an ear with a small voice
   '<svg viewBox="0 0 48 40" aria-hidden="true"><rect x="6" y="3" width="36" height="34" rx="9" fill="#fff" stroke="#4a3a33" stroke-width="3"/><text x="24" y="15.500" text-anchor="middle" font-size="11" font-weight="700" fill="#c0463a" font-family="system-ui,sans-serif">shū</text><text x="24" y="32.500" text-anchor="middle" font-size="17" font-weight="900" fill="#4a3a33" font-family="Noto Sans SC,sans-serif">书</text></svg>',
   '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M7 15v10h6l10 8V7L13 15Z" fill="#e2604d" stroke="#4a3a33" stroke-width="3" stroke-linejoin="round"/><path d="M29 14c3 3 3 9 0 12M34 9c6 6 6 16 0 22" fill="none" stroke="#4a3a33" stroke-width="3" stroke-linecap="round"/></svg>'];
 // each switch stands alone: a student may want only the voice, or only the English. Labels carry English too, so that someone who cannot read them can still find them.
-export const AIDS = [['py', '拼音', 'Pinyin'], ['en', '英文', 'English'], ['aloud', '朗读', 'Read aloud']];
-const buttons = (cur, attr) => AIDS.map(([k, t, e], i) => `<button type="button" role="switch" aria-checked="${!!cur[k]}" ${attr}="${k}">${ART[[1, 0, 2][i]]}<b>${t}</b><small lang="en">${e}</small></button>`).join('');
+export const AIDS = [['py', '拼音', 'Pinyin'], ['aloud', '朗读', 'Read aloud']];
+const buttons = (cur, attr) => AIDS.map(([k, t, e], i) => `<button type="button" role="switch" aria-checked="${!!cur[k]}" ${attr}="${k}">${ART[[1, 2][i]]}<b>${t}</b><small lang="en">${e}</small></button>`).join('');
 const AKEY = 'topicatlas3d.aids.v1', stored = () => { try { return JSON.parse(localStorage.getItem(AKEY)); } catch { return null; } }, keep = a => { try { localStorage.setItem(AKEY, JSON.stringify(a)); } catch { } };
 // English for the start page only; the world itself stays in Chinese
 const INTRO = [['#intro h1', 'Step out and see the world'], ['#intro .card > p', 'You are Yunfan, a secondary school student. Walk around, ask questions and find things out.'], ['#intro .label', 'I am Yunfan'], ['#intro .plain', 'Topic resources only (articles, videos and practice)']];
@@ -17,17 +17,17 @@ const introEn = on => { for (const [q, t] of INTRO) { const e = document.querySe
 // the first screen: drawn as early as possible, before the world is ready
 export function introHelp() {
   const go = document.querySelector('#go'); if (!go || document.querySelector('.tp-pick') || stored()) return; const a = document.createElement('div'), s = document.createElement('div'), v = window.__aids = { py: false, en: false, aloud: true }; a.className = 'label'; a.textContent = '需要什么帮助？随时可以改。'; s.className = 'tp-pick'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', a.textContent); s.innerHTML = buttons(v, 'data-h'); go.before(a, s);
-  s.addEventListener('click', e => { const b = e.target.closest('button'), k = b?.dataset.h; if (!b) return; v[k] = !v[k]; b.setAttribute('aria-checked', v[k]); if (k === 'en') introEn(v.en); if (k === 'aloud' ? v.aloud : v.aloud !== false) window.__helpSaid?.(b.querySelector('b').textContent); });
+  s.addEventListener('click', e => { const b = e.target.closest('button'), k = b?.dataset.h; if (!b) return; v[k] = !v[k]; b.setAttribute('aria-checked', v[k]); if (k === 'aloud' ? v.aloud : v.aloud !== false) window.__helpSaid?.(b.querySelector('b').textContent); });
 }
 
 export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   const first = !stored() && S.help === undefined, was0 = S.help; /* first: has not set off yet, even after a reload */ // was0: the old bundles 0, 1, 2
-  if (typeof S.py !== 'boolean') S.py = was0 > 0; if (typeof S.en !== 'boolean') S.en = was0 === 2; if (typeof S.easy !== 'boolean') S.easy = was0 === 2; if (typeof S.aloud !== 'boolean') S.aloud = first; delete S.help; if (!S.hints || typeof S.hints !== 'object') S.hints = {};
+  if (typeof S.py !== 'boolean') S.py = was0 > 0; S.en = false; /* no English switch: 看英文 on a word card only */ if (typeof S.easy !== 'boolean') S.easy = was0 === 2; if (typeof S.aloud !== 'boolean') S.aloud = first; delete S.help; if (!S.hints || typeof S.hints !== 'object') S.hints = {};
   let said = 0, dict = { ph: {}, ch: {}, en: {} }, listeners = []; const can = () => A.canSpeak() && A.voiceOn() && !A.muted();
   const say = (...a) => { said = performance.now(); return access.say(...a); };
   const aloud = t => { said = performance.now(); A.say(t, 'f'); }; // the words are already on the screen, so no caption
   window.__helpSaid = t => { if (can()) aloud(t); };
-  const pick = () => { const v = window.__aids; if (!v) return; S.py = v.py; S.en = v.en; S.aloud = v.aloud; window.__aids = undefined; };
+  const pick = () => { const v = window.__aids; if (!v) return; S.py = v.py; S.aloud = v.aloud; window.__aids = undefined; };
   if (first) { introHelp(); const go = document.querySelector('#go'); const w = setInterval(() => { if (getMode() === 'intro') return; clearInterval(w); pick(); save(); paint(); }, 300); void go; }
   fetch(new URL('../data/tap.json', import.meta.url)).then(r => r.json()).then(j => { dict = j; dict.max = Math.max(...Object.keys(j.ph).map(k => k.length)); paint(); }).catch(e => console.warn('tap.json', e));
 
@@ -72,8 +72,8 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   const mine = z => { const p = ZONES[z]; if (!p) return null; for (const k of ['talk', 'pad', 'card', 'map', 'fine']) { const e = document.getElementById(`${p}-${k}`); if (show(e)) return e; } return null; };
 
   /* ---------- settings ---------- */
-  const flip = k => { S[k] = !S[k]; save(); paint(); }, setters = {}, switches = { py: () => flip('py'), en: () => flip('en'), aloud: () => flip('aloud'), easy: () => flip('easy') };
-  const html = (pk, sw) => `<p class="gm-note">世界和内容都一样。需要哪一种就开哪一种，随时可以关掉。</p>` + sw('py', '拼音', '字的上面或下面出现拼音', S.py) + sw('en', '英文', '显示重点词语和按钮的英文意思', S.en) + sw('aloud', '自动朗读', A.canSpeak() ? '出现新的句子，就读出来' : '这台设备没有华文朗读声音', S.aloud) + sw('easy', '多给我一点提示', '提示早一点出现，选项少一点', S.easy);
+  const flip = k => { S[k] = !S[k]; save(); paint(); }, setters = {}, switches = { py: () => flip('py'), aloud: () => flip('aloud'), easy: () => flip('easy') };
+  const html = (pk, sw) => `<p class="gm-note">世界和内容都一样。需要哪一种就开哪一种，随时可以关掉。</p>` + sw('py', '拼音', '重点词语和按钮会出现拼音', S.py) + sw('aloud', '自动朗读', A.canSpeak() ? '出现新的句子，就读出来' : '这台设备没有华文朗读声音', S.aloud) + sw('easy', '多给我一点提示', '提示早一点出现，选项少一点', S.easy);
   paint();
   return { say, readOut: aloud, html, setters, switches, cross, keepX, mine, pinyin, english, tagBtn, can, get level() { return S.easy ? 2 : 0; }, get py() { return S.py; }, get en() { return S.en; }, get aloud() { return S.aloud; }, get miss() { return miss; }, clearMiss: () => miss = 0, on: f => listeners.push(f), hints: S.hints, learnt: k => { if (!S.hints[k]) { S.hints[k] = 1; save(); } }, ZONES };
 }
