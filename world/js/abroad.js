@@ -1,7 +1,7 @@
 // 远方的地方: eleven walkable destinations reached by plane. Each place is built when entered and thrown away on leaving.
 // All text is in data/abroad.json. Interface: { active, near, blocked, floorAt, update, enter(id), leave, list }. See docs/abroad_integration.md.
-import { want } from './heard.js?v=12272334';
-import { readable } from './signread.js?v=12272334'; import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth } from './core.js?v=12272334'; import { Kit } from './heritage.js?v=12272334'; import { Folk, rein } from './streets.js?v=12272334'; import { AWAY, Calls } from './abroad_town.js?v=12272334';
+import { want } from './heard.js?v=12272343';
+import { readable } from './signread.js?v=12272343'; import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth } from './core.js?v=12272343'; import { Kit } from './heritage.js?v=12272343'; import { Folk, rein } from './streets.js?v=12272343'; import { AWAY, Calls } from './abroad_town.js?v=12272343';
 const KEY = 'topicatlas3d.abroad.v1', OX = 2100, OZ = 0, FY = 1, PI = Math.PI, sin = Math.sin, cos = Math.cos;
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = `"Kaiti SC","STKaiti","KaiTi",${FONT}`;
 const K = { white: '#fffaf0', cream: '#fff3d9', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', bark: '#6b4a34', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#cfc6b4', ink: '#4a3a33' };
@@ -142,7 +142,7 @@ export function initAbroad(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('abr-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('abr-talk'), card = mk('abr-card'), pad = mk('abr-pad'), veil = mk('abr-veil', '<div><b></b><span></span></div>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) album(); };
-  const ready = fetch('data/abroad.json?v=12272334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
+  const ready = fetch('data/abroad.json?v=12272343').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(c, a, b, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', c); veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.className = a ? '' : 'none'; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 400); let ok = true; try { mid(); } catch (e) { ok = false; console.error('abroad', e); } await later(calm ? 60 : 420); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); return ok; }
 
