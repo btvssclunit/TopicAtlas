@@ -21,7 +21,7 @@ export function bottomFor(who, top, bottom) { const L = bottomsFor(who, top); if
 export const HIDDEN = {
   outfit: 'sports cheong camp raincoat national batik kebaya football basket shuttle dance chef garden nurse engineer pilot station coat explorer ink',
   shoes: 'boot', bag: 'basket drum', hold: 'book umbrella football basketball racket brush fan lantern',
-  hair: 'curly hipony pony fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
+  hair: 'curly fade twoblock spiky curtain wavyshort neat coily afro layer long wavy halfup twin bun braid plait rows'
 };
 export const hidden = (slot, v) => !!HIDDEN[slot] && HIDDEN[slot].split(' ').includes(v);
 const NEAR = { outfit: { hoodie: 'tee', dress: 'tee', baju: 'polo', kurta: 'polo', melayu: 'polo', tang: 'polo', saree: 'polo', qipao: 'polo', raglan: 'stripe', sports: 'tee', national: 'tee', football: 'tee', basket: 'tee', shuttle: 'tee', cheong: 'polo', camp: 'polo', batik: 'polo', chef: 'polo', garden: 'polo', nurse: 'polo', engineer: 'polo', pilot: 'polo', station: 'polo', raincoat: 'tee', coat: 'tee', explorer: 'tee', ink: 'tee', kebaya: 'polo', dance: 'tee' }, shoes: { boot: 'sneaker' }, bag: { basket: 'pack', drum: 'sling' } };
