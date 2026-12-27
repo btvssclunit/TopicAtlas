@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271431'; import { aside, force as claimed, raster } from './solid.js?v=12271431'; import { boxes } from './props.js?v=12271431';
-import { makePerson, RIG } from './people.js?v=12271431'; import { dressAs } from './include.js?v=12271431';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12271858'; import { aside, force as claimed, raster } from './solid.js?v=12271858'; import { boxes } from './props.js?v=12271858';
+import { makePerson, RIG } from './people.js?v=12271858'; import { dressAs } from './include.js?v=12271858';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -430,7 +430,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12271431').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12271858').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -456,7 +456,7 @@ export function initLife(ctx) {
   const along = (R, s) => { s = ((s % R.len) + R.len) % R.len; let a = 0, b = R.s.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (R.s[m] <= s) a = m; else b = m; } const k = (s - R.s[a]) / (R.s[a + 1] - R.s[a] || 1), p = R.p[a], q = R.p[(a + 1) % R.p.length]; return [lerp(p[0], q[0], k), lerp(p[1], q[1], k), a]; };
 
   /* ---------- making and unmaking a scene ---------- */
-  const live = [...SCENES, ...(ctx.extra?.({ stu, cast, SET, Cc, bx, rod, cy, bl }) || [])].map(d => ({ d, S: null, dist: 1e9, on: false, x: d.at?.[0], z: d.at?.[1] })); for (const L of live) { const c = L.d.way || L.d.who.filter(w => w.at).map(w => w.at); L.pts = c; L.x = c.reduce((s, p) => s + p[0], 0) / c.length; L.z = c.reduce((s, p) => s + p[1], 0) / c.length; }
+  const more = ctx.extra?.({ stu, cast, SET, Cc, bx, rod, cy, bl }) || [], live = [...SCENES.filter(s => !more.some(m => m.id === s.id)), ...more].map(d => ({ d, S: null, dist: 1e9, on: false, x: d.at?.[0], z: d.at?.[1] })); for (const L of live) { const c = L.d.way || L.d.who.filter(w => w.at).map(w => w.at); L.pts = c; L.x = c.reduce((s, p) => s + p[0], 0) / c.length; L.z = c.reduce((s, p) => s + p[1], 0) / c.length; }
   const wanted = d => d.on && !d.on() ? false : force ? d.id === force || force.includes?.(d.id) : raining ? d.when.includes('R') || (d.dry && d.when.includes(KEY[period])) : d.when.includes(KEY[period]);
   function start(L) {
     const d = L.d, S = L.S = new Troupe(d.at); S.d = d; S.todo = [...d.who]; S.t0 = 0; S.clock = 0;

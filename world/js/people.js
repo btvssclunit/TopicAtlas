@@ -1,8 +1,8 @@
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12271431';
-import * as sculpted from './figure.js?v=12271431';
-import { fixPerson } from './dresscode.js?v=12271431';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from './core.js?v=12271858';
+import * as sculpted from './figure.js?v=12271858';
+import { fixPerson } from './dresscode.js?v=12271858';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -464,7 +464,7 @@ export function makePerson(o) {
   me.reachHand = (s, at, w = 1, twist = .5) => { if (w <= 0) return; hip.updateMatrix(); chest.updateMatrix(); Mi.multiplyMatrices(hip.matrix, chest.matrix).invert(); reach(s < 0 ? aL : aR, s < 0 ? fL : fR, RIG.upper, RIG.fore, at, -1, s * twist, w); };
   me.reachFoot = (s, at, w = 1, twist = .05) => { if (w <= 0) return; hip.updateMatrix(); Mi.copy(hip.matrix).invert(); reach(s < 0 ? lL : lR, s < 0 ? sL : sR, RIG.thigh, RIG.shin, at, 1, -s * twist, w); };
   me.held = held; me.dispose = () => { gone = true; held?.geometry.dispose(); root.removeFromParent(); geo.dispose(); far?.geometry.dispose(); F.g.dispose(); best?.m.geometry.dispose(); best?.f.g.dispose(); skel.dispose(); };
-  const sprW = (w, z) => { const q = { x: 0, v: 0 }; return (to, dt) => { for (let i = 0; i < 2; i++) { const d = dt / 2; q.v += ((to - q.x) * w * w - 2 * z * w * q.v) * d; q.x += q.v * d; } return q.x; }; }, spr = (hz, z) => sprW(hz * 6.283, z);
+  const sprW = (w, z) => { const q = { x: 0, v: 0 }; return (to, dt) => { const n = Math.min(12, Math.max(2, Math.ceil(dt * 60))); if (!Number.isFinite(q.x + q.v)) q.x = q.v = 0; /* long frames on slow devices: small steps, or the head flies off */ for (let i = 0; i < n; i++) { const d = Math.min(dt, .2) / n; q.v += ((to - q.x) * w * w - 2 * z * w * q.v) * d; q.x += q.v * d; } return q.x; }; }, spr = (hz, z) => sprW(hz * 6.283, z);
   const sBag = spr(3, .4), sBagZ = spr(3, .45), sTail = spr(2.2, .35), sTailZ = spr(2.4, .35), sNod = spr(4, .6), sLean = spr(3, .7), sArm = spr(3.5, .5), eyeX = sprW(16, 1), eyeY = sprW(16, 1), headY = sprW(5.5, .85), headX = sprW(5.5, .9), bodyY = sprW(3.2, 1), mood = { happy: 0, think: 0, surprise: 0 };
   let px = null, pz = 0, py = 0, pyaw = 0, pf = 0, speed = 0, sac = 0, sacY = 0, sacT = 1, bt = -1, hy = 0, by = 0;
   const follow = dt => { const q = root.position, ry = root.rotation.y; if (px === null || dt < .001 || Math.hypot(q.x - px, q.z - pz) > 2) { px = q.x; pz = q.z; py = q.y; pyaw = ry; pf = 0; return; }
