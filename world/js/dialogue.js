@@ -1,6 +1,6 @@
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from './skip.js?v=12270914';
+import { makeReader, sign, signOf, aids } from './skip.js?v=12270951';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -44,7 +44,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   function shown() { show(); if (S.tip) { E.tip.textContent = '语气小提示：' + S.tip; E.tip.hidden = false; S.tip = null; return; } if (S.q[0]?.pick) choose(S.q.shift().pick); }
   function choose(o) {
     if (o.length > 3) o = o.slice(0, 3); S.pick = o; S.ff = 0; pickAt = performance.now(); E.next.hidden = true; E.lead.hidden = false; lead('');
-    E.picks.innerHTML = o.map(x => { const k = signOf(x.k, x.r); return `<div class="pk"><button type="button" class="go${k === 'hand' ? ' do' : ''}">${sign(k)}<span>${paint(split(x.r, S.id), 1e9, 1).replace(/ role="button" tabindex="0" data-w="[^"]*"/g, '')}</span></button>${A.canSpeak('c') ? `<button type="button" class="ear" aria-label="听这一句：${esc(x.r)}">${sign('loud')}</button>` : ''}</div>`; }).join('');
+    E.picks.innerHTML = o.map(x => { const k = signOf(x.k, x.r); return `<div class="pk"><button type="button" class="go${k === 'hand' ? ' do' : ' tell'}">${sign(k)}<span>${paint(split(x.r, S.id), 1e9, 1).replace(/ role="button" tabindex="0" data-w="[^"]*"/g, '')}</span></button>${A.canSpeak('c') ? `<button type="button" class="ear" aria-label="听这一句：${esc(x.r)}">${sign('loud')}</button>` : ''}</div>`; }).join('');
     const pk = [...E.picks.children]; goes().forEach((b, i) => b.onclick = e => { if (performance.now() - pickAt < 250 && e.detail) return; answer(i); }); pk.forEach((q, i) => { const e = q.querySelector('.ear'); if (e) e.onclick = () => rd.one(i); });
     rd.start(o.map((x, i) => ({ el: pk[i], t: x.r, key: x.k === '做一做' ? '' : meKey(x.r) })), { on: lead, auto: (!S.v && S.reads !== 0 || aids().aloud) && A.canSpeak('c') && A.voiceOn() && !A.muted() }); if (E.log.hidden) focus(goes()[0]);
   }

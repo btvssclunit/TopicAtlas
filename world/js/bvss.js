@@ -1,9 +1,9 @@
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12270914';
-import { FLORA, PARTS } from './flora.js?v=12270914';
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12270914';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12270951';
+import { FLORA, PARTS } from './flora.js?v=12270951';
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12270951';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f3f1ea', wall: '#e9e8e1', shade: '#cfd2cf', ledge: '#f8f6f0', speck: '#dedfda', green: '#1f5f4b', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#5d9b7c', red: '#bf5a50', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
@@ -12,7 +12,7 @@ const LV = [0, 3.5, 6.6, 9.7], TOP = 12.8, CO = .14; // floors of a four-storey 
 /* ---------- the four topics of 校园 inside the campus: [x, z] on the campus plan ---------- */
 export const PLAN = { s1u1: [-17.5, 28.5], s3u1: [-31, 17.5], s3u4: [.8, .4], s4HCL4: [-13.6, 4.4] };
 // where the twelve topic characters are: [x, z, facing, seat height]
-const WHO = { 子轩: [-18.7, 29.7, 1.2], 美琳: [-17, 30.6, -2.2], 志豪: [-17.3, 28.2, -.5], 心怡: [-31.14, 15.95, PI / 2, .46], 伟杰: [-29.66, 16.9, -PI / 2, .46], 佳慧: [-31.14, 17.85, PI / 2, .46], 俊豪: [.3, -2.15, 0, .47], 思敏: [.1, -.75, 2.2], 凯文: [1.7, -.95, -1.7], 雅文: [-12.3, 6.4, -2.42], 浩然: [-14.5, 4, .72], 陈老师: [-12.1, 4.5, -1.5] };
+const WHO = { 子轩: [-18.7, 29.7, 1.2], 美琳: [-17, 30.6, -2.2], 志豪: [-17.3, 28.2, -.5], 心怡: [-31.14, 15.95, PI / 2, .46], 伟杰: [-29.66, 16.9, -PI / 2, .46], 佳慧: [-31.14, 17.85, PI / 2, .46], 俊豪: [.3, -2.15, 0, .47], 思敏: [0, 1.5, 2.55], 凯文: [1.7, -.95, -1.7], 雅文: [-12.3, 6.4, -2.42], 浩然: [-14.5, 4, .72], 陈老师: [-12.1, 4.5, -1.5] };
 export const PUPIL = n => !!WHO[n] && n !== '陈老师'; // these wear the uniform
 export const SEAT_OF = Object.fromEntries(Object.entries(WHO).map(([k, [x, ...r]]) => [k, [x + OX, ...r]]));
 export const SPOTS = Object.fromEntries(Object.entries(PLAN).map(([k, [x, z]]) => [k, [OX + x, z]]));

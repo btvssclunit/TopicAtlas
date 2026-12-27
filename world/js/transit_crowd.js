@@ -1,6 +1,6 @@
 // People on trains, platforms and buses. They share the body, poses and hand-held things of life.js; a group of eight is three draws.
-import { T, clamp, lerp } from './core.js?v=12270914'; import { G } from './singapore.js?v=12270914';
-import { makePerson } from './people.js?v=12270914'; import { Troupe, strike, ACT, HOLD, periodOf } from './life.js?v=12270914';
+import { T, clamp, lerp } from './core.js?v=12270951'; import { G } from './singapore.js?v=12270951';
+import { makePerson } from './people.js?v=12270951'; import { Troupe, strike, ACT, HOLD, periodOf } from './life.js?v=12270951';
 const { PI, sin, cos, abs, hypot, max, min, atan2 } = Math, two = (x, z, e) => [x, z, e, x, -z, e], wrap = a => atan2(sin(a), cos(a));
 const L = [-1.5, 1.42, -1.5, 1.42, -.1, .1], sy = (a, o = {}) => ({ ...ACT.sit(0, a), ...o });
 Object.assign(ACT, { // quiet things people do on a train
