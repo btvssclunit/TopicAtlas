@@ -1,6 +1,6 @@
 // The MRT station one can visit (地铁站): 政府大厦, built from the same parts as the stations of the ride, with other passengers. city.js runs the words and the task.
-import { U, Paint } from './core.js?v=12271109'; import { station, setLines, HALL, LANES } from './transit_build.js?v=12271109'; import { Crowd, cast, crowdOf, standing } from './transit_crowd.js?v=12271109';
-let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=12271109').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
+import { U, Paint } from './core.js?v=12271117'; import { station, setLines, HALL, LANES } from './transit_build.js?v=12271117'; import { Crowd, cast, crowdOf, standing } from './transit_crowd.js?v=12271117';
+let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=12271117').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
 export function cityHall(Stage, d, tier) {
   if (!D) return null; const R = new Stage(null, { under: '#e6e6e0', hemi: ['#ffffff', 2.15], sun: ['#fffaf0', 1.2], fog: ['#cfd6d4', 80, 220] }), st = station(D, { near: 1 }), S = c => D.stations[c], PI = Math.PI; R.g.add(st.g); R.tilt = [0, 0]; R.hide = 1.1;
   st.set(S('NS25'), [{ k: 'C', to: ['NS28', '滨海南码头', 'Marina South Pier'] }, { k: 'D', to: ['EW1', '巴西立', 'Pasir Ris'] }], { C: [S('NS25'), S('NS26'), { ...S('TE20'), codes: ['NS27', 'CC33', 'TE20'] }, { codes: ['NS28'], zh: '滨海南码头', en: 'Marina South Pier', ta: '' }], D: ['EW13', 'EW12', 'EW11', 'EW10'].map(S) }, D.exits.mrt.slice().reverse(), 0, 1);

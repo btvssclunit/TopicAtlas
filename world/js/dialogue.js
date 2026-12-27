@@ -1,6 +1,6 @@
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from './skip.js?v=12271109';
+import { makeReader, sign, signOf, aids } from './skip.js?v=12271117';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -62,7 +62,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
   const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '林奶奶';
   /* ---- greetings: each person's own hello, chosen by time of day, school day, heat or a long absence; only people who know the student use the name. Data: data/greetings.json (待审) ---- */
-  const HI = /^(……)?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|你来|你也来|又见|又来|是你|同学，(你好|又)|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.one?.[0] || '云帆');
+  const HI = /^(……)?((乖孩子|小同学|同学|孩子|小棋手|小帮手|小红豆|少辣的|薏米水)[，！])?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|来得正好|来报仇|你来|你也来|你又来|你真的来|你也喜欢来|回来啦|又见|又来|又是你|是你|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.one?.[0] || '云帆');
   const SAME = { ate: /吃/, hungry: /吃|饿/, eat: /吃/, sleep: /睡/, water: /水|渴/, thirsty: /水|渴/, how: /最近|好吗|怎么样/, school: /放学|放假/, read: /书/, busy: /忙/, home: /回家/ };
   function hello(name, r, skip, rest = '') { // the greeting, then a short answer to choose when it asks something
     const g = H?.people?.[name]; if (!g) return null; const w = look(), t = new Date(), h = t.getHours(), m = t.getMonth(), school = t.getDay() % 6 && h > 12 && h < 19 && m !== 5 && !(m === 10 && t.getDate() > 14) && m !== 11, gap = r?.n ? Date.now() - (+r.last || Date.parse(r.day) || Date.now()) : 0;
@@ -80,7 +80,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     S = { n, id, name, r, g: n.v?.g || data.extra?.[name]?.g || 'f', d, v, ty, log: [], q: [], chosen: 0 };
     const greet = (R.greet[ty[2]] || R.greet.kind)[warmth(name)], first = d.first.filter(t => !t.hi || high());
     if (n.a) n.a.mind = 0; const back = v >= 2 && small?.g && again(name, r, old, d, first, id); if (back) S.q = back; else if (!v) { S.q = [...turns(first), ...says(d.end)]; S.q.unshift(...(hello(name, null, '', txt(first)) || [])); }
-    else if (v === 1 && ((old.mu = old.mem) || 1)) S.q = [...turns(d.again.slice(0, 1)), ...(old.mem ? says([old.mem]) : []), ...turns(d.again.slice(1)), ...says(d.end2)], greeted(S.q[0]) || S.q.unshift(...(hello(name, old, '', txt(d.again)) || []));
+    else if (v === 1 && ((old.mu = old.mem) || 1)) S.q = [...turns(d.again.slice(0, 1)), ...(old.mem ? [...says([old.mem]), ...(/？/.test(old.mem) && C?.memo?.[C.people?.[name]?.g] ? [{ pick: C.memo[C.people[name].g].map(([q, a]) => ({ k: '回应', r: q, a: [a] })) }] : [])] : []), ...turns(d.again.slice(1)), ...says(d.end2)], greeted(S.q[0]) || S.q.unshift(...(hello(name, old, '', txt(d.again)) || []));
     else if (C?.people?.[name] && known(name)) S.q = checkIn(name, need(name), d, first, id);
     else { const e = elderly(r, name), a = e ? R.later.askElder : R.later.ask; S.q = [...(hello(name, old) || [{ say: greet }]), { pick: [{ r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }, { r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { r: a[2], go: () => says([R.later.bye[e ? 1 : 0]]) }] }]; }
     E.who.innerHTML = `${esc(name)}<small>${esc(who)}</small>${r ? `<em>${esc(v || !GONE.has(r.type) ? stageName(name) : ty[0])}</em>` : ''}`;
@@ -124,7 +124,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (item) { c.l = item.id; mem.g = [item.id, ...mem.g.filter(x => x !== item.id)].slice(0, 8); }
     const V0 = (h, L) => lru(h, L, hash), late = w.night && C.late[g], bye = () => [{ say: sub(V0(c.b, late || C.bye[g])), after: 1 }], T1 = s => fix(sub(s), fill), out = [];
     out.push(...(hello(name, r, { away: 'l', late: 'n', morn: 'm', hot: 'h' }[item?.tag], txt(item?.t || [])) || [{ say: item ? sub(V0(c.o, C.open[g])) : sub(V0(c.o, C.warm[g])) }]));
-    const asks = [...(P.a || []), ...C.ask[g].map(a => ({ ...a, r: fix(sub(a.r)), a: a.a.map(sub), n: sub(a.n) }))]; const back = asks.find(a => a.id === c.q); if (back) { out.push({ say: back.n }); c.q = 0; } else if (r.mem && r.mu !== r.mem) out.push({ say: r.mem }, { pick: C.memo[g].map(([q, a]) => ({ k: '回应', r: sub(q), a: [sub(a)] })) }); r.mu = r.mem;
+    const asks = [...(P.a || []), ...C.ask[g].map(a => ({ ...a, r: fix(sub(a.r)), a: a.a.map(sub), n: sub(a.n) }))]; const back = asks.find(a => a.id === c.q); if (back) { out.push({ say: back.n }); c.q = 0; } else if (r.mem && r.mu !== r.mem) out.push({ say: r.mem }, ...(/？/.test(r.mem) ? [{ pick: C.memo[g].map(([q, a]) => ({ k: '回应', r: sub(q), a: [sub(a)] })) }] : [])); r.mu = r.mem;
     const soft = C.soft[g].map(([q, a]) => ({ k: '', r: sub(q), a: [sub(a)], go: () => [{ say: sub(a), after: 1 }] }));
     if (item) for (const t of item.t) { out.push(...t.p.map(s => ({ say: T1(s) })), { pick: mix(t.o.map(o => ({ k: o.k, src: o.r, r: T1(o.r), a: o.a.map(T1), ...(o.k === '说心情' ? { soft } : {}) }))) }); }
     const left = asks.filter(a => a.id !== c.qa), q = lru({ ...c.a }, (P.a || []).some(a => !c.a[a.id]) ? P.a.filter(a => !c.a[a.id]) : left, a => a.id), tn = topics[id]?.name;
