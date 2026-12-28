@@ -1,6 +1,7 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281158';
+import { GROUND, ORDER } from './birds.js?v=12281249';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281249';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -106,12 +107,9 @@ export function initExplore(ctx) {
   })();
   const BN = low ? 8 : hi ? 18 : 12, SN = low ? 4 : hi ? 12 : 8;
   const flies = swarm(wing, shape(soft({ glow: 1 }, { side: T.DoubleSide }), 'fly', DECL, 'if (part > .5) { float a_ = .35 + .95 * sin(uTime * 13. + iVal); transformed.y += abs(position.x) * sin(a_); transformed.x *= cos(a_); }', DYE), BN);
-  const bird = swarm(parts([
-    [1, p => p.ball('#ffffff', 0, .2, 0, [.135, .135, .19], { grad: [1.25, .85] }, 1).ball('#ffffff', 0, .37, .13, [.105, .1, .105], { grad: [1.1, .95] }, 1).add(G.rbox(.09, .03, .24, .012), '#c9c2ba', [0, .22, -.26], { r: [.25, 0, 0] })],
-    [2, p => { for (const s of [-1, 1]) p.ball('#d6cfc6', s * .25, .24, -.03, [.17, .025, .11], {}, 0); }],
-    [0, p => { p.add(G.cyl(0, 1, 4), '#f0a04b', [0, .36, .265], { s: [.03, .09, .03], r: [1.571, 0, 0] }); for (const s of [-1, 1]) p.ball('#2a2527', s * .075, .395, .195, .019, {}, 0).box('#d98a4a', s * .05, 0, .01, .02, .09, .02, .005); }]
-  ]), shape(soft({}), 'bird', DECL, 'if (part > 1.5) { float a_ = mix(-1.35, sin(uTime * 24. + iVal * 7.) * 1., step(.5, fract(iVal))), d_ = abs(position.x) - .09; transformed.x = sign(position.x) * (.09 + max(d_, 0.) * cos(a_)); transformed.y += max(d_, 0.) * sin(a_); }', DYE), SN);
-  const FC = ['#ffd36b', '#f6a6b4', '#b59be0', '#fffaf0', '#7ec8d8', '#ef8468'].map(c => new T.Color(c)), BC = ['#a97c5c', '#8d9bb0', '#d9a55c', '#f3ece2'].map(c => new T.Color(c));
+  const BIRDM = shape(soft({}), 'bird', DECL, 'float up_ = step(.5, fract(iVal)); if (part > 2.5) transformed *= 1. - up_; else if (part > 1.5) { float a_ = sin(uTime * 24. + iVal * 7.), d_ = abs(position.x) - .09; transformed.x = sign(position.x) * (.09 + max(d_, 0.) * cos(a_)); transformed.y += max(d_, 0.) * sin(a_); transformed *= up_; }', DYE);
+  const FLOCK = Object.fromEntries(Object.entries(GROUND).map(([k, v]) => { const m = swarm(parts(v.parts), BIRDM, SN); for (let i = 0; i < SN; i++) m.iCol.setXYZ(i, 1, 1, 1); return [k, { ...v, m, n: 0, many: v.n }]; }));
+  const FC = ['#ffd36b', '#f6a6b4', '#b59be0', '#fffaf0', '#7ec8d8', '#ef8468'].map(c => new T.Color(c));
   const group = (n, size) => ({ x: 0, z: 0, on: false, wait: 0, from: n, to: n + size, scared: 0 });
   const fg = [], bg = []; for (let i = 0; i < BN; i += 6) fg.push(group(i, Math.min(6, BN - i))); for (let i = 0; i < SN; i += 4) bg.push(group(i, Math.min(4, SN - i)));
   const F = new Float32Array(BN * 7), B = new Float32Array(SN * 10); // flies: x y z vx vy vz yaw; birds: x z y from(x y z) to(x z) progress yaw
@@ -128,16 +126,17 @@ export function initExplore(ctx) {
     let n = 0; for (let k = 0; k < fg.length; k++) if (fg[k].on) for (let i = fg[k].from; i < fg[k].to; i++) { const o = i * 7, c = FC[(i + k * 2) % FC.length], z = .95 + (i % 3) * .2; stamp(flies, n, F[o], F[o + 1], F[o + 2], -.3, F[o + 6], 0, z, z, z); flies.iCol.setXYZ(n, c.r, c.g, c.b); flies.iVal.array[n] = i * 1.9; n++; } done(flies, n);
   }
   const land = (g, high) => { for (let i = g.from; i < g.to; i++) { const o = i * 10, a = i * 2.4, r = .7 + (i % 3) * .55; if (high) { B[o] = g.x + 14; B[o + 1] = g.z - 12; B[o + 2] = W.groundAt(g.x, g.z) + 11 + i % 3; } B[o + 3] = B[o]; B[o + 4] = B[o + 2]; B[o + 5] = B[o + 1]; B[o + 6] = g.x + Math.sin(a) * r; B[o + 7] = g.z + Math.cos(a) * r; B[o + 8] = -(i % 4) * .05; } };
+  let turnB = 0; const kindOf = (g, i) => { const j = i - g.from; if (g.sp === 'fowl') return j ? 'hen' : 'cock'; return j < FLOCK[g.sp].many ? g.sp : ''; };
   function updateBirds(dt, t) {
-    let n = 0;
+    for (const k in FLOCK) FLOCK[k].n = 0;
     for (let k = 0; k < bg.length; k++) { const g = bg[k], d = Math.hypot(pos.x - g.x, pos.z - g.z); g.scared -= dt;
-      if (!g.on || d > 44) { if (spot(g, g.on ? 20 : 9, 30)) { land(g, true); g.on = true; g.scared = 4; } } else if (d < 4.6 && g.scared < 0) { if (spot(g, 14, 26)) { land(g, false); g.scared = 5; for (let j = 0; j < 4; j++) puff(pos.x + (g.x - pos.x) * .1, pos.y + .8, pos.z + (g.z - pos.z) * .1, { vx: Math.sin(j * 1.6), vz: Math.cos(j * 1.6), vy: 1, l: 1.6, s: .09, sw: 1 }); } }
+      if (!g.on || d > 44) { if (spot(g, g.on ? 20 : 9, 30)) { g.sp = ORDER[turnB++ % ORDER.length]; land(g, true); g.on = true; g.scared = 4; } } else if (d < 4.6 && g.scared < 0) { if (spot(g, 14, 26)) { land(g, false); g.scared = 5; for (let j = 0; j < 4; j++) puff(pos.x + (g.x - pos.x) * .1, pos.y + .8, pos.z + (g.z - pos.z) * .1, { vx: Math.sin(j * 1.6), vz: Math.cos(j * 1.6), vy: 1, l: 1.6, s: .09, sw: 1 }); } }
       if (!g.on) continue;
-      for (let i = g.from; i < g.to; i++) { const o = i * 10; let y, rx = 0, fly = 0; const tx = B[o + 6], tz = B[o + 7];
-        if (B[o + 8] < 1) { B[o + 8] = Math.min(1, B[o + 8] + dt / 3.4); const u = clamp(B[o + 8]), w = u * u * (3 - 2 * u); fly = u > 0 && u < .985 ? 1 : 0; B[o] = lerp(B[o + 3], tx, w); B[o + 1] = lerp(B[o + 5], tz, w); y = lerp(B[o + 4], W.floorAt(tx, tz), w) + Math.sin(Math.min(1, u * 1.15) * Math.PI) * 5.5 * (u > .87 ? 0 : 1); y = Math.max(y, W.groundAt(B[o], B[o + 1])); B[o + 2] = y; B[o + 9] = Math.atan2(tx - B[o + 3], tz - B[o + 5]); rx = fly ? -.25 + u * .5 : 0; }
-        else { const c = (t * .55 + i * 1.37) % 3; y = W.floorAt(B[o], B[o + 1]); if (c < 1) rx = .75 * Math.max(0, Math.sin(c * 12.57)); else if (c < 1.35 && !calm) { const u = (c - 1) / .35; y += u * (1 - u) * .7; B[o + 9] += dt * 1.6 * (i % 2 ? 1 : -1); B[o] += Math.sin(B[o + 9]) * dt * .7; B[o + 1] += Math.cos(B[o + 9]) * dt * .7; } B[o + 2] = y; if (!fly) mark(B[o], y + .05, B[o + 1], .26, 2, .42, 0); }
-        const c = BC[(i + k) % BC.length]; stamp(bird, n, B[o], y, B[o + 1], rx, B[o + 9], 0, 1.15, 1.15, 1.15); bird.iCol.setXYZ(n, c.r, c.g, c.b); bird.iVal.array[n] = i + (fly ? .75 : .25); n++; } }
-    done(bird, n);
+      for (let i = g.from; i < g.to; i++) { const o = i * 10, fk = kindOf(g, i); if (!fk) continue; const K = FLOCK[fk]; let y, rx = 0, fly = 0; const tx = B[o + 6], tz = B[o + 7];
+        if (B[o + 8] < 1) { B[o + 8] = Math.min(1, B[o + 8] + dt / 3.4); const u = clamp(B[o + 8]), w = u * u * (3 - 2 * u); fly = u > 0 && u < .985 ? 1 : 0; B[o] = lerp(B[o + 3], tx, w); B[o + 1] = lerp(B[o + 5], tz, w); y = lerp(B[o + 4], W.floorAt(tx, tz), w) + Math.sin(Math.min(1, u * 1.15) * Math.PI) * (K.low ? 1.1 : 5.5) * (u > .87 ? 0 : 1); y = Math.max(y, W.groundAt(B[o], B[o + 1])); B[o + 2] = y; B[o + 9] = Math.atan2(tx - B[o + 3], tz - B[o + 5]); rx = fly ? -.25 + u * .5 : 0; }
+        else { const c = (t * .55 + i * 1.37) % 3; y = W.floorAt(B[o], B[o + 1]); if (c < 1) rx = .75 * Math.max(0, Math.sin(c * 12.57)); else if (c < 1.35 && !calm) { const u = (c - 1) / .35; y += u * (1 - u) * .7; B[o + 9] += dt * 1.6 * (i % 2 ? 1 : -1); B[o] += Math.sin(B[o + 9]) * dt * .7; B[o + 1] += Math.cos(B[o + 9]) * dt * .7; } B[o + 2] = y; if (!fly) mark(B[o], y + .05, B[o + 1], .2 * K.size, 2, .42, 0); }
+        const z = K.size * (1 + (i % 3 - 1) * .05); stamp(K.m, K.n, B[o], y, B[o + 1], rx, B[o + 9], 0, z, z, z); K.m.iVal.array[K.n] = i + (fly ? .75 : .25); K.n++; } }
+    for (const k in FLOCK) done(FLOCK[k].m, FLOCK[k].n);
   }
 
   /* ---------- fish: rings on the water, and now and then a jump ---------- */

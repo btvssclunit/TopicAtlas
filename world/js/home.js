@@ -1,9 +1,9 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281158';
-import { ACT, periodOf } from './life.js?v=12281158';
-import { YUNFAN } from './wardrobe.js?v=12281158';
-import { RIG } from './people.js?v=12281158';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281249';
+import { ACT, periodOf } from './life.js?v=12281249';
+import { YUNFAN } from './wardrobe.js?v=12281249';
+import { RIG } from './people.js?v=12281249';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const DOOR = [-89.1, -21.3]; // in front of the lift of block 108, 家庭
@@ -109,6 +109,7 @@ const floor = (kind, unit, rects) => { const p = [], n = [], u = []; for (const 
 const LOW = .62, TOP = 3.1, HEAD = 2.56, NZ = -5.11; // HEAD: a door is about 1.35 times a standing adult (1.9). NZ: the face of the north wall
 const WHITE = [2030, 1518]; // a white spot on the picture sheet, so that plain shapes and pictures share one material and one mesh
 const join = (p, q, mat, shadow = true) => { const g = new T.BufferGeometry(), f = (k, v, n) => g.setAttribute(k, new T.Float32BufferAttribute(v, n)), n = p.p.length / 3, u = new Float32Array(n * 2 + q.u.length); for (let i = 0; i < n; i++) { u[i * 2] = WHITE[0] / 2048; u[i * 2 + 1] = 1 - WHITE[1] / 1536; } u.set(q.u, n * 2); f('position', p.p.concat(q.p), 3); f('normal', p.n.concat(q.n), 3); f('color', p.c.concat(new Array(q.p.length).fill(1)), 3); f('uv', u, 2); g.computeBoundingSphere(); const m = new T.Mesh(g, mat); m.castShadow = shadow; m.receiveShadow = true; return m; };
+export { texOf, floor as floorOf }; // js/festinvite.js uses the same floors
 class Flat {
   constructor(night, fest) {
     this.g = new T.Group(); this.g.position.set(OX, FY, OZ); this.p = new Paint(); this.q = new Paint(); this.pics = new Quads(); this.sheet = new Sheet(); this.boxes = []; this.rounds = []; this.walls = []; this.sets = {}; this.spots = []; this.lamps = []; this.dim = []; this.night = night; this.fest = fest; this.build();
@@ -313,7 +314,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12281158').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12281249').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */

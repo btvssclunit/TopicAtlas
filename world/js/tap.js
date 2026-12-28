@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12281158';
-import { makeMarker } from './beacon.js?v=12281158'; import { crown } from './talkers.js?v=12281158';
-import { initDoors } from './doors.js?v=12281158'; import { STAGES, STATION } from './farstage.js?v=12281158';
+import { T, bendAt } from './core.js?v=12281249';
+import { makeMarker } from './beacon.js?v=12281249'; import { crown } from './talkers.js?v=12281249';
+import { initDoors } from './doors.js?v=12281249'; import { STAGES, STATION } from './farstage.js?v=12281249';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -47,7 +47,7 @@ export function initTap(ctx) {
   function collect(wide) { const L = [], Z = zone(), t = test(Z), g = base(Z), raw = [], add = (x, z, r, o, y, more) => { const p = more?.p, kind = o.kind && I[o.kind] ? o.kind : kindOf(o.label, p), it = { x, z, r, o, y: y ?? null, kind: p ? 'talk' : kind === 'talk' && !o.kind && !TALK.test(o.label) ? 'hand' : kind, label: o.label || '', p, run: o.run, far: o.far, w: (o.big || WIDE[kind] || .6), h: TALL[kind] || 1.4, ...more }; it.at = [[x, it.y ?? floor(Z, x, z), z]]; L.push(it); return it; };
     if (getMode() === 'intro') return L;
     if (travel.active || (!Z && travel.near)) flights(raw); if (getMode() === 'play') clue(add);
-    if (Z) { lists(Z) ? Z.near(raw) : probe(Z, raw); if (host(Z) !== Z) { const G = [], x0 = STAGES.s1u3.ox; zones.chapter3.guest?.(G); for (const q of G) { const p = folk(host(Z)).find(p => p.p && hyp(p.x + x0 - q[0], p.z - q[1]) < .06); raw.push(p ? [q[0], q[1], q[2], { ...q[3], who: p }] : q); } } } else if (!travel.active) { zones.interiors.near(raw); zones.home?.near(raw); ctx.bridge?.near(raw); ctx.rides.near(raw); ctx.seasons.near(raw); ctx.folk.near(raw); ctx.plantbook.near(raw); }
+    if (Z) { lists(Z) ? Z.near(raw) : probe(Z, raw); if (Z === zones.home) zones.festinvite?.near(raw); if (host(Z) !== Z) { const G = [], x0 = STAGES.s1u3.ox; zones.chapter3.guest?.(G); for (const q of G) { const p = folk(host(Z)).find(p => p.p && hyp(p.x + x0 - q[0], p.z - q[1]) < .06); raw.push(p ? [q[0], q[1], q[2], { ...q[3], who: p }] : q); } } } else if (!travel.active) { zones.interiors.near(raw); zones.home?.near(raw); ctx.bridge?.near(raw); ctx.rides.near(raw); ctx.seasons.near(raw); ctx.folk.near(raw); ctx.plantbook.near(raw); }
     if (LAND(Z) && !travel.active && !(Z === zones.bvss && Z.upstairs?.())) for (const n of ctx.npcs) if (n.p && n.p.root.visible && !n.home && hyp(n.x - pos.x, n.z - pos.z) < 34) { const q = asks(n); add(n.x, n.z, 2.6, { label: q ? q.label : '聊天 · ' + n.v.name, kind: 'talk', run: () => { const q = asks(n); q ? q.run() : ctx.chat(n); } }, W.floorAt(n.x, n.z), { p: n, town: 1, h: 1.9 }); }
     const F = Z ? folk(Z) : travel.active ? travel.cur?.people || [] : [], G0 = g || travel.active && { x: travel.OX, z: TZ }; for (const [x, z, r, o, y] of raw) { const p = o.who || G0 && F.find(p => p.p && hyp(p.x + G0.x - x, p.z + G0.z - z) < .06), it = add(x, z, r, o, y, p ? { p, h: p.d?.g === 'c' ? 1.4 : 1.75 } : travel.active && !/plane/.test(o.kind) ? { self: 1 } : {}); /* the spots of a flight have a word of their own over them */ if (g && it.kind === 'boat') { const s = spotsOf(Z).find(s => s.boat && hyp(s.x + g.x - x, s.z + g.z - z) < .1); if (s) it.at = [[s.boat.position.x + g.x, g.y + .1, s.boat.position.z + g.z], it.at[0]]; } }
     if (LAND(Z) && !travel.active && !Z?.upstairs?.()) { for (const r of ctx.readables?.list || []) { const q = !r.pl && ctx.readables.at(r.id); if (q && hyp(q[0] - pos.x, q[1] - pos.z) < 20) add(q[0], q[1], r.r || 2.6, { label: `读一读 · ${r.t}`, kind: 'book', run: () => ctx.readables.show(r.id) }, null, { self: 1 }); } /* js/readables.js shows its own eye */ const d = !Z && ctx.depart?.(); if (d) add(STATION[0], STATION[1], 4, { ...d, kind: 'train' }); }
