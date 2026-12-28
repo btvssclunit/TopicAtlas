@@ -1,5 +1,5 @@
 // Shared look: soft toon light, gently curved world, wind, ink-to-colour, and a builder for rounded painted shapes.
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js';
+import * as T from './three.module.min.js';
 export { T };
 
 export const WORLD = { x0: -140, z0: -105, w: 280, d: 210 };

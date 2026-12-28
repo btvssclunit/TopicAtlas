@@ -1,7 +1,7 @@
 // the school's name wall at the gate, after the owner's own video (28 Dec 2026): taupe wall, cream panel,
 // four white strips with the name in Malay, Chinese, Tamil and English, and the round crest at the end.
 // The lettering is a picture (art/gate-sign.webp), so the Tamil looks the same on every device. The crest is the school's own file, unaltered.
-import { T, Paint, MAT } from './core.js?v=12281536';
+import { T, Paint, MAT } from './core.js?v=12281540';
 const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, import.meta.url).href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
 export function nameWall({ w = 7.2, h = 2.5, k = 1 } = {}) { // stands on y 0, faces +z
   const g = new T.Group(), p = new Paint(), pw = 5.3 * k, ph = 2.02 * k, px = w / 2 - pw / 2 - .22 * k, py = .22 + ph / 2; g.name = 'nameWall';

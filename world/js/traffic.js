@@ -1,10 +1,10 @@
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12281536';
-import * as W from './world.js?v=12281536';
-import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12281536';
-import { townRoadAt } from './townplan.js?v=12281536';
+import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12281540';
+import * as W from './world.js?v=12281540';
+import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12281540';
+import { townRoadAt } from './townplan.js?v=12281540';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
 // outside the walking area the roads of js/townplan.js count too: no crossing there, so nobody on foot, ever
