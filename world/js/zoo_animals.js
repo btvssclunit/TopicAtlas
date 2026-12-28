@@ -1,6 +1,6 @@
 // The animals of 新加坡动物园: read from models/zoo/zoo.glb (built by tools/build_zoo_animals.py), one skinned mesh each, moved by code.
 // An animal looks to +z. a.set(bone, x, y, z) turns a joint; every frame starts from the resting shape.
-import { T, soft, lerp, clamp, smooth } from './core.js?v=12282350';
+import { T, soft, lerp, clamp, smooth } from './core.js?v=12290001';
 const { PI, sin, cos, abs, max, min, hypot, atan2, exp, random, sqrt } = Math, angle = (a, b) => atan2(sin(a - b), cos(a - b));
 
 /* ---------- the file ---------- */
@@ -70,7 +70,7 @@ function ape(a, dt, q, on, L, Y, br, chew, calm) { const O = a.kind === 'orangut
   const rest = down * (O ? -.42 : -.62), restB = down * (O ? -.35 : -.65), bite = .5 + .5 * chew * .16;
   arm('L', 1, hang * (.97 - .25 * max(0, -hu) * .5) + leap * .62, rest + hang * sin(u) * .42 + leap * -.4, down * -.12, restB - hang * .22 * max(0, -hu));
   arm('R', -1, hang * (.97 - .25 * max(0, hu) * .5) + leap * .62 + wave * .80, rest * (1 - eat) - hang * sin(u) * .42 + leap * -.4, down * -.12 * (1 - eat), restB * (1 - eat) - hang * .22 * max(0, hu)); if (eat > .01) { const b = chew * .05; a.turn('aR', eat * (O ? -.86 : -.9), eat * (O ? .51 : .26), eat * .14).turn('fR', eat * ((O ? -1.84 : -1.68) + b), 0, eat * .7); } if (wave > .01) a.turn('fR', 0, 0, sin(a.t * 7) * .35 * wave);
-  if (!O) { a.set('tail', -down * .55 + leap * .6, sc * .1, 0).set('tail2', -down * .75, sc * .2, 0); a.B.nose.scale.setScalar(a.female ? .42 : 1.12); if (!a.female) a.set('nose', sin(a.t * 3) * .02 + eat * chew * .05); } }
+  if (!O) { a.set('tail', -down * .55 + leap * .6, sc * .1, 0).set('tail2', -down * .75, sc * .2, 0); if (a.female) a.B.nose.scale.setScalar(.34); else a.B.nose.scale.set(1.4, 1.45, 1.55); /* the big nose hangs down over the mouth */ if (!a.female) a.set('nose', sin(a.t * 3) * .02 + eat * chew * .05); } }
 
 /* ---------- walking about on their own ground: go somewhere, do something there, go on. A way that would cross a tree, a rock or the water is not taken ---------- */
 export function roam(a, A) { // A: inside(x, z) free to stand; h(x, z) ground; acts [[name, seconds, weight]]; spots [{x, z, yaw, act, s}]; speed; peers

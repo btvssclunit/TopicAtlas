@@ -32,3 +32,5 @@
 @media(prefers-reduced-motion:reduce){#zo-clue.new{animation:none}}
 #zo-talk p{padding-right:44px}
 .zot #incap{display:none!important}/* every line read aloud here is already on the screen */
+
+#zo-scope::before{content:"";position:absolute;left:50%;top:42%;width:26px;height:26px;margin:-13px;border:solid #ffc93c;border-width:7px 7px 0 0;border-radius:3px;opacity:0;filter:drop-shadow(0 2px 2px rgba(40,30,20,.5));z-index:1;transition:opacity .3s}#zo-scope[data-way=r]::before,#zo-scope[data-way=l]::before,#zo-scope[data-way=u]::before,#zo-scope[data-way=d]::before{opacity:1}#zo-scope[data-way=r]::before{transform:translateX(min(29vw,23vh)) rotate(45deg)}#zo-scope[data-way=l]::before{transform:translateX(calc(-1*min(29vw,23vh))) rotate(-135deg)}#zo-scope[data-way=u]::before{transform:translateY(calc(-1*min(29vw,23vh))) rotate(-45deg)}#zo-scope[data-way=d]::before{transform:translateY(min(29vw,23vh)) rotate(135deg)}
