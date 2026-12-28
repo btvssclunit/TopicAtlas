@@ -1,6 +1,6 @@
 // 今日任务: a letter that opens the day. Three questions to choose from, ★ ★★ ★★★ (how many pieces must be joined, not how "good" a student is).
 // ★★ and ★★★ are inquiries of 任务本 (js/quests.js). ★ ones are played here: one or two clues in one place, about three minutes. Words: data/daily.json (待审).
-import { T, G, Paint, MAT } from './core.js?v=12290714'; import { readable } from './signread.js?v=12290714'; import { sign } from './skip.js?v=12290714'; import { flyer, GROUND } from './birds.js?v=12290714';
+import { T, G, Paint, MAT } from './core.js?v=12290721'; import { readable } from './signread.js?v=12290721'; import { sign } from './skip.js?v=12290721'; import { flyer, GROUND } from './birds.js?v=12290721';
 const KEY = 'topicatlas3d.daily.v1', { hypot, cos, sin, PI } = Math, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const SPOT = { tree: [-104, -9], board: [-101.6, -6.6], drain: [-90, -4.2] };
 export function initDaily(ctx) {
@@ -43,6 +43,6 @@ export function initDaily(ctx) {
   function update(dt, time) { if (!Q) return; const play = getMode() === 'play'; if (play) card = 0; if (root) { root.visible = outside(); if (root.visible && bird) { const near = hypot(SPOT.tree[0] - pos.x, SPOT.tree[1] - pos.z) < 26; bird.rotation.x = -.45 + (near && !ctx.calm ? Math.max(0, sin(time * 1.1)) ** 8 * .22 : 0); if (water && !ctx.calm) water.position.x = sin(time * .7) * .05; } }
     if (won && play) { const o = byId(won); won = ''; if (o && D.on === o.id) { (D.c[o.id] ||= {})[o.steps[0].id] = 1; finish(o); } }
     if (D.seen !== today() && play && !ctx.busy() && !document.body.classList.contains('inviting') && outside() && (wait -= dt) < 0) letter(); }
-  const ready = fetch('data/daily.json?v=12290714').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
+  const ready = fetch('data/daily.json?v=12290721').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
   return { ready, update, step, spot, letter, found, get on() { return D.on; }, stop: () => { D.on = ''; save(); }, done: id => D.done[id] || '', get list() { return Q?.one || []; }, _: { kit: { T, Paint, MAT, GROUND, flyer }, D, begin, ask, finish, run, three, byId, get root() { return root; }, get bird() { return bird; } } };
 }
