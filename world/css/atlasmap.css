@@ -84,3 +84,7 @@
 .am-card .syl{background:#e3f0ee;border-radius:14px;padding:9px 13px;margin:0 0 12px;font-size:16px}.am-card .syl>b{color:#22615f}.am-card .syl ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}.am-card .syl li{display:flex;justify-content:space-between;gap:12px;font-weight:700}.am-card .syl small{font-weight:500;color:#4d6f6c;font-size:14px;white-space:nowrap}.am-card .syl.none{background:#f3ece1}.am-card .syl.none p{margin:2px 0 0}
 
 .am-chips .myhome{display:inline-flex;align-items:center;gap:6px;padding-left:8px}.am-chips .myhome img{width:36px;height:36px;margin:-4px 0;object-fit:contain}
+
+.am-res{text-decoration:none;color:inherit}.am-card a.more.res{text-decoration:none;box-sizing:border-box;background:#fdeed2;color:#7a4a12}.am-card a.more.res img{width:34px;height:34px;object-fit:contain;flex:none}
+.am-chips .am-res{flex:none;min-height:44px;border-radius:99px;background:rgba(255,253,247,.96);box-shadow:0 1px 5px rgba(74,58,51,.2);padding:0 15px 0 8px;font:700 15px/1.2 "Noto Sans SC",sans-serif;color:#4a3a33;display:flex;align-items:center;gap:7px}.am-chips .am-res img{width:36px;height:36px;margin:-4px 0;object-fit:contain}
+@media(max-width:600px){.am-chips{flex-wrap:wrap;overflow:visible;border-radius:0}}

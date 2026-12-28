@@ -1,10 +1,10 @@
 // The "fine" notices of trains, stations and buses: drawn by us after the well-known sign (four pictures, the amount in a red band).
 // Tap a notice, or press the button beside it, to read it large. Words and amounts: data/transit.json, `fines` (all 待审).
-import { T } from './core.js?v=12282035';
+import { T } from './core.js?v=12282102';
 // false: pictures, the English of the real sign and the plain words 罚款 Fine. true: also our Chinese wording and the amounts ($1000, $500, $5000).
 // Turn it on only after comparing both with a sign in a station today: we found no current official page for either.
 export const FINES = false;
-import { Signs, text } from './transit_build.js?v=12282035';
+import { Signs, text } from './transit_build.js?v=12282102';
 const { PI, sin, cos } = Math, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PIC = { // each inside a circle of radius 1
   smoke(g) { g.fillRect(-.62, .12, .86, .2); g.fillRect(.3, .12, .09, .2); g.fillRect(.45, .12, .09, .2); g.lineWidth = .09; g.beginPath(); g.moveTo(.36, .02); g.bezierCurveTo(.36, -.3, .02, -.12, .06, -.42); g.moveTo(.52, .02); g.bezierCurveTo(.54, -.46, .2, -.24, .22, -.6); g.stroke(); },
