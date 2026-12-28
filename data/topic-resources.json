@@ -103,24 +103,24 @@
     ]
   },
   "hub": {
-    "G1": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/g1-基础华文bcl",
-    "G2": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/g2-华文cl",
-    "G3": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/g3-华文cl",
-    "HCL": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/g3-高级华文hcl"
+    "G1": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/courses/g1-%E5%9F%BA%E7%A1%80%E5%8D%8E%E6%96%87bcl",
+    "G2": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/courses/g2-%E5%8D%8E%E6%96%87cl",
+    "G3": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/courses/g3-%E5%8D%8E%E6%96%87cl",
+    "HCL": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/courses/g3-%E9%AB%98%E7%BA%A7%E5%8D%8E%E6%96%87hcl"
   },
   "vocabularySources": [
     {
       "id": "bank",
       "src": "百德中学华文资源站",
       "tt": "词语锦囊",
-      "url": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/词语锦囊-vocab-bank",
+      "url": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/vocab/%E8%AF%8D%E8%AF%AD%E9%94%A6%E5%9B%8A-vocab-bank",
       "access": "public"
     },
     {
       "id": "local",
       "src": "百德中学华文资源站",
       "tt": "本地常用词汇",
-      "url": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/本地常用词汇-local-vocab-glossary",
+      "url": "https://sites.google.com/moe.edu.sg/bvss-cl-hub/vocab/%E6%9C%AC%E5%9C%B0%E5%B8%B8%E7%94%A8%E8%AF%8D%E6%B1%87-local-vocab-glossary",
       "access": "public"
     }
   ],
