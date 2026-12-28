@@ -1,6 +1,6 @@
 // 任意门 and the pictures of ways to travel. The door is our own design: a pink arched door with a cream frame and a golden knob.
 // It stands up in front of the student, opens, shows the place behind it and lets the student walk through. Used by js/journeys.js.
-import { T, G, Paint, lerp } from './core.js?v=12282308';
+import { T, G, Paint, lerp } from './core.js?v=12282316';
 const { PI, sin, cos, max, min } = Math, W = .78, H = 1.62, BOX = new T.BoxGeometry(1, 1, 1).toNonIndexed(), PINK = '#ef8fb0', DEEP = '#d96f96', CREAM = '#fff3d9', GOLD = '#f4bf4b';
 const arch = (w, h, r = 0) => { const s = new T.Shape(); s.moveTo(-w, r); s.lineTo(w, r); s.lineTo(w, h); s.absarc(0, h, w, 0, PI, false); s.lineTo(-w, r); return s; };
 
