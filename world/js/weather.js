@@ -1,6 +1,6 @@
 // 下雨: a short shower now and then, as in Singapore. In town the player opens an umbrella; among trees and by the sea the player puts on a raincoat.
 // Under a roof the umbrella closes. People of the town come under shelter (js/life.js), and those who stand in the open hold an umbrella too.
-import { T, G, Paint, MAT, U } from './core.js?v=12280805';
+import { T, G, Paint, MAT, U } from './core.js?v=12280809';
 const NATURE = { city: ['botanic', 'eastcoast', 'gardens'], ubin: ['ubin', 'chekjawa'], far: ['macritchie'] };
 const COL = ['#3f8f8d', '#e2604d', '#f4bf4b', '#5a7fb5', '#b56a8f', '#6d9a3c'];
 export function initWeather(c) {
@@ -26,7 +26,7 @@ export function initWeather(c) {
     get raining() { return wet; }, get coat() { return coat; }, get holding() { return open > .03; }, set, mine, show() { m.visible = k > .02; }, get strength() { return k; },
     update(dt) {
       const w = where(), me = c.me(); if ((left -= dt) < 0 && (wet || c.getMode() === 'play')) { set(!wet); if (force && wet) left = 1e6; }
-      k += ((wet && w ? 1 : 0) - k) * (1 - Math.exp(-dt * (w ? .7 : 9))); m.visible = k > .02; if (m.visible) { m.material.uniforms.f.value.copy(pos); o.value = .62 * k; } c.lights.overcast = wet && !c.zone() ? .85 : 0;
+      k += ((wet && w ? 1 : 0) - k) * (1 - Math.exp(-dt * (w ? .7 : 9))); { const g = U.wetGround, t = wet && w === 'town' ? 1 : 0; g.value += (t - g.value) * (1 - Math.exp(-dt * (t ? .3 : .06))); } /* the ground dries slowly */ m.visible = k > .02; if (m.visible) { m.material.uniforms.f.value.copy(pos); o.value = .62 * k; } c.lights.overcast = wet && !c.zone() ? .85 : 0;
       if ((chk -= dt) < 0) { chk = .3; cover = w === 'town' && roof(pos.x, pos.y, pos.z); near = wet && w === 'town' || near.some(n => n.umb) ? c.npcs.filter((n, i) => (n.i_ = i, n.p && Math.hypot(n.x - pos.x, n.z - pos.z) < 32)) : []; for (const n of near) n.roofed ??= roof(n.x, n.p.root.position.y, n.z); }
       const free = c.getMode() === 'play' && !c.riding(), up = wet && k > .25 && w === 'town' && !cover && !c.riding(); // the umbrella stays up while talking
       if (up && open < .03 && !free && c.getMode() !== 'talk') { /* wait until a card is closed */ } else { vel += ((up ? 1 : 0) - open) * 90 * dt - vel * 13 * dt; open = Math.max(0, Math.min(1.12, open + vel * dt)); if (!up && open < .02) open = vel = 0; }

@@ -1,8 +1,8 @@
 // Everything that stands on or beside the road in js/world.js: kerbs, painted lines, zebra crossings, turning islands and bus stops.
 // The asphalt itself is painted into the ground (js/world.js), so it can never float, sink or let grass through.
-import { T } from './core.js?v=12280805';
-import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from './world.js?v=12280805';
-import { circles } from './props.js?v=12280805';
+import { T } from './core.js?v=12280809';
+import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from './world.js?v=12280809';
+import { circles } from './props.js?v=12280809';
 
 const TOPQ = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).toNonIndexed(), { atan2, hypot, min, max, abs, sin, cos, PI } = Math;
 const zebra = (x, z) => { let m = 99; for (const q of ZEBRA) { const a = x - q.x, b = z - q.z; if (abs(-a * q.u[1] + b * q.u[0]) < 6) m = min(m, abs(a * q.u[0] + b * q.u[1])); } return m; }; // distance along the road from the middle of a crossing
@@ -15,12 +15,12 @@ export function buildRoad(scene, { place, board, tactile, C }) {
   place(scene, 0, 0, (p, g, f) => {
     const flat = (c, x, z, l, w, ry, y = .025) => p.add(TOPQ, c, [x, groundAt(x, z) + y, z], { s: [l, 1, w], r: [0, ry, 0], j: 0, grad: [1, 1] });
     const strip = (from, to, off, w, c, y) => { const a = pt(from), b = pt(to), A = a.at(off(a)), B = b.at(off(b)), l = hypot(B[0] - A[0], B[1] - A[1]); if (l > .05) flat(c, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, l + .03, w, atan2(-(B[1] - A[1]), B[0] - A[0]), y); };
-    const kerb = (A, B) => { const l = hypot(B[0] - A[0], B[1] - A[1]), x = (A[0] + B[0]) / 2, z = (A[1] + B[1]) / 2; if (l > .05) p.q(KERB, x, groundAt(x, z) - .06, z, l + .06, .19, .2, { r: [0, atan2(-(B[1] - A[1]), B[0] - A[0]), 0] }); };
+    const kerb = (A, B, kn) => { const l = hypot(B[0] - A[0], B[1] - A[1]), x = (A[0] + B[0]) / 2, z = (A[1] + B[1]) / 2; if (l > .05) p.q(kn % 2 ? '#33353a' : '#f1efe8', x, groundAt(x, z) - .06, z, l + .06, .19, .2, { r: [0, atan2(-(B[1] - A[1]), B[0] - A[0]), 0] }); };
     // at() counts to the left of the way the bus goes: minus is towards the middle of the road
     const n = Math.round(L / 1.25), step = L / n, near = (x, z) => STOPS.some(q => hypot(q.bx - x, q.bz - z) < 5.2);
     for (let i = 0; i < n; i++) { const s = i * step, a = pt(s), b = pt((s + step) % L), m = pt((s + step / 2) % L), A = a.at(a.w + .1), B = b.at(b.w + .1), M = m.at(m.w), z = zebra(...M);
-      if (z > ZEBRA_HALF + .55) { kerb(A, B); if (z > 3.6 && !near(m.x, m.z)) for (const o of [.2, .36]) strip(s, s + step, q => q.w - o, .08, YEL); }
-      const R = a.at(-a.w - .1), Q = b.at(-b.w - .1); if (roadAt(...R) > -.02 && roadAt(...Q) > -.02) kerb(R, Q); // round the islands
+      if (z > ZEBRA_HALF + .55) { kerb(A, B, i); if (z > 3.6 && !near(m.x, m.z)) for (const o of [.2, .36]) strip(s, s + step, q => q.w - o, .08, YEL); }
+      const R = a.at(-a.w - .1), Q = b.at(-b.w - .1); if (roadAt(...R) > -.02 && roadAt(...Q) > -.02) kerb(R, Q, i); // round the islands
     }
     // dashed centre line, only where the two ways run side by side
     for (let s = 0; s < L; s += 2.2) { const a = pt(s + .5), c = a.at(-1.4), o = a.at(-2.8); if (a.x < 45 || a.x > 94 || roadAt(...o) > -1.2 || a.u[0] < 0 || zebra(...c) < ZEBRA_HALF + .8) continue; strip(s, s + 1.1, () => -1.4, .1, WHITE); }

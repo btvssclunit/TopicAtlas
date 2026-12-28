@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12280805';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12280809';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -160,7 +160,7 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
   // painted ground, 4 texels a unit
   const S = 6, W = WORLD.w * S, D = WORLD.d * S, px = new Uint8Array(W * D * 4);
   const col = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#c9c3ab'), wet = col('#a5a48f'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#a8a795'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#bfbdab'), canal2 = col('#cfc3ab'), pcn = col('#efb597'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), tar = col('#6d7074'), track = col('#dd6b52');
+  const g1 = col('#879f68'), g2 = col('#b4bf7d'), g3 = col('#5f896b'), sand = col('#c9c3ab'), wet = col('#a5a48f'), stone = col('#ead9b8'), stone2 = col('#d9c3a0'), edge = col('#a8a795'), rock = col('#b9b2a2'), court = col('#eab99b'), court2 = col('#f3cbb0'), deep = col('#719e98'), slab = col('#f0dfc3'), slab2 = col('#e6cfae'), joint = col('#cdb692'), kerb = col('#fff8e8'), canal = col('#bfbdab'), canal2 = col('#cfc3ab'), con = col('#b7bab8'), conE = col('#969a97'), rub = col('#f0836a'), rub2 = col('#55b9b3'), rub3 = col('#f6c659'), mown = col('#8da373'), mown2 = col('#a4b281'), tar = col('#6d7074'), track = col('#dd6b52');
   let R = 0, Gn = 0, Bl = 0; const over = (c, t) => { R += (c[0] - R) * t; Gn += (c[1] - Gn) * t; Bl += (c[2] - Bl) * t; }, under = (c, t) => { R = c[0] + (R - c[0]) * t; Gn = c[1] + (Gn - c[1]) * t; Bl = c[2] + (Bl - c[2]) * t; };
   for (let j = 0; j < D; j++) { if (rest && performance.now() - t0 > 14) await pause();
     const z = WORLD.z0 + (j + .5) / S, nA = rowFbm(z * .065), nB = rowFbm(z * .06), nM = rowNoise(z * 1.7), nW = rowNoise(z * .8), near = FLAT.filter(q => !SOFT(q) && Math.abs(z - q[1]) - q[3] <= .5), mz = ((z % 1.5 + 1.5) % 1.5 < .09), bz = Math.floor(z / 1.5);
@@ -177,14 +177,14 @@ export async function buildTextures(rest) { // rest: called about every 14 ms, s
       for (const q of near) { if (Math.abs(x - q[0]) - q[2] > .5) continue; const o = plot(x, z, q); if (o > .5) continue; const e = smooth(.5, .1, o), a = x - q[0], b = z - q[1];
         let t = q[4] === 'lawn' ? (Math.abs(a) < 1.5 ? slab : Math.floor(b / 1.4) % 2 ? mown : mown2) : q[4] === 'rubber' ? (Math.sqrt((a + 1) * (a + 1) + b * b) < 2 ? rub3 : Math.sin(a * .9 + Math.sin(b) * 1.1) > .1 ? rub : rub2) : ((x % 1.5 + 1.5) % 1.5 < .09 || mz) ? joint : (Math.floor(x / 1.5) + bz) % 2 ? slab : slab2; if (q[4] !== 'lawn' && o > .15) t = kerb; over(t, e); }
       if (z > -34 || x < -46) { // paved footpath: slabs, a coloured edge strip and a pale kerb
-        const q = p < 2.8 ? nearD(x, z) : p; if (q < 1.95) { const gx = (x * .8 % 1 + 1) % 1, gz = (z * .8 % 1 + 1) % 1;
-        over(kerb, smooth(1.95, 1.8, q)); over(canal2, smooth(1.74, 1.68, q)); over(pcn, smooth(1.66, 1.6, q)); if (q < 1.24) over(gx < .07 || gz < .07 ? joint : mix(slab, slab2, h2(Math.floor(x * .8), Math.floor(z * .8))), smooth(1.24, 1.18, q)); }
+        const q = p < 2.8 ? nearD(x, z) : p; if (q < 1.95) {
+        over(conE, smooth(1.82, 1.74, q)); over(con, smooth(1.7, 1.62, q)); }
       } else if (p + wob < 1.75) {
       // rounded cobbles along the path
       const cx = x * 1.15 + (Math.floor(z * 1.15) % 2) * .5, fx = cx - Math.floor(cx) - .5, fz = z * 1.15 - Math.floor(z * 1.15) - .5, cob = smooth(.5, .36, Math.sqrt(fx * fx + fz * fz));
       over(mix(edge, mix(stone, stone2, h2(Math.floor(cx), Math.floor(z * 1.15))), .45 + cob * .55), smooth(1.75, 1.25, p + wob)); }
       if (x > -41 && x < 2 && z > -9 && z < 20) { const e = smooth(0, 1.2, Math.min(x + 41, 2 - x, z + 9, 20 - z) + wob); over((Math.floor(x / 1.5) + bz) % 2 ? court : court2, e * .95); }
-      { const r = roadAt(x, z); if (r < 1.7) { over(slab2, smooth(1.7, 1.5, r)); over(tar, smooth(.08, -.08, r)); } }
+      { const r = roadAt(x, z); if (r < 1.7) { over(con, smooth(1.6, 1.46, r)); over(tar, smooth(.08, -.08, r)); } }
     } }
     const v = .955 + m * .05 + h2(i, j) * .03; px[o4] = Math.min(255, R * v); px[o4 + 1] = Math.min(255, Gn * v); px[o4 + 2] = Math.min(255, Bl * v); px[o4 + 3] = 255;
   } }
@@ -234,8 +234,8 @@ export function buildLand(scene, ramp) {
   const mat = new T.MeshLambertMaterial({ map: U.ground.value }); patch(mat, { ground: 1 });
   const C3 = h => ({ value: new T.Color(h) }), before = mat.onBeforeCompile;
   mat.onBeforeCompile = s => {
-    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, cKerb: C3('#eee5ce'), cDrain: C3('#a5a698'), cStrip: C3('#cf967f'), cSlab: C3('#d9cbb2'), cSlab2: C3('#c8bea9'), cJoint: C3('#a7a08e'), cTrack: C3('#c9503c'), cTar: C3('#6d7074') });
-    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform vec3 cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack, cTar;
+    before(s); Object.assign(s.uniforms, { uEdge: { value: edgeTex }, uWetG: U.wetGround, cCon: C3('#b7bab8'), cConE: C3('#969a97'), cKerb: C3('#eee5ce'), cDrain: C3('#a5a698'), cStrip: C3('#cf967f'), cSlab: C3('#d9cbb2'), cSlab2: C3('#c8bea9'), cJoint: C3('#a7a08e'), cTrack: C3('#c9503c'), cTar: C3('#6d7074') });
+    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uEdge; uniform float uWetG; uniform vec3 cCon, cConE, cKerb, cDrain, cStrip, cSlab, cSlab2, cJoint, cTrack, cTar;
       float band(float v, float a, float b, float w){ return smoothstep(a - w, a + w, v) * (1. - smoothstep(b - w, b + w, v)); }
       void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       { vec2 g_ = vWp.xz; vec4 e_ = texture2D(uEdge, wuv(g_)); float w_ = clamp(length(fwidth(g_)) * .5, .006, .6), dry_ = smoothstep(.35, .5, vWp.y), q_ = e_.r; vec3 c_ = diffuseColor.rgb;
@@ -244,16 +244,18 @@ export function buildLand(scene, ramp) {
         c_ = mix(c_, sl_, smoothstep(.15 + w_, .15 - w_, e_.b) * dry_);
         // plot kerbs, left out where a path runs in
         c_ = mix(c_, cKerb, band(e_.g, .06, .42, w_) * smoothstep(1.5 - w_, 1.5 + w_, q_) * dry_);
-        // footpath: pale kerb, drain line, coloured strip, concrete slabs. Not on the parade square, not in the world region
+        // plain concrete: poured in one piece, a little uneven in tone
+        float n1_ = sin(g_.x * .9 + 1.7 * sin(g_.y * .63)) * sin(g_.y * .8 + 1.3 * sin(g_.x * .47)), n2_ = fract(sin(dot(floor(g_ * 14.), vec2(12.99, 78.23))) * 437.58) - .5; vec3 con_ = cCon * (1. + .030 * n1_ + .035 * n2_ * (1. - smoothstep(.02, .08, w_)));
+        // footpath: concrete with a thin darker edge against the grass. Not on the parade square, not in the world region
         vec2 cq_ = abs(g_ - vec2(-19.5, 5.5)) - vec2(21.5, 14.5); float on_ = dry_ * max(step(-34., g_.y), step(g_.x, -46.)) * smoothstep(-1.2, .1, max(cq_.x, cq_.y)), out_ = smoothstep(.0, .1 + w_, e_.g);
-        c_ = mix(c_, cKerb, band(q_, 1.7, 2.02, w_) * on_ * out_); c_ = mix(c_, cDrain, band(q_, 1.62, 1.72, w_) * on_ * out_); c_ = mix(c_, cStrip, band(q_, 1.22, 1.63, w_) * on_ * out_);
-        c_ = mix(c_, sl_, smoothstep(1.24 + w_, 1.24 - w_, q_) * on_);
+        float pa_ = smoothstep(1.72 + w_, 1.72 - w_, q_) * on_ * mix(1., out_, step(1.24, q_)); c_ = mix(c_, cConE, band(q_, 1.66, 1.80, w_) * on_ * out_);
+        c_ = mix(c_, con_, smoothstep(1.68 + w_, 1.68 - w_, q_) * step(.5, pa_)); c_ *= 1. - .34 * uWetG * pa_;
         // running track: red rubber, rounded ends, four white lanes
         vec2 k_ = abs(g_ - vec2(-24.5, 22.4)) - vec2(12.4, 2.) + .9; float d_ = length(max(k_, 0.)) + min(max(k_.x, k_.y), 0.) - .9, z_ = g_.y - 20.4;
         if (d_ < .3) { vec3 tr_ = cTrack; float l_ = abs(fract(z_ - .5) - .5); tr_ = mix(tr_, cKerb, 1. - smoothstep(.045 - w_, .045 + w_, l_) ); tr_ = mix(tr_, cKerb, smoothstep(-.12 - w_, -.12 + w_, d_)); c_ = mix(c_, tr_, smoothstep(w_, -w_, d_) * dry_); }
         // the road: asphalt, and a strip of pavement on both sides. Kerbs and paint are real shapes in js/singapore.js
-        if (e_.a < 2.2) { float o_ = smoothstep(1.2, 1.3, q_) * smoothstep(.0, .1, e_.b); c_ = mix(c_, cKerb, band(e_.a, 1.42, 1.64, w_) * o_); c_ = mix(c_, sl_, smoothstep(1.46 + w_, 1.46 - w_, e_.a));
-          float n_ = fract(sin(dot(floor(g_ * 9.), vec2(12.99, 78.23))) * 437.58); c_ = mix(c_, cTar * (.97 + .06 * n_ * (1. - smoothstep(.03, .12, w_))), smoothstep(.05 + w_, .05 - w_, e_.a)); }
+        if (e_.a < 2.2) { float o_ = smoothstep(1.2, 1.3, q_) * smoothstep(.0, .1, e_.b); c_ = mix(c_, cConE, band(e_.a, 1.46, 1.60, w_) * o_); c_ = mix(c_, con_ * (1. - .34 * uWetG), smoothstep(1.48 + w_, 1.48 - w_, e_.a));
+          float n_ = fract(sin(dot(floor(g_ * 9.), vec2(12.99, 78.23))) * 437.58); c_ = mix(c_, cTar * (1. - .38 * uWetG) * (.97 + .06 * n_ * (1. - smoothstep(.03, .12, w_))), smoothstep(.05 + w_, .05 - w_, e_.a)); }
         diffuseColor.rgb = c_; }`);
   };
   const step = STEP, tile = 35;

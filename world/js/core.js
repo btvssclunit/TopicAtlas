@@ -3,7 +3,7 @@ import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.modul
 export { T };
 
 export const WORLD = { x0: -140, z0: -105, w: 280, d: 210 };
-export const U = {
+export const U = { wetGround: { value: 0 }, /* 0 dry, 1 raining: concrete and asphalt turn darker (js/weather.js) */
   time: { value: 0 }, focus: { value: new T.Vector3() }, eye: { value: new T.Vector3() }, bend: { value: .0013 }, peek: { value: 0 }, // peek 1: a narrow view hole, for places where the camera already keeps clear of walls
  
   paint: { value: null }, field: { value: null }, ground: { value: null }, night: { value: 0 }, wind: { value: 1 },
