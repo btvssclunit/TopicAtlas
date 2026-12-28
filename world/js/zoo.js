@@ -1,10 +1,10 @@
 // 新加坡动物园: a morning among the animals. The ground and trees are in js/zoo_site.js, the animals in js/zoo_animals.js, all text in data/zoo.json.
 // Nothing here is a quiz list: look at an animal (外形 · 食物 · 习惯), compare it with a clue from the keeper, and say which finding fits.
 // Every await belongs to a run number, so closing a window or leaving starts a new number and nothing is left hanging.
-import { want } from './heard.js?v=12281357'; import { aids } from './skip.js?v=12281357'; import { T, U, MAT, lerp, clamp, smooth } from './core.js?v=12281357';
-import { Paint } from './singapore.js?v=12281357';
-import { loadZoo, makeAnimal, pose, roam, dropCoats, SIZE, angle } from './zoo_animals.js?v=12281357';
-import { buildSite, ENC, PLAT, ROPE, ropeAt, PERCH, TREE3, DK, STOP, SKY, AT, deckY, zone, inE, onE, landY, ringAt, ringYaw } from './zoo_site.js?v=12281357';
+import { want } from './heard.js?v=12281503'; import { aids } from './skip.js?v=12281503'; import { T, U, MAT, lerp, clamp, smooth } from './core.js?v=12281503';
+import { Paint } from './singapore.js?v=12281503';
+import { loadZoo, makeAnimal, pose, roam, dropCoats, SIZE, angle } from './zoo_animals.js?v=12281503';
+import { buildSite, ENC, PLAT, ROPE, ropeAt, PERCH, TREE3, DK, STOP, SKY, AT, deckY, zone, inE, onE, landY, ringAt, ringYaw } from './zoo_site.js?v=12281503';
 
 const KEY = 'topicatlas3d.zoo.v1', [OX, FY, OZ] = AT, { PI, sin, cos, hypot, abs, floor, min, max, atan2, random, exp } = Math, IDS = Object.keys(ENC);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), pause = ms => new Promise(r => setTimeout(r, ms));
@@ -24,7 +24,7 @@ const STAND = { keeper: [2.4, 20.6, 0, 2.4], feeder: [22.2, 3.5, PI / 2, 2.2], a
 const EXTRA = [['看斑马的爸爸', 'm', 'neat', 3, '#7f9cc4', '#5a6472', 17.9, -15.4, 2.2], ['看斑马的妈妈', 'f', 'layer', 2, '#e9e2d2', '#7a6a86', 18.3, -16.9, 2.1], ['看斑马的孩子', 'c', 'pony', 2, '#f0b64c', '#4f7a78', 19.1, -16.3, 2.1], ['同学甲', 'f', 'plait', 6, '#d99a86', '#46607a', -20.9, -8.2, -2.1], ['同学乙', 'm', 'crop', 1, '#8fb8a8', '#4a5668', -20.2, -7.1, -2.2], ['同学丙', 'm', 'curly', 7, '#e6c06a', '#5a5048', -19.5, -9, -1.9], ['照顾象龟的饲养员', 'm', 'crop', 4, '#6f8f4e', '#8a7552', -15.75, 22.2, -PI / 2, 'veg'], ['导览车司机', 'm', 'fade', 6, '#3f7fa8', '#4b5563', 0, 0, 0, 'drive'], ['散步的外公', 'om', 'short', 2, '#9db07a', '#6d6258', 0, 0, 0, 'walk'], ['散步的孩子', 'c', 'bob', 2, '#e58fa3', '#5b7a8b', 0, 0, 0, 'walk']];
 
 export function initZoo(ctx) {
-  const { scene, cam, pos, vel, S, makePerson, toast, open, close, sfx, say, puff, burst, calm, put, tier, getMode } = ctx, setMode = m => { if (m === 'inn') document.querySelector('#toast')?.classList.remove('on'); ctx.setMode(m); }, me = () => ctx.me(), wheels = () => /^(chair|pma)$/.test(ctx.ride?.() || ''), face = (a, b) => ctx.face?.(a, b), low = tier === 'low';
+  const { scene, cam, pos, vel, S, makePerson, toast, open, close, sfx, say, puff, burst, calm, put, tier, getMode } = ctx, setMode = m => { if (m === 'inn') document.querySelector('#toast')?.classList.remove('on'); ctx.setMode(m); }, me = () => ctx.me(), wheels = () => /^chair$/.test(ctx.ride?.() || ''), face = (a, b) => ctx.face?.(a, b), low = tier === 'low';
   let D = null, R = null, kinds = null, faces = null, here = null, home = null, was = null, hidden = null, busy = false, dead = false, time = 0, fy = 0, run = 0, flow = null, dlg = null, shot = null, stand = null, shotK = 0, look_ = null, feedS = null, ride = null, scope = null, todo = [], untap = null, feel = null, lastSay = 0, chirp = 6;
   const people = [], extras = [], zoo = {}, all = [], good = [0, 0];
   let store = { stamp: 0, hearts: 0, clue: -1, pics: [], words: [], fed: 0 }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); store = { stamp: o?.stamp === 1 ? 1 : 0, hearts: Number.isFinite(o?.hearts) ? clamp(o.hearts | 0, 0, 9999) : 0, clue: Number.isInteger(o?.clue) ? clamp(o.clue, -1, 3) : -1, pics: Array.isArray(o?.pics) ? o.pics.filter(k => ENC[k]) : [], words: Array.isArray(o?.words) ? o.words.filter(n => Number.isInteger(n) && n >= 0 && n < 9) : [], fed: o?.fed === 1 ? 1 : 0 }; } catch { /* a fresh start */ }
@@ -32,7 +32,7 @@ export function initZoo(ctx) {
   const mk = (id, h = '', tag = 'div') => { const e = document.createElement(tag); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('zo-bar', '<button class="go" type="button"></button>'), talk = mk('zo-talk'), scopeBox = mk('zo-scope'), pad = mk('zo-pad'), cue = mk('zo-cue'), clueBox = mk('zo-clue', '', 'button'), photo = mk('zo-photo'), veil = mk('zo-veil', '<i></i><i></i><b></b>'); clueBox.type = 'button';
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); flow ? quit() : leave(); };
-  const ready = fetch('data/zoo.json?v=12281357').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => { dead = true; console.warn('zoo.json', e); });
+  const ready = fetch('data/zoo.json?v=12281503').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => { dead = true; console.warn('zoo.json', e); });
   const files = () => Promise.all([ready, loadZoo().then(k => kinds = k), faces || new Promise(r => { const i = new Image(); i.onload = () => { faces = i; r(); }; i.onerror = () => r(); i.src = 'models/zoo/faces.webp'; })]);
   async function curtain(name, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await pause(calm ? 180 : 420); try { await mid(); } catch (e) { console.error(e); } await pause(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 

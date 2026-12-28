@@ -28,8 +28,6 @@
   "liftTop": "到天桥上了",
   "liftLow": "到地面了",
   "standChair": "轮椅借用处",
-  "look": "看看 · ",
-  "pmaShort": "坐电动代步车",
   "saved": "设定好了",
   "stop": "巴士站"
  },
@@ -91,35 +89,6 @@
      "stop",
      "停稳了，再和别人打招呼。",
      "无障碍"
-    ]
-   ]
-  },
-  "pma": {
-   "zh": "电动代步车",
-   "py": "diàndòng dàibùchē",
-   "en": "mobility scooter (a Personal Mobility Aid, PMA)",
-   "horn": "喇叭",
-   "hello": "这种车帮助行动不便的人出门。请慢慢开。",
-   "rules": [
-    "电动代步车的时速不可以超过 6 公里。",
-    "它可以走人行道和脚踏车道，不可以走马路。",
-    "真正上路以前，使用者要有需要用车的证明，有些人可以免去证明。"
-   ],
-   "task": [
-    [
-     "go",
-     "握好扶手，向前开一段。",
-     "扶手"
-    ],
-    [
-     "bell",
-     "人多的地方，先按一下喇叭。",
-     "慢行"
-    ],
-    [
-     "stop",
-     "放开方向，等车子停稳。",
-     "让路"
     ]
    ]
   },
@@ -208,11 +177,6 @@
    "brake; to brake",
    "让车子慢下来或者停下来"
   ],
-  "让路": [
-   "rànglù",
-   "to give way",
-   "让别人先走"
-  ],
   "扶手": [
    "fúshǒu",
    "handrail; handle",
@@ -243,11 +207,6 @@
    "ramp",
    "连接高处和低处的斜路"
   ],
-  "慢行": [
-   "mànxíng",
-   "to go slowly",
-   "慢慢地走或者慢慢地开"
-  ],
   "滑行": [
    "huáxíng",
    "to glide",
@@ -277,8 +236,7 @@
  "links": {
   "bike": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
   "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
-  "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html",
-  "pma": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
+  "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
  },
  "places": {
   "park": "公园连道旁",
@@ -289,13 +247,6 @@
   "school": "学校里",
   "deck": "116 座楼下",
   "play": "游乐场旁边",
-  "club": "民众俱乐部门口",
-  "kopi": "咖啡店旁边"
- },
- "told": {
-  "lines": [
-   "这辆电动代步车是一位婆婆的。她的膝盖不好，走不了远路，所以每天坐着它来咖啡店吃早餐。",
-   "车子有主人，我们可以看，但是不能骑走。"
-  ]
+  "club": "民众俱乐部门口"
  }
 }

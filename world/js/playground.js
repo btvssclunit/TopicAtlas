@@ -1,7 +1,7 @@
 // 游乐场 and 健身角落 that can really be played with: climbing, sliding, swinging, machines, and the children and elders who share them.
 // initPlayground(ctx) moves the student while something is in use; playLife(h) gives js/life.js the people. Shapes and positions: js/playground_kit.js. Text: data/playground.json (待审).
-import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12281357'; import { RIG } from './people.js?v=12281357'; import { ACT, periodOf } from './life.js?v=12281357';
-import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from './playground_kit.js?v=12281357';
+import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12281503'; import { RIG } from './people.js?v=12281503'; import { ACT, periodOf } from './life.js?v=12281503';
+import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from './playground_kit.js?v=12281503';
 const PI = Math.PI, { sin, cos, abs, hypot, min, max } = Math, wrap = a => Math.atan2(sin(a), cos(a)), two = (x, z, e) => [x, z, e, x, -z, e], pick = l => l[Math.random() * l.length | 0], bump = u => sin(PI * clamp(u)) ** 2;
 const copyMat = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; };
 
@@ -76,7 +76,7 @@ export function playLife({ cast }, tier) { const low = tier === 'low', K = (n, s
 export function initPlayground(ctx) {
   const { scene, cam, pos, vel, W, P: props, S, sfx, calm, tier } = ctx, me = () => ctx.me(), KEY = 'topicatlas3d.playground.v1', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); X.calm = calm;
   const store = { v: 1, m: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.m && typeof o.m === 'object') for (const k in o.m) if (FIT[k] && o.m[k]) store.m[k] = 1; } catch { } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
-  let D = null; fetch('data/playground.json?v=12281357').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
+  let D = null; fetch('data/playground.json?v=12281503').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
   const mat = copyMat(MAT.solid), rigs = { play: rigOf(PARTS.play(), mat), fit: rigOf(PARTS.fit(), mat) }; for (const k in rigs) { const r = rigs[k], D0 = X[k].D; r.root.position.set(D0.x, X[k].y, D0.z); r.mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 1.2, 0), k === 'play' ? 7.6 : 5.4); r.mesh.castShadow = tier === 'high'; scene.add(r.root); }
   const B0 = { ...rigs.play.at, ...rigs.fit.at };
 
@@ -97,7 +97,7 @@ export function initPlayground(ctx) {
   const options = (list, on, cls = '') => { opt.replaceChildren(...list.map((t, i) => { const b = document.createElement('button'); b.textContent = t.t ?? t; if (t.c) b.style.setProperty('--c', t.c); b.addEventListener('click', () => on(i, b)); return b; })); opt.className = 'pg-opt ' + cls; opt.hidden = !list.length; };
 
   /* ---------- using one thing: walk to it, get on, play, let it come to rest, get off ---------- */
-  const A = { on: false, act: null, phase: '', t: 0, from: null, w: 0, P: null }, B = { x: 0, y: 0, z: 0, yaw: 0, tilt: 0, q: null, h: null, f: null }, SITH = () => RIG.hipY * me().root.scale.y - .1, chair = () => { const k = ctx.rides().kind; return k === 'chair' || k === 'pma'; }, body = { x: 0, y: 0, z: 0, yaw: 0, tilt: 0 }; let blendT = .42, input = { x: 0, z: 0, l: 0 }, push = 0, last = { exit: null };
+  const A = { on: false, act: null, phase: '', t: 0, from: null, w: 0, P: null }, B = { x: 0, y: 0, z: 0, yaw: 0, tilt: 0, q: null, h: null, f: null }, SITH = () => RIG.hipY * me().root.scale.y - .1, chair = () => { const k = ctx.rides().kind; return k === 'chair'; }, body = { x: 0, y: 0, z: 0, yaw: 0, tilt: 0 }; let blendT = .42, input = { x: 0, z: 0, l: 0 }, push = 0, last = { exit: null };
   const local = P => [pos.x - P.D.x, pos.z - P.D.z], hitAt = (x, z, r) => props.circles.some(c => (x - c[0]) ** 2 + (z - c[1]) ** 2 < (c[2] + r) ** 2), clear = (P, a, b, r = .27) => { const d = hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(d / .12); for (let i = 1; i <= n; i++) { const k = i / n, x = P.D.x + lerp(a[0], b[0], k), z = P.D.z + lerp(a[1], b[1], k); if (hitAt(x, z, r) && (k * d > .35 || i === n)) return false; } return true; };
   const wayTo = (P, from, ends, posts = []) => { let best = null, bl = 1e9; const L = pts => pts.reduce((s, p, i) => s + (i ? hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0); for (const e of ends) { const tryIt = m => { const pts = [from, ...m, e], l = L(pts); if (l < bl && pts.every((p, i) => !i || clear(P, pts[i - 1], p))) { bl = l; best = [...m, e]; } }; tryIt([]); for (const a of posts) { tryIt([a]); for (const b of posts) if (a !== b) tryIt([a, b]); } } return best || [ends.reduce((a, b) => hypot(a[0] - from[0], a[1] - from[1]) < hypot(b[0] - from[0], b[1] - from[1]) ? a : b)]; };
   const seatAt = (x, y, z, yaw, tilt = 0) => { const h = SITH(); B.yaw = yaw; B.tilt = tilt; B.y = y - h * cos(tilt); B.x = x - sin(yaw) * h * sin(tilt); B.z = z - cos(yaw) * h * sin(tilt); }, stand = (x, y, z, yaw, tilt = 0) => { B.x = x; B.y = y; B.z = z; B.yaw = yaw; B.tilt = tilt; };
