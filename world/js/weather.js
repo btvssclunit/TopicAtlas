@@ -1,6 +1,6 @@
 // 下雨: a short shower now and then, as in Singapore. In town the player opens an umbrella; among trees and by the sea the player puts on a raincoat.
 // Under a roof the umbrella closes. People of the town come under shelter (js/life.js), and those who stand in the open hold an umbrella too.
-import { T, G, Paint, MAT, U } from './core.js?v=12290034';
+import { T, G, Paint, MAT, U } from './core.js?v=12290035';
 const NATURE = { city: ['botanic', 'eastcoast', 'gardens'], ubin: ['ubin', 'chekjawa'], far: ['macritchie'] };
 const COL = ['#3f8f8d', '#e2604d', '#f4bf4b', '#5a7fb5', '#b56a8f', '#6d9a3c'];
 export function initWeather(c) {
