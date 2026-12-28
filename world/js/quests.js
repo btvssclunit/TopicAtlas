@@ -2,7 +2,7 @@
 // 想一想 (a guess) → 找线索 (go, look, listen, try) → 比一比 (sort and link clues) → 得出结论 (claim, clues, fill in the blanks) → 还想知道什么.
 // 自由探索 / 任务探索 and 只给线索 / 带我去 are the student's choice (设置). A finished question becomes a post in 我的足迹 (js/journal.js).
 // Nothing here asks a student to record, speak or write freely. Kept on this device only; what was finished under an older version stays finished.
-import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12282102'; import { sign } from './skip.js?v=12282102'; import { readable, forget } from './signread.js?v=12282102'; import { COURT, hoop } from './props.js?v=12282102'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12282102'; import { draw } from './farstage_feast.js?v=12282102';
+import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12282117'; import { sign } from './skip.js?v=12282117'; import { readable, forget } from './signread.js?v=12282117'; import { COURT, hoop } from './props.js?v=12282117'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12282117'; import { draw } from './farstage_feast.js?v=12282117';
 
 const KEY = 'topicatlas3d.quests.v1', IKEY = 'topicatlas3d.inquiry.v1', obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -92,7 +92,7 @@ export function initQuests(ctx) {
   /* ---------- 只给线索 / 带我去, and places that need a trip ---------- */
   const lead1 = q => { if (I.help !== 'guide' || st(q).st !== 'look' || enough(q) || guided(q)) return; const L = pool(q), e = L.find(e => { const w = where(e); return w && there(w); }) || L.find(e => !e.pl) || L[0]; if (e) { guide = e.id; const s = st(q); s.h[e.id] = 2; } };
   // the words for a trip: 带我去牛车水, but 回家
-  const HOME = 'house', ride1 = pl => pl === HOME ? '回家' : `带我去${Q.places[pl]}`, ride2 = pl => pl === HOME ? '回家看一看' : `坐地铁去${Q.places[pl]}`;
+  const HOME = 'house', ride1 = pl => pl === HOME ? '回家' : `带我去${Q.places[pl]}`, ride2 = pl => pl === HOME ? '回家看一看' : `去${Q.places[pl]}`;
   const trip = pl => { const f = far(pl); keep = null; f?.go ? f.go() : toast(`下一站：${Q.places[pl]}`, '打开地图，选这个地方。'); };
   const zh = id => Q.places[id] || ctx.placeName?.(id) || '';
   // what the next step needs first: a trip to a far place, or the way back to the town. [where, how, the words on the button]
@@ -244,26 +244,26 @@ export function initQuests(ctx) {
   function step() { const q = now() || (ask1 && !D.stamps[ask1.id] ? ask1 : null); if (!q) return null; const e = now() ? nextE(q) : null, n = giver(q), s = st0(q), done = s.st === 'look' && enough(q), key = q.id + (done ? '+' : '');
     if (now() && mustPick(q)) return { key: q.id + '@', t: plSt(q).pk.length ? '接下来去哪里找答案？' : '想先去哪里找答案？', b: '选一选', go: () => choosePlace(q) };
     if (e && out1(e)) return { key, t: '换一个地方看看', b: '选一选', go: () => { guide = ''; toast(e.off); rest(q).length ? choosePlace(q) : notes(q); } };
-    if (q.start && s.st === 'new' && n.self) return far(q.start.pl)?.on ? { key, t: '想一想这里的桌子', b: '打开', go: () => talk(q) } : { key, t: q.start.bar, b: '带我去', go: () => trip(q.start.pl) };
+    if (q.start && s.st === 'new' && n.self) return far(q.start.pl)?.on ? { key, t: '想一想这里的桌子', b: '打开', go: () => talk(q) } : { key, t: ride2(q.start.pl), b: '带我去', ride: 1, go: () => trip(q.start.pl) };
     if (!e && n.self) return { key, t: done ? s.cmp ? '说出我的发现' : q.places ? '可以比一比，也可以再找' : '线索够了，比一比吧' : s.st === 'act' ? '说出我的发现' : '先猜一猜', b: '打开', go: () => done ? notes(q) : talk(q) };
-    if (e?.pl && !inPlace(e)) return { key, t: ride2(e.pl), b: '带我去', go: () => { guide = e.id; trip(e.pl); } };
+    if (e?.pl && !inPlace(e)) return { key, t: ride2(e.pl), b: '带我去', ride: e.pl !== HOME, go: () => { guide = e.id; trip(e.pl); } };
     if (away() && !(far('house')?.on) && !(e && inPlace(e))) return { key, t: e ? '下一条线索在小镇' : `回小镇找${n.v.name}`, b: '打开地图', go: () => { if (e) guide = e.id; ctx.map?.(); } };
     const w = e ? where(e) : [n.x, n.z], a = w ? area(w[0], w[1]) : here0(), v = w ? wayOut(w) : way(a), t = e ? e.k === 'ask' ? `去问${man(e.a).v.name}` : e.k === 'read' ? `去读“${R?.title(e.r) || '告示'}”` : e.go || `去${e.src}` : done || s.st === 'act' ? `把发现告诉${n.v.name}` : `去找${n.v.name}`, on = f => () => { if (e) guide = e.id; f(); };
     if (v?.[2] === '下楼') return { key, t: '先下楼', b: '下楼', go: on(v[1]) };
-    if (v) return { key, t: v[2] === '回到小镇' ? '先回到小镇' : `坐地铁去${v[0]}`, b: v[2] === '回到小镇' ? '回去' : '带我去', go: on(v[1]) };
+    if (v) return { key, t: v[2] === '回到小镇' ? '先回到小镇' : `去${v[0]}`, b: v[2] === '回到小镇' ? '回去' : '带我去', ride: v[2] !== '回到小镇', go: on(v[1]) };
     if (a === 'bvss' && here0() !== a) return { key, t: '走到学校门口', b: '带我去', go: on(() => walk(ctx.gate?.(n.id), 1.2, '学校就在前面。')) };
     if (here0() === 'bvss' && a !== 'bvss') return { key, t: '先走出学校', b: '带我去', go: on(() => ctx.out?.()) };
     return { key, t, b: '带我去', at: w, go: on(() => walk(w, !e || e.k === 'ask' ? 1.9 : min(1.4, (w[2] || 2.4) * .6), e?.h[1] || '')) }; }
   const st0 = q => I.q[q.id] ? st(q) : { st: 'new' };
-  const bar = document.createElement('div'); bar.id = 'qgoal'; bar.hidden = true; bar.setAttribute('role', 'status'); bar.innerHTML = `${sign('task')}<b></b><button type="button" class="qg-go"></button><button type="button" class="qg-x" aria-label="收起来">×</button>`; document.querySelector('#hud')?.append(bar); let now2 = null;
-  bar.addEventListener('pointerdown', e => e.stopPropagation()); bar.querySelector('.qg-go').onclick = e => { e.stopPropagation(); sfx.tap?.(); now2?.go(); }; bar.querySelector('.qg-x').onclick = e => { e.stopPropagation(); sfx.tap?.(); hid = now2?.key || ''; goalBar(); };
-  function goalBar() { const c = document.body.classList, o = document.querySelector('#toast'); now2 = getMode() !== 'play' || c.contains('inviting') || o?.classList.contains('on') || ctx.busy?.() ? null : step(); /* the goal stays in sight on the train, on a bicycle and in every other place */ const off = !now2 || now2.key === hid; if (bar.hidden !== off) bar.hidden = off; if (off) return; const near = now2.at && hypot(now2.at[0] - pos.x, now2.at[1] - pos.z) < 2.4, k = now2.t + '|' + (near ? '' : now2.b); if (k !== tag1) { tag1 = k; bar.querySelector('b').textContent = now2.t; const b = bar.querySelector('.qg-go'); b.textContent = now2.b; b.hidden = !!near; } }
+  const bar = document.createElement('div'); bar.id = 'qgoal'; bar.hidden = true; bar.setAttribute('role', 'status'); bar.innerHTML = `${sign('task')}<b></b><button type="button" class="qg-go"></button><span class="qg-ways" hidden>${[['mrt', 'train', '地铁'], ['car', 'car', '私召车'], ['door', 'door', '任意门']].map(w => `<button type="button" data-w="${w[0]}"><img src="art/st-${w[1]}.webp" alt=""><small>${w[2]}</small></button>`).join('')}</span><button type="button" class="qg-x" aria-label="收起来">×</button>`; document.querySelector('#hud')?.append(bar); let now2 = null;
+  bar.addEventListener('pointerdown', e => e.stopPropagation()); bar.querySelector('.qg-go').onclick = e => { e.stopPropagation(); sfx.tap?.(); now2?.go(); }; bar.querySelectorAll('.qg-ways button').forEach(b => b.onclick = e => { e.stopPropagation(); sfx.tap?.(); ctx.pickRide?.(b.dataset.w); now2?.go(); }); bar.querySelector('.qg-x').onclick = e => { e.stopPropagation(); sfx.tap?.(); hid = now2?.key || ''; goalBar(); };
+  function goalBar() { const c = document.body.classList, o = document.querySelector('#toast'); now2 = getMode() !== 'play' || c.contains('inviting') || o?.classList.contains('on') || ctx.busy?.() ? null : step(); /* the goal stays in sight on the train, on a bicycle and in every other place */ const off = !now2 || now2.key === hid; if (bar.hidden !== off) bar.hidden = off; if (off) return; const near = now2.at && hypot(now2.at[0] - pos.x, now2.at[1] - pos.z) < 2.4, k = now2.t + '|' + (near ? '' : now2.b); if (k !== tag1) { tag1 = k; bar.querySelector('b').textContent = now2.t; const b = bar.querySelector('.qg-go'); b.textContent = now2.b; const r = !near && !!now2.ride; b.hidden = !!near || r; bar.querySelector('.qg-ways').hidden = !r; bar.classList.toggle('rides', r); } }
   const line = () => now() ? step()?.t || '' : '';
   const spotId = q => q.self ? q.topic : q.by[0];
   // the topic whose light to follow; '' = nothing in this world to walk to just now
   const goal = () => { const q = now(); if (!q) return lead; const t = goalAt(); if (!t || t.pl) return ''; if (!t.at || there(t.at)) return t.id; const a = area(...t.at), far1 = id => id in STAGES; return a && a !== 'bvss' ? a : onStage(pos.x, pos.z) || far1(t.id) ? '' : t.id; };
   const aim = id => { const t = Q && goalAt(); return t?.at && t.id === id && there(t.at) ? [t.at[0], t.at[1]] : null; };
-  const ready = Promise.all([fetch('data/quests.json?v=12282102').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
+  const ready = Promise.all([fetch('data/quests.json?v=12282117').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
     for (const id of new Set([...Object.keys(D.at), D.on])) if (byId(id) && !D.stamps[id]) { I.q[id] ||= { st: 'new' }; if (id === D.on && !I.on) I.on = id; } if (D.on || Object.keys(D.at).length) { D.on = ''; D.at = {}; save(); } // half-done favours of the older version start from their question
     for (const id in I.q) if (!byId(id)) delete I.q[id]; else { const q = byId(id), s = st(q); for (const k in s.ev) if (!evOf(q, k)) delete s.ev[k]; if (s.st === 'act' && !q.end[s.end]) s.st = 'look'; } if (I.on && (!byId(I.on) || D.stamps[I.on])) I.on = '';
     plan(); for (const q of Q.quests) if (D.stamps[q.id] || D.made[q.id]) build(q); }).catch(e => console.warn('quests', e));

@@ -73,7 +73,7 @@ body:has(.wd) #fbflag{display:none!important}
 @media(max-width:600px){#intro .card{padding:12px 18px 10px}#intro .in-en{font-size:13px;margin-bottom:3px}#intro .plain{margin-top:0}}
 .wd-grid button.new{position:relative}.wd-grid button.new::after{position:absolute;left:auto;right:8px;top:8px;bottom:auto;width:14px;height:14px;margin:0;z-index:2}
 
-#intro .card>img[src*="title"]{width:min(300px,82%);max-width:none;height:auto;max-height:none!important}@media(max-height:480px){#intro .card>img[src*="title"]{width:190px}}
+#intro .card>img[src*="title"]{width:min(210px,60%);max-width:none;height:auto;max-height:none!important}@media(max-height:480px){#intro .card>img[src*="title"]{width:190px}}
 
 /* wide screens: words, help and the start button on the left, 云帆 on the right, so nothing is covered */
 @media(min-width:700px) and (orientation:landscape){
@@ -82,12 +82,12 @@ body:has(.wd) #fbflag{display:none!important}
 #intro .card>.label:has(+#look){display:none}
 #intro .card>#look{grid-column:2;grid-row:1/span 12;align-self:stretch;margin:0;display:flex;flex-direction:column}
 #intro .card>#look .pv-stage{flex:1;height:auto;min-height:150px}
-#intro .card>img[src*="title"]{justify-self:center;width:min(330px,94%)}
+#intro .card>img[src*="title"]{justify-self:center;width:min(270px,80%)}
 #intro .gobar{position:static;margin:14px 0 4px;padding:0}#intro .gobar #go{margin-top:0}
 }
 @media(min-width:700px) and (orientation:landscape) and (max-height:480px){
 #intro{padding:8px}#intro .card{padding:10px 24px 6px;border-radius:26px;column-gap:24px}
-#intro .card>img[src*="title"]{width:200px}#intro h1{font-size:19px;margin:0}#intro p{font-size:13.5px;line-height:1.4}
+#intro .card>img[src*="title"]{width:130px}#intro h1{font-size:19px;margin:0}#intro p{font-size:13.5px;line-height:1.4}
 #intro .label{margin:4px 0 3px;font-size:14px}#intro .tp-pick button{padding-top:4px;padding-bottom:4px;min-height:0}#intro .tp-pick button svg{height:26px}
 #intro .tp-pick small{display:none}#intro .gobar{margin:6px 0 0}#intro .gobar #go{min-height:44px;padding-top:6px;padding-bottom:6px}#intro .plain{margin:0 auto;line-height:32px;min-height:32px}#intro .card>small{display:none}
 }

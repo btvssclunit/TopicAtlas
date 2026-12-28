@@ -1,8 +1,8 @@
 // The ground, moats, trees, walkways, boards and tram of 新加坡动物园. Everything is built when somebody arrives and thrown away when they leave.
 // Local space: the way in is at +z, the round path runs about (0, -1), 红毛猩猩 live in the middle. js/zoo.js runs the place.
-import { reads } from './signread.js?v=12282102'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12282102';
-import { G, Paint } from './singapore.js?v=12282102';
-import { FLORA, PARTS } from './flora.js?v=12282102';
+import { reads } from './signread.js?v=12282117'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12282117';
+import { G, Paint } from './singapore.js?v=12282117';
+import { FLORA, PARTS } from './flora.js?v=12282117';
 export const AT = [2500, 1, 1240]; // the trees are placed in world space, so that one between the camera and the student can step aside (js/core.js)
 const { PI, sin, cos, hypot, abs, floor, min, max, atan2 } = Math, FONT = '"Noto Sans SC","PingFang SC",sans-serif';
 export const K = { cream: '#fff3d9', white: '#fffaf0', coral: '#e2604d', teal: '#3f9a98', gold: '#f4bf4b', ink: '#4a3a33', dark: '#6d5140', wood: '#c08f5e', wood2: '#b07f50', stone: '#b9b1a2', stone2: '#a79f90', path: '#ded4c0', bark: '#7d5f48' }, SKY = ['#62b4e4', '#b4dff0', '#dcebd6'];
