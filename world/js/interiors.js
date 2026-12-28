@@ -1,6 +1,6 @@
 // Walk-in places: 总统府, 民众俱乐部, 健身房. Each room is built when entered and thrown away on leaving. All text is in data/interiors.json.
-import { want } from './heard.js?v=12281249';
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281249';
+import { want } from './heard.js?v=12281310';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281310';
 
 const KEY = 'topicatlas3d.interiors.v1', OX = 0, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#fbecd0', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', brass: '#dda63c', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#e6ddcb', ink: '#4a3a33' };
@@ -182,7 +182,7 @@ export function initInteriors(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('inn-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('inn-talk'), card = mk('inn-card'), pad = mk('inn-pad'), veil = mk('inn-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) list(); };
-  const ready = fetch('data/interiors.json?v=12281249').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
+  const ready = fetch('data/interiors.json?v=12281310').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 

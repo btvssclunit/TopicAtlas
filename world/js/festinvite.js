@@ -2,11 +2,11 @@
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from './blockview.js?v=12281249';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth } from './core.js?v=12281249';
-import { ACT, strike } from './life.js?v=12281249';
-import { PAL } from './people.js?v=12281249';
-import { texOf, floorOf } from './home.js?v=12281249';
+import { blockView } from './blockview.js?v=12281310';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth } from './core.js?v=12281310';
+import { ACT, strike } from './life.js?v=12281310';
+import { PAL } from './people.js?v=12281310';
+import { texOf, floorOf } from './home.js?v=12281310';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-89.1, -21.3]; // in front of block 108, the same place as js/home.js
@@ -138,7 +138,7 @@ class Place {
     const D = this.D, P = this.P, q = this.q, S = this.side, id = this.id, sh = this.sheet; this.walls();
     this.g.add(floorOf(D.floor, D.unit, [[-5, 5, -4, 4]])); this.g.add(floorOf('cement', 2.4, [[-7, 7, 4, 6.4, .008]]));
     P.box('#efe6d2', 0, 0, 6.42, 14, 1.02, .16, .02).box(D.trim, 0, 1.02, 6.42, 14, .06, .24, .02); // corridor; the neighbours' part of it is in js/blockview.js
-    for (const x of [DOOR.x0 - .05, DOOR.x1 + .05]) P.box(D.door, x, 0, 4, .1, 2.15, .24, .01); P.box(D.door, -2.4, 2.12, 4, 1.3, .1, .24, .01); P.box('#8b6a4c', -2.4, .012, 4.75, 1.1, .02, .6, .01);
+    for (const x of [DOOR.x0 - .05, DOOR.x1 + .05]) P.box(D.door, x, 0, 4, .1, 2.15, .24, .01); P.box(D.door, -2.4, 2.12, 4, 1.3, .1, .24, .01); if (id !== 'deepavali') P.box('#8b6a4c', -2.4, .012, 4.75, 1.1, .02, .6, .01); /* the coloured pattern lies there */
     { const p = new Paint(); p.box(D.door, .57, .02, 0, 1.12, 2.08, .07, .02).box('#c99a6a', .57, .3, .04, .8, .7, .012, .01).box('#c99a6a', .57, 1.15, .04, .8, .75, .012, .01).ball(K.gold, 1.02, 1.02, .07, .04, {}, 1); this.door = new T.Group(); this.door.position.set(DOOR.x0 + .02, 0, 4); const m = p.mesh(MAT.body); m.userData.body = 1; this.door.add(m); this.g.add(this.door); }
     this.boxes.push([-5, DOOR.x0, 3.93, 4.07], [DOOR.x1, 5, 3.93, 4.07], F.sofa(P, -4.42, -1.7, D), F.cabinet(P, -1.6, -3.7, D), F.kitchen(P), F.shoes(P, -.85, 4.34)); F.rug(P, -2.3, -1.7, D); F.table(P, D);
     const c0 = F.coffee(P, -3.2, -1.7); this.boxes.push(c0); F.plant(P, -4.55, .15, 0, 1.15); F.plant(P, 4.5, -3.5, 0, 1.3, D.trim); this.rounds.push([-4.55, .15, .2], [4.5, -3.5, .25]);
@@ -172,7 +172,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12281249').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=12281310').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');
