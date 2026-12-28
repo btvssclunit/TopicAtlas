@@ -43,7 +43,7 @@ function topicArt(t){return TOPIC_ART[t.id]||REG_ART[t.region];}
 function scene(rid){return 'assets/scenes/'+rid+'.webp';}
 
 function top(){
-  return '<header class="bar"><a class="logo" href="#all"><img src="'+ART+'title.webp?v=8" width="1100" height="604" alt="谈天说地 话题资源"></a>'+
+  return '<header class="bar"><a class="logo" href="#all"><img src="'+ART+'title.webp?v=9" width="1100" height="604" alt="谈天说地 话题资源"></a>'+
    '<a class="btn quiet vs" href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a>'+
    '<a class="btn main home" href="'+GAME+'">'+stk("st-map")+'回到谈天说地</a></header>';
 }
