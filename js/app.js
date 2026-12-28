@@ -326,6 +326,9 @@ function render(){
   else if(S.view==="cat")catView();
   else topicView(S.topic);
 }
+// topics.html#t=s1u4 opens that topic at once (the 3D world links here)
+function fromHash(){var m=/^#t=([A-Za-z0-9]+)$/.exec(location.hash);if(!m||!TOPICS.some(function(t){return t.id===m[1];}))return false;S.view="topic";S.topic=m[1];S.tab="intro";return true;}
+window.addEventListener("hashchange",function(){if(TOPICS&&fromHash()){render();window.scrollTo(0,0);}});
 function go(v){
   if(v==="world")S.view="world";
   else if(v==="cat")S.view="cat";
@@ -365,7 +368,7 @@ app.addEventListener("keydown",function(e){
   if(g){e.preventDefault();go("reg:"+g.dataset.reg);}
 });
 Promise.all([getJSON("data/topics.json"),getJSON("data/topic-resources.json"),getJSON("data/dept-practice.json"),getJSON("data/expression-bank.json").catch(function(){return E;})]).then(function(data){
-  REGIONS=data[0].regions;TOPICS=data[0].topics;R=data[1];D=data[2];E=data[3];render();
+  REGIONS=data[0].regions;TOPICS=data[0].topics;R=data[1];D=data[2];E=data[3];fromHash();render();
 })
 .catch(function(){app.innerHTML='<p style="padding:24px">话题资料载入失败。若在本机测试，请用本地服务器打开（例如 python3 -m http.server），不要直接双击文件。</p>';});
 })();
