@@ -46,7 +46,7 @@ body:has(.tp-hand:not([hidden])) #tp{z-index:9}
 /* first screen: the start button stays in sight */
 #intro .gobar{position:sticky;bottom:0;z-index:2;background:var(--cream);margin:0 -10px;padding:0 10px 6px}#intro .gobar #gonote{display:block;margin-top:4px}#intro .gobar #gonote[hidden]{display:none}
 /* two arrows: go past the waiting */
-#jn-bar .sk::before,.tvskip::before,.tp-skip::before{content:"";display:inline-block;width:22px;height:18px;margin:0 7px -3px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%23c0463a' stroke='%23c0463a' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 3v14l9-7ZM12 3v14l9-7Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tvskip::before,.tp-skip::before{content:"";display:inline-block;width:22px;height:18px;margin:0 7px -3px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%23c0463a' stroke='%23c0463a' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 3v14l9-7ZM12 3v14l9-7Z'/%3E%3C/svg%3E") center/contain no-repeat}
 #jn-bar .sk{display:flex;align-items:center}
 body.tp-boat #incap{bottom:auto!important;top:calc(74px + env(safe-area-inset-top))}
 /* two big pictures: on foot or by bicycle */
