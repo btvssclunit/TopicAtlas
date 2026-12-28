@@ -1,8 +1,8 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { want } from './heard.js?v=12281612';
-import { reads } from './signread.js?v=12281612'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281612';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12281612';
-import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12281612';
+import { want } from './heard.js?v=12281849';
+import { reads } from './signread.js?v=12281849'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281849';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12281849';
+import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12281849';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));

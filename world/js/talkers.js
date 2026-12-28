@@ -3,7 +3,7 @@
 //   small and pale     = talked before (small talk)
 // No place draws its own bubble. A place only offers its people in near(all) (see js/tap.js, collect): whoever can be tapped to talk is on that list, so nobody can be forgotten.
 // Bubbles fade out between 11 and 14 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
-import { T, bendAt } from './core.js?v=12281612';
+import { T, bendAt } from './core.js?v=12281849';
 const FAR = 14, FADE = 11, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
 const v = new T.Vector3(), q = new T.Vector3();
 /** the place of the crown of a figure (js/people.js) in world numbers; works for people who sit, stand, ride or are children */
