@@ -2,7 +2,7 @@
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12282336'; import { makePerson } from './people.js?v=12282336';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from './core.js?v=12282350'; import { makePerson } from './people.js?v=12282350';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -237,7 +237,7 @@ export function initInclude(ctx) {
   function walkTo(x, z, r = .6, then) { if (ctx.inside()) return false; avoid.clear(); const way = plan(x, z); if (!way) return false; auto = { x, z, r, then, way, at: 0 }; stuck = tries = 0; lx = pos.x; lz = pos.z; latch = null; return true; }
   const stop = () => { auto = null; latch = null; };
   function next() { const id = ctx.goal(); if (!id) return null; const o = ctx.orbs().slice().sort((a, b) => Math.hypot(a.x - pos.x, a.z - pos.z) - Math.hypot(b.x - pos.x, b.z - pos.z))[0]; if (o) return { x: o.x, z: o.z, r: .5, zh: `词语“${o.w.w}”` }; const h = S.heard[id] || [], n = npcs.find(n => n.id === id && !h.includes(n.i)); if (n) return { x: n.x, z: n.z, r: 1.9, zh: n.v.name }; const s = ctx.aim?.(id) || W.SPOT[id]; return { x: s[0], z: s[1] + 5, r: 5, zh: '选词填空' }; }
-  function guide() { if (auto) { stop(); tell('停下来了'); return; } if (ctx.inside()) return ctx.toast('这里请自己走', '回到小镇，就可以按“带我去”。'); if (ctx.trip?.(ctx.goal())) return; /* a topic in another place: go there as on the map */ const n = next(); if (!n) return ctx.toast('每个地方都热闹起来了'); if (walkTo(n.x, n.z, n.r, () => { tell(`到了：${n.zh}`); setTimeout(() => $('#act.on')?.focus({ preventScroll: true }), 250); })) { tell(`去找${n.zh}`); } else ctx.toast('走不过去', '打开地图，点一个地方飞过去。'); }
+  function guide() { if (auto) { stop(); tell('停下来了'); return; } if (ctx.inside()) return ctx.toast('这里请自己走', '回到社区，就可以按“带我去”。'); if (ctx.trip?.(ctx.goal())) return; /* a topic in another place: go there as on the map */ const n = next(); if (!n) return ctx.toast('每个地方都热闹起来了'); if (walkTo(n.x, n.z, n.r, () => { tell(`到了：${n.zh}`); setTimeout(() => $('#act.on')?.focus({ preventScroll: true }), 250); })) { tell(`去找${n.zh}`); } else ctx.toast('走不过去', '打开地图，点一个地方飞过去。'); }
   go.onclick = () => { ctx.sfx.tap(); guide(); }; addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.repeat && ctx.getMode() === 'play' && !/INPUT|TEXTAREA/.test(e.target.tagName)) guide(); });
   // called once a frame with the stick or key direction; gives back the direction to walk in
   function steer(dt, ix, iy, cy) {
