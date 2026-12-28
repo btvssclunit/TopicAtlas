@@ -1,7 +1,7 @@
 // 游乐场 and 健身角落 that can really be played with: climbing, sliding, swinging, machines, and the children and elders who share them.
 // initPlayground(ctx) moves the student while something is in use; playLife(h) gives js/life.js the people. Shapes and positions: js/playground_kit.js. Text: data/playground.json (待审).
-import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12290007'; import { RIG } from './people.js?v=12290007'; import { ACT, periodOf } from './life.js?v=12290007';
-import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from './playground_kit.js?v=12290007';
+import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12290034'; import { RIG } from './people.js?v=12290034'; import { ACT, periodOf } from './life.js?v=12290034';
+import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from './playground_kit.js?v=12290034';
 const PI = Math.PI, { sin, cos, abs, hypot, min, max } = Math, wrap = a => Math.atan2(sin(a), cos(a)), two = (x, z, e) => [x, z, e, x, -z, e], pick = l => l[Math.random() * l.length | 0], bump = u => sin(PI * clamp(u)) ** 2;
 const copyMat = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; };
 
@@ -76,7 +76,7 @@ export function playLife({ cast }, tier) { const low = tier === 'low', K = (n, s
 export function initPlayground(ctx) {
   const { scene, cam, pos, vel, W, P: props, S, sfx, calm, tier } = ctx, me = () => ctx.me(), KEY = 'topicatlas3d.playground.v1', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); X.calm = calm;
   const store = { v: 1, m: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.m && typeof o.m === 'object') for (const k in o.m) if (FIT[k] && o.m[k]) store.m[k] = 1; } catch { } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
-  let D = null; fetch('data/playground.json?v=12290007').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
+  let D = null; fetch('data/playground.json?v=12290034').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
   const mat = copyMat(MAT.solid), rigs = { play: rigOf(PARTS.play(), mat), fit: rigOf(PARTS.fit(), mat) }; for (const k in rigs) { const r = rigs[k], D0 = X[k].D; r.root.position.set(D0.x, X[k].y, D0.z); r.mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 1.2, 0), k === 'play' ? 7.6 : 5.4); r.mesh.castShadow = tier === 'high'; scene.add(r.root); }
   const B0 = { ...rigs.play.at, ...rigs.fit.at };
 

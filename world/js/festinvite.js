@@ -2,11 +2,11 @@
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from './blockview.js?v=12290007';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from './core.js?v=12290007';
-import { ACT, strike } from './life.js?v=12290007';
-import { PAL } from './people.js?v=12290007';
-import { texOf, floorOf } from './home.js?v=12290007';
+import { blockView } from './blockview.js?v=12290034';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from './core.js?v=12290034';
+import { ACT, strike } from './life.js?v=12290034';
+import { PAL } from './people.js?v=12290034';
+import { texOf, floorOf } from './home.js?v=12290034';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-90.6, -24.2]; // under block 108, in front of its lift, the same place as js/home.js
@@ -172,7 +172,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12290007').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=12290034').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');
@@ -351,8 +351,16 @@ export function initFestInvite(ctx) {
   }
   addEventListener('keydown', e => { if ((!room && card.hidden) || busy || e.repeat) return; const m = getMode(); if (m !== 'play' && m !== 'inn') return; if (e.code === 'KeyQ') { e.preventDefault(); e.stopPropagation(); return room ? quit() : stay(); } if (m !== 'inn') return; e.stopPropagation(); const bx = !card.hidden ? card : !pad.hidden ? pad : talk; if (bx.hidden) return; const dig = /^(Digit|Numpad)([1-6])$/.exec(e.code), on = e.target.closest?.('button'); if (dig) { const b = bx.querySelectorAll('.opts button')[dig[2] - 1]; if (b) { e.preventDefault(); b.click(); } return; } if (e.code === 'KeyE' || !on && /^(Enter|Space)$/.test(e.code)) { const b = bx.querySelector('.next'); if (b) { e.preventDefault(); b.click(); } } }, true);
 
+  // a still evening for a directed scene (js/cutscene.js): everybody already sits at the round table, nobody starts to talk, nothing is saved. tableau(k) opens it, tableau() puts the world back
+  function tableau(k) {
+    if (!k) { if (!room) return false; const f = from; restore(); put(...f); return true; } if (!has(k) || busy || room) return false; from = [pos.x, pos.z]; id = k; V = D.visits[k]; build(); run++; bar.hidden = true; room.tuck(0);
+    people.forEach((q, i) => { [q.x, q.z, q.yaw] = ring(i + 1, 1.17); q.p.root.position.set(q.x, 0, q.z); q.p.root.rotation.y = q.yaw; act(q, 'sit'); }); const [x, z, y] = ring(0, 1.17); pos.set(OX + x, FY, OZ + z); face(y); act('me', 'sit');
+    if (k === 'zhongqiu') { room.setTop(p => { FOOD.cups(p); const { x, z, top } = TB; FOOD.plate(p, x, z + .06, .27, '#dcebe8'); [[-.11, .01], [.12, .0], [0, .19]].forEach(([a, b], n) => { const c = '#c9853f', d = '#dba05a', X = x + a, Z = z + b; p.cyl(c, X, top + .025, Z, .098, .098, .062, {}, 28); for (let i = 0; i < 14; i++) { const t = i / 14 * PI * 2; p.cyl(c, X + cos(t) * .096, top + .025, Z + sin(t) * .096, .013, .013, .06, {}, 7); } p.cyl(d, X, top + .087, Z, .086, .09, .007, {}, 28); for (let i = 0; i < 6; i++) { const t = i / 6 * PI * 2 + n; p.cyl(c, X + cos(t) * .045, top + .094, Z + sin(t) * .045, .021, .023, .006, {}, 12); } p.cyl(c, X, top + .094, Z, .019, .021, .009, {}, 12); }); });
+      const A = new Paint(), B = new Paint(); for (const [a, b, c] of [[-.75, 2.15, -.5], [0, 2.3, -.75], [.75, 2.15, -.5]]) F.paperLantern(A, B, 'round', TB.x + a, b, TB.z + b * 0 + c, 1.1); room.add(A); room.add(B, 1);
+      const t = texOf(256, 256, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, w * .27, w / 2, w / 2, w * .5); r.addColorStop(0, 'rgba(255,240,190,.55)'); r.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); g.fillStyle = '#fff3c9'; g.beginPath(); g.arc(w / 2, w / 2, w * .28, 0, 7); g.fill(); g.fillStyle = 'rgba(226,205,146,.55)'; for (const [a, b, c] of [[.42, .43, .05], [.57, .5, .07], [.47, .6, .045], [.6, .37, .03]]) { g.beginPath(); g.arc(w * a, w * b, w * c, 0, 7); g.fill(); } }), m = new T.Mesh(new T.PlaneGeometry(12, 12), new T.MeshBasicMaterial({ map: t, transparent: true, fog: false, depthWrite: false })); m.position.set(TB.x, 11, 26); m.rotation.y = PI; room.g.add(m); room.loose.push(m); }
+    return true; }
   const list = () => D ? Object.keys(D.visits).map(k => ({ id: k, zh: D.visits[k].zh, title: D.visits[k].title, unit: D.visits[k].unit, got: !!store.seen[k], current: cur() === k })) : [];
-  const api = { get active() { return !!room; }, near, update, floorAt, peek: () => FY, blocked, quit, leave: home, enter: go, go, list, has, places: [], loaded: ready, get ui() { return D?.ui; }, been: k => !!store.seen[k], outdoor: k => store.seen[k] ? D?.visits[k]?.outdoor || '' : '', hearts: () => Object.values(store.hearts).reduce((a, b) => a + b, 0), ask: k => { store.at[k] = 0; return call(k); } };
+  const api = { tableau, get active() { return !!room; }, near, update, floorAt, peek: () => FY, blocked, quit, leave: home, enter: go, go, list, has, places: [], loaded: ready, get ui() { return D?.ui; }, been: k => !!store.seen[k], outdoor: k => store.seen[k] ? D?.visits[k]?.outdoor || '' : '', hearts: () => Object.values(store.hearts).reduce((a, b) => a + b, 0), ask: k => { store.at[k] = 0; return call(k); } };
   Object.defineProperty(api, 'test', { enumerable: false, value: { ready, people, DO, OX, OZ, get here() { return room ? id : null; }, get flat() { return room; }, get dlg() { return line; }, get stage() { return stage; }, get free() { return free_; }, get store() { return store; }, get busy() { return busy; }, letter,
     // jump(k, step): start at a certain step, for looking at one part. note(k): the visit was yesterday. forget(): as if nothing had happened
     async jump(k, i) { if (!room || id !== k) { if (room) await home(); await go(k); } const n = ++run; talk.hidden = pad.hidden = true; free_ = null; await later(60); const L = V.script; gift ||= Object.keys(V.gifts)[0]; clues = clues.length ? clues : ['（测试）']; if (room.door) room.swing = 1; const at = typeof i === 'string' ? L.findIndex(s => s.do === i) : i; if (at > L.findIndex(s => s.do === 'shoes') && !room.deck) seatAll(at_('spread')); play(L.slice(max(0, at)), n); return at; },
