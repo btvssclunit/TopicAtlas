@@ -1,15 +1,31 @@
 /* title screen: the picture fills wide screens; on tall ones it stands at the foot of an open sky */
-#cover{position:fixed;inset:0;z-index:60;background:#cee2ed url(../art/cover.webp?v=2) 50% 100%/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(2.5vh,env(safe-area-inset-top)) 16px max(3.5vh,env(safe-area-inset-bottom));box-sizing:border-box;transition:opacity .6s,transform .6s;overflow:hidden}
+#cover{position:fixed;inset:0;z-index:60;background:#cee2ed;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(2.5vh,env(safe-area-inset-top)) 16px max(3.5vh,env(safe-area-inset-bottom));box-sizing:border-box;transition:opacity .6s,transform .6s;overflow:hidden}
 body:has(#cover:not(.out)) #loading{display:none!important}
 #cover.out{opacity:0;transform:scale(1.04);pointer-events:none}
-#cover .cv-t{width:min(48vw,78vh,600px);height:auto;animation:cvt .9s cubic-bezier(.2,1.2,.4,1) both;}
+#cover .cv-t{position:relative;width:min(48vw,78vh,600px)}
 #cover .cv-b{display:flex;flex-direction:column;align-items:center;gap:10px}
 #cover .cv-b p{margin:0;font-size:16px;font-weight:700;color:#2b2621;background:rgba(250,246,236,.88);border-radius:99px;padding:5px 18px;letter-spacing:.12em}
 #cvgo{min-width:210px;min-height:66px;border:0;border-radius:99px;background:#b23a2e;color:#fffaf0;font:700 28px/1 "Noto Sans SC","PingFang SC",sans-serif;letter-spacing:.2em;text-indent:.2em;box-shadow:0 6px 0 #7f2620,0 14px 24px rgba(60,40,30,.25);cursor:pointer}
 #cvgo:active{transform:translateY(4px);box-shadow:0 2px 0 #7f2620}#cvgo[hidden],#cvbar[hidden]{display:none}
 #cvbar{background:#fffaf0;border-radius:22px;padding:12px 22px 10px;width:min(320px,74vw);box-sizing:border-box;box-shadow:0 5px 0 rgba(120,90,60,.22);text-align:center;font-size:16px;font-weight:700;color:#4a3a33}
 #cvbar i{display:block;height:12px;border-radius:99px;background:#eadfc9;overflow:hidden;margin-bottom:7px}#cvbar b{display:block;height:100%;width:0;border-radius:99px;background:#b23a2e;transition:width .4s}
-@keyframes cvt{from{opacity:0;transform:translateY(-26px) rotate(-3deg) scale(.92)}}
-@media(max-aspect-ratio:1/1){#cover{background-size:auto 76%;background-image:linear-gradient(#cee2ed 0 24%,rgba(206,226,237,0) 33%),url(../art/cover.webp?v=2);background-size:100% 100%,auto 76%;background-position:0 0,50% 100%;padding-top:max(5vh,env(safe-area-inset-top))}#cover .cv-t{width:min(92vw,58vh)}}
+/* the scene: only moves by transform and opacity, so it stays smooth while the world is loading */
+#cover .cv-s{--w:max(100vw,177.7vh);position:absolute;left:50%;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:1672/941}
+#cover .cv-s>*{position:absolute;height:auto}#cover .cv-s .bg{left:0;top:0;width:100%}
+.cl{animation:drift 46s ease-in-out infinite alternate}.cl.b{animation-duration:62s;animation-direction:alternate-reverse}.fly{animation:fly 34s linear infinite}
+#cover .cv-s u{top:92.6%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,52,38,.42),transparent)}
+.kid{cursor:pointer;transform-origin:50% 98%;animation:sway 4.6s ease-in-out infinite alternate}.kid.g{animation-duration:5.4s;animation-delay:-2s}.kid img{display:block;width:100%;height:auto}.kid.hop img{animation:hop .62s cubic-bezier(.3,.7,.4,1)}
+/* the title is written one character after another, then the seal is pressed */
+#cover .wr{position:absolute;overflow:hidden;animation:wa .62s cubic-bezier(.45,.1,.4,1) both}#cover .wr img{display:block;width:100%;height:auto;animation:wb .62s cubic-bezier(.45,.1,.4,1) both}
+#cover .w1,#cover .w1 img{animation-delay:.25s}#cover .w2,#cover .w2 img{animation-delay:.8s}#cover .w3,#cover .w3 img{animation-delay:1.35s}#cover .w4,#cover .w4 img{animation-delay:1.9s}#cover .w5,#cover .w5 img{animation-delay:2.5s;animation-duration:.95s}
+#cover .stamp{position:absolute;height:auto;animation:stamp .42s 3.5s cubic-bezier(.3,1.5,.5,1) both}
+#cover .cv-b{position:relative;z-index:2}
+@keyframes wa{from{transform:translateX(-103%)}}@keyframes wb{from{transform:translateX(103%)}}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-10deg)}}
+@keyframes drift{from{transform:translateX(-28%)}to{transform:translateX(46%)}}
+@keyframes fly{0%{transform:translate(760%,-190%);opacity:0}6%{opacity:1}92%{opacity:1}100%{transform:translate(-2100%,520%);opacity:0}}
+@keyframes sway{from{transform:rotate(-.9deg) scaleY(.994)}to{transform:rotate(.9deg) scaleY(1.008)}}
+@keyframes hop{0%,100%{transform:none}25%{transform:scale(1.05,.93)}55%{transform:translateY(-15%) scale(.97,1.04)}85%{transform:scale(1.04,.95)}}
+@media(max-aspect-ratio:1/1){#cover .cv-s{--w:135vh}#cover .cv-s .bg{-webkit-mask-image:linear-gradient(transparent,#000 13%);mask-image:linear-gradient(transparent,#000 13%)}#cover{padding-top:max(5vh,env(safe-area-inset-top))}#cover .cv-t{width:min(92vw,58vh)}}
 @media(max-height:480px){#cover .cv-t{width:min(40vw,72vh)}#cover .cv-b{flex-direction:row}#cvgo{min-height:50px;min-width:160px;font-size:22px}}
-@media(prefers-reduced-motion:reduce){#cover,#cover .cv-t{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#cover,#cover *{animation:none!important;transition:none!important}.fly{display:none}}
