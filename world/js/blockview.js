@@ -1,6 +1,6 @@
 // The rest of an HDB block around one flat (owner, 27 Dec 2026: a home must not float in the sky).
 // Neighbours' doors and windows along the corridor, the floors below, the ground far down, other blocks and trees. One mesh per part.
-import { T } from './core.js?v=12290035';
+import { T } from './core.js?v=12290648';
 // o: x0,x1 = our own piece of corridor; zf = front wall; zc = parapet; zb = back wall; h = wall height; trim; night
 export function blockView(Paint, mat, o) {
   const g = new T.Group(), { x0, x1, zf, zc, zb, h, trim } = o, wall = o.wall || '#efe6d2', dark = o.night ? '#e9c46a' : '#7d9aa8', L = 27, D = zc - zb, zm = (zc + zb) / 2, F = 2.9, N = 8;

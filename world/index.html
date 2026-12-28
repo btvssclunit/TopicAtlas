@@ -13,35 +13,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="art/cover.webp?v=3">
-<link rel="preload" as="fetch" crossorigin href="js/pack.js?v=12290035"><link rel="preload" as="script" crossorigin href="js/three.module.min.js">
-<link rel="stylesheet" href="css/style.css?v=12290035">
-<link rel="stylesheet" href="css/cover.css?v=12290035">
-<link rel="stylesheet" href="css/explore.css?v=12290035">
-<link rel="stylesheet" href="css/travel.css?v=12290035">
-<link rel="stylesheet" href="css/wardrobe.css?v=12290035">
-<link rel="stylesheet" href="css/interiors.css?v=12290035">
-<link rel="stylesheet" href="css/home.css?v=12290035">
-<link rel="stylesheet" href="css/chapter3.css?v=12290035">
-<link rel="stylesheet" href="css/heritage.css?v=12290035">
-<link rel="stylesheet" href="css/ubin.css?v=12290035">
-<link rel="stylesheet" href="css/abroad.css?v=12290035">
-<link rel="stylesheet" href="css/journeys.css?v=12290035">
-<link rel="stylesheet" href="css/seasons.css?v=12290035">
-<link rel="stylesheet" href="css/rides.css?v=12290035">
-<link rel="stylesheet" href="css/city.css?v=12290035">
-<link rel="stylesheet" href="css/transit.css?v=12290035">
-<link rel="stylesheet" href="css/plantbook.css?v=12290035">
-<link rel="stylesheet" href="css/quests.css?v=12290035">
-<link rel="stylesheet" href="css/readables.css?v=12290035">
-<link rel="stylesheet" href="css/include.css?v=12290035">
-<link rel="stylesheet" href="css/menu.css?v=12290035">
-<link rel="stylesheet" href="css/dialogue.css?v=12290035">
-<link rel="stylesheet" href="css/feedback.css?v=12290035"><link rel="stylesheet" href="css/hawker.css?v=12290035"><link rel="stylesheet" href="css/playground.css?v=12290035">
-<link rel="stylesheet" href="css/tap.css?v=12290035">
-<link rel="stylesheet" href="css/atlasmap.css?v=12290035">
-<link rel="stylesheet" href="css/farstage.css?v=12290035">
-<link rel="stylesheet" href="css/stickers.css?v=12290035"><link rel="stylesheet" href="css/profile.css?v=12290035">
-<link rel="stylesheet" href="css/acts.css?v=12290035"><link rel="stylesheet" href="css/festinvite.css?v=12290035"><link rel="stylesheet" href="css/intro.css?v=12290035"><link rel="stylesheet" href="css/cutscene.css?v=12290035"><link rel="stylesheet" href="css/dragonboat.css?v=12290035"><link rel="stylesheet" href="css/zoo.css?v=12290035"><link rel="stylesheet" href="css/cablecar.css?v=12290035">
+<link rel="preload" as="fetch" crossorigin href="js/pack.js?v=12290648"><link rel="preload" as="script" crossorigin href="js/three.module.min.js">
+<link rel="stylesheet" href="css/style.css?v=12290648">
+<link rel="stylesheet" href="css/cover.css?v=12290648">
+<link rel="stylesheet" href="css/explore.css?v=12290648">
+<link rel="stylesheet" href="css/travel.css?v=12290648">
+<link rel="stylesheet" href="css/wardrobe.css?v=12290648">
+<link rel="stylesheet" href="css/interiors.css?v=12290648">
+<link rel="stylesheet" href="css/home.css?v=12290648">
+<link rel="stylesheet" href="css/chapter3.css?v=12290648">
+<link rel="stylesheet" href="css/heritage.css?v=12290648">
+<link rel="stylesheet" href="css/ubin.css?v=12290648">
+<link rel="stylesheet" href="css/abroad.css?v=12290648">
+<link rel="stylesheet" href="css/journeys.css?v=12290648">
+<link rel="stylesheet" href="css/seasons.css?v=12290648">
+<link rel="stylesheet" href="css/rides.css?v=12290648">
+<link rel="stylesheet" href="css/city.css?v=12290648">
+<link rel="stylesheet" href="css/transit.css?v=12290648">
+<link rel="stylesheet" href="css/plantbook.css?v=12290648">
+<link rel="stylesheet" href="css/quests.css?v=12290648">
+<link rel="stylesheet" href="css/readables.css?v=12290648">
+<link rel="stylesheet" href="css/include.css?v=12290648">
+<link rel="stylesheet" href="css/menu.css?v=12290648">
+<link rel="stylesheet" href="css/dialogue.css?v=12290648">
+<link rel="stylesheet" href="css/feedback.css?v=12290648"><link rel="stylesheet" href="css/hawker.css?v=12290648"><link rel="stylesheet" href="css/playground.css?v=12290648">
+<link rel="stylesheet" href="css/tap.css?v=12290648">
+<link rel="stylesheet" href="css/atlasmap.css?v=12290648">
+<link rel="stylesheet" href="css/farstage.css?v=12290648">
+<link rel="stylesheet" href="css/stickers.css?v=12290648"><link rel="stylesheet" href="css/profile.css?v=12290648">
+<link rel="stylesheet" href="css/acts.css?v=12290648"><link rel="stylesheet" href="css/festinvite.css?v=12290648"><link rel="stylesheet" href="css/intro.css?v=12290648"><link rel="stylesheet" href="css/cutscene.css?v=12290648"><link rel="stylesheet" href="css/daily.css?v=12290648"><link rel="stylesheet" href="css/dragonboat.css?v=12290648"><link rel="stylesheet" href="css/zoo.css?v=12290648"><link rel="stylesheet" href="css/cablecar.css?v=12290648">
 </head>
 <body>
 <canvas id="view" aria-label="可以走动探索的立体世界"></canvas>
@@ -82,7 +82,7 @@
 /* The starter: runs before the game's own files. It shows how much has arrived, and if something is lost on the way it tries again by itself.
    On the public site the program files come as ONE file (PACK, made by tools/stage_live.py). A browser that cannot unpack it, or any trouble with it, falls back to the separate files. */
 (function () {
-  var PACK = {"u": "js/pack.js?v=12290035", "n": 2986135, "o": 1, "L": ["js/main.js?v=12290035", "js/wardrobe.js?v=12290035", "js/carry.js?v=12290035", "js/questscene.js?v=12290035", "js/cutscene.js?v=12290035", "js/heard.js?v=12290035", "js/core.js?v=12290035", "js/world.js?v=12290035", "js/travel.js?v=12290035", "js/props.js?v=12290035", "js/bvss.js?v=12290035", "js/solid.js?v=12290035", "js/walk.js?v=12290035", "js/kept.js?v=12290035", "js/campus.js?v=12290035", "js/people.js?v=12290035", "js/weather.js?v=12290035", "js/points.js?v=12290035", "js/bvss_life.js?v=12290035", "js/life.js?v=12290035", "js/audio.js?v=12290035", "js/birds.js?v=12290035", "js/music.js?v=12290035", "js/dialogue.js?v=12290035", "js/include.js?v=12290035", "js/traffic.js?v=12290035", "js/talkers.js?v=12290035", "js/loading.js?v=12290035", "js/invite.js?v=12290035", "js/occasion.js?v=12290035", "js/farstage.js?v=12290035", "js/feedback.js?v=12290035", "js/explore.js?v=12290035", "js/menu.js?v=12290035", "js/intro.js?v=12290035", "js/tap.js?v=12290035", "js/tap_help.js?v=12290035", "js/interiors.js?v=12290035", "js/playground.js?v=12290035", "js/home.js?v=12290035", "js/festinvite.js?v=12290035", "js/readables.js?v=12290035", "js/wordtap.js?v=12290035", "js/round_links.js?v=12290035", "js/thoughts.js?v=12290035", "js/journal.js?v=12290035", "js/profile.js?v=12290035", "js/clearview.js?v=12290035", "js/indoors.js?v=12290035", "js/later.js?v=12290035", "js/farlife.js?v=12290035", "js/signread.js?v=12290035", "js/seasons.js?v=12290035", "js/rides.js?v=12290035", "js/skip.js?v=12290035", "js/bridge_lift.js?v=12290035", "js/transit.js?v=12290035", "js/transit_bus.js?v=12290035", "js/transit_cityhall.js?v=12290035", "js/plantbook.js?v=12290035", "js/quests.js?v=12290035", "js/estate.js?v=12290035", "js/atmosphere.js?v=12290035", "js/atlasmap.js?v=12290035", "js/singapore.js?v=12290035", "js/bvss_kit.js?v=12290035", "js/lights.js?v=12290035", "js/face2.js?v=12290035", "js/yunfan.js?v=12290035", "js/dresscode.js?v=12290035", "js/playground_kit.js?v=12290035", "js/flora.js?v=12290035", "js/schoolsign.js?v=12290035", "js/figure.js?v=12290035", "js/kerb.js?v=12290035", "js/townplan.js?v=12290035", "js/carkit.js?v=12290035", "js/farbay.js?v=12290035", "js/farstage_feast.js?v=12290035", "js/beacon.js?v=12290035", "js/doors.js?v=12290035", "js/blockview.js?v=12290035", "js/transit_build.js?v=12290035", "js/transit_crowd.js?v=12290035", "js/transit_fines.js?v=12290035", "js/lod.js?v=12290035", "js/flats.js?v=12290035", "js/ports.js?v=12290035", "js/road.js?v=12290035", "js/townland.js?v=12290035", "js/canal.js?v=12290035", "js/wear.js?v=12290035", "js/tudong.js?v=12290035", "js/fit.js?v=12290035", "js/swing.js?v=12290035", "js/farstage_water.js?v=12290035", "js/three.module.min.js"]}, go = document.getElementById('go'), note = document.getElementById('gonote'), K = 'ta.tries', P = 'ta.plain', n = 0, last = Date.now(), seen = -1, over = false, shown = 0, bytes = 0, mode = 'plain', asked = 0, stop = null;
+  var PACK = {"u": "js/pack.js?v=12290648", "n": 3002452, "o": 1, "L": ["js/main.js?v=12290648", "js/wardrobe.js?v=12290648", "js/carry.js?v=12290648", "js/questscene.js?v=12290648", "js/cutscene.js?v=12290648", "js/daily.js?v=12290648", "js/heard.js?v=12290648", "js/core.js?v=12290648", "js/world.js?v=12290648", "js/travel.js?v=12290648", "js/props.js?v=12290648", "js/bvss.js?v=12290648", "js/solid.js?v=12290648", "js/walk.js?v=12290648", "js/kept.js?v=12290648", "js/campus.js?v=12290648", "js/people.js?v=12290648", "js/weather.js?v=12290648", "js/points.js?v=12290648", "js/bvss_life.js?v=12290648", "js/life.js?v=12290648", "js/audio.js?v=12290648", "js/birds.js?v=12290648", "js/music.js?v=12290648", "js/dialogue.js?v=12290648", "js/include.js?v=12290648", "js/traffic.js?v=12290648", "js/talkers.js?v=12290648", "js/loading.js?v=12290648", "js/invite.js?v=12290648", "js/occasion.js?v=12290648", "js/farstage.js?v=12290648", "js/feedback.js?v=12290648", "js/explore.js?v=12290648", "js/menu.js?v=12290648", "js/intro.js?v=12290648", "js/tap.js?v=12290648", "js/tap_help.js?v=12290648", "js/interiors.js?v=12290648", "js/playground.js?v=12290648", "js/home.js?v=12290648", "js/festinvite.js?v=12290648", "js/readables.js?v=12290648", "js/wordtap.js?v=12290648", "js/round_links.js?v=12290648", "js/thoughts.js?v=12290648", "js/journal.js?v=12290648", "js/profile.js?v=12290648", "js/clearview.js?v=12290648", "js/indoors.js?v=12290648", "js/later.js?v=12290648", "js/farlife.js?v=12290648", "js/signread.js?v=12290648", "js/seasons.js?v=12290648", "js/rides.js?v=12290648", "js/skip.js?v=12290648", "js/bridge_lift.js?v=12290648", "js/transit.js?v=12290648", "js/transit_bus.js?v=12290648", "js/transit_cityhall.js?v=12290648", "js/plantbook.js?v=12290648", "js/quests.js?v=12290648", "js/estate.js?v=12290648", "js/atmosphere.js?v=12290648", "js/atlasmap.js?v=12290648", "js/singapore.js?v=12290648", "js/bvss_kit.js?v=12290648", "js/lights.js?v=12290648", "js/face2.js?v=12290648", "js/yunfan.js?v=12290648", "js/dresscode.js?v=12290648", "js/playground_kit.js?v=12290648", "js/flora.js?v=12290648", "js/schoolsign.js?v=12290648", "js/figure.js?v=12290648", "js/kerb.js?v=12290648", "js/townplan.js?v=12290648", "js/carkit.js?v=12290648", "js/farbay.js?v=12290648", "js/farstage_feast.js?v=12290648", "js/beacon.js?v=12290648", "js/doors.js?v=12290648", "js/blockview.js?v=12290648", "js/transit_build.js?v=12290648", "js/transit_crowd.js?v=12290648", "js/transit_fines.js?v=12290648", "js/lod.js?v=12290648", "js/flats.js?v=12290648", "js/ports.js?v=12290648", "js/road.js?v=12290648", "js/townland.js?v=12290648", "js/canal.js?v=12290648", "js/wear.js?v=12290648", "js/tudong.js?v=12290648", "js/fit.js?v=12290648", "js/swing.js?v=12290648", "js/farstage_water.js?v=12290648", "js/three.module.min.js"]}, go = document.getElementById('go'), note = document.getElementById('gonote'), K = 'ta.tries', P = 'ta.plain', n = 0, last = Date.now(), seen = -1, over = false, shown = 0, bytes = 0, mode = 'plain', asked = 0, stop = null;
   function keep(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function kept(k) { try { return +sessionStorage.getItem(k) || 0; } catch (e) { return 0; } }
   n = kept(K);
@@ -124,8 +124,8 @@
   look();
 })();
 </script>
-<script type="text/held" data-src="js/carry.js?v=12290035"></script>
-<script type="text/held">import { mountPreview } from './js/wardrobe.js?v=12290035'; let back = false; try { const o = JSON.parse(localStorage.getItem('topicatlas3d.v2') || '{}'); back = !window.__carried && !!(o.pos || Object.keys(o.heard || {}).length); } catch { } if (back) { document.querySelector('#look').hidden = true; document.querySelector('#intro .label').hidden = true; } /* a returning player goes straight in: no second picture to draw */ else try { window.__look = mountPreview(document.querySelector('#look')); } catch (e) { console.warn(e); }</script>
-<script type="text/held" data-src="js/main.js?v=12290035"></script>
+<script type="text/held" data-src="js/carry.js?v=12290648"></script>
+<script type="text/held">import { mountPreview } from './js/wardrobe.js?v=12290648'; let back = false; try { const o = JSON.parse(localStorage.getItem('topicatlas3d.v2') || '{}'); back = !window.__carried && !!(o.pos || Object.keys(o.heard || {}).length); } catch { } if (back) { document.querySelector('#look').hidden = true; document.querySelector('#intro .label').hidden = true; } /* a returning player goes straight in: no second picture to draw */ else try { window.__look = mountPreview(document.querySelector('#look')); } catch (e) { console.warn(e); }</script>
+<script type="text/held" data-src="js/main.js?v=12290648"></script>
 </body>
 </html>
