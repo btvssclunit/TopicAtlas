@@ -1,8 +1,8 @@
 // 水从哪里来: two places on the Singapore map that are not topics. 滨海堤坝 (barrage) and 麦里芝蓄水池 (macritchie), on stages of js/farstage.js.
 // place: 1 means no topic, no painted board. Spots are the things to look at; their words and pictures are in data/farstage.json and draw() below.
 // Every exhibit is our own drawing. Facts: docs/20261227_本地社区活动_真实例子.md, part 四.
-import { T, U, G, Paint, MAT, lerp } from './core.js?v=12281849';
-import { FLORA } from './flora.js?v=12281849';
+import { T, U, G, Paint, MAT, lerp } from './core.js?v=12281922';
+import { FLORA } from './flora.js?v=12281922';
 const { PI, sin, cos, abs, hypot } = Math, BOX = new T.BoxGeometry(1, 1, 1).toNonIndexed(), flat = { grad: [1, 1] };
 const GLASS = '#a9cdd8', FRAME = '#e9eceb';
 // a tower in the distance: slabs of glass and pale floor lines
@@ -10,7 +10,7 @@ function tower(K, b, g, x, z, w, d, h, o = {}) { const { bx } = K, c = o.c || GL
 const GZ = i => -.8 - i * 4.45; // the ten piers between which the nine gates stand
 
 export const STAGES = {
-  barrage: { place: 1, ox: -4100, spawn: [0, 24], exit: [0, 27.4], area: [-21.4, 21.4, -41, 28], fog: [120, 620],
+  barrage: { room: [7.1, 21, 7, 20, 3.9], place: 1, ox: -4100, spawn: [0, 24], exit: [0, 27.4], area: [-21.4, 21.4, -41, 28], fog: [120, 620],
     decks: [[-21, -7.2, 11, 24, 3.6, 0], [-21, -7.2, 5.4, 11, 3.6, 3.6]], // the green roof: up from the south
     walls: [[-21.5, -4.3, -41.5, 1.4], [4.3, 21.5, -41.5, 1.4], [-7.4, -7, 5, 24], [-21.5, -7, 4.9, 5.4], [6.8, 7.2, 7, 12], [6.8, 7.2, 15, 20.4], [6.8, 21.5, 6.6, 7], [6.8, 21.5, 20, 20.4], [12.4, 15.6, 14, 17], [17.4, 19.4, 16.3, 17.3], [9, 13, 23.6, 24.6], [16, 20, 23.6, 24.6], [4.9, 5.3, 19, 24.8], [10.8, 11.6, 7, 7.9], [15.9, 16.7, 7, 7.9], [20.3, 21, 7, 7.9], [3.6, 4.4, -20.1, -19.1]] },
   macritchie: { place: 1, ox: -4500, spawn: [0, 24], exit: [0, 27.4], area: [-26.4, 22.4, -15.4, 28], fog: [90, 460],
@@ -75,7 +75,7 @@ export const BUILD = {
     bx(p, '#efe9dc', 14.1, 0, 13.5, 14.2, .015, 13, flat); const lid = new Paint(), nw = new Paint(), ew = new Paint(), sg = new T.Group(); bx(lid, '#f6f1e4', 14.1, 3.9, 13.4, 15.4, .4, 15, flat); bx(lid, '#7aad5f', 14.1, 4.3, 13.4, 14.4, .12, 14, flat); bx(lid, '#efe9dc', 14.1, 0, 20.2, 14.6, 3.9, .4, flat); bx(nw, '#f7f2e6', 14.1, 0, 6.8, 14.6, 3.9, .4, flat); bx(ew, '#f7f2e6', 21.25, 0, 13.5, .4, 3.9, 13.4, flat); for (const [z, d] of [[9.4, 5], [17.6, 5]]) gl(d, 3.8, 7, 1.9, z, PI / 2); for (const z of [7, 9.5, 12, 15, 17.6, 20]) bx(p, '#8f9a9c', 7, 0, z, .14, 3.9, .14); bx(p, '#8f9a9c', 7, 3.1, 13.5, .14, .12, 3);
     const roof = lid.mesh(MAT.solid), N = new T.Group(), E = ew.mesh(MAT.solid); far.add(roof, N, E); N.add(nw.mesh(MAT.solid)); ['w_rain', 'w_johor', 'w_sea', 'w_tap'].forEach((k, i) => { const x = 8.75 + i * 3.55, q = new Paint(); bx(q, ['#6fa556', '#d98a3a', '#3f7fa8', '#2f8f86'][i], x, .62, 7.04, 3.3, 2.95, .08); N.add(q.mesh(MAT.solid)); const m = pic(k, 3.05, 1.93); m.position.set(x, 1.7, 7.1); const t = board([[R.d.spots?.[k]?.t || '', .34, .34]], 3.05, .62, ['#6fa556', '#d98a3a', '#3f7fa8', '#2f8f86'][i], '#fffaf0'); t.position.set(x, 3.12, 7.1); N.add(m, t); if (i < 3) stand(K, R, x + 1.78, 7.5, 0); });
     { const t = board([['水从哪里来？', .5, .62]], 5.6, 1, '#4b9a98', '#fffaf0'); t.position.set(6.7, 4.75, 13.5); t.rotation.y = -PI / 2; const q = new Paint(); bx(q, '#4b9a98', 6.8, 4.2, 13.5, .14, 1.1, 5.8); sg.add(t, q.mesh(MAT.solid)); far.add(sg); }
-    R.hide = [[roof, (cx, cz, lx, lz, cy) => lx > 6.6 && lz > 6.4 && lz < 20.6 || cx > 5.6 && cx < 22.6 && cz > 5.4 && cz < 21.6 && cy < 5 || lx > 5 && lz < 6.8 && cz > 6.8], [sg, (cx, cz, lx, lz) => lx > 6.6 && lz > 6.4 && lz < 20.6 && cx < 7], [N, (cx, cz, lx, lz) => lz < 6.8 && cz > 6.6 && lx > 4], [E, cx => cx > 20.8], [H, (cx, cz, lx, lz, cy) => cx < -6.6 && cx > -22 && cz > 4.8 && cz < 24 && cy < (cz < 11 ? 3.7 : lerp(3.7, .1, (cz - 11) / 13)) && !(lx < -7 && lz > 5)]];
+    R.hide = [[roof, (cx, cz, lx, lz, cy) => lx > 7 && lz > 7 && lz < 20 ? cy > 3.9 : cx > 5.6 && cx < 22.6 && cz > 5.4 && cz < 21.6 && cy < 5 || lx > 5 && lz < 6.8 && cz > 6.8], [sg, (cx, cz, lx, lz) => lx > 6.6 && lz > 6.4 && lz < 20.6 && cx < 7], [N, (cx, cz, lx, lz) => lz < 6.8 && cz > 6.6 && lx > 4], [E, cx => cx > 21.4], [H, (cx, cz, lx, lz, cy) => cx < -6.6 && cx > -22 && cz > 4.8 && cz < 24 && cy < (cz < 11 ? 3.7 : lerp(3.7, .1, (cz - 11) / 13)) && !(lx < -7 && lz > 5)]];
     /* the model on its table */
     bx(p, '#c39a6b', 14, 0, 15.5, 3.1, .8, 2.9); bx(p, '#fffaf0', 14, .8, 15.5, 3.2, .06, 3); bx(p, '#62b4a8', 13.2, .86, 15.5, 1.5, .05, 2.8, flat); bx(p, '#3f7fa8', 14.85, .86, 15.5, 1.4, .03, 2.8, flat); bx(p, '#e9e2d2', 14.02, .86, 15.5, .26, .16, 2.8); for (let i = 0; i < 9; i++) bx(p, '#e2604d', 14.24, .87, 14.34 + i * .29, .05, .14, .2); bx(p, '#86bd6a', 13.4, .9, 16.7, .8, .12, .34);
     { const t = board([['滨海堤坝模型', .22, .26]], 2.4, .44, '#fffaf0', INK); t.position.set(14, .52, 17.07); R.add(t); }

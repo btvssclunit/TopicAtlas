@@ -1,14 +1,14 @@
 // 为什么华人喜欢“圆”？: a wedding dinner in 如意酒楼, one indoor stage of js/farstage.js (place: 1, no topic). Words: data/farstage.json (places.feast), data/quests.json (round).
 // The stages of js/farstage_water.js are joined here, so farstage.js and quests.js ask one module for every place without a topic.
-import { T, G, Paint, MAT, smooth } from './core.js?v=12281849';
-import * as Water from './farstage_water.js?v=12281849'; import { Crowd } from './transit_crowd.js?v=12281849';
+import { T, G, Paint, MAT, smooth } from './core.js?v=12281922';
+import * as Water from './farstage_water.js?v=12281922'; import { Crowd } from './transit_crowd.js?v=12281922';
 const { PI, sin, cos, hypot, min } = Math, flat = { grad: [1, 1] }, RED = '#b8352c', DEEP = '#8f2a24', GOLD = '#e9b949', CREAM = '#fff6e4', WOOD = '#8a5a3c', INK = '#4a3a33';
 const TABLES = [[-9.3, -7.2], [-4.3, -7.2], [4.3, -7.2], [9.3, -7.2], [-9.3, -2.2], [-4.3, -2.2], [4.3, -2.2], [9.3, -2.2], [-4.3, 2.8], [4.3, 2.8]], CHAIRS = 8, SEAT = 1.42, HIGH = 4.9;
 // a round table with its chairs is three flat boxes, close to an eight-sided shape: no corner to be stuck in
 const ringed = TABLES.flatMap(([x, z]) => [[1.72, .72], [1.24, 1.24], [.72, 1.72]].map(([a, b]) => [x - a, x + a, z - b, z + b]));
 
 export const STAGES = { ...Water.STAGES,
-  feast: { place: 1, ox: -4900, spawn: [0, 8.6], exit: [0, 12], area: [-14.2, 14.2, -11.2, 12.8], fog: [60, 260], decks: [],
+  feast: { room: [-14.4, 14.4, -14.8, 13, 4.9], place: 1, ox: -4900, spawn: [0, 8.6], exit: [0, 12], area: [-14.2, 14.2, -11.2, 12.8], fog: [60, 260], decks: [],
     walls: [...ringed, [-12.75, -10.05, 2.9, 3.9], [-8, -5, 9.1, 9.9], [3.5, 4.5, 8.1, 8.5], [12.9, 14.2, -.4, .6], [12.9, 14.2, 4.6, 5.6], [-14.2, -12.9, 11.5, 12.8], [12.9, 14.2, 11.5, 12.8]] } };
 export const MISSION = { ...Water.MISSION, feast: { t: 'f_turn', f_menu: 'f_menu', captain: '莫汉', aunt: '姨婆' } };
 export const SPOTS = { ...Water.SPOTS, feast: { f_turn: [-1.9, 2.8, 1.6], f_menu: [4, 9.4, 1.5], f_tang: [-11.4, 4.9, 1.5], f_moon: [12.6, 2.1, 1.6], f_xi: [3.6, -10.2, 1.6] } };
@@ -60,7 +60,7 @@ export const BUILD = { ...Water.BUILD,
     wall(q => { panel(q, 0, S, W * 2, .3); for (const s of [-1, 1]) bx(q, WOOD, s * .82, 0, S - .18, 1.58, 2.7, .1); bx(q, GOLD, 0, 2.7, S - .2, 3.5, .14, .12); for (const s of [-1, 1]) q.ball(GOLD, s * .2, 1.2, S - .28, .07, {}, 1); }, (cx, cz) => cz > S - .3);
     wall((q, o) => { panel(q, 0, N, W * 2, .3); bx(q, DEEP, 0, .5, N + .22, 12.4, 4.2, .12, flat); for (let i = 0; i < 13; i++) bx(q, i % 2 ? '#a3302a' : RED, -5.9 + i * .983, .5, N + .29, .96, 4.1, .05, flat); const m = roundel('f_xi', 1.42, .84); m.position.set(0, 2.65, N + .47); o.add(m); q.add(G.cyl(1, 1, 40), GOLD, [0, 2.65, N + .38], { s: [1.56, .1, 1.56], r: [PI / 2, 0, 0], j: 0 }); const t = board([['佳颖 和 俊伟', .32, .36]], 3.4, .64, DEEP, '#ffe08a'); t.position.set(0, .93, N + .36); o.add(t);
       for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = i / 8 * PI * .9 + .15; q.ball(['#f7a3b0', CREAM, '#e2604d'][i % 3], s * (3.9 + sin(a) * .5), .9 + i * .42, N + .5, [.26, .26, .2], {}, 1); } }, (cx, cz) => cz < N + .4);
-    wall((q, o) => { bx(q, '#f3dfbc', 0, HIGH, (N + S) / 2, W * 2, .2, S - N, flat); const l = new Paint(); for (const x of [-9.3, -4.3, 4.3, 9.3]) for (const z of [-7.2, -2.2, 2.8]) { q.cyl(GOLD, x, HIGH - .14, z, 1.05, 1.05, .12, {}, 24); l.cyl('#ffe9b8', x, HIGH - .2, z, .92, .92, .07, {}, 24); q.cyl(GOLD, x, HIGH - .7, z, .02, .02, .55, {}, 5); l.ball('#ff7a58', x, HIGH - .95, z, [.34, .28, .34], {}, 2); } o.add(l.mesh(MAT.glow, false)); }, (cx, cz, lx, lz, cy) => cy > HIGH - 1.5);
+    wall((q, o) => { bx(q, '#f3dfbc', 0, HIGH, (N + S) / 2, W * 2, .2, S - N, flat); const l = new Paint(); for (const x of [-9.3, -4.3, 4.3, 9.3]) for (const z of [-7.2, -2.2, 2.8]) { q.cyl(GOLD, x, HIGH - .14, z, 1.05, 1.05, .12, {}, 24); l.cyl('#ffe9b8', x, HIGH - .2, z, .92, .92, .07, {}, 24); q.cyl(GOLD, x, HIGH - .7, z, .02, .02, .55, {}, 5); l.ball('#ff7a58', x, HIGH - .95, z, [.34, .28, .34], {}, 2); } o.add(l.mesh(MAT.glow, false)); }, (cx, cz, lx, lz, cy) => cy > HIGH);
     /* the stage: only for looking at */
     bx(p, '#b98a5c', 0, 0, -13.1, 13, .5, 3.6, flat); bx(p, GOLD, 0, .5, -11.32, 13, .05, .08, flat); for (const s of [-1, 1]) { hoop(p, s * 4.7, 1.9, -13.4, 1.3, GOLD, 0, .035); for (let i = 0; i < 9; i++) { const a = PI + i / 8 * PI; p.ball(['#f7a3b0', CREAM, '#e2604d'][i % 3], s * 4.7 + cos(a) * 1.3, 1.9 + sin(a) * 1.3, -13.35, [.24, .24, .2], {}, 1); } p.cyl(CREAM, s * 7.6, .0, -11.9, .3, .36, .7, {}, 16); for (let i = 0; i < 6; i++) p.ball(['#f7a3b0', '#6fae4f', CREAM][i % 3], s * 7.6 + cos(i * 1.05) * .22, .9 + (i % 2) * .16, -11.9 + sin(i * 1.05) * .22, .2, {}, 1); bx(p, '#9c4a36', s * 10.5, 0, -12.9, 7.4, 1, 3.4, flat); }
     /* tables, chairs, turntables with dishes */

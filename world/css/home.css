@@ -1,7 +1,7 @@
 /* 云帆的家 */
 #hm-bar{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(82px + env(safe-area-inset-top));display:flex;gap:8px;z-index:4}#hm-bar[hidden],#hm-bar [hidden]{display:none}
 #hm-bar button{min-height:46px;padding:0 18px;border-radius:999px;font-weight:900;font-size:16px;background:var(--cream);box-shadow:0 3px 0 rgba(120,90,60,.25);touch-action:manipulation}#hm-bar .go{background:var(--teal);color:#fff;box-shadow:0 3px 0 #286b69}
-.hm.hm-pad #hm-bar,.hm.hm-pad #tools{visibility:hidden}
+.hm.hm-pad #hm-bar{visibility:hidden}
 #hm-talk{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,94vw);max-height:62vh;background:var(--cream);border-radius:34px;padding:32px 30px 18px;box-shadow:0 7px 0 rgba(120,90,60,.25);z-index:3}
 #hm-talk .who{position:absolute;left:28px;top:-19px;background:var(--coral);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:6px 20px;transform:rotate(-2.5deg)}#hm-talk.me .who{background:var(--teal);left:auto;right:28px;transform:rotate(2deg)}#hm-talk .who small{font-weight:500;margin-left:8px}
 #hm-talk p{margin:0;font-size:20px;line-height:1.75;min-height:1.75em}#hm-talk p.act{color:#7a6557}#hm-talk .opts{grid-template-columns:1fr 1fr;margin-top:10px}#hm-talk .opts:has(:nth-child(3):last-child){grid-template-columns:1fr 1fr 1fr}#hm-talk .opts:empty{display:none}#hm-talk .opts button{min-height:56px;font-size:17px;font-weight:700;padding:8px 14px;line-height:1.45}

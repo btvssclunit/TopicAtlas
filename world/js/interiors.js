@@ -1,6 +1,6 @@
 // Walk-in places: 总统府, 民众俱乐部, 健身房. Each room is built when entered and thrown away on leaving. All text is in data/interiors.json.
-import { want } from './heard.js?v=12281849';
-import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281849';
+import { want } from './heard.js?v=12281922';
+import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281922';
 
 const KEY = 'topicatlas3d.interiors.v1', OX = 0, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#fbecd0', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', brass: '#dda63c', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#e6ddcb', ink: '#4a3a33' };
@@ -182,7 +182,7 @@ export function initInteriors(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('inn-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('inn-talk'), card = mk('inn-card'), pad = mk('inn-pad'), veil = mk('inn-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) list(); };
-  const ready = fetch('data/interiors.json?v=12281849').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
+  const ready = fetch('data/interiors.json?v=12281922').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
@@ -193,7 +193,7 @@ export function initInteriors(ctx) {
   function build(id, z, from) {
     const d = D.places[id]; room = BUILD[z](d, !!store.stamps[id]).done(); scene.add(room.g); scene.background = room.back; scene.fog.near = room.outdoor ? 34 : 60; scene.fog.far = room.outdoor ? 78 : 160; U.bend.value = 0;
     for (const k in room.people) spawnPerson(room.people[k]); room.words.forEach((w, i) => { const k = room.wordAt[i]; if (!has(id, k)) orb(d.words[k], k, ...w); });
-    const back = from && room.spots.find(s => s.kind === 'door' && s.to === from), north = back && back.z < 0; let [x, zz] = room.spawn; if (back) { x = back.x; zz = back.z + (north ? 2.1 : -1.7); } place(x, zz); face(north ? 0 : room.face, 0); bar.hidden = false; document.body.classList.add('inn'); shot = stand = null; shotK = 0;
+    const back = from && room.spots.find(s => s.kind === 'door' && s.to === from), north = back && back.z < 0; let [x, zz] = room.spawn; if (!room.outdoor && room.walls.length) zz -= 1.7; /* a step inside, so that the first thing seen is the room */ if (back) { x = back.x; zz = back.z + (north ? 2.1 : -1.7); } place(x, zz); face(north ? 0 : room.face, 0); bar.hidden = false; document.body.classList.add('inn'); shot = stand = null; shotK = 0;
   }
   const place = (x, z) => { put(OX + x, OZ + z); pos.set(OX + x, FY, OZ + z); vel.set(0, 0, 0); good[0] = pos.x; good[1] = pos.z; };
   function spawnPerson(n) { n.p = makePerson({ name: n.d.name, g: n.d.g, ...n.look, ...(n.d.top ? { top: n.d.top } : {}), ...(n.d.low ? { low: n.d.low } : {}) }); n.p.root.position.set(n.x, n.y || 0, n.z); n.p.root.rotation.y = n.yaw; room.g.add(n.p.root); people.push(n); return n; }
@@ -289,5 +289,7 @@ export function initInteriors(ctx) {
     const pn = document.querySelector('#pname'), ps = document.querySelector('#pstate'), d = D.places[here], a = d.zones[zone].name, b = act?.kind === 'route' ? d.activity.label : D.ui.found.replace('{a}', (store.words[here] || []).length).replace('{b}', 3); if (pn && pn.textContent !== a) pn.textContent = a; if (ps && ps.textContent !== b) ps.textContent = b;
   }
   addEventListener('pagehide', keep);
-  const api = { get active() { return !!here; }, enter, update, floorAt, blocked, near, places, stamps, leave, quit: shut }; Object.defineProperty(api, 'test', { enumerable: false, value: { get data() { return D; }, get here() { return here; }, enter, sites, ready, place, hit, list, store, people, orbs, get room() { return room; }, get zone() { return zone; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; } } }); return api;
+  // the garden is open air; the others are closed rooms (js/indoors.js)
+  const inRoom = () => !here || !room || room.outdoor || !room.walls.length ? null : { x0: OX - room.x, x1: OX + room.x, z0: OZ + room.z0, z1: OZ + room.z1, y0: FY, h: 4.5, g: room.g };
+  const api = { room: inRoom, get active() { return !!here; }, enter, update, floorAt, blocked, near, places, stamps, leave, quit: shut }; Object.defineProperty(api, 'test', { enumerable: false, value: { get data() { return D; }, get here() { return here; }, enter, sites, ready, place, hit, list, store, people, orbs, get room() { return room; }, get zone() { return zone; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; } } }); return api;
 }

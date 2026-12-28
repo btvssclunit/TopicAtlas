@@ -1,7 +1,7 @@
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from './ports.js?v=12281849';
+import * as Ports from './ports.js?v=12281922';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -20,10 +20,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12281849').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12281922').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12281849').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12281922').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -74,7 +74,8 @@ export function initAtlasMap(ctx) {
   /* ---------- starting a journey: exactly the flows that already exist ---------- */
   const wait = (f, ms = 7000) => new Promise(r => { const t = performance.now(), q = () => f() ? r(true) : performance.now() - t > ms ? r(false) : setTimeout(q, 60); q(); });
   let fromPort = ''; async function free() { // step out of the place the student is in, so that the next journey can begin
-    const w = whereAmI(); if (w.away || w.bus) return false; if (w.zone) { await wait(() => !w.zone.test?.busy, 5000); /* still arriving: its curtain first */ w.zone.leave(); if (!await wait(() => !ctx.zone() && ctx.getMode() === 'play')) return false; } if (M().bvss.active) { ctx.toGate(); if (!await wait(() => !M().bvss.active, 3000)) return false; } return true;
+    const T0 = M().travel, R0 = M().rides; if (R0?.kind === 'bus' || R0?.active) { R0.stop?.(); await wait(() => !R0.active, 3000); } if (T0?.active && !T0.busy) { T0.leave(true); if (!await wait(() => !T0.active && ctx.getMode() === 'play', 4000)) return false; } /* the map works from everywhere, overseas too */
+    const w = whereAmI(); if (w.bus || w.away && !(w.zone || ctx.zone() && ctx.zone() === M().abroad)) return false; if (w.away) { ctx.zone().leave(); if (!await wait(() => !ctx.zone() && ctx.getMode() === 'play')) return false; return true; } if (w.zone) { await wait(() => !w.zone.test?.busy, 5000); /* still arriving: its curtain first */ w.zone.leave(); if (!await wait(() => !ctx.zone() && ctx.getMode() === 'play')) return false; } if (M().bvss.active) { ctx.toGate(); if (!await wait(() => !M().bvss.active, 3000)) return false; } return true;
   }
   const go = (place, how) => { if (!D) return void ready.then(() => go(place, how)); /* asked before the map has loaded */ const q = D.places.find(p => p.id === place && p.m) || D.world.places[place]; return q ? travelTo(q.m, place, how) : undefined; }; // one door for every journey; `how` is passed on for the choice of transport
   async function travelTo(m, id, how) { sfx.tap?.(); ctx.close(); if (m !== 'interiors' && m !== 'topic' && M().journeys?.travelBy) return void M().journeys.travelBy(id, how || null, M()[m]); if (!await free()) return; const mod = M()[m], c = info(m, id); if (m === 'topic') return void tripTopic(D.places.find(p => p.id === id).tp, how); if (m === 'travel') return void mod.go(id); if (m === 'interiors' && id === 'istana') { const p = D.places.find(q => q.id === id), go = () => mod.enter(id); return void M().journeys.depart(id, c.zh, () => ctx.getMode() === 'play' && !ctx.zone() ? go() : wait(() => ctx.getMode() === 'play' && !ctx.zone(), 9000).then(go), 'local', { station: D.st.find(s => s.c.includes(p.s)).zh, pick: how }); } if (m === 'interiors') { const d = door(id); return void ctx.walkTo(d[0], d[1] + 1.1); } if (c.by === 'mrt') M().city.rideTo(c.station || c.zh, () => mod.enter(id), id, { to: c.zh }); else mod.enter(id); }
