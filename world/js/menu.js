@@ -1,9 +1,9 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12282151';
-import { makeWith as makePerson } from './include.js?v=12282151';
-import { initPoints } from './points.js?v=12282151';
-import { sign } from './skip.js?v=12282151';
+import { T, U } from './core.js?v=12282219';
+import { makeWith as makePerson } from './include.js?v=12282219';
+import { initPoints } from './points.js?v=12282219';
+import { sign } from './skip.js?v=12282219';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -188,7 +188,7 @@ export function initMenu(ctx) {
         + card('声音', sw('all', '全部声音', '', !A.muted()) + sw('music', '音乐', '', A.musicOn()) + sw('voice', '人物说话', '也包括朗读', A.voiceOn()) + tip(A.canSpeak() ? '这台设备有华文朗读声音。' : '这台设备没有华文朗读声音，有录音的人物还是可以听到。') + row(btn('hear', '试听')), 'teal')
         + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.journeys?.modeText?.() ? pick('trip', ...mods.journeys.modeText(), mods.journeys.mode) : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
         + (ctx.access ? card('方便使用', ctx.access.html(pick, sw), 'coral') : '')
-        + card('走路', (ctx.touch ? pick('steer', '怎么走路', '', [['finger', '手指带路'], ['pad', '箭头盘']], view.steer) : '') + pick('pace', '走路速度', '', [['0.55', '慢慢散步'], ['1', '快走'], ['1.4', '跑步']], String(view.pace)), 'teal')
+        + card('走路', (ctx.touch ? pick('steer', '怎么走路', '', [['finger', '手指带路'], ['pad', '箭头盘']], view.steer) : '') + pick('pace', '走路速度', '', [['0.55', '慢慢散步'], ['1', '走路'], ['1.4', '跑步']], String(view.pace)), 'teal')
         + card('镜头', pick('sens', '转动速度', '', [['0.6', '慢'], ['1', '标准'], ['1.6', '快']], String(view.sens)) + sw('invert', '上下反转', '往上拖，镜头往下看', view.invert) + row(btn('look', '环顾四周', '', off())))
         + card('画面', pick('quality', '画面质量', '不顺的时候，选“省电”', [['auto', '自动'], ['save', '省电'], ['clear', '清晰']], view.quality) + (window.__atlas?.dialogue ? sw('marks', '课本词语标记', '对话里的课本词语加颜色和下划线', window.__atlas.dialogue.marks) : '') + sw('calm', '动作少一点', '风、花瓣和镜头都会安静下来', calmWant()) + sw('fps', '显示速度', '每秒画几张，给老师检查用', view.fps) + (stale ? `<div class="gm-warn" role="status"><p>要重新打开游戏，新的画面设置才会生效。进度不会丢。</p>${btn('reload', '重新打开', 'main')}</div>` : ''), 'teal')
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')

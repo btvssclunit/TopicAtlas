@@ -1,9 +1,9 @@
 // A real ride on the MRT: find the platform, wait for the train, travel two or three stations with other passengers, listen for the stop, take the right exit.
 // It is one more zone of the game (same interface as city.js). Pictures and shapes: transit_build.js. People: transit_crowd.js. Words: data/transit.json (all 待审).
-import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12282151';
-import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from './transit_build.js?v=12282151';
-import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from './transit_crowd.js?v=12282151';
-import { strike } from './life.js?v=12282151'; import { notices, initFines } from './transit_fines.js?v=12282151';
+import { T, U, MAT, clamp, lerp, smooth } from './core.js?v=12282219';
+import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from './transit_build.js?v=12282219';
+import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from './transit_crowd.js?v=12282219';
+import { strike } from './life.js?v=12282219'; import { notices, initFines } from './transit_fines.js?v=12282219';
 const OX = 1300, OZ = 1040, FY = 1, { PI, sin, cos, abs, hypot, atan2, min, max } = Math, later = ms => new Promise(r => setTimeout(r, ms)), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export let WORDS = {}; let SEG = [];
 const cut = t => { const out = []; let i = 0, buf = ''; while (i < t.length) { const w = SEG.find(k => t.startsWith(k, i)); if (w) { if (buf) out.push([buf]); buf = ''; out.push([w, 1]); i += w.length; } else buf += t[i++]; } if (buf) out.push([buf]); return out; };
@@ -21,7 +21,7 @@ export function initTransit(ctx) {
   const { scene, cam, pos, vel, toast, sfx, say, hush, burst, calm, touch, put, getMode } = ctx, setMode = m => ctx.setMode(m), wheels = () => /^chair$/.test(ctx.wheels?.() || '');
   let rest = 'play', D = null, room = null, here = null, busy = false, was = null, back = null, hidden = null, sit = null, talk = null, tick = 0, plan = null, best_ = null; const good = [0, 0, 0], log = [];
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('tr-bar'), goal = mk('tr-goal'), hop = mk('tr-hop'), dlg = mk('tr-talk'), pad = mk('tr-map'), veil = mk('tr-veil', '<i></i><i></i><b></b>'), cap = initCaption({ say: (t, g) => { log.push(t); if (dlg.hidden) say(t, g); /* while someone is talking to the player an announcement is only written */ }, hush: () => { if (dlg.hidden) hush(); }, sfx });
-  const loaded = fetch('data/transit.json?v=12282151').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
+  const loaded = fetch('data/transit.json?v=12282219').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
   const f = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''), ST = c => D.stations[c], ann = (key, o = {}) => ({ zh: f(D.say[key][0], o), en: f(D.say[key][1], o), title: room?.aboard ? D.ui.anntrain : D.ui.ann });
   const tone = up => { sfx.blip?.(up ? 660 : 880); setTimeout(() => sfx.blip?.(up ? 880 : 660), 170); };
   async function curtain(name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', plan ? D.lines[plan.line][2] : '#3a8f8d'); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); try { await mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
