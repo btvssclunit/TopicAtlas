@@ -14,30 +14,42 @@ function inRegion(t,rid){return t.region===rid||(t.also||[]).indexOf(rid)>=0;}
 function getJSON(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(url+" "+r.status);return r.json();});}
 
 /* ---------- state ---------- */
-var S={view:"cat",region:null,topic:null,door:null,tab:"intro",mine:{s:null,lv:null},gloss:false,catS:null};
-try{var saved=JSON.parse(localStorage.getItem("topicatlas-mine")||"null");if(saved&&typeof saved==="object")S.mine={s:saved.s||null,lv:saved.lv||null};}catch(e){}
-function saveMine(){try{localStorage.setItem("topicatlas-mine",JSON.stringify(S.mine));}catch(e){}}
-var LVNAME={s1:"中一",s2:"中二",s3:"中三",s4:"中四"};
+var GAME="https://btvssclunit.github.io/TopicAtlas/";
 var LVS=["中一","中二","中三","中四"];
-function isMine(t){
-  if(!S.mine.s||!S.mine.lv)return false;
-  return t.doors.some(function(x){return x.s===S.mine.s&&x.lv===LVNAME[S.mine.lv];});
-}
-function regionMine(rid){return TOPICS.some(function(t){return inRegion(t,rid)&&isMine(t);});}
+var S={view:"cat",region:null,topic:null,tab:null,door:null,mine:{s:null,lv:null},gloss:false,part:null,open:{}};
+// The student's course and year: kept on this device only, first taken from 我的课程 / 我的年级 in the 3D world.
+function stored(k){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"?v:{};}catch(e){return {};}}
+(function(){
+  var m=stored("topicatlas-mine"),g=stored("topicatlas3d.v2"),old={s1:"中一",s2:"中二",s3:"中三",s4:"中四"};
+  var c=m.s||g.co,y=old[m.lv]||m.lv||g.yr;
+  S.mine.s=ALL.indexOf(c)>=0?c:null;S.mine.lv=y==="all"||LVS.indexOf(y)>=0?y:null;
+})();
+function saveMine(){try{localStorage.setItem("topicatlas-mine",JSON.stringify(S.mine));}catch(e){}}
+function course(){return S.mine.s||"G3";}
+function isMine(t){return t.doors.some(function(x){return x.s===S.mine.s&&x.lv===S.mine.lv;});}
 var app=document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
-function top(crumbs,here){
-  var c=crumbs.length>1?'<nav class="crumbs" aria-label="位置">'+crumbs.map(function(x,i){return i<crumbs.length-1?'<button data-go="'+x[1]+'">'+x[0]+'</button><span aria-hidden="true">›</span>':'<span>'+x[0]+'</span>';}).join("")+'</nav>':"";
-  function nb(id,label){return '<button data-go="'+id+'"'+(here===id?' aria-current="page"':'')+'>'+label+'</button>';}
-  return '<header class="top"><div class="brand"><span class="brand-lockup"><img src="assets/atlas/title-calligraphy.webp" width="224" height="81" alt="谈天说地"><span class="en">Topic Atlas</span></span><span class="tag">示范版 · 内容待审</span></div>'+
-   '<nav class="nav" aria-label="主菜单">'+'<a href="./">进入谈天说地</a>'+nb("cat","课本目录")+'<a href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a></nav></header>'+c;
+/* ---------- stickers from the 3D world (world/art) ---------- */
+var ART="world/art/";
+var REG_ART={geren:"st-face",jiating:"st-house",xiaoyuan:"st-school",shequ:"st-hdb",guojia:"pl-merlion",shijie:"st-plane"};
+var TOPIC_ART={s1u1:"st-school",s1u2:"st-food",s1u3:"pl-merlion",s1u4:"st-watch",s1u5:"pl-onenorth",s1u6:"pl-market",
+ s2u1:"st-heart",s2u2:"pl-chekjawa",s2u3:"pl-gardens",s2u4:"st-shirt",s2u5:"st-hdb",s2u6:"st-plane",
+ s3u1:"st-face",s3u2:"pl-eastcoast",s3u3:"pl-amk",s3u4:"st-talk",s3u5:"st-train",xwzj:"st-bag",s3u6:"pl-botanic",
+ s4G11:"st-face",s4G12:"pl-faber",s4G13:"pl-civic",s4G14:"pl-littleindia",s4G15:"pl-flyer",s4G21:"st-coin",s4G22:"st-passport",s4G23:"pl-chinatown",s4G25:"st-ear",
+ s4G31:"st-heart",s4G32:"pl-bianliang",s4G33:"pl-hangzhou",s4G34:"st-look",s4HCL1:"pl-chekjawa",s4HCL2:"pl-sentosa",s4HCL3:"pl-greatwall",s4HCL4:"st-train",s4HCL5:"st-watch"};
+function stk(name,cls){return '<img class="stk'+(cls?' '+cls:'')+'" src="'+ART+name+'.webp" alt="" width="160" height="160">';}
+function topicArt(t){return TOPIC_ART[t.id]||REG_ART[t.region];}
+function scene(rid){return 'assets/scenes/'+rid+'.webp';}
+
+function top(){
+  return '<header class="bar"><a class="logo" href="#all"><img src="'+ART+'title.webp?v=7" width="1100" height="554" alt="谈天说地 话题资源"></a>'+
+   '<a class="btn quiet vs" href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a>'+
+   '<a class="btn main home" href="'+GAME+'">'+stk("st-map")+'回到谈天说地</a></header>';
 }
-function picker(){
-  var s=ALL.map(function(x){return '<button data-ms="'+x+'" aria-pressed="'+(S.mine.s===x)+'">'+x+'</button>';}).join("");
-  var l=["s1","s2","s3","s4"].map(function(x){return '<button data-ml="'+x+'" aria-pressed="'+(S.mine.lv===x)+'">'+LVNAME[x]+'</button>';}).join("");
-  return '<section class="picker" aria-label="我的课本"><span class="lbl">我的课本</span><div class="seg" role="group" aria-label="源流">'+s+'</div><div class="seg" role="group" aria-label="年级">'+l+'</div><span class="note">选好源流和年级，地图会标出你这一年的话题。选择只存在这台设备上。</span></section>';
-}
+var BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function crumbs(list,up){return '<nav class="crumbs" aria-label="位置">'+(up||'')+'<a class="btn quiet back" href="#all">'+BACK+'全部话题</a>'+(list||'')+'<span class="tag">示范版 · 内容待审</span></nav>';}
+function seg(label,attr,rows,on){return '<div class="pick"><span class="lbl">'+label+'</span><div class="seg" role="group" aria-label="'+label+'">'+rows.map(function(x){return '<button data-'+attr+'="'+x[0]+'" aria-pressed="'+(x[0]===on)+'">'+x[1]+'</button>';}).join("")+'</div></div>';}
 function foot(){return '<footer class="foot"><span>百德中学 母语部 华文组 制作 · 统筹：HOD/MTL Mdm Chun Kai Xin</span><span>本网站不需要登录，不收集任何个人资料。网站内容均为华文组原创，课文只列出篇名。</span></footer>';}
 function countR(rid){return TOPICS.filter(function(t){return t.region===rid;}).length;}
 
@@ -64,10 +76,9 @@ function vocabularyFor(t){return (R.vocabulary[t.id]||[]).filter(function(v){ret
 function vocabularyLinks(t){
   return vocabularyFor(t).map(function(v){return R.vocabularySources.filter(function(r){return r.id===v.source;})[0];}).filter(Boolean);
 }
-function topicResources(t,stream){
-  var unit=unitLesson(t,stream);
-  return (unit?[unit]:[]).concat(mediaFor(t,stream),vocabularyLinks(t),[{src:"词山学海",tt:SNAME[stream],url:VS+stream+"_index.html",access:"external"}]);
-}
+function mediaOf(t,stream,kind){return mediaFor(t,stream).filter(function(r){return (r.kind==="lesson"||r.kind==="article"?r.kind:"practice")===kind;});}
+function wordGame(stream){return {src:"词山学海",tt:SNAME[stream],url:VS+stream+"_index.html",access:"external",art:"pl-greatwall"};}
+function practiceFor(t,stream){var unit=unitLesson(t,stream);return (unit?[unit]:[]).concat(mediaOf(t,stream,"practice"),[wordGame(stream)]);}
 /* ---------- department practice (teacher-made tasks, guides and model texts) ---------- */
 function deptFor(t,stream,tab){
   return (D.items||[]).filter(function(x){return x.topics.indexOf(t.id)>=0&&x.streams.indexOf(stream)>=0&&(x.tab||x.kind)===tab;});
@@ -76,45 +87,47 @@ function topicReady(t){return t.active||t.doors.some(function(d){return !!unitLe
 function list(cls,arr,tag){if(!arr||!arr.length)return '';return '<'+tag+' class="'+cls+'">'+arr.map(function(x){return '<li>'+(tag==='ol'&&cls==='steps'?'<span>'+esc(x)+'</span>':esc(x))+'</li>';}).join('')+'</'+tag+'>';}
 function deptModel(m){
   if(!m||!(m.paras||[]).length)return '';
-  return '<article class="model dept-model"><h3>'+esc(m.title||'范文')+'</h3><p class="by">'+esc(m.tag||'教师示范稿')+'</p>'+m.paras.map(function(p){return '<p>'+rich(p)+'</p>';}).join('')+'</article>'+
-   ((m.notes||[]).length?'<div class="box"><h3>写作亮点<span class="gl">What to notice</span></h3>'+list('notes',m.notes,'ol')+'</div>':'');
+  return '<article class="model"><h4>'+esc(m.title||'范文')+'</h4><p class="by">'+esc(m.tag||'教师示范稿')+'</p>'+m.paras.map(function(p){return '<p>'+rich(p)+'</p>';}).join('')+'</article>'+
+   ((m.notes||[]).length?'<div class="box"><h4>写作亮点<span class="gl">What to notice</span></h4>'+list('notes',m.notes,'ol')+'</div>':'');
 }
-function deptCard(x){
-  var h='<span class="typ">'+esc(x.type||'')+'</span><h3 class="dept-title">'+esc(x.title||'')+'</h3>'+(x.focus?'<p class="snote">'+esc(x.focus)+'</p>':'');
-  var body='';
-  if(x.stimulus)body+='<blockquote class="stimulus">'+esc(x.stimulus).replace(/\n/g,'<br>')+'</blockquote>';
-  if(x.prompt)body+='<p class="prompt">'+esc(x.prompt).replace(/\n/g,'<br>')+'</p>';
+function deptCard(x,i,all){
+  var h='<span class="typ">'+esc(x.type||'')+'</span><h4 class="dept-title">'+esc(x.title||'')+'</h4>'+(x.focus?'<p class="snote">'+esc(x.focus)+'</p>':'');
+  var ask='',how='';
+  if(x.stimulus)ask+='<blockquote class="stimulus">'+esc(x.stimulus).replace(/\n/g,'<br>')+'</blockquote>';
+  if(x.prompt)ask+='<p class="prompt">'+esc(x.prompt).replace(/\n/g,'<br>')+'</p>';
+  if((x.questions||[]).length)ask+='<h4>练习题<span class="gl">Practice questions</span></h4><p class="notice">选一题，对着题目大声说一遍。</p>'+list('qs',x.questions,'ol');
   // 题目示例: break the question down first, then answer it point by point.
   if((x.breakdown||[]).length){
-    body+='<h3>拆解题目<span class="gl">Break down the question</span></h3><dl class="breakdown">'+x.breakdown.map(function(b){return '<dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd>';}).join('')+'</dl>'+
-      '<h3>针对题目作答<span class="gl">How to answer</span></h3>'+list('steps',x.steps,'ol')+
-      ((x.points||[]).length?'<h3>可以写的内容<span class="gl">Ideas to use</span></h3>'+list('ticks',x.points,'ul'):'')+
-      ((x.avoid||[]).length?'<h3>常见失误<span class="gl">Common slips</span></h3>'+list('avoid',x.avoid,'ul'):'')+deptModel(x.model);
-    return '<section class="task dept dept-example" id="dept-'+esc(x.id)+'">'+h+body+'<p class="dept-src">华文组教学材料'+(x.year?' · '+esc(x.year):'')+'</p></section>';
+    how+='<h4>拆解题目<span class="gl">Break down the question</span></h4><dl class="breakdown">'+x.breakdown.map(function(b){return '<dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd>';}).join('')+'</dl>'+
+      '<h4>针对题目作答<span class="gl">How to answer</span></h4>'+list('steps',x.steps,'ol')+
+      ((x.points||[]).length?'<h4>可以写的内容<span class="gl">Ideas to use</span></h4>'+list('ticks',x.points,'ul'):'')+
+      ((x.avoid||[]).length?'<h4>常见失误<span class="gl">Common slips</span></h4>'+list('avoid',x.avoid,'ul'):'');
+  }else{
+    var cols='';
+    if((x.points||[]).length)cols+='<div><h4>内容要点<span class="gl">What to include</span></h4>'+list('ticks',x.points,'ul')+'</div>';
+    if((x.fmt||[]).length)cols+='<div><h4>格式与语气<span class="gl">Format and tone</span></h4>'+list('ticks',x.fmt,'ul')+'</div>';
+    if(cols)how+='<div class="two">'+cols+'</div>';
+    if((x.steps||[]).length)how+='<h4>'+(x.kind==='guide'?'方法':'写作思路')+'<span class="gl">Plan</span></h4>'+list('steps',x.steps,'ol');
+    if((x.frame||[]).length)how+='<h4>写作支架<span class="gl">Frame</span></h4>'+x.frame.map(function(f){return '<p class="frame">'+esc(f)+'</p>';}).join('');
+    if((x.expr||[]).length)how+='<h4>常用表达<span class="gl">Useful expressions</span></h4>'+x.expr.map(function(f){return '<p class="frame">'+esc(f)+'</p>';}).join('');
+    if((x.checks||[]).length)how+='<h4>自检<span class="gl">Check</span></h4>'+list('ticks',x.checks,'ul');
   }
-  var cols='';
-  if((x.points||[]).length)cols+='<div><h3>内容要点<span class="gl">What to include</span></h3>'+list('ticks',x.points,'ul')+'</div>';
-  if((x.fmt||[]).length)cols+='<div><h3>格式与语气<span class="gl">Format and tone</span></h3>'+list('ticks',x.fmt,'ul')+'</div>';
-  if(cols)body+='<div class="two">'+cols+'</div>';
-  if((x.steps||[]).length)body+='<h3>'+(x.kind==='guide'?'方法':'写作思路')+'<span class="gl">Plan</span></h3>'+list('steps',x.steps,'ol');
-  if((x.frame||[]).length)body+='<h3>写作支架<span class="gl">Frame</span></h3>'+x.frame.map(function(f){return '<p class="frame">'+esc(f)+'</p>';}).join('');
-  if((x.questions||[]).length)body+='<h3>练习题<span class="gl">Practice questions</span></h3><p class="notice">选一题，对着题目大声说一遍。</p>'+list('qs',x.questions,'ol');
-  if((x.expr||[]).length)body+='<h3>常用表达<span class="gl">Useful expressions</span></h3>'+x.expr.map(function(f){return '<p class="frame">'+esc(f)+'</p>';}).join('');
-  if((x.checks||[]).length)body+='<h3>自检<span class="gl">Check</span></h3>'+list('ticks',x.checks,'ul');
-  body+=deptModel(x.model);
-  return '<section class="task dept" id="dept-'+esc(x.id)+'">'+h+body+'<p class="dept-src">华文组教学材料'+(x.year?' · '+esc(x.year):'')+'</p></section>';
+  var model=deptModel(x.model);
+  return '<section class="card task" id="dept-'+esc(x.id)+'">'+h+ask+(how?(ask||all.length>1?fold(x.id+'-how','看方法',how):how):'')+(model?(ask||how||all.length>1?fold(x.id+'-model','看范文',model):model):'')+
+    '<p class="dept-src">华文组教学材料'+(x.year?' · '+esc(x.year):'')+'</p></section>';
 }
+function fold(id,label,body){return '<details class="fold" data-k="'+esc(id)+'"'+(S.open[id]?' open':'')+'><summary>'+label+'</summary><div class="fold-in">'+body+'</div></details>';}
 /* ---------- expression bank (department workbook: 思考要点, feelings, qualities, sayings, people, words) ---------- */
 function thinkingFor(t){return E.thinking.filter(function(x){return x.topics.indexOf(t.id)>=0;});}
 function thinkingBlock(t){
   var rows=thinkingFor(t);
   if(!rows.length)return '';
-  return '<div class="dept-list"><h3 class="dept-head">话题思考要点<span class="gl">Ideas to think about</span></h3><p class="notice">先自己想一想每个问题，再打开参考要点。说的时候要加上自己的例子。</p>'+rows.map(function(x){
-    return '<section class="task think"><span class="typ">'+esc(x.cat)+'</span><h3 class="dept-title">'+esc(x.name)+'</h3>'+
+  return '<div class="dept-list"><h3 class="sub">话题思考要点<span class="gl">Ideas to think about</span></h3><p class="notice">先自己想一想每个问题，再打开参考要点。说的时候要加上自己的例子。</p>'+rows.map(function(x){
+    return '<section class="card think"><span class="typ">'+esc(x.cat)+'</span><h4 class="dept-title">'+esc(x.name)+'</h4>'+
       x.think.map(function(q){return q.a.length?'<details class="think-q"><summary>'+esc(q.q||'参考要点')+'</summary>'+list('ticks',q.a,'ul')+'</details>':'<p class="think-q only">'+esc(q.q)+'</p>';}).join('')+
-      (x.news.length?'<h3>新闻实例<span class="gl">In the news</span></h3>'+list('ticks',x.news,'ul'):'')+
-      (x.people.length?'<h3>名人例子<span class="gl">People to cite</span></h3>'+list('ticks',x.people,'ul'):'')+'</section>';
-  }).join('')+'<p class="more-expr">想说得更生动？到<button class="linkish" data-go="reg:geren">个人 · 表达锦囊</button>找心情句子、性格词语和名人例子。</p></div>';
+      (x.news.length?'<h4>新闻实例<span class="gl">In the news</span></h4>'+list('ticks',x.news,'ul'):'')+
+      (x.people.length?'<h4>名人例子<span class="gl">People to cite</span></h4>'+list('ticks',x.people,'ul'):'')+'</section>';
+  }).join('')+'<p class="more-expr">想说得更生动？到<a href="#bank">个人 · 表达锦囊</a>找心情句子、性格词语和名人例子。</p></div>';
 }
 function expressionBank(){
   if(!E.feelings.length&&!E.traits.length)return '';
@@ -124,251 +137,221 @@ function expressionBank(){
   var people=E.people.map(function(p){return '<div class="person"><b>'+esc(p.name)+'</b><span class="role">'+esc(p.role)+'</span><p>'+esc(p.story)+'</p><div class="chips">'+p.values.map(function(v){return '<span class="chip">'+esc(v)+'</span>';}).join('')+'</div></div>';}).join('');
   var words=E.words.map(function(w){return '<details class="expr-group"><summary>'+esc(w.cat)+'（'+w.terms.length+'）</summary><div class="chips">'+w.terms.map(function(term){return '<span class="chip">'+esc(term)+'</span>';}).join('')+'</div></details>';}).join('');
   var values=E.thinking.filter(function(x){return x.cat==='价值观';}).map(function(x){return '<details class="expr-group"><summary>'+esc(x.name)+'</summary>'+x.think.map(function(q){return '<p class="think-q only">'+esc(q.q)+'</p>'+(q.a.length?list('ticks',q.a,'ul'):'');}).join('')+'</details>';}).join('');
-  return '<section class="district expr-bank" id="expr-bank"><h2>表达锦囊：心情、品格与价值观</h2>'+
+  return '<section class="expr-bank">'+
     '<p class="lead">说话、阅读和写作都离不开这些表达。口试时用来说出感受和看法，阅读理解时用来判断人物的性格和心情，写作时用来写好心理描写，并为议论文找到例子。</p>'+
-    '<section class="box"><h3>心情句子<span class="gl">Feelings</span></h3><p class="notice">先用基础句，熟练了再换成进阶句：加上动作、表情和比喻。</p>'+feel+'</section>'+
-    '<section class="box"><h3>性格与品质<span class="gl">Personal qualities</span></h3><p class="notice">读人物时，看他说了什么、做了什么、怎样想，再选一个最贴切的词。</p>'+traits+'</section>'+
-    (values?'<section class="box"><h3>价值观<span class="gl">Values</span></h3>'+values+'</section>':'')+
-    '<section class="box"><h3>俗语<span class="gl">Sayings</span></h3><div class="saying-list">'+says+'</div></section>'+
-    '<section class="box"><h3>名人例子<span class="gl">People to cite</span></h3><p class="notice">议论文和口试讨论时，用名人的事迹支持你的看法。</p><div class="person-list">'+people+'</div></section>'+
-    '<section class="box"><h3>常用词语<span class="gl">Useful words</span></h3>'+words+'</section></section>';
+    '<section class="card"><h3>心情句子<span class="gl">Feelings</span></h3><p class="notice">先用基础句，熟练了再换成进阶句：加上动作、表情和比喻。</p>'+feel+'</section>'+
+    '<section class="card"><h3>性格与品质<span class="gl">Personal qualities</span></h3><p class="notice">读人物时，看他说了什么、做了什么、怎样想，再选一个最贴切的词。</p>'+traits+'</section>'+
+    (values?'<section class="card"><h3>价值观<span class="gl">Values</span></h3>'+values+'</section>':'')+
+    '<section class="card"><h3>俗语<span class="gl">Sayings</span></h3><div class="saying-list">'+says+'</div></section>'+
+    '<section class="card"><h3>名人例子<span class="gl">People to cite</span></h3><p class="notice">议论文和口试讨论时，用名人的事迹支持你的看法。</p><div class="person-list">'+people+'</div></section>'+
+    '<section class="card"><h3>常用词语<span class="gl">Useful words</span></h3>'+words+'</section></section>';
 }
 function deptBlock(t,s,tab){
   var rows=deptFor(t,s,tab);
   if(!rows.length)return '';
-  return '<div class="dept-list"><h3 class="dept-head">华文组练习与方法<span class="gl">Department practice</span></h3>'+rows.map(deptCard).join('')+'</div>';
+  return '<div class="dept-list"><h3 class="sub">华文组练习与方法<span class="gl">Department practice</span></h3>'+rows.map(deptCard).join('')+'</div>';
 }
 function resourceCards(rows){
   return '<div class="res">'+rows.filter(function(r){return safeURL(r.url);}).map(function(r){
     var access={sls:"SLS 登录",subscription:"需订阅","may-subscribe":"可能需订阅",public:"公开资源",external:"外部资源"}[r.access]||"外部资源";
-    // Our own pictures, taken inside the 3D world: one for each region.
+    // Our own pictures, taken inside the 3D world: one for each region. Others get a sticker.
     var img=/^assets\/scenes\/[a-z]+\.webp$/.test(r.img||'')?r.img:'';
     var form={lesson:"新闻视频 + 学习单",practice:r.tt.split("：")[0],article:"文章"}[r.kind]||'';
-    return '<a class="rc'+(img?' has-img':'')+'" href="'+esc(safeURL(r.url))+'" target="_blank" rel="noopener noreferrer">'+
-      (img?'<img class="rc-img" src="'+esc(img)+'" alt="" loading="lazy" width="480" height="270">':'')+
-      '<span class="src">'+esc(r.src)+'</span><span class="tt">'+esc(r.tt)+' ↗</span>'+
+    var cut=/^(【[^】]+】)(.*)$/.exec(r.tt),name=cut?cut[2]:r.tt;
+    return '<a class="rc" href="'+esc(safeURL(r.url))+'" target="_blank" rel="noopener noreferrer">'+
+      (img?'<img class="rc-img" src="'+esc(img)+'" alt="" loading="lazy" width="480" height="270">':'<span class="rc-img plain">'+stk(r.art||(r.access==="sls"?"st-school":r.kind==="article"?"st-album":r.kind?"st-look":"st-bag"))+'</span>')+
+      '<span class="rc-b"><span class="tt">'+esc(name)+' ↗</span><span class="src">'+esc(r.src)+(cut?' <span class="lvl">'+esc(cut[1])+'</span>':'')+'</span>'+
+      '<span class="resource-meta">'+(form?'<span>'+esc(form)+'</span>':'')+'<span>'+access+'</span>'+(r.published?'<time datetime="'+esc(r.published)+'">'+esc(r.published)+'</time>':'')+'</span>'+
       (r.abs?'<span class="abs">'+esc(r.abs)+'</span>':'')+
-      (r.audience?'<span class="ds">'+esc(r.audience)+'</span>':'')+'<span class="resource-meta">'+(form?'<span>'+esc(form)+'</span>':'')+'<span>'+access+'</span>'+(r.published?'<time datetime="'+esc(r.published)+'">'+esc(r.published)+'</time>':'')+'</span></a>';
+      (r.audience?'<span class="ds">'+esc(r.audience.split(/[、,，]\s*/).filter(function(x){return x.indexOf('快捷')<0;}).join('、'))+'</span>':'')+'</span></a>';
   }).join('')+'</div>';
 }
 
-/* ---------- world ---------- */
-var ATLAS_SCENES={
- geren:{area:'M0 760L170 735L460 792L760 850L820 950L710 1024H0Z',marker:[65,995]},
- jiating:{area:'M30 640L250 550L300 570L350 550L435 550L490 615L490 690L640 740L700 790L660 840L435 802L306 769L110 779L0 790Z',marker:[616,777]},
- xiaoyuan:{area:'M110 510L370 435L680 450L825 510L1000 580L1080 690L950 744L650 720L490 690L490 615L435 550L350 550L300 570L250 550L50 600Z',marker:[1030,675]},
- shequ:{area:'M290 336L548 305L699 338L876 323L1116 345L1370 373L1460 476L1430 560L1040 535L758 471L335 450Z',marker:[1432,530]},
- guojia:{area:'M490 211L720 185L1049 224L1389 208L1500 293L1536 363L1145 357L926 325L590 322Z',marker:[665,309]},
- shijie:{area:'M390 112L500 30L627 34L736 49L882 56L1060 68L1259 100L1320 21L1420 20L1536 132V224L1279 207L1038 188L725 203L445 222Z',marker:[1456,201]}
-};
-var SCHOOL_IDENTITY='';
-var ATLAS_BRANDING="<g aria-hidden=\"true\" pointer-events=\"none\">\n<image class=\"title-sprite\" href=\"assets/atlas/title-vertical.webp\" x=\"1375\" y=\"643\" width=\"115\" height=\"354\" preserveAspectRatio=\"xMidYMid meet\"/>\n<text transform=\"translate(1335 709) rotate(90)\" fill=\"#465248\" font-family=\"Georgia, Times New Roman, serif\" font-size=\"25\" letter-spacing=\"2\">Topic Atlas</text>\n<image href=\"assets/atlas/school-seal.webp\" x=\"1291\" y=\"892\" width=\"88\" height=\"88\" preserveAspectRatio=\"xMidYMid meet\"/>\n</g>";
-function atlasName(r){return r.id==="shijie"?"天下":r.name;}
-function atlasScene(r,i){
-  var g=ATLAS_SCENES[r.id],mine=regionMine(r.id),label=atlasName(r)+'，'+countR(r.id)+'个话题';
-  return '<g class="atlas-scene'+(mine?' mine':'')+'" data-reg="'+r.id+'" role="button" tabindex="0" aria-label="'+esc(label)+'">'+
-   '<path class="atlas-hit" d="'+g.area+'"/><g class="atlas-marker" transform="translate('+g.marker.join(' ')+')">'+
-   '<circle r="22"/><text y="8" text-anchor="middle">'+(i+1)+'</text></g></g>';
-}
-// Replace complete playground figures together so heads, necks and bodies stay coherent.
-function playgroundFigures(){
-  return '<defs><filter id="play-scene-feather" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="2"/></filter><mask id="play-scene-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect x="972" y="402" width="382" height="132" fill="white" filter="url(#play-scene-feather)"/></mask></defs><image href="assets/atlas/playground-figures-v44.webp" width="1536" height="1024" mask="url(#play-scene-mask)" aria-hidden="true" pointer-events="none"/>';
-}
-function atlasMap(){
-  return '<div class="atlas-stage"><div class="mapbox atlas-map"><svg viewBox="0 0 1536 1024" role="group" aria-label="话题地图">'+
-   '<image href="assets/atlas/watercolor-map-v45.webp" width="1536" height="1024" aria-hidden="true"/>'+
-   playgroundFigures()+SCHOOL_IDENTITY+REGIONS.map(atlasScene).join("")+ATLAS_BRANDING+'</svg></div></div>'+
-   '<nav class="atlas-regions" aria-label="话题地图">'+REGIONS.map(function(r,i){
-    return '<button data-reg="'+r.id+'" class="atlas-region'+(regionMine(r.id)?' mine':'')+'"><span class="atlas-index" aria-hidden="true">'+(i+1)+'</span><span><b>'+atlasName(r)+'</b><span class="atlas-meta">'+(r.motto?esc(r.motto)+' · ':'')+countR(r.id)+' 个话题</span></span>'+(regionMine(r.id)?'<span class="atlas-mine">我的课本</span>':'')+'</button>';
-   }).join("")+'</nav>';
-}
-function world(){
-  var openPanel=app.querySelector('dialog[open]');
-  var panelId=openPanel?openPanel.id:null;
-  var focused=document.activeElement;
-  var pickerFocus=focused&&focused.matches('[data-ms],[data-ml]')?{key:focused.hasAttribute('data-ms')?'data-ms':'data-ml',value:focused.getAttribute(focused.hasAttribute('data-ms')?'data-ms':'data-ml')}:null;
-  app.innerHTML='<div class="view atlas-home">'+top([["课本目录","cat"]],"world")+
-   '<h1 class="atlas-heading">华文话题地图</h1><div class="atlas-tools"><button data-panel="atlas-intro">华文话题地图</button><button data-panel="atlas-picker">我的课本</button></div>'+
-   atlasMap()+
-   '<dialog class="atlas-panel" id="atlas-intro" aria-labelledby="atlas-heading"><button class="panel-close" data-close aria-label="Close">×</button>'+
-   '<section class="hero"><h2 id="atlas-heading">华文话题地图</h2><p class="quote">《大学》：修身、齐家、治国、平天下。</p><p>学华文，也是认识自己、认识世界的过程。地图从个人出发，一路走向家庭、校园、社区、国家和世界。走进话题，选择你的源流，使用已有的学习材料与资源。</p></section>'+
-   '<div class="maplegend"><span>点一个地方，看那里的话题。</span><span>各话题已有按源流和单元整理的学习资源。</span><span>想按课本顺序找？用上面的「课本目录」。</span></div>'+
-   '<details class="team"><summary>给华文组老师：这个示范版展示什么？</summary><ul>'+
-   '<li>按话题组织，代替印刷的话题校本。四个源流 92 个单元，整理成 37 个话题。</li>'+
-   '<li>地图按话题的范围分区：个人（再分心态品格、成长追梦、学习生活）、家庭、校园、社区、国家、世界。这是初步分类，欢迎大家调整。</li>'+
-   '<li>同一个话题只建一次，里面按源流开门：G1、G2、G3、HCL，顺序固定，往左支持多一点，往右挑战多一点。所有门都开放。</li>'+
-   '<li>每个话题只显示已有学习材料的部分。</li>'+
-   '<li>「我的课本」会在地图上标出学生这一年的话题；「课本目录」按单元顺序列出所有话题。</li>'+
-   '<li>所有题目、导读和范文都是原创草稿，待审。课文只列篇名，不转载内容。</li></ul></details>'+
-   foot()+'</dialog><dialog class="atlas-panel" id="atlas-picker" aria-label="我的课本"><button class="panel-close" data-close aria-label="Close">×</button>'+picker()+'</dialog></div>';
-  if(panelId){
-    document.getElementById(panelId).showModal();
-    if(pickerFocus)app.querySelector('['+pickerFocus.key+'="'+pickerFocus.value+'"]').focus();
-  }
+/* ---------- what is inside a topic ---------- */
+// id, name, English hint, sticker. A kind with nothing in it is never shown.
+var KINDS=[["intro","话题导读","Topic intro","st-map"],["article","文章","Articles","st-album"],["video","视频","Videos","st-look"],["oral","口试","Oral","st-talk"],["write","写作","Writing","st-menu"],["practice","课件和练习","Lessons and practice","st-task"],["vocab","词语","Vocabulary","st-bag"]];
+function inside(t,c,s){
+  c=c||{};var oral=(c.oral||{})[s],func=(c.func||{})[s],model=c.model&&(c.model.paras||[]).length;
+  var n={intro:c.intro||(c.keywords||[]).length?1:0,article:mediaOf(t,s,"article").length,video:mediaOf(t,s,"lesson").length,
+    oral:(oral&&(oral.q||[]).length?1:0)+deptFor(t,s,"oral").length+thinkingFor(t).length,
+    write:(func&&func.prompt?1:0)+deptFor(t,s,"func").length+(c.compo||[]).length+deptFor(t,s,"compo").length+(model?1:0),
+    practice:practiceFor(t,s).length,vocab:vocabularyFor(t).length};
+  return KINDS.filter(function(k){return n[k[0]];}).map(function(k){return {id:k[0],name:k[1],en:k[2],art:k[3],n:n[k[0]]};});
 }
 
-/* ---------- region ---------- */
+/* ---------- topic cards ---------- */
+function topicCard(t,s,unit,extra){
+  var ready=topicReady(t);
+  // 课件和练习 and 词语 are in every topic, so a card only shows the kinds that differ
+  var has=ready&&s?inside(t,C[t.id],s).filter(function(k){return ["article","video","oral","write"].indexOf(k.id)>=0;}):[];
+  var inner=stk(topicArt(t),"big")+'<span class="tc-b"><span class="cu">'+unit+'</span><span class="ct">'+t.name+'</span>'+(extra||'')+
+    (has.length?'<span class="has">'+has.map(function(k){return '<span>'+stk(k.art)+k.name+' <b>'+k.n+'</b></span>';}).join('')+'</span>':'')+(ready?'':'<span class="state">建设中</span>')+'</span>';
+  return ready?'<a class="tc" href="#t='+t.id+(s?'&s='+s:'')+'">'+inner+'</a>':'<div class="tc off">'+inner+'</div>';
+}
 function unitsOf(t){
   var g={},order=[];
   t.doors.forEach(function(x){var k=x.lv+" "+x.u;if(!g[k]){g[k]=[];order.push(k);}g[k].push(x.s);});
-  return order.map(function(k){return '<span class="unit">'+k+'</span>'+g[k].map(function(s){return '<span class="dot s-'+s+'">'+s+'</span>';}).join("");});
+  return order.map(function(k){return '<span class="urow"><span class="unit">'+k+'</span>'+g[k].map(function(s){return '<span class="dot">'+s+'</span>';}).join("")+'</span>';}).join("");
 }
-function lmCard(t){
-  var ready=topicReady(t);
-  var st=ready?'<span class="state on">可以进入</span>':'<span class="state">建设中</span>';
-  return '<button class="lm'+(isMine(t)?" mine":"")+'" '+(ready?'data-topic="'+t.id+'"':'disabled')+'><span class="nm">'+t.name+'</span>'+
-   unitsOf(t).map(function(r){return '<span class="row">'+r+'</span>';}).join("")+
-   '<span class="row">'+st+(t.note?'<span class="state">· '+t.note+'</span>':"")+'</span></button>';
+
+/* ---------- all topics, in textbook order ---------- */
+function catView(){
+  var s=course(),y=S.mine.lv||"all",rows=[];
+  TOPICS.forEach(function(t){t.doors.forEach(function(x){if(x.s===s)rows.push({lv:x.lv,un:x.un,u:x.u,t:t});});});
+  rows.sort(function(a,b){return LVS.indexOf(a.lv)-LVS.indexOf(b.lv)||a.un-b.un;});
+  var body=LVS.filter(function(lv){return y==="all"||y===lv;}).map(function(lv){
+    var rr=rows.filter(function(x){return x.lv===lv;});
+    return rr.length?'<section class="year"><h2>'+lv+'<small>'+SNAME[s]+'</small></h2><div class="grid">'+rr.map(function(x){return topicCard(x.t,s,x.u+' · '+region(x.t.region).name);}).join("")+'</div></section>':'';
+  }).join("");
+  var themes='<section class="year"><h2>按主题找</h2><div class="themes">'+REGIONS.map(function(r){
+    return '<a class="theme" href="#r='+r.id+'"><img src="'+scene(r.id)+'" alt="" width="480" height="270" loading="lazy">'+stk(REG_ART[r.id])+'<span><b>'+r.name+'</b>'+(r.motto?'<i>'+esc(r.motto)+'</i>':'')+'<small>'+countR(r.id)+' 个话题</small></span></a>';}).join("")+'</div>'+bankLink()+'<a class="btn quiet vs2" href="'+VS+'" target="_blank" rel="noopener">词山学海 ↗</a></section>';
+  app.innerHTML=top()+'<section class="hello"><div class="hello-in"><div class="hello-t"><h1>话题资源</h1><p>选课程和年级，再点一个话题。</p><span class="tag">示范版 · 内容待审</span></div>'+
+    '<div class="picks">'+seg("课程","ms",ALL.map(function(x){return [x,x+'<small>'+SHORT[x]+'</small>'];}),s)+seg("年级","ml",[["all","全部年级"]].concat(LVS.map(function(x){return [x,x];})),y)+'</div></div></section>'+
+    '<main class="wrap">'+body+themes+foot()+'</main>';
 }
+function bankLink(){return E.feelings.length||E.traits.length?'<a class="bank-link" href="#bank">'+stk("st-heart")+'<span><b>表达锦囊：心情、品格与价值观</b><small>'+["心情句子","俗语","名人例子","常用词语"].join(" · ")+'</small></span></a>':'';}
+
+/* ---------- one theme ---------- */
 function regionView(rid){
   var r=region(rid),list=TOPICS.filter(function(t){return t.region===rid;}),body="";
   var linked=TOPICS.filter(function(t){return t.region!==rid&&(t.also||[]).indexOf(rid)>=0;});
-  if(r.subs){
-    body=r.subs.map(function(sb){return '<section class="district"><h2>'+sb[1]+'</h2><div class="grid">'+list.filter(function(t){return t.sub===sb[0];}).map(lmCard).join("")+'</div></section>';}).join("");
-  }else body='<div class="grid">'+list.map(lmCard).join("")+'</div>';
-  if(linked.length)body+='<section class="district"><h2>也连接到这里的话题</h2><div class="grid">'+linked.map(lmCard).join("")+'</div></section>';
-  if(rid==="geren")body+=expressionBank();
-  app.innerHTML='<div class="view">'+top([["课本目录","cat"],[r.name,""]],"")+
-   '<section class="isle-head"><h1>'+r.name+(r.motto?'<span class="motto-h">'+r.motto+'</span>':'')+'</h1><p>'+r.blurb+'每张卡片列出这个话题在哪个年级、哪个单元，以及哪些源流学它。</p></section>'+picker()+body+foot()+'</div>';
+  function cards(a){return '<div class="grid">'+a.map(function(t){return topicCard(t,null,isMine(t)?'<em class="mine">我的课本</em>':'',unitsOf(t)+(t.note?'<span class="state">'+t.note+'</span>':''));}).join("")+'</div>';}
+  if(r.subs)body=r.subs.map(function(sb){return '<section class="year"><h2>'+sb[1]+'</h2>'+cards(list.filter(function(t){return t.sub===sb[0];}))+'</section>';}).join("");
+  else body='<section class="year">'+cards(list)+'</section>';
+  if(linked.length)body+='<section class="year"><h2>也连接到这里的话题</h2>'+cards(linked)+'</section>';
+  if(rid==="geren")body+='<section class="year">'+bankLink()+'</section>';
+  app.innerHTML=top()+'<main class="wrap">'+crumbs()+'<section class="thead"><img class="th-pic" src="'+scene(rid)+'" alt="" width="480" height="270">'+stk(REG_ART[rid],"big")+
+   '<div class="th-t"><h1>'+r.name+(r.motto?'<span class="motto-h">'+r.motto+'</span>':'')+'</h1><p>'+r.blurb+'</p></div></section>'+body+foot()+'</main>';
 }
-
-/* ---------- textbook order ---------- */
-function catView(){
-  var s=S.catS||S.mine.s||"G3";S.catS=s;
-  var rows=[];
-  TOPICS.forEach(function(t){t.doors.forEach(function(x){if(x.s===s)rows.push({lv:x.lv,un:x.un,u:x.u,t:t});});});
-  rows.sort(function(a,b){return LVS.indexOf(a.lv)-LVS.indexOf(b.lv)||a.un-b.un;});
-  var seg='<div class="seg" role="group" aria-label="源流">'+ALL.map(function(x){return '<button data-cs="'+x+'" aria-pressed="'+(x===s)+'">'+SNAME[x]+'</button>';}).join("")+'</div>';
-  var body=LVS.map(function(lv){
-    var rr=rows.filter(function(x){return x.lv===lv;});
-    return '<section class="district"><h2>'+lv+'</h2><ol class="cat">'+rr.map(function(x){
-      var inner='<span class="cu">'+x.u+'</span><span class="ct">'+x.t.name+'</span><span class="cr">'+region(x.t.region).name+'</span><span class="state'+(topicReady(x.t)?' on':'')+'">'+(topicReady(x.t)?'可以进入':'建设中')+'</span>';
-      return '<li>'+(topicReady(x.t)?'<button class="crow" data-topic="'+x.t.id+'" data-pref="'+s+'">'+inner+'</button>':'<div class="crow off">'+inner+'</div>')+'</li>';}).join("")+'</ol></section>';
-  }).join("");
-  app.innerHTML='<div class="view">'+top([["课本目录",""]],"cat")+
-   '<section class="isle-head"><h1>课本目录</h1><p>按课本的单元顺序，列出一个源流四年的话题，还有每个话题的文章、视频和练习。</p></section>'+seg+body+foot()+'</div>';
+function bankView(){
+  app.innerHTML=top()+'<main class="wrap">'+crumbs('<a class="btn quiet" href="#r=geren">个人</a>')+'<section class="thead">'+stk("st-heart","big")+'<div class="th-t"><h1>表达锦囊</h1><p>心情、品格与价值观</p></div></section>'+expressionBank()+foot()+'</main>';
 }
 
 /* ---------- topic ---------- */
-var TABS=[["intro","话题导读","Topic intro"],["oral","口试会话","Oral"],["func","实用文","Functional writing"],["compo","作文","Composition"],["model","范文","Model essay"],["vocab","词语锦囊","Vocabulary"],["res","资源库","Resources"]];
 function rich(p){return esc(p).replace(/\[\[(.+?)\|(\d+)\]\]/g,'<mark>$1<sup>$2</sup></mark>');}
-function availableTabs(t,c,stream){
-  var oral=(c.oral||{})[stream],func=(c.func||{})[stream];
-  var present={intro:!!(c.intro||(c.keywords||[]).length),oral:!!(oral&&(oral.q||[]).length)||!!deptFor(t,stream,"oral").length||!!thinkingFor(t).length,func:!!(func&&func.prompt)||!!deptFor(t,stream,"func").length,compo:!!(c.compo||[]).length||!!deptFor(t,stream,"compo").length,model:!!(c.model&&(c.model.paras||[]).length),vocab:!!vocabularyFor(t).length,res:!!topicResources(t,stream).length};
-  return TABS.filter(function(tab){return present[tab[0]];});
-}
-function panel(t,c,s){
+function panel(t,c,s,k){
   var o=(c.oral||{})[s],f=(c.func||{})[s];
-  switch(S.tab){
+  switch(k){
   case "intro":
-    return '<h2>话题导读<span class="gl">About this topic</span></h2><p class="lead">'+esc(c.intro||'')+'</p>'+
-     '<div class="box"><h3>关键词<span class="gl">Key words</span></h3><div class="chips">'+(c.keywords||[]).map(function(k){return '<span class="chip">'+k+'</span>';}).join("")+'</div></div>'+resourceCards([{src:"词山学海",tt:SNAME[s],url:VS+s+"_index.html",access:"external"}]);
+    return '<p class="lead">'+esc(c.intro||'')+'</p>'+
+     '<div class="card"><h3>关键词<span class="gl">Key words</span></h3><div class="chips">'+(c.keywords||[]).map(function(k){return '<span class="chip">'+k+'</span>';}).join("")+'</div></div>'+resourceCards([wordGame(s)]);
+  case "article":return resourceCards(mediaOf(t,s,"article"));
+  case "video":return resourceCards(mediaOf(t,s,"lesson"));
+  case "practice":return resourceCards(practiceFor(t,s));
   case "oral":
-    return '<h2>口试会话<span class="gl">Oral: conversation</span></h2>'+(o&&(o.q||[]).length?
-     ((c.scenes||[]).length?'<div><h3 style="margin-bottom:8px">情境<span class="gl">Scenes to talk about</span></h3><div class="scenes">'+c.scenes.map(function(x,i){return '<div class="scene"><b>情境 '+(i+1)+'</b>'+x+'</div>';}).join("")+'</div></div>':'')+
-     '<div class="box"><h3>会话题<span class="gl">Practice questions</span></h3><p class="notice">选一题，对着题目大声说一遍。</p><ol class="qs">'+o.q.map(function(q){return '<li>'+q+'</li>';}).join("")+'</ol></div>'+
-     '<div class="two"><div class="box"><h3>好回答的特点<span class="gl">What a good answer does</span></h3><ul class="ticks">'+(c.good||[]).map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
-     '<div class="box"><h3>常用表达<span class="gl">Useful expressions</span></h3>'+(o.expr||[]).map(function(x){return '<p class="frame">'+x+'</p>';}).join("")+'</div></div>':'')+deptBlock(t,s,"oral")+thinkingBlock(t);
-  case "func":
-    return '<h2>实用文<span class="gl">Functional writing</span></h2>'+(f&&f.prompt?
-     '<div class="task"><span class="typ">'+f.type+'</span><p class="prompt">'+f.prompt+'</p>'+
-     '<div class="two"><div><h3>内容要点<span class="gl">What to include</span></h3><ul class="ticks">'+f.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
-     '<div><h3>格式与语气<span class="gl">Format and tone</span></h3><ul class="ticks">'+f.fmt.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div></div></div>':'')+deptBlock(t,s,"func");
-  case "compo":
-    return '<h2>作文<span class="gl">Composition</span></h2>'+((c.compo||[]).length?'<p class="snote"><b>'+SNAME[s]+'：</b>'+((c.snote||{})[s]||'')+'</p><div class="genres">'+
-     c.compo.map(function(g){return '<section class="genre"><span class="g">'+g.g+'</span><h3 style="font-family:var(--f-display);font-size:1.2rem">'+g.title+'</h3><p class="prompt">'+g.prompt+'</p><h3>写作思路<span class="gl">Plan</span></h3><ol class="steps">'+g.steps.map(function(x){return '<li><span>'+x+'</span></li>';}).join("")+'</ol></section>';}).join("")+
-     '</div>':'')+deptBlock(t,s,"compo");
-  case "model":
-    var m=c.model;
-    return '<h2>范文<span class="gl">Model essay</span></h2><article class="model"><h3>'+m.title+'</h3><p class="by">'+m.tag+'</p>'+m.paras.map(function(p){return '<p>'+rich(p)+'</p>';}).join("")+'</article>'+
-     '<div class="box"><h3>写作亮点<span class="gl">What to notice</span></h3><ol class="notes">'+m.notes.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>';
+    return (o&&(o.q||[]).length?
+     ((c.scenes||[]).length?'<h3 class="sub">情境<span class="gl">Scenes to talk about</span></h3><div class="scenes">'+c.scenes.map(function(x,i){return '<div class="card"><b>情境 '+(i+1)+'</b>'+x+'</div>';}).join("")+'</div>':'')+
+     '<div class="card"><h3>会话题<span class="gl">Practice questions</span></h3><p class="notice">选一题，对着题目大声说一遍。</p><ol class="qs">'+o.q.map(function(q){return '<li>'+q+'</li>';}).join("")+'</ol></div>'+
+     '<div class="two"><div class="card"><h3>好回答的特点<span class="gl">What a good answer does</span></h3><ul class="ticks">'+(c.good||[]).map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
+     '<div class="card"><h3>常用表达<span class="gl">Useful expressions</span></h3>'+(o.expr||[]).map(function(x){return '<p class="frame">'+x+'</p>';}).join("")+'</div></div>':'')+deptBlock(t,s,"oral")+thinkingBlock(t);
+  case "write":return writing(t,c,s,f);
   case "vocab":
-    return '<h2>词语锦囊<span class="gl">Vocabulary</span></h2>'+vocabularyFor(t).map(function(v){
+    return vocabularyFor(t).map(function(v){
       var source=R.vocabularySources.filter(function(r){return r.id===v.source;})[0];
-      return '<section class="box vocab-section"><h3>'+esc(source.tt)+'</h3><div class="chips">'+v.terms.map(function(term){return '<span class="chip">'+esc(term)+'</span>';}).join('')+'</div>'+resourceCards([source])+'</section>';
-    }).join('');
-  case "res":
-    return '<h2>资源库<span class="gl">Resources</span></h2>'+resourceCards(topicResources(t,s));
+      return '<section class="card"><h3>'+esc(source.tt)+'</h3><div class="chips">'+v.terms.map(function(term){return '<span class="chip">'+esc(term)+'</span>';}).join('')+'</div></section>';
+    }).join('')+resourceCards(vocabularyLinks(t));
   }
+}
+function writing(t,c,s,f){
+  var parts=[],func='',compo='',m=c.model;
+  if(f&&f.prompt)func='<div class="card task"><span class="typ">'+f.type+'</span><p class="prompt">'+f.prompt+'</p>'+
+     fold(t.id+s+'-f','看方法','<div class="two"><div><h4>内容要点<span class="gl">What to include</span></h4><ul class="ticks">'+f.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
+     '<div><h4>格式与语气<span class="gl">Format and tone</span></h4><ul class="ticks">'+f.fmt.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div></div>')+'</div>';
+  func+=deptBlock(t,s,"func");if(func)parts.push(["func","实用文","Functional writing",func]);
+  if((c.compo||[]).length)compo='<p class="snote"><b>'+SNAME[s]+'：</b>'+((c.snote||{})[s]||'')+'</p>'+
+     c.compo.map(function(g,i){return '<section class="card task"><span class="typ">'+g.g+'</span><h4 class="dept-title">'+g.title+'</h4><p class="prompt">'+g.prompt+'</p>'+fold(t.id+'-c'+i,'看方法','<h4>写作思路<span class="gl">Plan</span></h4><ol class="steps">'+g.steps.map(function(x){return '<li><span>'+x+'</span></li>';}).join("")+'</ol>')+'</section>';}).join("");
+  compo+=deptBlock(t,s,"compo");if(compo)parts.push(["compo","作文","Composition",compo]);
+  if(m&&(m.paras||[]).length)parts.push(["model","范文","Model essay",'<article class="card model"><h4>'+m.title+'</h4><p class="by">'+m.tag+'</p>'+m.paras.map(function(p){return '<p>'+rich(p)+'</p>';}).join("")+'</article>'+
+     '<div class="card"><h4>写作亮点<span class="gl">What to notice</span></h4><ol class="notes">'+m.notes.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>']);
+  var one=parts.some(function(p){return p[0]===S.part;})?S.part:parts[0][0],many=parts.length>1;
+  return (many?'<div class="jump seg" role="group" aria-label="写作">'+parts.map(function(p){return '<button data-part="'+p[0]+'" aria-pressed="'+(p[0]===one)+'">'+p[1]+'<span class="gl">'+p[2]+'</span></button>';}).join('')+'</div>':'')+
+    parts.map(function(p){return '<section class="part" id="w-'+p[0]+'"'+(many&&p[0]!==one?' hidden':'')+'>'+(many?'':'<h3 class="part-h">'+p[1]+'<span class="gl">'+p[2]+'</span></h3>')+p[3]+'</section>';}).join('');
 }
 function topicView(id){
   var t=topic(id),c=C[id];
   if(!c&&!t.active){c={};C[id]=c;}
-  if(!c){app.innerHTML='<div class="view">'+top([["课本目录","cat"]],"")+'<p>正在载入……</p></div>';
+  if(!c){app.innerHTML=top()+'<main class="wrap">'+crumbs()+'<p>正在载入……</p></main>';
     getJSON("data/content/"+id+".json").then(function(j){C[id]=j;if(S.view==="topic"&&S.topic===id)render();})
-    .catch(function(){app.innerHTML='<div class="view">'+top([["课本目录","cat"]],"")+'<p>这个话题载入失败，请检查网络后再试。</p></div>';});
+    .catch(function(){app.innerHTML=top()+'<main class="wrap">'+crumbs()+'<p>这个话题载入失败，请检查网络后再试。</p></main>';});
     return;}
-  var avail=t.doors.map(function(x){return x.s;});
-  if(!S.door||avail.indexOf(S.door)<0){S.door=(S.mine.s&&avail.indexOf(S.mine.s)>=0)?S.mine.s:avail[0];}
-  var s=S.door;
-  document.body.classList.toggle("glosses",S.gloss&&(s==="G1"||s==="G2"));
-  var doors=ALL.filter(function(x){return avail.indexOf(x)>=0;}).map(function(x){
-    var dd=t.doors.filter(function(y){return y.s===x;})[0];
-    return '<button class="door s-'+x+'" data-door="'+x+'" aria-pressed="'+(x===s)+'"><span class="s">'+x+'</span><span class="u">'+SHORT[x]+' · '+dd.lv+' '+dd.u+'</span><span class="knob"></span></button>';}).join("");
-  var r=region(t.region),sub=r.subs&&t.sub?r.subs.filter(function(x){return x[0]===t.sub;})[0][1]:"";
-  var crumb=[["课本目录","cat"],[r.name,"reg:"+r.id],[t.name,""]];
-  var shownTabs=availableTabs(t,c,s);
-  if(!shownTabs.some(function(x){return x[0]===S.tab;})){var firstTab=shownTabs.filter(function(x){return x[0]!=="vocab";})[0]||shownTabs[0];S.tab=firstTab[0];}
-  var tabs=shownTabs.map(function(x){return '<button role="tab" id="topic-tab-'+x[0]+'" aria-controls="topic-panel" tabindex="'+(S.tab===x[0]?'0':'-1')+'" data-tab="'+x[0]+'" aria-selected="'+(S.tab===x[0])+'">'+x[1]+'<span class="gl">'+x[2]+'</span></button>';}).join("");
-  var gl=(s==="G1"||s==="G2")?'<div class="tools"><button class="toggle" data-gloss aria-pressed="'+S.gloss+'">显示英文提示 English hints</button></div>':"";
-  app.innerHTML='<div class="view">'+top(crumb,"")+
-   '<section class="thead"><h1>'+t.name+'</h1><div class="meta"><span class="cr">'+r.name+(sub?' · '+sub:'')+'</span>'+((t.also||[]).length?'<span class="cr">也连接：'+t.also.map(function(a){return region(a).name;}).join("、")+'</span>':'')+unitsOf(t).map(function(x){return '<span class="row">'+x+'</span>';}).join("")+'</div></section>'+
-   '<div class="doors" role="group" aria-label="选择源流之门">'+doors+'</div>'+
-   '<div class="ladder"><span>← 多一点支持</span><span>多一点挑战 →</span></div>'+gl+
-   '<div class="tabs" role="tablist">'+tabs+'</div><section class="panel" id="topic-panel" role="tabpanel" aria-labelledby="topic-tab-'+S.tab+'">'+panel(t,c,s)+'</section>'+foot()+'</div>';
+  var avail=ALL.filter(function(x){return t.doors.some(function(d){return d.s===x;});});
+  var s=avail.indexOf(S.door)>=0?S.door:avail.indexOf(course())>=0?course():avail[avail.length-1];
+  S.door=s;
+  var d=t.doors.filter(function(y){return y.s===s;})[0],r=region(t.region),sub=r.subs&&t.sub?r.subs.filter(function(x){return x[0]===t.sub;})[0][1]:"";
+  var easy=s==="G1"||s==="G2",kinds=inside(t,c,s),picked=kinds.some(function(k){return k.id===S.tab;});
+  document.body.classList.toggle("glosses",S.gloss&&easy);
+  var now=picked?kinds.filter(function(k){return k.id===S.tab;})[0]:kinds[0];
+  function href(k){return '#t='+id+'&s='+s+(k?'&p='+k:'');}
+  var tiles=kinds.map(function(k){return '<a class="tile" data-kind="'+k.id+'" href="'+href(k.id)+'"'+(k===now?' aria-current="true"':'')+'>'+stk(k.art)+'<span class="tn">'+k.name+'<span class="gl">'+k.en+'</span></span><b class="n">'+k.n+'</b></a>';}).join('');
+  var hint='<button class="btn quiet toggle" data-gloss aria-pressed="'+S.gloss+'">显示英文提示 English hints</button>';
+  var pick=avail.length>1?seg("课程","door",avail.map(function(x){return [x,x];}),s):'';
+  app.innerHTML=top()+'<main class="wrap topic'+(picked?' picked':'')+'">'+crumbs('<a class="btn quiet" href="#r='+r.id+'">'+r.name+(sub?' · '+sub:'')+'</a>'+((t.also||[]).length?'<span class="also">也连接：'+t.also.map(function(a){return '<a href="#r='+a+'">'+region(a).name+'</a>';}).join("、")+'</span>':''),'<a class="btn quiet up" href="'+href()+'" data-up>'+BACK+t.name+'</a>')+
+   '<section class="thead"><img class="th-pic" src="'+scene(t.region)+'" alt="" width="480" height="270">'+stk(topicArt(t),"big")+
+   '<div class="th-t"><h1>'+t.name+'</h1><p>'+d.lv+' '+d.u+' · '+SNAME[s]+'</p></div><div class="th-p">'+pick+
+   (easy?hint:'')+'</div></section>'+
+   '<div class="inside"><nav class="tiles" aria-label="这个话题里有">'+tiles+'</nav>'+
+   '<section class="panel" id="topic-panel" aria-labelledby="ph"><div class="ph"><h2 id="ph" tabindex="-1">'+stk(now.art)+now.name+'<span class="gl">'+now.en+'</span></h2>'+(easy?hint:'')+'</div>'+panel(t,c,s,now.id)+
+   (kinds.length>1?'<nav class="next" aria-label="接着看"><h3>接着看</h3><div>'+kinds.filter(function(k){return k!==now;}).map(function(k){return '<a class="btn quiet" data-kind="'+k.id+'" href="'+href(k.id)+'">'+stk(k.art)+k.name+'</a>';}).join('')+'</div></nav>':'')+'</section></div>'+foot()+'</main>';
 }
 
-/* ---------- routing ---------- */
+/* ---------- routing: the address always says what is open ----------
+   #all   #r=geren   #bank   #t=s1u4 (the 3D world links here)   #t=s1u4&s=G2&p=oral */
+var here=null,from=null,clicked=false,seenAt={};
+function read(){
+  var q={};location.hash.slice(1).split("&").forEach(function(x){var i=x.indexOf("=");if(i>0)q[x.slice(0,i)]=x.slice(i+1);else if(x)q[x]="1";});
+  S.tab=null;S.door=null;
+  if(q.t&&topic(q.t)){S.view="topic";S.topic=q.t;S.tab=q.p||null;S.door=q.s||null;}
+  else if(q.r&&region(q.r)){S.view="region";S.region=q.r;}
+  else S.view=q.bank?"bank":"cat";
+}
 function render(){
-  document.body.classList.toggle("atlas-world",S.view==="world");
-  if(S.view==="world")world();
-  else if(S.view==="region")regionView(S.region);
+  document.body.classList.remove("glosses");
+  if(S.view==="region")regionView(S.region);
+  else if(S.view==="bank")bankView();
   else if(S.view==="cat")catView();
   else topicView(S.topic);
+  var h=S.view==="topic"?topic(S.topic).name:S.view==="region"?region(S.region).name:S.view==="bank"?"表达锦囊":"";
+  document.title=(h?h+" · ":"")+"话题资源 · 谈天说地";
 }
-// topics.html#t=s1u4 opens that topic at once (the 3D world links here)
-function fromHash(){var m=/^#t=([A-Za-z0-9]+)$/.exec(location.hash);if(!m||!TOPICS.some(function(t){return t.id===m[1];}))return false;S.view="topic";S.topic=m[1];S.tab="intro";return true;}
-window.addEventListener("hashchange",function(){if(TOPICS&&fromHash()){render();window.scrollTo(0,0);}});
-function go(v){
-  if(v==="world")S.view="world";
-  else if(v==="cat")S.view="cat";
-  else if(v.indexOf("reg:")===0){S.view="region";S.region=v.slice(4);}
-  render();window.scrollTo(0,0);
-  var heading=app.querySelector("h1");if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+function show(){
+  var back=!clicked;from=clicked?here:null;clicked=false;here=location.hash;read();render();
+  window.scrollTo(0,back?seenAt[here]||0:0);
+  if(!back){var h=S.tab&&innerWidth<900?document.getElementById("ph"):app.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
 }
+// change the address without adding a step to the back button
+function swap(hash){history.replaceState(null,"",hash);here=location.hash;read();render();}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+window.addEventListener("scroll",function(){if(here===location.hash)seenAt[here]=window.scrollY;},{passive:true});
+window.addEventListener("hashchange",show);
 app.addEventListener("click",function(e){
-  var b=e.target.closest("[data-panel],[data-close],[data-go],[data-reg],[data-topic],[data-door],[data-tab],[data-ms],[data-ml],[data-cs],[data-gloss]");
-  if(!b||b.disabled)return;
-  if(b.dataset.panel){document.getElementById(b.dataset.panel).showModal();return;}
-  if(b.hasAttribute("data-close")){b.closest("dialog").close();return;}
-  if(b.hasAttribute("data-go")){if(b.dataset.go)go(b.dataset.go);return;}
-  if(b.dataset.reg){go("reg:"+b.dataset.reg);return;}
-  if(b.dataset.topic){S.view="topic";S.topic=b.dataset.topic;S.door=b.dataset.pref||null;S.tab="intro";render();window.scrollTo(0,0);return;}
-  if(b.dataset.door){S.door=b.dataset.door;render();return;}
-  if(b.dataset.tab){S.tab=b.dataset.tab;render();app.querySelector('[data-tab="'+S.tab+'"]').focus();return;}
-  if(b.dataset.ms){S.mine.s=S.mine.s===b.dataset.ms?null:b.dataset.ms;saveMine();render();return;}
-  if(b.dataset.ml){S.mine.lv=S.mine.lv===b.dataset.ml?null:b.dataset.ml;saveMine();render();return;}
-  if(b.dataset.cs){S.catS=b.dataset.cs;render();return;}
-  if(b.hasAttribute("data-gloss")){S.gloss=!S.gloss;render();return;}
-});
-app.addEventListener("close",function(e){
-  if(!e.target.matches('.atlas-panel'))return;
-  var trigger=app.querySelector('[data-panel="'+e.target.id+'"]');
-  if(trigger)trigger.focus();
-},true);
-app.addEventListener("keydown",function(e){
-  var current=e.target.closest('[role="tab"][data-tab]');
-  if(current&&["ArrowLeft","ArrowRight","Home","End"].indexOf(e.key)>=0){
-    e.preventDefault();var tabs=Array.from(app.querySelectorAll('[role="tab"][data-tab]')),i=tabs.indexOf(current);
-    var next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
-    S.tab=tabs[next].dataset.tab;render();app.querySelector('[data-tab="'+S.tab+'"]').focus();return;
+  var b=e.target.closest('a[href^="#"],[data-door],[data-ms],[data-ml],[data-gloss],[data-part]');
+  if(!b)return;
+  if(b.tagName==="A"){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    var h=b.getAttribute("href");
+    if(h===location.hash){e.preventDefault();window.scrollTo(0,0);return;}
+    if(b.hasAttribute("data-up")&&from===h){e.preventDefault();history.back();return;}
+    if(b.dataset.kind&&(innerWidth>=900||S.tab)){ // moving between kinds of one topic: back still leads out of the topic
+      e.preventDefault();swap(h);
+      var p=document.getElementById("topic-panel"),y=p.getBoundingClientRect().top+window.scrollY-16;
+      if(innerWidth<900)window.scrollTo(0,0);else if(window.scrollY>y)window.scrollTo(0,y);
+      document.getElementById("ph").focus({preventScroll:true});return;
+    }
+    clicked=true;return;
   }
-  if(e.key!=="Enter"&&e.key!==" ")return;
-  var g=e.target.closest("g[data-reg]");
-  if(g){e.preventDefault();go("reg:"+g.dataset.reg);}
+  if(b.dataset.part){S.part=b.dataset.part;render();app.querySelector('[data-part="'+S.part+'"]').focus({preventScroll:true});return;}
+  if(b.dataset.door){S.mine.s=b.dataset.door;saveMine();
+    var c=C[S.topic]||{},keep=S.tab&&inside(topic(S.topic),c,b.dataset.door).some(function(k){return k.id===S.tab;});
+    swap("#t="+S.topic+"&s="+b.dataset.door+(keep?"&p="+S.tab:""));app.querySelector('[data-door="'+b.dataset.door+'"]').focus({preventScroll:true});return;}
+  if(b.dataset.ms){S.mine.s=b.dataset.ms;saveMine();render();app.querySelector('[data-ms="'+S.mine.s+'"]').focus({preventScroll:true});return;}
+  if(b.dataset.ml){S.mine.lv=b.dataset.ml;saveMine();render();app.querySelector('[data-ml="'+S.mine.lv+'"]').focus({preventScroll:true});return;}
+  if(b.hasAttribute("data-gloss")){S.gloss=!S.gloss;render();Array.from(app.querySelectorAll("[data-gloss]")).forEach(function(x){if(x.offsetParent)x.focus({preventScroll:true});});}
 });
+app.addEventListener("toggle",function(e){if(e.target.dataset&&e.target.dataset.k)S.open[e.target.dataset.k]=e.target.open;},true);
 Promise.all([getJSON("data/topics.json"),getJSON("data/topic-resources.json"),getJSON("data/dept-practice.json"),getJSON("data/expression-bank.json").catch(function(){return E;})]).then(function(data){
-  REGIONS=data[0].regions;TOPICS=data[0].topics;R=data[1];D=data[2];E=data[3];fromHash();render();
-})
+  REGIONS=data[0].regions;TOPICS=data[0].topics;R=data[1];D=data[2];E=data[3];
+  // the few topics with their own page of text: read now, so the counts on the cards are right
+  return Promise.all(TOPICS.filter(function(t){return t.active;}).map(function(t){return getJSON("data/content/"+t.id+".json").then(function(j){C[t.id]=j;}).catch(function(){});}));
+}).then(show)
 .catch(function(){app.innerHTML='<p style="padding:24px">话题资料载入失败。若在本机测试，请用本地服务器打开（例如 python3 -m http.server），不要直接双击文件。</p>';});
 })();
