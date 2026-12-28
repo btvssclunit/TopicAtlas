@@ -1,10 +1,10 @@
 // The town around the walking area: land to the horizon, roads, HDB precincts on their own ground, the wooded hill, the MRT line and the hedge.
 // Every builder is a function of its own and can run by itself, in any order. Nothing here can be walked on.
-import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12290702';
-import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from './world.js?v=12290702';
-import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12290702';
-import { circles, boxes, movers } from './props.js?v=12290702';
-import { G, Paint, C } from './singapore.js?v=12290702';
+import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12290714';
+import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from './world.js?v=12290714';
+import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12290714';
+import { circles, boxes, movers } from './props.js?v=12290714';
+import { G, Paint, C } from './singapore.js?v=12290714';
 const { PI, sin, cos, abs, hypot, floor, round, min, max } = Math;
 
 const landY = (x, z) => inWorld(x, z) ? groundAt(x, z) : farY(x, z);
