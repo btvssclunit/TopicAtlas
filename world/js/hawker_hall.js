@@ -1,5 +1,5 @@
 // The inside of the 小贩中心: hall, stalls, food, furniture and signs. Pure building; the life and the buying are in hawker.js.
-import { T, G, Paint, MAT, soft } from './core.js?v=12281125';
+import { T, G, Paint, MAT, soft } from './core.js?v=12281158';
 const { PI, sin, cos } = Math;
 export const HALL = { x: 15, z0: -9.2, z1: 9.8, front: -6.1, side: 12.4 }, TOP = .68, SEAT = .38;
 export const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#f4e6c8', coral: '#e2604d', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#7a563a', steel: '#c3ced2', iron: '#59636b', ink: '#4a3a33', green: '#6fb35a', leaf: '#4f9a48', red: '#d8432f', blue: '#5a9fd0', stone: '#d9d2c4' };
@@ -67,6 +67,7 @@ export function stall(p, q, s, open) {
   if (!open) { for (let i = 0; i < 13; i++) bx(p, i % 2 ? '#c9d0cd' : '#b7c0be', 0, .02 + i * .15, -.1, w - .24, .148, .05); bx(p, K.iron, 0, .02, -.06, w - .24, .06, .07); return; }
   bx(p, '#eee3cb', 0, 0, -.32, w - .2, .6, .5); bx(p, c, 0, .1, -.065, w - .3, .36, .03); bx(p, K.steel, 0, .6, -.28, w - .2, .05, .66);
   bx(q, '#fff6d8', 0, 1.93, -.35, w - .5, .04, .1); bx(q, '#fff6d8', 0, 2.9, -1.9, w - .7, .04, .12);
+  { const x = -.45; bx(p, K.wood, x, .8, -.12, .62, .04, .4); for (const e of [-1, 1]) bx(p, K.wood, x + e * .28, .65, -.27, .04, .15, .06); } // the ledge where money and food change hands
   // shelves: bowls, sauces, boxes
   for (let i = 0; i < 6; i++) for (let k = 0; k < 4 + (i % 3); k++) cy(p, i % 2 ? CHINA : '#dcebe9', -1.15 + i * .42, 1.385 + k * .028, -2.62, .085, .03, 8, 1.25); for (let i = 0; i < 9; i++) { const X = -1.2 + i * .29, C = [K.red, '#5a3a25', K.gold, K.green][i % 4]; cy(p, C, X, 1.805, -2.62, .045, .15, 7); cy(p, K.white, X, 1.955, -2.62, .028, .035, 6); }
   // work top behind the counter
@@ -124,11 +125,18 @@ export class Signs {
     at('halal', 0, 1728, 440, 125, '#1f7a52', [[D.tray.halal + ' HALAL', 60, .34], ['归还盘子 Tray Return', 34, .76]]); at('no', 0, 1856, 440, 125, '#b5552f', [[D.tray.no + ' NON-HALAL', 52, .34], ['归还盘子 Tray Return', 34, .76]]); at('name', 444, 1728, 700, 125, K.coral, [['小贩中心', 78, .36], ['HAWKER CENTRE', 34, .8]]); at('tip', 444, 1856, 340, 190, '#fff3d9', [['吃完请归还盘子', 42, .22], ['Please return your tray', 24, .48], ['谢谢！', 44, .76]], K.ink); at('wash', 788, 1856, 356, 190, '#dff0ef', [['先洗手，再吃饭', 44, .32], ['Wash your hands', 30, .68]], K.ink);
     for (let i = 0; i < 14; i++) at('t' + i, 1148 + (i % 7) * 128, 1728 + (i / 7 | 0) * 128, 126, 126, '#fff8ea', [[String(i + 1), 76, .52]], '#3a7f7d'); at('chair', 1148, 1984, 380, 62, '#3f7fb8', [['轮椅位置', 40, .52]]);
     let pic = c; if (small) { pic = document.createElement('canvas'); pic.width = pic.height = 1024; pic.getContext('2d').drawImage(c, 0, 0, 1024, 1024); }
-    this.tex = new T.CanvasTexture(pic); this.tex.colorSpace = T.SRGBColorSpace; this.tex.anisotropy = 8; this.mat = new T.MeshBasicMaterial({ map: this.tex }); this.L = {};
+    this.tex = new T.CanvasTexture(pic); this.tex.colorSpace = T.SRGBColorSpace; this.tex.anisotropy = 8;
+    // the stalls' own boards, each different, as in a real hawker centre (Codex study, 28 Dec 2026: docs/20261228_摊位招牌_研究.md), with a narrow price panel beside them
+    const art = new Image(); art.onload = () => { if (this.gone) return; D.stalls.forEach((s, i) => { const x = (i % 2) * 1024, y = (i >> 1) * 288, on = open.includes(s.id), px = x + 764, w = 252; g.fillStyle = '#a07a52'; g.fillRect(x, y, 1024, 288); g.drawImage(art, (i % 3) * 748, (i / 3 | 0) * 272, 748, 272, x + 8, y + 8, 748, 272); g.fillStyle = on ? '#fffaf0' : '#e5ded0'; g.fillRect(px, y + 8, w, 272);
+      g.fillStyle = '#3d4a4f'; g.fillRect(px, y + 8, w, 42); fit('#01-' + String(i + 1).padStart(2, '0'), px + w / 2, y + 31, w - 20, 30, { a: 'center', c: '#fff' });
+      if (!on) { fit(D.ui.shut, px + w / 2, y + 130, w - 30, 62, { a: 'center', c: '#8a7362' }); const [a, b] = [s.hours.slice(0, s.hours.indexOf('到')), s.hours.slice(s.hours.indexOf('到'))]; fit(a, px + w / 2, y + 200, w - 20, 26, { a: 'center', c: '#8a7362', w: 700 }); fit(b, px + w / 2, y + 236, w - 20, 26, { a: 'center', c: '#8a7362', w: 700 }); return; }
+      const H = s.halal === 'halal' ? 44 : 0, L = s.dishes.slice(0, 5), h = (222 - H) / Math.max(4, L.length); L.forEach((d, k) => { const Y = y + 56 + h * (k + .5); fit(d.zh, px + 10, Y, 142, Math.min(38, h * .8)); fit(d.picks ? '$1.80+' : '$' + (d.price[0] / 100).toFixed(2), px + w - 10, Y, 86, 30, { a: 'right', c: '#c14a38' }); }); if (H) { g.fillStyle = '#1f7a52'; g.fillRect(px, y + 238, w, 42); fit(D.tray.halal + ' HALAL', px + w / 2, y + 261, w - 30, 28, { a: 'center', c: '#fff' }); } });
+      if (pic !== c) pic.getContext('2d').drawImage(c, 0, 0, 1024, 1024); this.tex.needsUpdate = true; }; art.src = new URL('../art/hawker-signs.webp', import.meta.url).href;
+    this.mat = new T.MeshBasicMaterial({ map: this.tex }); this.L = {};
   }
   put(group, name, x, y, z, w, h, yaw = 0, tilt = 0) { const [a, b, c, d] = this.cell[name], L = this.L[group] ||= { p: [], u: [] }, e = new T.Euler(tilt, yaw, 0, 'YXZ'), v = new T.Vector3(); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { v.set(i * w / 2, j * h / 2, 0).applyEuler(e); L.p.push(x + v.x, y + v.y, z + v.z); L.u.push((a + (i + 1) / 2 * c) / 2048, 1 - (b + (1 - j) / 2 * d) / 2048); } }
   mesh(group) { const L = this.L[group]; if (!L) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(L.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(L.u, 2)); return new T.Mesh(g, this.mat); }
-  dispose() { this.tex.dispose(); this.mat.dispose(); }
+  dispose() { this.gone = 1; this.tex.dispose(); this.mat.dispose(); }
 }
 export const FLOOR = () => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = R(11); g.fillStyle = '#cbbd9f'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) { g.fillStyle = ['#ece3cf', '#e4d9c1', '#e6dcc6', '#ebe1cb'][i]; g.fillRect((i % 2) * 128 + 1, (i >> 1) * 128 + 1, 126, 126); } for (let i = 0; i < 90; i++) { g.fillStyle = ['#c9b795', '#fffaf0', '#d59a80', '#9fbdb6'][i % 4]; g.globalAlpha = .45; g.fillRect(r() * 252, r() * 252, 2 + r() * 3, 2 + r() * 2); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(HALL.x * 2 / 1.6, (HALL.z1 - HALL.z0) / 1.6); t.anisotropy = 4; return soft({ plain: 1, pic: 1 }, { vertexColors: false, map: t }); };
 let gm; export const solid = () => MAT.body, glowing = () => gm ||= soft({ plain: 1, glow: 1 });

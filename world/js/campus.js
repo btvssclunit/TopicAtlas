@@ -1,11 +1,11 @@
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12281125';
-import { groundAt } from './world.js?v=12281125';
-import { circles, boxes, movers as shared } from './props.js?v=12281125';
+import { T, G, Paint, MAT, soft } from './core.js?v=12281158';
+import { groundAt } from './world.js?v=12281158'; import { nameWall } from './schoolsign.js?v=12281158';
+import { circles, boxes, movers as shared } from './props.js?v=12281158';
 
-const K = { white: '#f4e9d0', shade: '#dccdae', green: '#94744a', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
+const K = { white: '#f3ecdd', shade: '#cdbfb6', green: '#a39086', mesh: '#98a3a4', pin: '#f4d02e', pin2: '#2f45a5', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
 const unit = new T.BoxGeometry(1, 1, 1).toNonIndexed();
 const box = (p, c, x, y, z, w, h, d, o) => p.add(unit, c, [x, y + h / 2, z], { j: .015, grad: [.93, 1.03], ...o, s: [w, h, d] }); // 12 triangles
@@ -21,9 +21,10 @@ function ring(p, c, x, z, r, w, lift, a0 = 0, a1 = PI * 2) {
   for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1) / n; for (const v of [P(a, r - w), P(b, r - w), P(a, r), P(a, r), P(b, r - w), P(b, r)]) { p.p.push(...v); p.n.push(0, 1, 0); p.c.push(col.r, col.g, col.b); } }
 }
 function signTexture() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#f6ecd6'; g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = '#1d5c49'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 200px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('百德中学', 512, 262);
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), t = new T.CanvasTexture(c); g.fillStyle = '#f7f3e9'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#2f5648'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  const line = (s, y, big, wide) => { const parts = s.split(' ').flatMap(w => [[w[0], big], [w.slice(1), big * .78], [' ', big * .8]]).slice(0, -1), f = q => `700 ${q}px Georgia, "Times New Roman", serif`; let L = 0; for (const [a, q] of parts) { g.font = f(q); L += g.measureText(a).width; } const k = Math.min(1, wide / L); let x = (1024 - L * k) / 2; for (const [a, q] of parts) { g.font = f(q * k); g.fillText(a, x, y); x += g.measureText(a).width; } }; line('BUKIT VIEW', 385, 110, 640); line('SECONDARY SCHOOL', 488, 110, 960);
+  const m = new Image(); m.onload = () => { g.drawImage(m, 512 - 135, 12, 270, 270); t.needsUpdate = true; }; m.src = new URL('../art/bvss-crest.webp', import.meta.url).href;
+  t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
 export function buildCampus(scene) {
@@ -49,7 +50,7 @@ export function buildCampus(scene) {
   const sx = -15.2, sw = 6.8, sz = -11.2, sb = 3.7;
   const slab = G.rbox(sw, 5.4, 3.6, .07).clone(), a = slab.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) a.setY(i, a.getY(i) + (a.getX(i) / sw + .5) * 1.15); // the top edge slants up to one side
   p.add(slab, K.white, [sx, sb + 2.7, sz], { j: 0, grad: [.96, 1.03] });
-  for (const x of [-2.95, 0, 2.95]) for (const z of [1.35, -1.2]) { if (!x && z > 0) continue; p.box(K.white, sx + x, 0, sz + z, .46, sb + .1, .46, .05); post(sx + x, sz + z, .32); }
+  for (const x of [-2.95, 0, 2.95]) for (const z of [1.35, -1.2]) { if (!x && z > 0) continue; p.box(K.white, sx + x, 2.6, sz + z, .44, sb - 2.5, .44, .04).box(K.pin, sx + x, .6, sz + z, .46, 2.1, .46, .04).box(K.pin2, sx + x, 0, sz + z, .5, .62, .5, .04); post(sx + x, sz + z, .32); }
   box(p, K.shade, sx, 0, sz, sw + .4, .1, 4.4); box(p, K.green, sx, .1, -13.1, 3.4, 2.7, .1); box(g, '#cfe6e4', sx - .78, .15, -13.02, 1.4, 2.4, .06); box(g, '#cfe6e4', sx + .78, .15, -13.02, 1.4, 2.4, .06); box(g, '#fff0c4', sx, sb - .06, sz, 4.6, .05, .5);
   p.box(K.white, sx - 4.6, 0, -14.6, 2.3, S * 4 + 2.6, 3.4, .08); for (let k = 0; k < 7; k++) for (const s of [-.5, .5]) box(g, k % 2 ? K.glass2 : '#6aaed2', sx - 4.6 + s, .5 + k * 1.75, -12.88, .92, 1.62, .06);
   const sg = new T.PlaneGeometry(sw - .5, 3.1).toNonIndexed(); sg.setAttribute('color', new T.Float32BufferAttribute(new Array(sg.attributes.position.count * 3).fill(1), 3));
@@ -96,9 +97,9 @@ export function buildCampus(scene) {
 
   /* ---------- the front of the school: a low fence, an open gate, a paved way to the porch. The full campus is behind it (js/bvss.js) ---------- */
   p.o = f.o = [0, 0, 0]; const fz = 5.4, ga = -21, gb = -15; drape(fl, K.tile, ga + .4, gb - .4, fz, 9, .06); drape(fl, K.tile, -19.4, -16.6, -9.2, fz, .06); drape(fl, K.tile, -31, -4.6, -9.6, -7.4, .055);
-  for (const [a, b] of [[-41.6, -34], [-30.2, ga], [gb, -3]]) { // the gap at -32 is the town footpath
-    const n = Math.round((b - a) / 2.2), w = (b - a) / n; for (let i = 0; i < n; i++) { const x0 = a + i * w, xm = x0 + w / 2, y = groundAt(xm, fz); p.box(K.white, x0, y - .3, fz, .26, 1.9, .26, .03); box(p, '#cfc8b8', xm, y - .3, fz, w, .75, .18); for (const h of [.7, 1.4]) box(p, K.green, xm, y + h, fz, w, .06, .06); for (let k = 0; k < 5; k++) box(p, K.green, x0 + (k + .5) * w / 5, y + .45, fz, .05, .95, .05); for (const q of [-.55, .55]) f.ball(K.hedge, xm + q, y + .34, fz - .75, [.68, .5, .48], { grad: [.7, 1.2] }, 1); } solid(a, b, fz - .2, fz + .2); }
-  for (const x of [ga, gb]) { const y = groundAt(x, fz); p.box(K.white, x, y - .3, fz, .95, 3.7, .95, .06).box(K.green, x, y + 3.4, fz, 1.15, .2, 1.15, .04); post(x, fz, .55); } { const y = groundAt(-18, fz) + 3.05; p.box(K.white, -18, y, fz, 6.4, 1.15, .5, .05); const w = new T.PlaneGeometry(4.6, .98).toNonIndexed(); w.setAttribute('color', new T.Float32BufferAttribute(new Array(w.attributes.position.count * 3).fill(1), 3)); const t = signTexture(); t.repeat.set(1, .43); t.offset.set(0, .27); const m = new T.Mesh(w, soft({ see: 1 }, { map: t })); m.position.set(-18, y + .58, fz + .27); group.add(m); }
+  for (const [a, b] of [[-41.6, -34], [-30.2, ga], [-7.3, -3]]) { // the gap at -32 is the town footpath
+    const n = Math.round((b - a) / 2.2), w = (b - a) / n; for (let i = 0; i < n; i++) { const x0 = a + i * w, xm = x0 + w / 2, y = groundAt(xm, fz); p.box(K.mesh, x0, y - .3, fz, .14, 2.1, .14, .02); box(p, '#cfc8b8', xm, y - .3, fz, w, .75, .18); for (const h of [.5, 1.05, 1.6]) box(p, K.mesh, xm, y + h, fz, w, .05, .05); for (let k = 0; k < 9; k++) box(p, K.mesh, x0 + (k + .5) * w / 9, y + .45, fz, .03, 1.2, .03); for (const q of [-.55, .55]) f.ball(K.hedge, xm + q, y + .34, fz - .75, [.68, .5, .48], { grad: [.7, 1.2] }, 1); } solid(a, b, fz - .2, fz + .2); }
+  for (const x of [ga, gb]) { const y = groundAt(x, fz); p.box(K.green, x, y - .3, fz, .5, 2.6, .5, .04); post(x, fz, .4); } { const x = -11, y = groundAt(x, fz), w = nameWall(); w.position.set(x, y - .02, fz + .1); group.add(w); solid(-14.7, -7.3, fz - .15, fz + .4); }
   p.o = f.o = g.o = [0, Y, 0];
 
   for (const [q, m, sh] of [[p, MAT.solid, true], [g, MAT.glow, false], [f, MAT.leaf, true], [fl, soft({}), false]]) { const o = q.mesh(m, sh); o.userData.campus = 1; group.add(o); }

@@ -1,9 +1,9 @@
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12281125';
-import { FLORA, PARTS } from './flora.js?v=12281125';
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12281125';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12281158';
+import { FLORA, PARTS } from './flora.js?v=12281158'; import { nameWall } from './schoolsign.js?v=12281158'; let gateWall = null;
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12281158';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f6f1e6', wall: '#eee7da', shade: '#cdbfb6', ledge: '#f7f3e9', speck: '#dedfda', green: '#a39086', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#2f9b57', red: '#b04338', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
@@ -251,7 +251,7 @@ function cars(P, Gd, plants) { // drive and car park along the road side
 }
 function fence(P, plants) { // the road side: a plain fence and an open way in. No gate details
   const z = 45.8; for (const [a, b] of [[-63, -6], [2, 65]]) { P.b('#c9c4b6', (a + b) / 2, 0, z, b - a, .45, .3).b(K.green, (a + b) / 2, 1.72, z, b - a, .07, .07).b(K.green, (a + b) / 2, .62, z, b - a, .07, .07); for (let x = a + .1; x <= b; x += .42) P.b(K.green, x, .45, z, .045, 1.35, .045, { l: 'd' }); for (let x = a; x <= b + .1; x += (b - a) / Math.round((b - a) / 4)) P.b(K.ledge, x, 0, z, .34, 2, .34); solid(a, b, z - .2, z + .2, 0, 2, { cam: 0 }); }
-  for (const x of [-6, 2]) P.b(K.ledge, x, 0, z, .8, 2.7, .8, { g: [.88, 1.03] }).b(K.green, x, 2.7, z, .95, .16, .95); P.b(K.ledge, 5.6, 0, z + .1, 6, 1.7, .5).sign('百德中学', 5.6, .92, z + .37, 4.2, 1, { bg: K.ledge, fg: '#1f5f4b', px: 60, f: .8 }).sign('百德中学', 5.6, .92, z - .17, 4.2, 1, { bg: K.ledge, fg: '#1f5f4b', px: 60, f: .8, ry: PI });
+  for (const x of [-6, 2]) P.b(K.ledge, x, 0, z, .8, 2.7, .8, { g: [.88, 1.03] }).b(K.green, x, 2.7, z, .95, .16, .95); gateWall = [6.6, z + .2]; P.solid(2.4, 10.3, z - .2, z + .5, 0, 2.5);
 }
 
 /* ---------- 图书馆 Learning Hub: the room is made on the first visit; from outside there is only dark glass ---------- */
@@ -402,6 +402,7 @@ export function buildBvss({ scene, tier }) {
   { const g = new T.PlaneGeometry(2.1, 1.4, 8, 1), c = document.createElement('canvas'); c.width = 256; c.height = 171; FLAGSG(c.getContext('2d'), 256, 171); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; flagM = new T.Mesh(g, soft({ bvssflag: 1 }, { vertexColors: false, map: t, side: T.DoubleSide })); flagM.position.set(R.flag[0] + 1.1, R.flag[1] - .85, R.flag[2]); flagM.userData.base = g.attributes.position.array.slice(); root.add(flagM); }
   { const P = new Place('bowl'); P.b('#d98a4a', 0, 0, 0, .46, .025, .34).cyl('#fbf6ea', 0, .025, 0, .09, .13, .09).cyl('#e8b45a', 0, .1, 0, .115, .115, .015).cyl('#7fae52', .03, .11, .02, .05, .05, .012, { n: 7 }); bowl = P.L.s.mesh(MAT.solid); bowl.visible = false; root.add(bowl); }
   new T.TextureLoader().load(new URL('../art/bvss-crest.webp', import.meta.url).href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.7), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.name = 'crest'; m.position.set(-15, 10.2, 2.66); root.add(m); m.updateMatrixWorld(true); });
+  if (gateWall) { const w = nameWall(); w.position.set(gateWall[0], 0, gateWall[1]); root.add(w); }
   scene.add(root); root.updateMatrixWorld(true); fansTurn(0); root.visible = false; return { root };
 }
 // the painted board of each topic, in the shape main.js expects
