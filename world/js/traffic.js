@@ -1,10 +1,11 @@
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12282117';
-import * as W from './world.js?v=12282117';
-import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12282117';
-import { townRoadAt } from './townplan.js?v=12282117';
+import { T, Paint, G, MAT, patch, clamp, lerp } from './core.js?v=12282131';
+import * as W from './world.js?v=12282131';
+import { makeKerb, streetKerb, EDGE } from './kerb.js?v=12282131';
+import { townRoadAt } from './townplan.js?v=12282131';
+import { shell, vanShell, driverIn, paneMat, TOWN } from './carkit.js?v=12282131';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
 // outside the walking area the roads of js/townplan.js count too: no crossing there, so nobody on foot, ever
@@ -29,11 +30,12 @@ export const roadScenes = ({ stu, cast }) => [
 
 /* ---------- vehicles: no makes, no badges, no company colours ---------- */
 const GLASS = '#33464e', TYRE = '#2f2f33';
+const HATCH = { ...TOWN, w: 1.68, l: 3.5, sill: .85, roof: 1.42, a0: .82, a1: .3, c1: -1.25, c0: -1.5 }, plates = (p, a, b) => { for (const z of [a, b]) p.add(G.rbox(.5, .12, .03, .004), '#f4f1e6', [0, .42, z], { j: 0 }); };
 const VEH = {
-  car: { l: 3.9, w: 1.72, ax: 1.25, r: .31, draw(p, c) { const b = (k, x, y, z, w, h, d, r = .06) => p.add(G.rbox(w, h, d, r), k, [x, y, z], { grad: [.92, 1.05], j: .01 }); b('#4c4a4d', 0, .27, 0, 1.6, .16, 3.7, .04); b(c, 0, .56, 0, 1.72, .5, 3.9, .16); b(GLASS, 0, 1, -.18, 1.46, .5, 2.05, .16); b(c, 0, 1.26, -.2, 1.36, .08, 1.7, .03); for (const s of [-1, 1]) { b(c, s * .72, 1.02, -.22, .05, .46, .1, .01); b('#fff4c4', s * .62, .62, 1.94, .34, .14, .05, .02); b('#d8503c', s * .66, .66, -1.94, .28, .16, .05, .02); b(GLASS, s * .92, .92, .72, .16, .12, .08, .02); } b('#f4f1e6', 0, .42, 1.96, .5, .12, .02, .004); b('#f4f1e6', 0, .42, -1.96, .5, .12, .02, .004); } },
-  hatch: { l: 3.5, w: 1.68, ax: 1.12, r: .3, draw(p, c) { const b = (k, x, y, z, w, h, d, r = .06) => p.add(G.rbox(w, h, d, r), k, [x, y, z], { grad: [.92, 1.05], j: .01 }); b('#4c4a4d', 0, .27, 0, 1.56, .16, 3.3, .04); b(c, 0, .58, 0, 1.68, .54, 3.5, .18); b(GLASS, 0, 1.06, -.42, 1.46, .54, 2.1, .18); b(c, 0, 1.33, -.45, 1.36, .08, 1.8, .03); for (const s of [-1, 1]) { b(c, s * .72, 1.06, -.5, .05, .5, .12, .01); b('#fff4c4', s * .6, .66, 1.74, .3, .16, .05, .04); b('#d8503c', s * .7, .86, -1.73, .16, .34, .05, .02); b(GLASS, s * .9, .96, .46, .16, .12, .08, .02); } b('#f4f1e6', 0, .42, -1.76, .5, .12, .02, .004); } },
-  taxi: { l: 4, w: 1.74, ax: 1.28, r: .31, draw(p, c) { VEH.car.draw(p, c); const b = (k, x, y, z, w, h, d, r) => p.add(G.rbox(w, h, d, r), k, [x, y, z], { j: .01 }); b('#fffbe8', 0, 1.4, -.1, .72, .2, .24, .05); for (const s of [-1, 1]) b('#fff3d9', s * .87, .62, 0, .012, .16, 3.1, .005); } },
-  van: { l: 4.4, w: 1.86, ax: 1.42, r: .33, draw(p, c) { const b = (k, x, y, z, w, h, d, r = .06) => p.add(G.rbox(w, h, d, r), k, [x, y, z], { grad: [.94, 1.04], j: .01 }); b('#4c4a4d', 0, .28, 0, 1.7, .16, 4.2, .04); b(c, 0, 1.1, -.34, 1.86, 1.5, 3.7, .12); b(c, 0, .72, 1.4, 1.84, .74, 1.6, .16); b(GLASS, 0, 1.36, 1.5, 1.62, .54, .5, .1); b('#3a9f9b', 0, .82, -.4, 1.88, .16, 3.5, .02); for (const s of [-1, 1]) { b(GLASS, s * .92, 1.4, 1.02, .05, .46, .66, .02); b('#fff4c4', s * .7, .72, 2.2, .28, .2, .05, .02); b('#d8503c', s * .82, .8, -2.2, .14, .34, .05, .02); b(GLASS, s * 1, 1.24, 1.62, .16, .24, .08, .02); } b(GLASS, 0, 1.44, -2.19, 1.3, .44, .03, .01); b('#f4f1e6', 0, .48, 2.22, .5, .12, .02, .004); } }
+  car: { l: 3.9, w: 1.72, ax: 1.25, r: .31, draw(p, c, g, i) { driverIn(p, TOWN, shell(p, g, c, TOWN), i); plates(p, 1.98, -1.98); } },
+  hatch: { l: 3.5, w: 1.68, ax: 1.12, r: .3, draw(p, c, g, i) { driverIn(p, HATCH, shell(p, g, c, HATCH), i); plates(p, 1.78, -1.78); } },
+  taxi: { l: 4, w: 1.74, ax: 1.28, r: .31, draw(p, c, g, i) { VEH.car.draw(p, c, g, i); const b = (k, x, y, z, w, h, d, r) => p.add(G.rbox(w, h, d, r), k, [x, y, z], { j: .01 }); b('#fffbe8', 0, 1.5, -.3, .72, .2, .24, .05); for (const s of [-1, 1]) b('#fff3d9', s * .87, .62, 0, .012, .16, 3.1, .005); } },
+  van: { l: 4.4, w: 1.86, ax: 1.42, r: .33, draw(p, c, g, i) { vanShell(p, g, c, i); plates(p, 2.22, -2.22); } }
 };
 const FLEET = [['car', '#f7f4ea', 8], ['taxi', '#7a6bb0', 7.6], ['van', '#fffaf0', 7], ['hatch', '#d9604e', 7.8], ['car', '#6f95ab', 8.2]];
 
@@ -52,7 +54,7 @@ export function initTraffic(ctx) {
   /* ---------- the cars ---------- */
   const group = new T.Group(); group.name = 'traffic'; scene.add(group); const cars = [], n = tier === 'low' ? 4 : 5;
   const wp = new Paint(); wp.add(G.cyl(1, 1, 16), TYRE, [0, 0, 0], { s: [.32, .2, .32], r: [0, 0, PI / 2], j: 0 }).add(G.cyl(1, 1, 10), '#c9ced0', [0, 0, 0], { s: [.18, .215, .18], r: [0, 0, PI / 2], j: 0 }); for (let i = 0; i < 5; i++) wp.add(G.rbox(.225, .05, .3, .01), '#8d9497', [0, 0, 0], { r: [i * PI / 5, 0, 0], j: 0 }); const wheels = new T.InstancedMesh(wp.geometry(), MAT.pass, n * 4); wheels.frustumCulled = false; group.add(wheels);
-  for (let i = 0; i < n; i++) { const [k, c, top] = FLEET[i], v = VEH[k], p = new Paint(); v.draw(p, c); const m = p.mesh(MAT.pass, tier === 'high'); m.rotation.order = 'YXZ'; if (k === 'taxi') { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 32; const g = cv.getContext('2d'); g.fillStyle = '#fff6cf'; g.fillRect(0, 0, 128, 32); g.fillStyle = '#4a3a33'; g.font = '900 27px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAXI', 64, 17); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; for (const s of [0, PI]) { const q = new T.Mesh(new T.PlaneGeometry(.62, .155), patch(new T.MeshBasicMaterial({ map: t }), { plain: 1 })); q.position.set(0, 1.4, -.1 + (s ? -.125 : .125)); q.rotation.y = s; m.add(q); } } group.add(m); cars.push({ m, k, len: v.l, ax: v.ax, r: v.r, top, s: 0, v: 0, roll: 0, x: 0, z: 0, yaw: 0, still: 0 }); }
+  for (let i = 0; i < n; i++) { const [k, c, top] = FLEET[i], v = VEH[k], p = new Paint(), gl = new Paint(); v.draw(p, c, gl, i); const m = p.mesh(MAT.pass, tier === 'high'); m.add(gl.mesh(paneMat(), false)); m.rotation.order = 'YXZ'; if (k === 'taxi') { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 32; const g = cv.getContext('2d'); g.fillStyle = '#fff6cf'; g.fillRect(0, 0, 128, 32); g.fillStyle = '#4a3a33'; g.font = '900 27px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAXI', 64, 17); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; for (const s of [0, PI]) { const q = new T.Mesh(new T.PlaneGeometry(.62, .155), patch(new T.MeshBasicMaterial({ map: t }), { plain: 1 })); q.position.set(0, 1.5, -.3 + (s ? -.125 : .125)); q.rotation.y = s; m.add(q); } } group.add(m); cars.push({ m, k, len: v.l, ax: v.ax, r: v.r, top, s: 0, v: 0, roll: 0, x: 0, z: 0, yaw: 0, still: 0 }); }
   const bus = { len: 7.6, s: 0, v: 0, on: false, bus: 1 }, all = [...cars, bus];
   const gapTo = (f, me_) => { let g = LEN, q = null; for (const o of all) { if (o === me_ || o === bus && !bus.on) continue; const d = ahead(f, o.s - o.len / 2); if (d < g && d < LEN - 12) { g = d; q = o; } } return [g, q]; };
   { // spread along the road, never on a crossing and never on the bus

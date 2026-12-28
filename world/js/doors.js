@@ -4,7 +4,7 @@
 // To add a door: one line in DOORS, { id, at: [x, z] where the student stands, area: [x0, x1, z0, z1] of the building, pic, label?, sign: [side, up] to move the sign clear of a name board, out: how far the doorway stands before the wall }.
 // pic is the picture of what is inside. If art/st-<pic>.webp exists it is used, otherwise the drawing below.
 // One draw call for all doors together.
-import { T, U } from './core.js?v=12282117';
+import { T, U } from './core.js?v=12282131';
 
 export const DOORS = [
   { id: 'cc', at: [54, 28.8], area: [47.5, 65, 14, 28.2], pic: 'dance', sign: [0, 1.75] },
