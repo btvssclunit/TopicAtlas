@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12281046';
-import { makeMarker } from './beacon.js?v=12281046'; import { crown } from './talkers.js?v=12281046';
-import { initDoors } from './doors.js?v=12281046'; import { STAGES, STATION } from './farstage.js?v=12281046';
+import { T, bendAt } from './core.js?v=12281125';
+import { makeMarker } from './beacon.js?v=12281125'; import { crown } from './talkers.js?v=12281125';
+import { initDoors } from './doors.js?v=12281125'; import { STAGES, STATION } from './farstage.js?v=12281125';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
