@@ -1,7 +1,7 @@
 // 机舱: the aerobridge, finding the seat, the flight and the people on board. Used by js/journeys.js, which owns the cards, the clock and the way home.
 // Everything is built on boarding and thrown away on leaving. All text is in data/cabin.json. See docs/flight_integration.md.
 // The nose of the plane points to -z. Row numbers grow towards +z. Seats A B C are on the left (-x), D E F on the right (+x).
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12282250';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12282308';
 
 const { PI, sin, cos, min, max, abs, floor, hypot } = Math, ROWS = [8, 9, 10, 11, 12, 13, 14, 15], P0 = -5.1, PITCH = 1.28, rowZ = r => P0 + (r - 8) * PITCH, SX = { A: -1.99, B: -1.37, C: -.75, D: .75, E: 1.37, F: 1.99 }, TOP = .35, WALL = 2.42, DOOR = -8;
 const K = { shell: '#f6f1e6', shell2: '#e7e0d1', seat: '#2f7f8c', seat2: '#276a76', head: '#f2dfb8', aisle: '#8a6d74', floor: '#a58a8c', trim: '#c9a35d', dark: '#2b3440', steel: '#c4ccd0', cream: '#fff3d9', coral: '#e2604d', gold: '#f4bf4b', teal: '#3a918f' };
@@ -105,8 +105,8 @@ export function cabinShow(kit) {
     async greet() { // the bridge, then the door; the seat is read from the boarding pass
       view(-9.6, 2.15, DOOR + .1, -4, 1.15, DOOR); kit.cut(); face(PI / 2); caption(u.bridge); cA.n = 1; const w = go(-3.4, DOOR); await w; view(1.5, 1.95, DOOR + 1.35, -1.15, 1.32, DOOR - .35); kit.cut(); await go(-1.5, DOOR + .1); face(PI / 2 + .4); caption(''); cA.p.wave = 1.2; view(1.5, 1.95, DOOR + 1.35, -1.15, 1.32, DOOR - .35);
       if (kit.chair()) { await ask({ who: cA.d.name, job: cA.d.who, text: D.chair.text, say: true, cls: 'cab', opts: [{ t: kit.D.ui.ok, c: 'main' }] }); return 'ride'; }
-      const near = S.letter === 'A' || S.letter === 'F' ? D.greet.near : D.greet.aisle, wr = S.letter === 'A' ? 'C' : 'D', opt = (row, letter, by) => t(D.greet.opt, { row, letter, by }), L = [[opt(S.row, S.letter, near), 1], [opt(S.row, wr, D.greet.aisle)], [opt(S.row + 10, S.letter, near)]].sort((a, b) => a[0].length + a[0].charCodeAt(3) - b[0].length - b[0].charCodeAt(3)); if (S.row % 2) L.reverse();
-      await ask({ who: cA.d.name, job: cA.d.who, text: D.greet.text, say: true, help: D.greet.help, grid: 'one', cls: 'cab', html: kit.passSlip(), opts: L.map(q => ({ t: q[0] })), check: i => !!L[i][1] || D.greet.no }); caption(D.greet.ok); await wait(.2); await go(0, DOOR + .1); caption(''); },
+      const by = S.letter === 'A' || S.letter === 'F' ? D.greet.near : D.greet.aisle; // she looks at the pass and tells you, as on a real plane; the student listens for the row and then finds it
+      await ask({ who: cA.d.name, job: cA.d.who, text: t(D.greet.text, { row: S.row, by }), say: true, help: D.greet.help, cls: 'cab slim', html: kit.passSlip(), opts: [{ t: kit.D.ui.cont, c: 'main' }] }); await kit.line2(D.greet.mine); caption(D.greet.ok); await wait(.2); await go(0, DOOR + .1); caption(''); },
     async find() { if (kit.chair()) return; // walk along the aisle and read the row numbers
       cA.x = -1.75; cA.z = DOOR - 1.2; cA.yaw = .6; R.seatZ = sz; kit.place(0, -5.2); face(0); free(); kit.clearCard(); R.walk = 1; setMode('play'); kit.chips(); caption(t(u.walkTip)); await every(() => R.found); caption(''); },
     async bag() { R.walk = 0; setMode('inn'); if (!kit.chair()) { const x = m * .2; await go(0, sz).catch(e => { throw e; }); view(m * -1.2, 1.95, sz - 2, m * .9, 1.35, sz); const i = await ask({ text: D.bag.text, say: true, grid: 'two', cls: 'cab', opts: D.bag.opts.map(q => ({ t: q })) }); if (i === 0) me().wave = 1; sfx.get?.(); caption(D.bag.re[i]); await wait(1.7); caption(''); void x; } else { await kit.curtain('', '', () => { sitDown(); front(); kit.cut(); }); cA.x = 0; cA.z = sz - .55; cA.yaw = m > 0 ? PI / 2 : -PI / 2; const i = await talk(cA, D.chair.ask, D.chair.opts); await reply(cA, D.chair.re[i]); } },

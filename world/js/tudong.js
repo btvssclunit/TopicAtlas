@@ -1,5 +1,5 @@
 // The tudong of the town's Malay ladies, shaped on 云帆's head: smooth over the head, close round the face, falling over neck, shoulders and chest.
-import { lerp, clamp, smooth } from './core.js?v=12282250';
+import { lerp, clamp, smooth } from './core.js?v=12282308';
 const { PI, sin, cos, hypot, atan2, acos, min, max } = Math;
 // The sculpted one (28 Dec 2026, after Google pictures, Codex's drawing and one Tripo run) comes with models/yunfan_hair.glb: folds across the chest, one end over the shoulder. Until that file is here, the simple one below is shown.
 export const sculpted = Y => !!(Y.parts.tudung0 && Y.parts.tudung1 && Y.parts.tudung2);

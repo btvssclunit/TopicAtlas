@@ -26,3 +26,5 @@ body.acting :is(#dlg,#act,#jump,#toast){display:none!important}
 @media(max-height:480px){#ffwd{bottom:10px;height:44px}#dlg .picks .go{min-height:52px;font-size:17px}#dlg .now{font-size:20px}}
 /* these two carry their own sticker already */
 #dlg .row .say::before{display:none}#dlg .pk .ear{background-image:none!important}
+
+.lone:not(.mine-now) :is(.opts,.qo){display:none!important}.lone.mine-now>:not(.opts):not(.qo){display:none!important}.lone.mine-now :is(.opts,.qo){display:block!important;margin:0}.lone.mine-now :is(.opts,.qo) button{display:block!important;width:100%;background:none!important;box-shadow:none!important;border:0!important;outline:0!important;text-align:left;font-size:20px;line-height:1.6;color:var(--ink,#4a3a33);padding:8px 4px;min-height:84px}.lone.mine-now button b{display:table;background:#2a9d8f;color:#fff;border-radius:99px;padding:2px 14px;font-size:16px;margin-bottom:8px}

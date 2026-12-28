@@ -1,8 +1,8 @@
 // 小贩中心: a walk-in hawker centre full of people, where the student buys, eats and gives back the tray in Chinese.
 // Words and prices: data/hawker.json (待审). The building itself: hawker_hall.js. Money here is play money only.
-import { T, U, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12282250';
-import { Troupe, strike as bend, HOLD, ACT, periodOf } from './life.js?v=12282250';
-import * as H from './hawker_hall.js?v=12282250';
+import { T, U, Paint, MAT, lerp, clamp, smooth } from './core.js?v=12282308';
+import { Troupe, strike as bend, HOLD, ACT, periodOf } from './life.js?v=12282308';
+import * as H from './hawker_hall.js?v=12282308';
 
 const KEY = 'topicatlas3d.hawker.v1', OX = 450, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max, abs } = Math, { HALL, TOP, SEAT } = H;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), turn = (a, b) => atan2(sin(a - b), cos(a - b)), pick = L => L[Math.random() * L.length | 0];
@@ -64,7 +64,7 @@ export function initHawker(ctx) {
   const bar = mk('hk-bar', '<button class="go"></button><button class="bk"></button><button class="nt"></button><span class="pu" role="status"></span>'), talk = mk('hk-talk'), card = mk('hk-word'), veil = mk('hk-veil', '<i></i><i></i><b></b>'), bub = mk('hk-bub'); talk.setAttribute('role', 'dialog');
   const Bq = q => bar.querySelector(q); Bq('.go').onclick = () => { sfx.tap?.(); leave(); }; Bq('.bk').onclick = () => { if (getMode() === 'play' && !busy) book(); }; Bq('.nt').onclick = () => { if (getMode() === 'play' && !busy) noteSheet(); };
   let ST = {}, words = null, wordRe = null;
-  const ready = fetch('data/hawker.json?v=12282250').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => {
+  const ready = fetch('data/hawker.json?v=12282308').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => {
     D = j; D.stalls.forEach((s, i) => { s.n = i + 1; ST[s.id] = s; for (const d of s.dishes) d.st = s.id; }); words = { ...D.words }; for (const s of D.stalls) for (const d of s.dishes) { words[d.zh] ||= [d.py, '', d.en]; for (const p of d.picks || []) words[p[0]] ||= [p[1], '', p[2]]; } for (const w of D.terms) words[w[0]] ||= [w[1], w[3], w[2]];
     wordRe = new RegExp('(' + Object.keys(words).sort((a, b) => b.length - a.length).join('|') + ')', 'g'); Bq('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; Bq('.go').setAttribute('aria-label', D.ui.leave); Bq('.bk').textContent = D.ui.book; Bq('.nt').textContent = D.ui.note; purse();
   }).catch(e => { dead = true; ring.visible = false; console.warn('hawker.json', e); });
@@ -112,7 +112,7 @@ export function initHawker(ctx) {
   const never = new Promise(() => { });
   // tell: one line and a 继续 button. ask: one line and full sentences to say back.
   function tell(who, text, o = {}) { const n = run; return new Promise(r => { const b = box(who, text, `<div class="row"><button class="next" type="button">${esc(o.next || D.ui.next)}</button></div>`, o), x = b.querySelector('.next'); x.onclick = () => { if (skip()) return; sfx.tap?.(); hush(); if (live(n)) r(); }; x.focus({ preventScroll: true }); }); }
-  function ask(who, text, opts, o = {}) { const n = run; return new Promise(r => { const b = box(who, text, `<div class="opts${opts.length > 4 ? ' many' : ''}">${opts.map((q, i) => `<button type="button"${q[1] ? ` class="${q[1]}"` : ''}><i>${i + 1}</i>${esc(q[0])}</button>`).join('')}</div>`, o); [...b.querySelectorAll('.opts button')].forEach((x, i) => x.onclick = () => { skip(); sfx.tap?.(); hush(); if (live(n)) r(i); }); b.querySelector('button')?.focus({ preventScroll: true }); }); }
+  function ask(who, text, opts, o = {}) { if (opts.length === 1 && /[。！？]$/.test(opts[0][0])) return tell(who, text, o).then(() => 0); const n = run; return new Promise(r => { const b = box(who, text, `<div class="opts${opts.length > 4 ? ' many' : ''}">${opts.map((q, i) => `<button type="button"${q[1] ? ` class="${q[1]}"` : ''}><i>${i + 1}</i>${esc(q[0])}</button>`).join('')}</div>`, o); [...b.querySelectorAll('.opts button')].forEach((x, i) => x.onclick = () => { skip(); sfx.tap?.(); hush(); if (live(n)) r(i); }); b.querySelector('button')?.focus({ preventScroll: true }); }); }
   const shut = () => { talk.hidden = card.hidden = true; line = null; hush(); }, free = () => { shut(); clearDeal(); trayG.visible = true; act = null; shot = null; if (getMode() === 'inn') setMode('play'); };
   card.addEventListener('click', e => { const b = e.target.closest('.hk-en'); if (b) { e.stopPropagation(); b.textContent = b.dataset.en; b.classList.add('on'); } }); // English of one word, only when asked for
   const boss = s => ({ name: s.who, sub: s.zh, g: s.g, a: s.actor });

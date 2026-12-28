@@ -1,6 +1,6 @@
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from './skip.js?v=12282250';
+import { makeReader, sign, signOf, aids } from './skip.js?v=12282308';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -43,7 +43,8 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   }
   function shown() { show(); if (S.tip) { E.tip.textContent = '语气小提示：' + S.tip; E.tip.hidden = false; S.tip = null; return; } if (S.q[0]?.pick) choose(S.q.shift().pick); }
   function choose(o) {
-    if (o.length > 3) o = o.slice(0, 3); S.pick = o; S.ff = 0; pickAt = performance.now(); E.next.hidden = true; E.lead.hidden = false; lead('');
+    if (o.length === 1 && o[0].k !== '做一做') { S.pick = o; S.lone = 1; if (S.ff) return answer(0); E.next.hidden = false; E.next.textContent = '继续'; if (E.log.hidden) focus(E.next); return; } // nothing to choose: 云帆 simply says it
+    S.lone = 0; if (o.length > 3) o = o.slice(0, 3); S.pick = o; S.ff = 0; pickAt = performance.now(); E.next.hidden = true; E.lead.hidden = false; lead('');
     E.picks.innerHTML = o.map(x => { const k = signOf(x.k, x.r); return `<div class="pk"><button type="button" class="go${k === 'hand' ? ' do' : ' tell'}">${sign(k)}<span>${paint(split(x.r, S.id), 1e9, 1).replace(/ role="button" tabindex="0" data-w="[^"]*"/g, '')}</span></button>${A.canSpeak('c') ? `<button type="button" class="ear" aria-label="听这一句：${esc(x.r)}">${sign('loud')}</button>` : ''}</div>`; }).join('');
     const pk = [...E.picks.children]; goes().forEach((b, i) => b.onclick = e => { if (performance.now() - pickAt < 250 && e.detail) return; answer(i); }); pk.forEach((q, i) => { const e = q.querySelector('.ear'); if (e) e.onclick = () => rd.one(i); });
     rd.start(o.map((x, i) => ({ el: pk[i], t: x.r, key: x.k === '做一做' ? '' : meKey(x.r) })), { on: lead, auto: (!S.v && S.reads !== 0 || aids().aloud) && A.canSpeak('c') && A.voiceOn() && !A.muted() }); if (E.log.hidden) focus(goes()[0]);
@@ -87,14 +88,17 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     { const n0 = S, pic = last => { if (S !== n0) return; const c = acts?.portrait?.(n, last); if (c) { E.who.querySelector('canvas')?.remove(); E.who.prepend(c); E.who.classList.add('pic'); } }; setTimeout(pic, 260); setTimeout(pic, 1500, 1); setTimeout(pic, 4000, 1); E.who.querySelector('canvas')?.remove(); E.who.classList.remove('pic'); } box.dataset.unit = unitOf(id); E.mine.hidden = true; toggleLog(false); box.hidden = false; box.classList.toggle('calm', !!calm()); step(); return true;
   }
   /* ---- coming back again and again: something short and new each time, shorter still within minutes, then they go on with what they were doing. Data: data/smalltalk.json (待审) ---- */
-  const KIND = (r, name) => /child/.test(r?.type) ? 'child' : /stall|shop/.test(r?.type) ? 'stall' : /爷爷|奶奶|伯/.test(name) ? 'elder' : /叔叔|阿姨|姑姑|姨|教练|师傅|先生|博士|老师|主任|管理员|妈妈|爸爸/.test(name) || /teacher|principal|staff/.test(r?.type) ? 'adult' : 'peer';
+  // a festival is talked about only by someone who keeps it; and 云帆's own family keeps the Chinese ones, so classmates never ask about the others that way
+  const MUS = /^(阿米娜|哈里斯|纳迪雅|阿都叔叔|沙林叔叔|法里斯|西蒂|莫哈末教练)$/, HIN = /^(拉维|古玛教练|苏雅阿姨|维杰|普丽雅|拉妮阿姨|卡维|迪帕克叔叔)$/, NONE = /^(丹尼尔|艾伦|伊莎贝尔|马丁伯伯|苏菲|莎拉|伊凡|凯文|安妮塔|海伦|米拉|蒂娜阿姨|食堂摊主|图书管理员|年级主任)$/;
+  const keeps = (name, id, own) => /^(chuxi|cny|yuanxiao|duanwu|zhongqiu|dongzhi)$/.test(id) ? !MUS.test(name) && !HIN.test(name) && !NONE.test(name) : own && (/^(hariraya|haji)$/.test(id) ? MUS.test(name) : /^(deepavali|pongal)$/.test(id) && HIN.test(name));
+  const KIND = (r, name) => /child/.test(r?.type) ? 'child' : /stall/.test(r?.type) ? 'stall' : /爷爷|奶奶|伯/.test(name) ? 'elder' : /叔叔|阿姨|姑姑|姨|教练|师傅|先生|博士|老师|主任|管理员|妈妈|爸爸/.test(name) || /teacher|principal|staff/.test(r?.type) ? 'adult' : 'peer';
   const chat3 = (x, f = '') => { const F = s => s.replace('{fest}', f); return [{ say: F(x[0]), m: 'happy' }, { pick: mix(x.slice(1).map(([q, a]) => ({ k: '回应', r: q, a: [F(a)] }))) }]; };
   function again(name, r, old, d, first, id) {
     const g = small.g[KIND(r, name)], c = isO(old.s) ? old.s : old.s = {}, w = look(), gap = Date.now() - (+old.last || 0); mem.s = Array.isArray(mem.s) ? mem.s : []; c.n = gap < 12e5 ? (c.n || 0) + 1 : 0;
     const one = L => { const f = L.filter(x => !mem.s.includes(hash(x[0].length > 1 ? x[0] : x))), x = lru(c, (f.length ? f : L), y => hash(typeof y === 'string' ? y : y[0])); mem.s = [hash(typeof x === 'string' ? x : x[0]), ...mem.s].slice(0, 9); save(); return x; };
     if (c.n) { S.short = c.n; if (c.n > 2) return [{ say: one(g.soon3), m: 'happy' }]; return chat3(one(c.n === 1 ? g.soon1 : g.soon2)); }
     const care = C?.people?.[name] && known(name); if (care && !(c.t = (c.t || 0) + 1 & 1)) return null; // people who know the student take turns: a real check-in, then small talk
-    const ev = [...mem.ev].reverse().find(e => Date.now() - e.at < 3 * DAY && /^(quest|topic)$/.test(e.k) && !(c.e || []).includes(e.k + e.id)), key = w.fest && !(c.e || []).includes('f' + w.fest.id) ? 'fest' : ev ? ev.k : w.night ? 'night' : w.rain ? 'rain' : w.hot && Math.random() < .5 ? 'hot' : w.morning && Math.random() < .5 ? 'morn' : 'chat';
+    const ev = [...mem.ev].reverse().find(e => Date.now() - e.at < 3 * DAY && /^(quest|topic)$/.test(e.k) && !(c.e || []).includes(e.k + e.id)), key = w.fest && keeps(name, w.fest.id, /adult|elder|stall/.test(KIND(r, name))) && !(c.e || []).includes('f' + w.fest.id) ? 'fest' : ev ? ev.k : w.night ? 'night' : w.rain ? 'rain' : w.hot && Math.random() < .5 ? 'hot' : w.morning && Math.random() < .5 ? 'morn' : 'chat';
     if (key === 'fest' || ev && key === ev.k) c.e = [key === 'fest' ? 'f' + w.fest.id : ev.k + ev.id, ...(c.e || [])].slice(0, 12); const fresh = !c[hash(g[key][0][0])] || key === 'chat' || key === 'fest' || key === ev?.k, x = one(fresh ? g[key] : g.chat), e = elderly(r, name), a = e ? R.later.askElder : R.later.ask;
     return [...(hello(name, old, { rain: '', night: 'n', morn: 'm', hot: 'h' }[key] || '', x.flat().join('')) || []).slice(0, 1), ...chat3(x, w.fest?.zh), { pick: [{ r: R.later.bye ? (e ? '我先走了，您慢慢来。' : '我先走了，再见！') : '', k: '', go: () => says([R.later.bye[e ? 1 : 0]]) }, { k: '', r: a[1], go: () => [...turns(d.again), ...says(d.end2)] }, { k: '', r: a[0], go: () => [...turns(first.slice(1)), ...says(d.end)] }] }];
   }
@@ -113,7 +117,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   function moments(name, r, id, w) { // [tag, key, words to fill in], most pressing first
     const o = [], d = today(), gap = Date.now() - (+r.last || Date.parse(r.day) || Date.now()); if (Date.now() - bikeAt < 9e4) o.push(['bike', d]); if (gap > 4 * DAY) o.push(['away', d]); if (w.night) o.push(['late', d]); else if (w.rain) o.push(['rain', d]);
     for (const e of [...mem.ev].reverse()) if (Date.now() - e.at < 3 * DAY && !(e.k === 'topic' && e.id === id)) o.push([e.k, e.id, { place: e.zh, quest: e.zh, topic: e.zh }]);
-    if (w.fest) o.push(['fest', w.fest.id + new Date().getFullYear(), { fest: w.fest.zh }]); if (w.quest && !w.quest.by?.includes(name)) o.push(['qon', w.quest.id, { quest: w.quest.zh }]); if (w.hot) o.push(['hot', d]); if (w.morning) o.push(['morn', d]); return o.filter(x => !r.c.k?.[x[0] + x[1]]);
+    if (w.fest && keeps(name, w.fest.id, /adult|elder|stall/.test(C.people[name]?.g))) o.push(['fest', w.fest.id + new Date().getFullYear(), { fest: w.fest.zh }]); if (w.quest && !w.quest.by?.includes(name)) o.push(['qon', w.quest.id, { quest: w.quest.zh }]); if (w.hot) o.push(['hot', d]); if (w.morning) o.push(['morn', d]); return o.filter(x => !r.c.k?.[x[0] + x[1]]);
   }
   function checkIn(name, r, d, first, id) {
     const P = C.people[name], g = P.g, w = look(), c = r.c = isO(r.c) ? r.c : {}; for (const k of ['h', 'o', 'b', 'a', 'k']) if (!isO(c[k])) c[k] = {};
@@ -124,7 +128,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (item) { c.l = item.id; mem.g = [item.id, ...mem.g.filter(x => x !== item.id)].slice(0, 8); }
     const V0 = (h, L) => lru(h, L, hash), late = w.night && C.late[g], bye = () => [{ say: sub(V0(c.b, late || C.bye[g])), after: 1 }], T1 = s => fix(sub(s), fill), out = [];
     out.push(...(hello(name, r, { away: 'l', late: 'n', morn: 'm', hot: 'h' }[item?.tag], txt(item?.t || [])) || [{ say: item ? sub(V0(c.o, C.open[g])) : sub(V0(c.o, C.warm[g])) }]));
-    const asks = [...(P.a || []), ...C.ask[g].map(a => ({ ...a, r: fix(sub(a.r)), a: a.a.map(sub), n: sub(a.n) }))]; const back = asks.find(a => a.id === c.q); if (back) { out.push({ say: back.n }); c.q = 0; } else if (r.mem && r.mu !== r.mem) out.push({ say: r.mem }, ...(/？/.test(r.mem) ? [{ pick: C.memo[g].map(([q, a]) => ({ k: '回应', r: sub(q), a: [sub(a)] })) }] : [])); r.mu = r.mem;
+    const asks = [...(P.a || []), ...C.ask[g].filter(a => !P.no?.includes(a.id)).map(a => ({ ...a, r: fix(sub(a.r)), a: a.a.map(sub), n: sub(a.n) }))]; const back = asks.find(a => a.id === c.q); if (back) { out.push({ say: back.n }); c.q = 0; } else if (r.mem && r.mu !== r.mem) out.push({ say: r.mem }, ...(/？/.test(r.mem) ? [{ pick: C.memo[g].map(([q, a]) => ({ k: '回应', r: sub(q), a: [sub(a)] })) }] : [])); r.mu = r.mem;
     const soft = C.soft[g].map(([q, a]) => ({ k: '', r: sub(q), a: [sub(a)], go: () => [{ say: sub(a), after: 1 }] }));
     if (item) for (const t of item.t) { out.push(...t.p.map(s => ({ say: T1(s) })), { pick: mix(t.o.map(o => ({ k: o.k, src: o.r, r: T1(o.r), a: o.a.map(T1), ...(o.k === '说心情' ? { soft } : {}) }))) }); }
     const left = asks.filter(a => a.id !== c.qa), q = lru({ ...c.a }, (P.a || []).some(a => !c.a[a.id]) ? P.a.filter(a => !c.a[a.id]) : left, a => a.id), tn = topics[id]?.name;
@@ -135,9 +139,9 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     if (!S) return; rd.stop(); acts?.release(); spoken = false; const s = S, r = need(s.name); if (s.short > 1 && s.n.a) s.n.a.mind = Date.now() + 2e4; const enough = !s.left || s.chosen >= 3, fresh = r.day !== today(); A.hush(); unCard(); S = null; box.hidden = true;
     if (enough) { r.n = (+r.n || 0) + 1; r.day = today(); r.last = Date.now(); } if (s.mem) r.mem = s.mem; save(); if (enough) warm(s.name, r.n <= 2 ? 2 : fresh ? 1 : 0); onEnd(s.n, { visits: r.n, heard: enough, left: !!s.left });
   }
-  function next() { if (!S) return; if (acts?.active) return void acts.skip(); if (S.wait) { A.hush(); return S.wait(); } if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) return; if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
+  function next() { if (!S) return; if (acts?.active) return void acts.skip(); if (S.wait) { A.hush(); return S.wait(); } if (S.i < S.text.length) { S.i = S.text.length; return shown(); } if (S.pick) { if (S.lone && !busy()) { S.lone = 0; answer(0); } return; } if (S.q[0]?.pick) { E.tip.hidden = true; return choose(S.q.shift().pick); } step(); }
   // ⏩ one step: this line is finished and the next one begins. true when it moved. Nothing is lost: skipped talks count like heard ones
-  function ff() { if (!S) return false; if (S.pick) return false; if (!E.card.hidden) unCard(); const s = S; s.ff = 1; if (acts?.active) acts.skip(); else if (s.wait) { A.hush(); s.wait(); } else { if (s.i < s.text.length) { s.i = s.text.length; shown(); if (S !== s || s.pick) { s.ff = 0; return true; } } if (s.q[0]?.pick) { E.tip.hidden = true; choose(s.q.shift().pick); } else step(); } if (S === s) s.ff = 0; return true; }
+  function ff() { if (!S) return false; if (S.pick) { if (!S.lone || busy()) return false; S.lone = 0; S.ff = 1; answer(0); return true; } if (!E.card.hidden) unCard(); const s = S; s.ff = 1; if (acts?.active) acts.skip(); else if (s.wait) { A.hush(); s.wait(); } else { if (s.i < s.text.length) { s.i = s.text.length; shown(); if (S !== s || s.pick) { s.ff = 0; return true; } } if (s.q[0]?.pick) { E.tip.hidden = true; choose(s.q.shift().pick); } else step(); } if (S === s) s.ff = 0; return true; }
   function leave() { // the red cross: closes at once, with a friendly wave
     if (!S) return; S.left = 1; onReact(S.n, 'happy', { bye: 1 }); finish();
   }
@@ -147,14 +151,14 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   function unCard(back) { if (E.card.hidden) return; E.card.hidden = true; if (back) focus(from?.isConnected ? from : E.next.hidden ? goes()[0] : E.next); from = null; }
   box.addEventListener('click', e => { const w = e.target.closest?.('[data-w]'); if (w) card(w.dataset.w, w); });
   E.next.onclick = next; E.skip.onclick = leave; E.back.onclick = () => toggleLog(); E.say.onclick = () => { if (S) { rd.stop(); speak(S.text, S.g, S.key); } };
-  box.addEventListener('click', e => { if (S && !S.pick && E.log.hidden && E.card.hidden && !e.target.closest('button,a,[data-w],.log,.card')) next(); }); // a tap anywhere on the panel goes on
+  box.addEventListener('click', e => { if (S && (!S.pick || S.lone) && E.log.hidden && E.card.hidden && !e.target.closest('button,a,[data-w],.log,.card')) next(); }); // a tap anywhere on the panel goes on
   function key(e) { // true when the key was used
     if (!S) return false; const on = document.activeElement, use = () => { e.preventDefault(); return true; };
     if (!E.card.hidden) { if (e.code === 'Escape' || e.code === 'KeyE') { unCard(1); return use(); } return false; }
     if (on?.dataset?.w && /^(Enter|Space)$/.test(e.code)) { card(on.dataset.w, on); return use(); }
-    const i = /^(Digit|Numpad)([1-3])$/.exec(e.code); if (i && S.pick) { if (performance.now() - pickAt > 250) answer(i[2] - 1); return use(); }
+    const i = /^(Digit|Numpad)([1-3])$/.exec(e.code); if (i && S.pick && !S.lone) { if (performance.now() - pickAt > 250) answer(i[2] - 1); return use(); }
     if (/^Arrow(Up|Down|Left|Right)$/.test(e.code) && S.pick && E.log.hidden) { const b = goes(), k = b.indexOf(on); focus(b[(k + (/Down|Right/.test(e.code) ? 1 : -1) + b.length) % b.length]); return use(); }
-    if (e.code === 'KeyE' || (e.code === 'Space' && !box.contains(on))) { if (S.pick && b4(on)) on.click(); else if (S.pick) focus(goes()[0]); else next(); return use(); }
+    if (e.code === 'KeyE' || (e.code === 'Space' && !box.contains(on))) { if (S.lone && S.pick) next(); else if (S.pick && b4(on)) on.click(); else if (S.pick) focus(goes()[0]); else next(); return use(); }
     if (e.code === 'KeyL') { toggleLog(); return use(); } if (e.code === 'Escape') { E.log.hidden ? leave() : toggleLog(false); return use(); } return false;
   }
   const b4 = on => !!on && E.picks.contains(on), PITCH = { m: 210, f: 330, om: 150, of: 260, c: 420 };
@@ -168,5 +172,5 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   }
   return { start, known, next, key, update, leave, network, warmth, stageName, card, relation: n => PP[n] || null, help: (n, k = 1) => warm(n, Math.min(3, k)), talking: n => !!S && S.n === n && S.i < S.text.length, has: (id, name) => !!T[id]?.[name],
     words: id => (id ? mem.words[id] || [] : Object.keys(mem.words).flatMap(t => mem.words[t].map(w => ({ topic: t, w })))).map(x => typeof x === 'string' ? { topic: id, w: x } : x).filter(x => V[x.w]).map(x => ({ ...x, py: V[x.w][0], pos: V[x.w][1], zh: V[x.w][2], en: V[x.w][3] })),
-    get marks() { return mem.marks; }, setMarks(v) { mem.marks = !!v; save(); if (S) { S.seg = split(S.text, S.id); show(); if (S.pick) choose(S.pick); } }, ff, get canFf() { return !!S && !S.pick; }, get mine() { return spoken; }, stop() { if (S) { rd.stop(); acts?.release(); spoken = false; A.hush(); unCard(); S = null; box.hidden = true; } }, get active() { return !!S; }, get now() { return S; }, split, forget() { mem = { v: 1, p: {}, words: {}, marks: mem.marks, w: null, ev: [], g: [] }; save(); } };
+    get marks() { return mem.marks; }, setMarks(v) { mem.marks = !!v; save(); if (S) { S.seg = split(S.text, S.id); show(); if (S.pick) choose(S.pick); } }, ff, get canFf() { return !!S && (!S.pick || !!S.lone); }, get mine() { return spoken; }, stop() { if (S) { rd.stop(); acts?.release(); spoken = false; A.hush(); unCard(); S = null; box.hidden = true; } }, get active() { return !!S; }, get now() { return S; }, split, forget() { mem = { v: 1, p: {}, words: {}, marks: mem.marks, w: null, ev: [], g: [] }; save(); } };
 }
