@@ -1,6 +1,6 @@
 // The player's painted face. Six eye styles and four eyebrow styles, open to everyone; nose and mouth are fixed for now.
 // Every style sits on the same measured place, so any mix keeps the proportions of the drawing. One picture (atlas) for all of them; one small mesh per face.
-import { T, lerp, clamp, smooth } from './core.js?v=12282131';
+import { T, lerp, clamp, smooth } from './core.js?v=12282151';
 const COLS = 8, ROWS = 11, Q = 192, INK = '#2b1b17', IRIS = '#543c32', RIM = '#32211b', BROW = 8, LIPS = 9, PLAIN = 6; let tex = null;
 export const EYE_N = 6, BROW_N = 4;
 // Style 0 is the approved drawing's own eye: dark, slightly oval, one light, no white. The others have a round iris under a lash line, with white only at the two sides, never below.
