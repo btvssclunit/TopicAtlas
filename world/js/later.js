@@ -1,9 +1,10 @@
 // Places far from the neighbourhood are fetched after the student is in, in quiet moments, or at once when somebody asks for one.
 // Until then a stand-in answers for each of them: "not active, nothing near". It stays the same object afterwards, so whoever holds it keeps working.
+import { brushReady } from './core.js?v=12282035';
 export function initLater({ loading, say }) {
   const L = [], pause = ms => new Promise(r => setTimeout(r, ms)); let hurry = false, run = null, done = false, last = null, passing = false;
   const idle = { active: false, near: () => null, update() { }, list: () => [], blocked: () => false, crossClear: () => true };
-  // file: the path of a module; load: () => import('./x.js?v=12281922'); init: module => the real place; first: the place it is built upon
+  // file: the path of a module; load: () => import('./x.js?v=12282035'); init: module => the real place; first: the place it is built upon
   function place(file, load, init, first) {
     const q = { file, load, init, first, real: null, mod: null, set: new Map(), tries: 0 }; L.push(q);
     const go = k => (...a) => need(() => q.real?.[k]?.(...a)), ways = { enter: go('enter'), travelBy: go('travelBy'), depart: go('depart') };
@@ -15,7 +16,7 @@ export function initLater({ loading, say }) {
   const rest = async () => { for (let t = 0; !hurry && t < 160; t += 40) await pause(40); }; // a few pictures between two places, none when somebody is waiting
   async function one(q) {
     if (q.real) return; if (q.first && !q.first().real) { q.broken = q.first().broken; throw Error('waits for ' + q.first().file); }
-    for (let n = 0; ; n++) try { const m = await fetchIt(q); const z = q.init(m); for (const [k, v] of q.set) z[k] = v; q.real = z; try { await Promise.race([z.loaded || z.test?.ready, pause(6000)]); } catch { } return; }
+    for (let n = 0; ; n++) try { const m = await fetchIt(q); await brushReady; const z = q.init(m); for (const [k, v] of q.set) z[k] = v; q.real = z; try { await Promise.race([z.loaded || z.test?.ready, pause(6000)]); } catch { } return; }
       catch (e) { if (q.mod) { q.broken = e; throw e; } if (n > 1) throw e; await pause(500 + n * 1000); }
   }
   const start = () => run ||= (async () => { let ok = true;

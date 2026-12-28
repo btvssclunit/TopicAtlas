@@ -1,8 +1,8 @@
 // Old streets: 牛车水, 市政区与新加坡河, 国家美术馆, 甘榜格南, 小印度, 如切加东, 老巴刹, 巴刹. Each place is built on entering and thrown away on leaving. Text: data/heritage.json.
-import { want } from './heard.js?v=12281922';
-import { reads } from './signread.js?v=12281922'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12281922';
-import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12281922';
-import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12281922';
+import { want } from './heard.js?v=12282035';
+import { reads } from './signread.js?v=12282035'; import { T, U, G, Paint, MAT, soft, lerp, clamp } from './core.js?v=12282035';
+import { PLACE, ART, FONT, KAI, rand } from './heritage_places.js?v=12282035';
+import { Ground, Far, Rig, Traffic, Folk, rein, Cut, shade } from './streets.js?v=12282035';
 
 const KEY = 'topicatlas3d.heritage.v1', OX = 1700, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin, IDS = Object.keys(PLACE);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
@@ -36,7 +36,7 @@ export class Kit {
   }
   // flat picture or words; all of them share one texture. flat: lie on the ground
   pic(draw, w, h, x, y, z, o = {}) { const c = cos(o.ry || 0), s = sin(o.ry || 0), P = (u, v) => o.flat ? [x + u * c - v * s, y, z - u * s - v * c] : [x + u * c, y + v, z - u * s]; this.signs.push({ draw, w, h, t: o.t, key: o.key, ppu: o.ppu || 1, v: [P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)] }); return this; }
-  text(t, w, h, x, y, z, o = {}) { const col = Array.isArray(t) ? t : [t]; this.pic((g, W, H) => { if (o.bg) { g.fillStyle = o.bg; g.fillRect(0, 0, W, H); if (o.edge) { g.lineWidth = Math.min(W, H) * .06; g.strokeStyle = o.edge; g.strokeRect(g.lineWidth, g.lineWidth, W - g.lineWidth * 2, H - g.lineWidth * 2); } } const up = o.up, n = Math.max(...col.map(r => [...r].length)), f = up ? Math.min(W * .78, H * .92 / n) : Math.min(H * .74 / col.length, W * .9 / n); g.font = `900 ${f}px ${o.kai ? KAI : FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.ink || '#ffe9ab'; if (up) [...col[0]].forEach((c, i) => g.fillText(c, W / 2, H / 2 + (i - (n - 1) / 2) * f * 1.05)); else col.forEach((r, i) => g.fillText(r, W / 2, H / 2 + (i - (col.length - 1) / 2) * f * 1.25 + f * .04)); }, w, h, x, y, z, { ...o, ppu: o.ppu || 1.5 }); this.signs.at(-1).t = col; return this; }
+  text(t, w, h, x, y, z, o = {}) { const col = Array.isArray(t) ? t : [t]; this.pic((g, W, H) => { if (o.bg) { g.fillStyle = o.bg; g.fillRect(0, 0, W, H); if (o.edge) { g.lineWidth = Math.min(W, H) * .06; g.strokeStyle = o.edge; g.strokeRect(g.lineWidth, g.lineWidth, W - g.lineWidth * 2, H - g.lineWidth * 2); } } const up = o.up, n = Math.max(...col.map(r => [...r].length)), f = up ? Math.min(W * .78, H * .92 / n) : Math.min(H * .74 / col.length, W * .9 / n); g.font = `${o.kai ? 400 : 900} ${f}px ${o.kai ? KAI : FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.ink || '#ffe9ab'; if (up) [...col[0]].forEach((c, i) => g.fillText(c, W / 2, H / 2 + (i - (n - 1) / 2) * f * 1.05)); else col.forEach((r, i) => g.fillText(r, W / 2, H / 2 + (i - (col.length - 1) / 2) * f * 1.25 + f * .04)); }, w, h, x, y, z, { ...o, ppu: o.ppu || 1.5 }); this.signs.at(-1).t = col; return this; }
   floor(draw, w, d, x, z, unit = 3, y = .01, res = 256) { const m = new T.Mesh(new T.PlaneGeometry(w, d).rotateX(-PI / 2), soft({ plain: 1, pic: 1 }, { vertexColors: false, map: texOf(canvas(res, res, draw), [w / unit, d / unit]) })); m.position.set(x, y, z); m.receiveShadow = true; return this.add(m); }
   inst(fill, mat, at, shadow = true) { const p = new Paint(); fill(p); const m = new T.InstancedMesh(p.geometry(), M()[mat], at.length), o = new T.Object3D(); at.forEach(([x, y, z, ry = 0, s = 1], i) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; return this.add(m); }
   // something that moves: fn(mesh, time)

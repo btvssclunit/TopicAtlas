@@ -176,6 +176,10 @@ export function initMaterials() {
   Object.assign(MAT, { citySolid: soft({ see: 1, city: 1 }), cityMark: soft({ see: 1, ink: 1, city: 1 }), cityLeaf: soft({ see: 1, leaf: 1, city: 1, wind: 'smoothstep(1., 6., position.y) * .16' }), cityFlag: soft({ see: 1, city: 1, wind: 'smoothstep(.2, 3., position.y) * .1' }, { side: T.DoubleSide }), cityGlow: soft({ see: 1, glow: 1, city: 1 }) });
   MAT.reed = soft({ see: 1, wind: 'position.y * position.y * .035' });
 }
+// brush lettering for festive or old signs and big titles only, never for words students must read to go on. Use weight 400: it has no other.
+export const BRUSH = '"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Noto Sans SC","PingFang SC",sans-serif';
+const inked = '春风入户家暖笑语盈门岁安福平吉祥会馆茶室一封书请和慈宫圆喜新年快乐恭贺万事如意团中秋节三了京北哈哥圳块城外市座形成拜拼方本根深热的角迪郊都闹';
+export const brushReady = Promise.race([(document.fonts?.load ? document.fonts.load('400 40px "Ma Shan Zheng"', inked) : Promise.resolve()).catch(() => 0), new Promise(r => setTimeout(r, 6000))]);
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const lerp = (a, b, t) => a + (b - a) * t;

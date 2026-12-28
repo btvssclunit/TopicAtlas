@@ -2,17 +2,17 @@
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from './blockview.js?v=12281922';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth } from './core.js?v=12281922';
-import { ACT, strike } from './life.js?v=12281922';
-import { PAL } from './people.js?v=12281922';
-import { texOf, floorOf } from './home.js?v=12281922';
+import { blockView } from './blockview.js?v=12282035';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from './core.js?v=12282035';
+import { ACT, strike } from './life.js?v=12282035';
+import { PAL } from './people.js?v=12282035';
+import { texOf, floorOf } from './home.js?v=12282035';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-89.1, -21.3]; // in front of block 108, the same place as js/home.js
 const TB = { x: 1.8, z: -.9, r: .85, top: .76 }, SEAT = .46, WALL = 2.7, LOW = .5, DOOR = { x0: -3, x1: -1.8, z: 4 };
 const TH = [.58, 1.6, 2.62, -2.62, -1.6, -.58]; // six places round the table; nobody sits on the side of the camera
-const FONT = '"Noto Sans SC","PingFang SC",sans-serif', BRUSH = `"Kaiti SC","STKaiti","KaiTi",${FONT}`;
+const FONT = '"Noto Sans SC","PingFang SC",sans-serif';
 const K = { white: '#fffaf0', cream: '#fff3d9', teal: '#3f9a98', gold: '#e9b44c', coral: '#e2604d', wood: '#c58f5c', oak: '#ddb17c', dark: '#7f573a', ink: '#4a3a33', navy: '#3f5f8a', steel: '#b9c3c6', green: '#7dbb63', leaf: '#4f9a58', grey: '#c9cdca', dgrey: '#7d8a8f', clay: '#b9674a' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), turn = (a, b) => atan2(sin(a - b), cos(a - b));
 const UNIT = new T.BoxGeometry(1, 1, 1).toNonIndexed(); let shine; const GLOW = () => shine ||= soft({ plain: 1, glow: 1 });
@@ -55,16 +55,16 @@ class Sheet {
   meshes() { const t = new T.CanvasTexture(this.c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; this.mat = soft({ plain: 1, pic: 1 }, { vertexColors: false, map: t }); const o = {}; for (const k in this.parts) { const q = this.parts[k], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(q.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(q.n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(q.u, 2)); o[k] = new T.Mesh(g, this.mat); } return o; }
 }
 const paper = (g, c, edge) => { g.fillStyle = edge; g.fillRect(0, 0, 256, 256); g.fillStyle = c; g.fillRect(8, 8, 240, 240); };
-const column = (g, t, x, s, c) => { g.fillStyle = c; g.font = `700 ${s}px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; [...t].forEach((ch, i) => g.fillText(ch, x, 128 + (i - (t.length - 1) / 2) * s * 1.14)); };
+const column = (g, t, x, s, c) => { g.fillStyle = c; g.font = `400 ${s}px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; [...t].forEach((ch, i) => g.fillText(ch, x, 128 + (i - (t.length - 1) / 2) * s * 1.14)); };
 const PIC = {
   couplet: (a, b) => g => { g.fillStyle = '#c8372d'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e8b64c'; g.lineWidth = 5; for (const x of [0, 128]) g.strokeRect(x + 7, 7, 114, 242); column(g, a, 64, 31, '#ffe2a0'); column(g, b, 192, 31, '#ffe2a0'); },
-  band: t => g => { g.fillStyle = '#c8372d'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e8b64c'; g.lineWidth = 5; g.strokeRect(6, 6, 244, 52); g.fillStyle = '#ffe2a0'; g.font = `700 38px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText([...t].join(' '), 128, 34); },
+  band: t => g => { g.fillStyle = '#c8372d'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e8b64c'; g.lineWidth = 5; g.strokeRect(6, 6, 244, 52); g.fillStyle = '#ffe2a0'; g.font = `400 42px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText([...t].join(' '), 128, 34); },
   window: (sky, lit) => g => { const k = g.createLinearGradient(0, 0, 0, 256); sky.forEach((c, i) => k.addColorStop(i / 2, c)); g.fillStyle = k; g.fillRect(0, 0, 256, 256); g.fillStyle = lit > .4 ? '#8b7f93' : '#e9ddc6'; g.fillRect(22, 92, 212, 164); for (let j = 0; j < 5; j++) { g.fillStyle = lit > .4 ? '#6f6580' : '#d3c3a6'; g.fillRect(22, 116 + j * 30, 212, 5); for (let i = 0; i < 9; i++) { g.fillStyle = lit > .4 ? ((i * 3 + j * 5) % 4 ? '#ffd98c' : '#7d7390') : '#9fb9bd'; g.fillRect(32 + i * 22, 98 + j * 30, 12, 13); if (lit > .4 && j % 2 === 0) { g.fillStyle = '#ffc35a'; g.beginPath(); g.arc(38 + i * 22, 115 + j * 30, 2.6, 0, 7); g.fill(); } } } },
   family: (tones, cloth, scarf) => g => { paper(g, '#f4ead6', K.dark); const n = tones.length; tones.forEach((c, i) => { const x = 128 + (i - (n - 1) / 2) * 44, y = 128 + (i % 2) * 16, r = 17; g.fillStyle = cloth; g.beginPath(); g.ellipse(x, y + 58, 25, 44, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = scarf?.includes(i) ? cloth : '#3b302c'; g.beginPath(); g.arc(x, y - 3, r + 2.5, PI, 0); g.fill(); g.fillStyle = '#3b302c'; g.beginPath(); g.arc(x - 6, y + 2, 1.8, 0, 7); g.arc(x + 6, y + 2, 1.8, 0, 7); g.fill(); g.strokeStyle = '#8a4a3a'; g.lineWidth = 2; g.beginPath(); g.arc(x, y + 5, 5, .4, 2.7); g.stroke(); }); g.fillStyle = '#f4ead6'; g.fillRect(8, 222, 240, 26); },
   leaves: (a, b) => g => { paper(g, a, K.gold); g.fillStyle = b; for (let i = 0; i < 14; i++) { g.save(); g.translate(40 + (i * 53) % 190, 40 + (i * 37) % 180); g.rotate(i * 1.3); g.beginPath(); g.ellipse(0, 0, 21, 8, 0, 0, 7); g.fill(); g.restore(); } },
   slips: L => g => { g.fillStyle = '#fff6df'; g.fillRect(0, 0, 256, 256); L.forEach((t, i) => { g.fillStyle = ['#f6c4a8', '#cfe3c4', '#f7dc93'][i]; g.fillRect(i * 86, 0, 82, 256); column(g, t, i * 86 + 41, 34, '#4a3a33'); }); },
   notice: L => g => { paper(g, '#fffaf0', K.teal); g.fillStyle = K.teal; g.fillRect(8, 8, 240, 58); g.fillStyle = '#fff'; g.font = `900 34px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(L[0], 128, 38); g.fillStyle = '#4a3a33'; g.font = `700 25px ${FONT}`; L.slice(1).forEach((t, i) => g.fillText(t, 128, 104 + i * 42)); },
-  envelope: g => { g.fillStyle = '#fff6df'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#d9a14a'; g.lineWidth = 8; g.strokeRect(6, 36, 244, 184); g.beginPath(); g.moveTo(8, 40); g.lineTo(128, 140); g.lineTo(248, 40); g.stroke(); g.fillStyle = K.coral; g.beginPath(); g.arc(128, 136, 31, 0, 7); g.fill(); g.fillStyle = '#fff6df'; g.font = `900 36px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('请', 128, 138); }
+  envelope: g => { g.fillStyle = '#fff6df'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#d9a14a'; g.lineWidth = 8; g.strokeRect(6, 36, 244, 184); g.beginPath(); g.moveTo(8, 40); g.lineTo(128, 140); g.lineTo(248, 40); g.stroke(); g.fillStyle = K.coral; g.beginPath(); g.arc(128, 136, 31, 0, 7); g.fill(); g.fillStyle = '#fff6df'; g.font = `400 40px ${BRUSH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('请', 128, 138); }
 };
 
 /* ---------- furniture: every piece is one function, so that a modelled piece can take its place later.
@@ -172,7 +172,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12281922').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=12282035').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');

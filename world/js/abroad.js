@@ -1,9 +1,9 @@
 // 远方的地方: eleven walkable destinations reached by plane. Each place is built when entered and thrown away on leaving.
 // All text is in data/abroad.json. Interface: { active, near, blocked, floorAt, update, enter(id), leave, list }. See docs/abroad_integration.md.
-import { want } from './heard.js?v=12281922';
-import { readable } from './signread.js?v=12281922'; import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth } from './core.js?v=12281922'; import { Kit } from './heritage.js?v=12281922'; import { Folk, rein } from './streets.js?v=12281922'; import { AWAY, Calls } from './abroad_town.js?v=12281922';
+import { want } from './heard.js?v=12282035';
+import { readable } from './signread.js?v=12282035'; import { T, U, G, Paint, soft, GLSL, lerp, clamp, smooth, BRUSH } from './core.js?v=12282035'; import { Kit } from './heritage.js?v=12282035'; import { Folk, rein } from './streets.js?v=12282035'; import { AWAY, Calls } from './abroad_town.js?v=12282035';
 const KEY = 'topicatlas3d.abroad.v1', OX = 2100, OZ = 0, FY = 1, PI = Math.PI, sin = Math.sin, cos = Math.cos;
-const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = `"Kaiti SC","STKaiti","KaiTi",${FONT}`;
+const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = BRUSH;
 const K = { white: '#fffaf0', cream: '#fff3d9', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', bark: '#6b4a34', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#cfc6b4', ink: '#4a3a33' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), angle = (a, b) => Math.atan2(sin(a - b), cos(a - b));
 let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];
@@ -12,8 +12,8 @@ let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, pick 
 let mats; const M = () => mats ||= { see: soft({ plain: 1, see: 1 }), body: soft({ plain: 1 }), glow: soft({ plain: 1, glow: 1, see: 1 }), leaf: soft({ plain: 1, see: 1, wind: 'smoothstep(1., 6., position.y) * .16' }), cloth: soft({ plain: 1, wind: '.05' }, { side: T.DoubleSide }), reed: soft({ plain: 1, wind: 'position.y * position.y * .06' }) };
 const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
 function board(text, w, h, o = {}) { const s = 130, rows = Array.isArray(text) ? text : [text], up = o.up; return tex(w * s | 0, h * s | 0, (g, W, H) => { if (o.bg) { g.fillStyle = o.bg; g.beginPath(); g.roundRect ? g.roundRect(4, 4, W - 8, H - 8, o.r ?? 14) : g.rect(4, 4, W - 8, H - 8); g.fill(); if (o.edge) { g.lineWidth = 7; g.strokeStyle = o.edge; g.stroke(); } } g.fillStyle = o.ink || K.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-  if (up) { const c = [...text], f = Math.min(W * .74, H * .86 / c.length); g.font = `900 ${f}px ${o.kai ? KAI : FONT}`; c.forEach((q, i) => g.fillText(q, W / 2, H / 2 + (i - (c.length - 1) / 2) * f * 1.05)); return; }
-  const n = Math.max(...rows.map(r => [...r].length)), f = Math.min(H * .74 / rows.length / (rows.length > 1 ? 1.1 : 1), (W - 36) / n); g.font = `900 ${f}px ${o.kai ? KAI : FONT}`; rows.forEach((r, i) => g.fillText(r, W / 2, H / 2 + (i - (rows.length - 1) / 2) * f * 1.3 + f * .04)); }); }
+  if (up) { const c = [...text], f = Math.min(W * .74, H * .86 / c.length); g.font = `${o.kai ? 400 : 900} ${f}px ${o.kai ? KAI : FONT}`; c.forEach((q, i) => g.fillText(q, W / 2, H / 2 + (i - (c.length - 1) / 2) * f * 1.05)); return; }
+  const n = Math.max(...rows.map(r => [...r].length)), f = Math.min(H * .74 / rows.length / (rows.length > 1 ? 1.1 : 1), (W - 36) / n); g.font = `${o.kai ? 400 : 900} ${f}px ${o.kai ? KAI : FONT}`; rows.forEach((r, i) => g.fillText(r, W / 2, H / 2 + (i - (rows.length - 1) / 2) * f * 1.3 + f * .04)); }); }
 const picMat = t => soft({ plain: 1, pic: 1 }, { vertexColors: false, map: t, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 });
 
 /* ---------- small geometry ---------- */
@@ -142,7 +142,7 @@ export function initAbroad(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('abr-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('abr-talk'), card = mk('abr-card'), pad = mk('abr-pad'), veil = mk('abr-veil', '<div><b></b><span></span></div>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) album(); };
-  const ready = fetch('data/abroad.json?v=12281922').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
+  const ready = fetch('data/abroad.json?v=12282035').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = touch ? D.ui.leave : D.ui.leaveKey; bar.querySelector('.li').textContent = D.ui.list; }).catch(e => console.warn('abroad.json', e));
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(c, a, b, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', c); veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.className = a ? '' : 'none'; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 400); let ok = true; try { mid(); } catch (e) { ok = false; console.error('abroad', e); } await later(calm ? 60 : 420); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); return ok; }
 
