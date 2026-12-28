@@ -1,7 +1,7 @@
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from './ports.js?v=12281310';
+import * as Ports from './ports.js?v=12281357';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -20,10 +20,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12281310').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12281357').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12281310').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12281357').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -40,7 +40,7 @@ export function initAtlasMap(ctx) {
     if (M().journeys?.active) { const j = M().journeys.test, R = j?.R, c = R && !R.st && !R.ride && !j.sail && info('journeys', j.trip?.place).zh; return { away: 1, zh: c || '路上', id: c ? j.trip?.place : '' }; } if (M().travel?.active) { const a = M().travel.active, tid = a.id || (typeof a === 'string' ? a : (M().travel.places || []).find(p => p.city === ctx.placeName().split(' · ')[0])?.id); return { away: 1, zh: ctx.placeName(), id: tid }; } if (Z && Z === M().abroad) return { away: 1, zh: info('abroad', id).zh, id };
     if (M().rides?.kind === 'bus') return { bus: 1, zh: '巴士', ...spot() };
     if (Z && Z === M().far && D.places.some(q => q.m === 'far' && q.id === Z.here)) { const q = D.places.find(q => q.id === Z.here); return { zone: Z, level: 'sg', area: '', id: q.id, p: q.p, zh: info('far', q.id).zh || '这里' }; } if (Z && Z === M().far) { const tp = Z.here, at = D.trip[tp], p = D.places.find(q => q.id === at); return { zone: Z, level: 'sg', area: '', id: at, tp, p: p?.p, out: 1, zh: Z.list().find(q => q.id === tp)?.zh || '这里' }; }
-    if (Z && Z !== M().bvss) { const m = ['chapter3', 'heritage', 'city', 'ubin', 'interiors', 'dragonboat'].find(k => M()[k] === Z), q = D.places.find(p => p.id === id); return { zone: Z, id, zh: info(m, id).zh || '这里', level: 'sg', area: q ? '' : 'bb', p: q?.p }; }
+    if (Z && Z !== M().bvss) { const m = ['chapter3', 'heritage', 'city', 'ubin', 'interiors', 'dragonboat', 'cablecar', 'zoo'].find(k => M()[k] === Z), q = D.places.find(p => p.id === id); return { zone: Z, id, zh: info(m, id).zh || '这里', level: 'sg', area: q ? '' : 'bb', p: q?.p }; }
     if (M().bvss?.active) return { level: 'school', area: 'school', q: [pos.x - ctx.OX, pos.z] }; return spot();
   }
 

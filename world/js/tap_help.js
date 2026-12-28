@@ -40,7 +40,7 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   const tagBtn = b => { const t = b.dataset.t || b.textContent.trim(), u = t.length < 24 && under(t); if (u) { const w = [u.py, u.en].filter(Boolean).join('　'); if (!w) delete b.dataset.py; else if (b.dataset.py !== w) b.dataset.py = w; } else if (b.dataset.py) delete b.dataset.py; };
 
   /* ---------- the windows: talk boxes, task cards and picture boards of every place ---------- */
-  const ZONES = { abroad: 'abr', chapter3: 'c3', heritage: 'hrt', city: 'city', ubin: 'ub', interiors: 'inn', journeys: 'jn', home: 'hm', transit: 'tr', dragonboat: 'db', festinvite: 'fv' }, WIN = Object.values(ZONES).flatMap(p => [`${p}-talk`, `${p}-pad`, `${p}-card`]);
+  const ZONES = { abroad: 'abr', chapter3: 'c3', heritage: 'hrt', city: 'city', ubin: 'ub', interiors: 'inn', journeys: 'jn', home: 'hm', transit: 'tr', dragonboat: 'db', zoo: 'zo', cablecar: 'cc', festinvite: 'fv' }, WIN = Object.values(ZONES).flatMap(p => [`${p}-talk`, `${p}-pad`, `${p}-card`]);
   const show = e => e && !e.hidden && e.offsetWidth > 0;
   const word = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500Z"/><path d="M16.500 9c1.600 1.800 1.600 4.200 0 6M19 6.500c3 3.200 3 7.800 0 11" class="l"/></svg>';
   const loud = (label, text) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tp-say'; b.setAttribute('aria-label', label); b.innerHTML = word; b.addEventListener('pointerdown', e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); const t = typeof text === 'function' ? text() : text; if (t) A.canSpeak() ? aloud(t) : toast('这台设备没有华文朗读声音'); }; return b; };

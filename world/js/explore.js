@@ -1,7 +1,7 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { GROUND, ORDER } from './birds.js?v=12281310';
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281310';
+import { GROUND, ORDER } from './birds.js?v=12281357';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281357';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved

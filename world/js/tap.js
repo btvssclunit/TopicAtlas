@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12281310';
-import { makeMarker } from './beacon.js?v=12281310'; import { crown } from './talkers.js?v=12281310';
-import { initDoors } from './doors.js?v=12281310'; import { STAGES, STATION } from './farstage.js?v=12281310';
+import { T, bendAt } from './core.js?v=12281357';
+import { makeMarker } from './beacon.js?v=12281357'; import { crown } from './talkers.js?v=12281357';
+import { initDoors } from './doors.js?v=12281357'; import { STAGES, STATION } from './farstage.js?v=12281357';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -44,7 +44,7 @@ export function initTap(ctx) {
 
   /* ---------- everything that can be used now ---------- */
   const LAND = Z => !Z || Z === zones.bvss || Z === zones.far, TALK = /^(聊天|聊一聊|聊聊|听一听)\s*·/; // the school ground and the far stages are part of the open world: the topic people stand there too
-  function collect(wide) { const L = [], Z = zone(), t = test(Z), g = base(Z), raw = [], add = (x, z, r, o, y, more) => { const p = more?.p, kind = o.kind && I[o.kind] ? o.kind : kindOf(o.label, p), it = { x, z, r, o, y: y ?? null, kind: p ? 'talk' : kind === 'talk' && !o.kind && !TALK.test(o.label) ? 'hand' : kind, label: o.label || '', p, run: o.run, far: o.far, w: (o.big || WIDE[kind] || .6), h: TALL[kind] || 1.4, ...more }; it.at = [[x, it.y ?? floor(Z, x, z), z]]; L.push(it); return it; };
+  function collect(wide) { const L = [], Z = zone(), t = test(Z), g = base(Z), raw = [], add = (x, z, r, o, y, more) => { const p = more?.p, kind = o.kind && I[o.kind] ? o.kind : kindOf(o.label, p), it = { x, z, r, o, y: y ?? null, kind: p ? 'talk' : kind === 'talk' && !o.kind && !TALK.test(o.label) ? 'hand' : kind, label: o.label || '', p, run: o.run, far: o.far, w: (o.big || WIDE[kind] || .6), h: TALL[kind] || 1.4, ...more }; it.at = more?.at?.length ? more.at : [[x, it.y ?? floor(Z, x, z), z]]; L.push(it); return it; };
     if (getMode() === 'intro') return L;
     if (travel.active || (!Z && travel.near)) flights(raw); if (getMode() === 'play') clue(add);
     if (Z) { lists(Z) ? Z.near(raw) : probe(Z, raw); if (Z === zones.home) zones.festinvite?.near(raw); if (host(Z) !== Z) { const G = [], x0 = STAGES.s1u3.ox; zones.chapter3.guest?.(G); for (const q of G) { const p = folk(host(Z)).find(p => p.p && hyp(p.x + x0 - q[0], p.z - q[1]) < .06); raw.push(p ? [q[0], q[1], q[2], { ...q[3], who: p }] : q); } } } else if (!travel.active) { zones.interiors.near(raw); zones.home?.near(raw); ctx.bridge?.near(raw); ctx.rides.near(raw); ctx.seasons.near(raw); ctx.folk.near(raw); ctx.plantbook.near(raw); }
