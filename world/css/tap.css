@@ -82,3 +82,4 @@ body.tp-boat #incap{bottom:auto!important;top:calc(74px + env(safe-area-inset-to
 
 .hm-g [hidden],#rdpop [hidden],.rd-pop [hidden]{display:none!important}
 body.tp-1 .wt{display:inline-block;position:relative;padding-top:1.05em;line-height:1.25;text-align:center}body.tp-1 .wt::before{content:attr(data-rt);position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1.25 system-ui,sans-serif;color:#0b6675;letter-spacing:0}
+body:has(#panel:not([hidden]) .sheet .top .x) #tpx.scr{display:none} /* a book or card is open: only its own cross shows, so nobody leaves the place by mistake */
