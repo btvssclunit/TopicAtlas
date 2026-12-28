@@ -1,10 +1,10 @@
 // The town around the walking area: land to the horizon, roads, HDB precincts on their own ground, the wooded hill, the MRT line and the hedge.
 // Every builder is a function of its own and can run by itself, in any order. Nothing here can be walked on.
-import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12282316';
-import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from './world.js?v=12282316';
-import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12282316';
-import { circles, boxes, movers } from './props.js?v=12282316';
-import { G, Paint, C } from './singapore.js?v=12282316';
+import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from './core.js?v=12282336';
+import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from './world.js?v=12282336';
+import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from './townplan.js?v=12282336';
+import { circles, boxes, movers } from './props.js?v=12282336';
+import { G, Paint, C } from './singapore.js?v=12282336';
 const { PI, sin, cos, abs, hypot, floor, round, min, max } = Math;
 
 const landY = (x, z) => inWorld(x, z) ? groundAt(x, z) : farY(x, z);
@@ -106,6 +106,7 @@ export function landRail(scene) {
   movers.push({ m, x: 0, z: 0, far: 1, fn: (o, tm) => { tm += go; const back = floor(tm / turn) % 2, k = tm % turn, A = back ? to : from, B = back ? from : to, s = k < go ? lerp(A, stop, out(k / go)) : k < go + wait ? stop : k < go * 2 + wait ? lerp(stop, B, ((k - go - wait) / go) ** 2.2) : -1;
     for (let i = 0; i < n; i++) { if (s < 0) { o.setMatrixAt(i, M.compose(a.set(0, -50, 0), q, none)); continue; } const u = (s + (i - (n - 1) / 2) * (len + .25)) / S; LINE.getPointAt(max(0, min(1, u)), a); LINE.getTangentAt(max(0, min(1, u)), t); q.setFromEuler(e.set(0, Math.atan2(-t.z, t.x), Math.asin(t.y), 'YXZ')); o.setMatrixAt(i, M.compose(a, q, one)); } o.instanceMatrix.needsUpdate = true; } });
 }
+const LUMP = (() => { const g = new T.SphereGeometry(1, 12, 9), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = q => Math.sign(q) * Math.abs(q) ** .62; p.setXYZ(i, f(p.getX(i)), f(p.getY(i)), f(p.getZ(i))); } g.computeVertexNormals(); return g.toNonIndexed(); })();
 const BOX = (() => { const g = new T.BoxGeometry(1, 1, 1).toNonIndexed(); return g; })(), PUFF = new T.SphereGeometry(1, 6, 3).toNonIndexed(), CYL = new T.CylinderGeometry(1, 1, 1, 8, 1, true).toNonIndexed();
 
 /* ---------- 6. the edge of the walking area: a clipped hedge on dry land, a railing round the pond. The canal has its own in js/canal.js ---------- */
@@ -113,7 +114,7 @@ export function landEdge(scene) {
   const h = new Paint(), rail = new Paint(), st = 2, X0 = WORLD.x0, Z0 = WORLD.z0, lv = .13, out = [];
   const cut = (ax, az, bx, bz) => { const a = homeAt(ax, az) - lv, b = homeAt(bx, bz) - lv; if ((a > 0) === (b > 0)) return null; const t = a / (a - b); return [ax + (bx - ax) * t, az + (bz - az) * t]; };
   for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut(x, z, x + st, z), cut(x + st, z, x + st, z + st), cut(x + st, z + st, x, z + st), cut(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, l = hypot(a[0] - b[0], a[1] - b[1]); if (l < .05 || deckAt(mx, mz) > -50 || canalAt(mx, mz) < 5.4) continue; const g = groundAt(mx, mz); out.push([mx, mz]);
-    if (g > .95) h.add(BOX, (floor(mx / 7) + floor(mz / 7)) % 3 ? '#5f9d4a' : '#6fab55', [mx, g + .42, mz], { s: [l + .5, .95, .8], r: [0, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), 0], grad: [.72, 1.16], j: .05 }); } }
+    if (g > .95) { const v = abs((mx * 7.31 + mz * 3.17) % 1), H = .95 + v * .12, n = l > 1.3 ? 3 : l > .7 ? 2 : 1, ry = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); for (let k = 0; k < n; k++) { const u = (k + .5) / n, w = abs((mx * 3.7 + mz * 5.3 + k * .618) % 1), oz = (w - .5) * .16; h.add(LUMP, ['#78ac60', '#7fb267', '#73a65b'][floor(w * 3)], [a[0] + (b[0] - a[0]) * u + sin(ry) * oz, g + H * .4 - .06, a[1] + (b[1] - a[1]) * u + cos(ry) * oz], { s: [l / n / 2 + .3 + w * .1, H * (.48 + w * .14), .46 + w * .08], r: [0, ry + (w - .5) * .3, (w - .5) * .16], grad: [.8, 1.1], j: .02 }); } } /* a clipped hedge made of soft clay lumps */ } }
   add(scene, h); // pond: green rails on the bank, just outside the feet
   const G2 = '#3f9a6e', lvl = 1; const cut2 = (ax, az, bx, bz) => { const a = groundAt(ax, az) - lvl, b = groundAt(bx, bz) - lvl; if ((a > 0) === (b > 0)) return null; const t = a / (a - b); return [ax + (bx - ax) * t, az + (bz - az) * t]; };
   for (let z = Z0; z < Z0 + WORLD.d; z += st) for (let x = X0; x < X0 + WORLD.w; x += st) { const e = [cut2(x, z, x + st, z), cut2(x + st, z, x + st, z + st), cut2(x + st, z + st, x, z + st), cut2(x, z + st, x, z)].filter(Boolean); for (let i = 0; i + 1 < e.length; i += 2) { const [a, b] = [e[i], e[i + 1]], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; if (canalAt(mx, mz) < 6 || deckAt(mx, mz) > -50 || deckAt(mx + 1, mz) > -50 || deckAt(mx - 1, mz) > -50 || deckAt(mx, mz - 1) > -50 || deckAt(mx, mz + 1) > -50 || Object.entries(SPOT).some(([k, s]) => hypot(s[0] - mx, s[1] - mz) < (k === 's4G11' ? 3 : 5))) continue;

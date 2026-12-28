@@ -1,5 +1,5 @@
 // When the camera backs into a small set (a pavilion, a stall), that set steps out of the picture, so its roof never fills the screen.
-import { T } from './core.js?v=12282316';
+import { T } from './core.js?v=12282336';
 export function initClear({ scene, cam, pos }) {
   let L = null, t = 0; const IN = (b, p, m, up) => p.x > b.min.x - m && p.x < b.max.x + m && p.z > b.min.z - m && p.z < b.max.z + m && p.y < b.max.y + up;
   const box = m => { m.geometry.boundingBox || m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); }, plain = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && !!m.geometry.attributes.position;

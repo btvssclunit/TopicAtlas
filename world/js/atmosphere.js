@@ -1,7 +1,7 @@
 // Living air: sun shafts, dust, gusts, wind streaks, carried leaves, cloud shadows, water glitter, dawn mist, golden hour and lamp halos.
 // Everything is anchored in the world or wraps around the player, moves on the GPU, and costs at most five small draw calls.
-import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12282316';
-import * as P from './props.js?v=12282316';
+import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12282336';
+import * as P from './props.js?v=12282336';
 
 const DIR = [.93, .37], SUN = new T.Vector3(22, 42, 24).normalize(); // the same direction as the shadow light in main.js
 let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // own seed, so the rest of the world stays as it was
@@ -112,7 +112,7 @@ export function initAtmosphere({ scene, cam, renderer, W, U: u0 = U, tier = 'hig
     travel += dt * (1.15 + gust * .8); air.set(calm ? 0 : gust * (low ? .7 : 1), travel % (Math.PI * 200), (calm ? .5 : 1) * .85 * (1 - n * .8), calm ? .4 : (time * .035) % 1e4); U.wind.value += calm ? 0 : gust * .25;
     drift.value.x += DIR[0] * dt * (.6 + gust * 5); drift.value.y += DIR[1] * dt * (.6 + gust * 5);
     // colour and strength by time of day
-    sunTint.value.copy(noonC).lerp(goldC, golden).lerp(moonC, smooth(.45, .9, n)); shaft.value = lerp(.34, .56, golden) * (1 - smooth(.35, .85, n) * .78); mote.value = lerp(.62, .95, golden) * (1 - smooth(.4, .9, n) * .8); mistK.value = (calm ? .5 : 1) * clamp(dawn) * .8;
+    sunTint.value.copy(noonC).lerp(goldC, golden).lerp(moonC, smooth(.45, .9, n)); shaft.value = (document.body.classList.contains('has-ff') ? 0 : 1) * lerp(.12, .30, golden) * (1 - smooth(.35, .85, n) * .78); mote.value = lerp(.62, .95, golden) * (1 - smooth(.4, .9, n) * .8); mistK.value = (calm ? .5 : 1) * clamp(dawn) * .8;
     px.value = renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360));
     if (mist) mist.visible = mistK.value > .01; if (halo) halo.visible = n > .2;
     if (shafts && ((wait -= dt) < 0 && Math.hypot(pos.x - pickX, pos.z - pickZ) > 2.5)) { wait = .4; repick(pos.x, pos.z); }

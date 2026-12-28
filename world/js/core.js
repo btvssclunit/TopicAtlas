@@ -26,15 +26,15 @@ export const GLSL = {
     vec2 wuv(vec2 p){ vec4 b = ${box4}; return (p - b.xy) / b.zw; }
     // soft cloud shadows drifting over everything; cool and light, never grey
     vec3 cloudy(vec3 c, vec2 p){ vec2 q = p * .052 - vec2(.93, .37) * uAir.w; float k = sin(q.x + 1.6 * sin(q.y * .8 + 1.)) + sin(q.y * 1.3 + 1.4 * sin(q.x * .7 - uAir.w * .3)); float s = uAir.z * smoothstep(.35, 1.25, k), l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, 1. + .10 * s) * mix(vec3(1. + .035 * uAir.z, 1. + .025 * uAir.z, 1.), vec3(.93,.94,.93), s); } // a passing cloud, never a blue patch that reads as a puddle
-    vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, .94); } // the land is in full colour from the start
+    vec3 inkwash(vec3 c, vec2 p){ c = cloudy(c, p); float l = dot(c, vec3(.3,.55,.15)); return mix(vec3(l), c, .93) * vec3(1.02,.997,.988); } // the land is in full colour from the start
     vec3 inkmark(vec3 c, vec2 p){ return inkwash(c, p); }
 `
 };
-const ramp = (() => { // three soft steps
+const ramp = (() => { // one soft roll of light round the form, as on matte clay
   const n = 64, d = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) {
     const x = i / (n - 1), s = (a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const v = .26 + .36 * s(.28, .48) + .38 * s(.64, .84); d.set([v * 255, v * 255, v * 255, 255], i * 4);
+    const v = .22 + .78 * s(.18, 1); d.set([v * 255, v * 255, v * 255, 255], i * 4);
   }
   const t = new T.DataTexture(d, n, 1); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
 })();
@@ -51,15 +51,16 @@ const SHADE = body => `
   { vec3 n_ = normalize(normal); float up_ = dot(n_, viewMatrix[1].xyz);
     float energy_ = max(dot(diffuseColor.rgb * directionalLights[0].color, vec3(.2126,.7152,.0722)), .0001);
     float sun_ = clamp(dot(reflectedLight.directDiffuse, vec3(.2126,.7152,.0722)) * 3.14159 / energy_, 0., 1.);
-    float mid_ = smoothstep(.27, .48, sun_), high_ = smoothstep(.65, .86, sun_);
-    vec3 shade_ = mix(vec3(.68,.72,.80), vec3(.75,.775,.72), smoothstep(-.2,.85,up_));
-    vec3 light_ = mix(shade_, vec3(.94,.96,.89), mid_); light_ = mix(light_, vec3(1.18,1.08,.91), high_);
+    float mid_ = smoothstep(0., .62, sun_), high_ = smoothstep(.42, 1., sun_);
+    vec3 shade_ = mix(vec3(.68,.585,.59), vec3(.755,.69,.67), smoothstep(-.2,.85,up_)); // warm shade, never a blue ring
+    vec3 light_ = mix(shade_, vec3(1.,.96,.91), mid_); light_ = mix(light_, vec3(1.16,1.09,1.), high_);
     ${body.plain ? 'light_ = mix(vec3(.91,.93,.98), light_, .48);' : ''}
-    vec3 formed_ = diffuseColor.rgb * light_ + reflectedLight.indirectDiffuse * .18;
+    vec3 formed_ = diffuseColor.rgb * light_ + reflectedLight.indirectDiffuse * .22;
+    float rim_ = 1. - clamp(dot(n_, normalize(vViewPosition)), 0., 1.); formed_ += diffuseColor.rgb * vec3(.16,.12,.10) * rim_ * rim_ * rim_; // the soft bright edge of clay
     outgoingLight = mix(formed_ + totalEmissiveRadiance, outgoingLight, uNight * .85);
     ${body.ground ? '' : `float land_ = texture2D(uField, clamp(wuv(vWp.xz), vec2(0.), vec2(1.))).r;
-    float contact_ = 1. - smoothstep(.04, 1.15, max(vWp.y - land_, 0.));
-    outgoingLight *= mix(vec3(1.), vec3(.85,.86,.85), contact_ * (1. - uNight * .5));`}
+    float contact_ = 1. - smoothstep(.03, .75, max(vWp.y - land_, 0.));
+    outgoingLight *= mix(vec3(1.), vec3(.75,.69,.67), contact_ * (1. - uNight * .5));`}
     ${body.leaf ? `// Green mask excludes woody stems and flowers sharing the tree material.
     float green_ = smoothstep(.015,.10,diffuseColor.g - max(diffuseColor.r,diffuseColor.b));
     float back_ = pow(max(dot(normalize(vViewPosition), -directionalLights[0].direction), 0.), 3.);

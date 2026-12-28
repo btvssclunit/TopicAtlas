@@ -2,9 +2,9 @@
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12282316';
-import * as LAND from './world.js?v=12282316'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from './props.js?v=12282316'; import { planted } from './flora.js?v=12282316'; import { thin, fatten } from './kept.js?v=12282316';
+import { T, WORLD, MAT, clamp, lerp } from './core.js?v=12282336';
+import * as LAND from './world.js?v=12282336'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from './props.js?v=12282336'; import { planted } from './flora.js?v=12282336'; import { thin, fatten } from './kept.js?v=12282336';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -86,7 +86,9 @@ function plants(scene, info) {
 }
 
 /* ---------- camera arm ---------- */
-let len = 0, up = 0;
+let len = 0, up = 0; let low = 99, lowT = 0;
+// the lower half of the picture: lines from the lens to the ground just in front of the student. A roof or an umbrella top on two of them means: come closer
+function clear(o, yaw, pt, D) { const s = Math.sin(yaw), c = Math.cos(yaw), h = Math.cos(pt), v = Math.sin(pt), bad = d => { const X = o.x + s * h * d, Y = o.y + v * d, Z = o.z + c * h * d; let n = 0; for (const [f, w] of [[.6, 0], [2.4, -.9], [2.4, .9]]) { const x = o.x + s * f + c * w, y = o.y - 1.15, z = o.z + c * f - s * w; for (let k = 1, m = Math.ceil(d / .3); k < m; k++) { const u = k / m * .86; if (inside(X + (x - X) * u, Y + (y - Y) * u, Z + (z - Z) * u, .05)) { n++; break; } } } return n > 1; }; if (!bad(D)) return 99; for (let d = D - .5; d >= 5; d -= .5) if (!bad(d)) return d; return 99; }
 // how far along this direction before something wide is met. Thin posts are let through: the picture fades those by itself
 function sweep(o, yaw, pt, D) { const s = Math.sin(yaw), c = Math.cos(yaw), h = Math.cos(pt), v = Math.sin(pt); for (let q = 1; q <= D + .3; q += .22) { const x = o.x + s * h * q, y = o.y + v * q, z = o.z + c * h * q; if (inside(x, y, z, .2) && (inside(x + c * .45, y, z - s * .45, .12) || inside(x - c * .45, y, z + s * .45, .12))) return q - .45; } return D; }
 // can the student be seen from there? false when something wider than a lamp post stands in the line of sight
@@ -99,8 +101,9 @@ export function arm(o, yaw, pt, D, dt, snap) {
   for (const e of [-.13, .13]) best = Math.min(best, Math.max(sweep(o, yaw + e, pt + lift, D), best * .8)); // feel a wall coming before it arrives
   // a roof or a bridge close overhead: look from lower down, under it, and never through it
   if (best < Math.min(D, 6)) for (let u = -.16; pt + u > .1; u -= .16) { const h = sweep(o, yaw, pt + u, D); if (h > best + .4) { best = h; lift = u; } if (h > Math.min(D, 6)) break; }
+  if ((lowT -= dt) < 0 || snap) { lowT = .12; low = clear(o, yaw, pt + lift, best); } best = Math.min(best, low);
   best = Math.max(best, NEAR); if (snap || !len) { len = best; up = lift; } else { len = lerp(len, best, 1 - Math.exp(-dt * (best < len ? 13 : 1.8))); up = lerp(up, lift, 1 - Math.exp(-dt * (lift > up ? 7 : 1.8))); }
-  let d = Math.min(D, len); const P = pt + up, s = Math.sin(yaw) * Math.cos(P), c = Math.cos(yaw) * Math.cos(P), v = Math.sin(P); for (let i = 0; i < 24 && d > NEAR && inside(o.x + s * d, o.y + v * d, o.z + c * d, .2); i++) d -= .25; // never stop inside anything, thin or wide
+  let d = Math.min(D, len); const P = pt + up, s = Math.sin(yaw) * Math.cos(P), c = Math.cos(yaw) * Math.cos(P), v = Math.sin(P); for (let i = 0; i < 24 && d > 2.6 && inside(o.x + s * d, o.y + v * d, o.z + c * d, .2); i++) d -= .25; // never stop inside anything, thin or wide
   return [d, P];
 }
 // the camera glides after the arm, so make sure the glide itself never ends inside a wall

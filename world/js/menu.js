@@ -1,9 +1,9 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12282316';
-import { makeWith as makePerson } from './include.js?v=12282316';
-import { initPoints } from './points.js?v=12282316';
-import { sign } from './skip.js?v=12282316';
+import { T, U } from './core.js?v=12282336';
+import { makeWith as makePerson } from './include.js?v=12282336';
+import { initPoints } from './points.js?v=12282336';
+import { sign } from './skip.js?v=12282336';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -196,7 +196,7 @@ export function initMenu(ctx) {
     help() { // short looping films of the real game (art/how, made with tools/check/film)
       const T = ctx.touch, clip = (k, t) => `<figure class="gm-clip"><video src="${new URL(`../art/how/${k}.mp4`, import.meta.url).href}" poster="${new URL(`../art/how/${k}.jpg`, import.meta.url).href}" muted loop playsinline preload="none" aria-label="${t}"></video><figcaption><span>${t}</span><button type="button" class="gm-hear" data-hear="${t}" aria-label="朗读：${t}">${sign('loud')}</button></figcaption></figure>`, set = L => `<div class="gm-clips">${L.map(x => clip(...x)).join('')}</div>`;
       requestAnimationFrame(films);
-      return card('走路和看四周', set(T ? [['walk', '用一根手指按住地面，云帆就跟着走。'], ['tapgo', '点一点地面，云帆会自己走过去。'], ['look', '用两根手指一起滑动，看看四周。'], ['zoom', '两根手指张开，看近一点。合起来，看远一点。']] : [['keys', '按上、下、左、右键走路。'], ['mlook', '按住鼠标拖一拖，看看四周。'], ['mzoom', '滚动滑轮，看近一点，看远一点。']]) + row(btn('intro', '自己试一试', 'main', off())), 'teal')
+      return card('走路和看四周', set(T ? [['walk', '用一根手指按住地面，云帆就跟着走。放开手指，云帆就停下来。'], ['look', '用两根手指一起滑动，看看四周。'], ['zoom', '两根手指张开，看近一点。合起来，看远一点。']] : [['keys', '按上、下、左、右键走路。'], ['mlook', '按住鼠标拖一拖，看看四周。'], ['mzoom', '滚动滑轮，看近一点，看远一点。']]) + row(btn('intro', '自己试一试', 'main', off())), 'teal')
         + card('和人聊天', set([['talk', '头上有泡泡的人，可以聊天。点红色按钮。'], ['reply', '选一句话回答。点喇叭，可以先听一听。'], ['word', '点有颜色的词语，看看意思。']]), 'coral')
         + card('找答案，去别的地方', set([['quest', '打开任务本，看看要找什么答案。'], ['map', '打开地图，选一个地方去。']]), 'gold'); }
   };
