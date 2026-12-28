@@ -1,7 +1,7 @@
 // What stands in the playgrounds and the fitness corner: positions, still shapes, and the parts that move.
 // Heights and positions are measured from the middle of each ground. js/singapore.js and js/props.js draw the still shapes with their own places,
 // so they join the scenery they stand in; js/playground.js moves the rest. Looks studied from HDB and NParks playgrounds, nothing copied.
-import { T, G, Paint, clamp, lerp } from './core.js?v=12290001';
+import { T, G, Paint, clamp, lerp } from './core.js?v=12290007';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const F = .08; // top of the rubber floor
 const Y = '#f7c04a', R = '#e2604d', B = '#3c7ec0', GR = '#7ccb5c', T1 = '#3fb3ac', OR = '#f0836a', ST = '#c9d2d4', DK = '#4d5a58', WH = '#fffaf0', FB = '#2f7fb0';
