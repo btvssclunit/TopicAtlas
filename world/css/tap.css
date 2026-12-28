@@ -44,7 +44,7 @@ body:has(.tp-hand:not([hidden])) #tp{z-index:9}
 @media(prefers-reduced-motion:reduce){.tp-m svg,.tp-m.strong,.tp-edge svg,.tp-hand svg,.tp-hand i{animation:none!important}.tp-hand i{opacity:.9}.tp-hand[data-how=drag] svg{transform:none}}
 #tp .calm svg{animation:none}
 /* first screen: the start button stays in sight */
-#intro #go{position:sticky;bottom:0;z-index:2}
+#intro .gobar{position:sticky;bottom:0;z-index:2;background:var(--cream);margin:0 -10px;padding:0 10px 6px}#intro .gobar #gonote{display:block;margin-top:4px}#intro .gobar #gonote[hidden]{display:none}
 /* two arrows: go past the waiting */
 #jn-bar .sk::before,.tvskip::before,.tp-skip::before{content:"";display:inline-block;width:22px;height:18px;margin:0 7px -3px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%23c0463a' stroke='%23c0463a' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 3v14l9-7ZM12 3v14l9-7Z'/%3E%3C/svg%3E") center/contain no-repeat}
 #jn-bar .sk{display:flex;align-items:center}
@@ -83,3 +83,5 @@ body.tp-boat #incap{bottom:auto!important;top:calc(74px + env(safe-area-inset-to
 .hm-g [hidden],#rdpop [hidden],.rd-pop [hidden]{display:none!important}
 body.tp-1 .wt{display:inline-block;position:relative;padding-top:1.05em;line-height:1.25;text-align:center}body.tp-1 .wt::before{content:attr(data-rt);position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:500 12.5px/1.25 system-ui,sans-serif;color:#0b6675;letter-spacing:0}
 body:has(#panel:not([hidden]) .sheet .top .x) #tpx.scr{display:none} /* a book or card is open: only its own cross shows, so nobody leaves the place by mistake */
+
+#intro .tp-pick{display:flex;justify-content:center;gap:10px}#intro .tp-pick button{flex:0 1 110px}

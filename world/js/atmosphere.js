@@ -1,7 +1,7 @@
 // Living air: sun shafts, dust, gusts, wind streaks, carried leaves, cloud shadows, water glitter, dawn mist, golden hour and lamp halos.
 // Everything is anchored in the world or wraps around the player, moves on the GPU, and costs at most five small draw calls.
-import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12281503';
-import * as P from './props.js?v=12281503';
+import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from './core.js?v=12281536';
+import * as P from './props.js?v=12281536';
 
 const DIR = [.93, .37], SUN = new T.Vector3(22, 42, 24).normalize(); // the same direction as the shadow light in main.js
 let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // own seed, so the rest of the world stays as it was
@@ -56,15 +56,15 @@ export function initAtmosphere({ scene, cam, renderer, W, U: u0 = U, tier = 'hig
   /* ---------- dust and leaves: one cloud of points; kind 0 dust (adds light), 1 leaf or petal (covers) ---------- */
   const NM = calm ? 24 : hi ? 190 : low ? 30 : 90, NL = calm ? 0 : hi ? 46 : low ? 8 : 22, NP = NM + NL, off = new Float32Array(NP * 4), kind = new Float32Array(NP); for (let i = 0; i < NP; i++) { off.set([rnd() * 100, rnd() * 100, rnd(), rnd()], i * 4); kind[i] = i < NM ? 0 : 1; }
   const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(new Float32Array(NP * 3), 3)); pg.setAttribute('off', new T.BufferAttribute(off, 4)); pg.setAttribute('kind', new T.BufferAttribute(kind, 1));
-  const dust = new T.Points(pg, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: { ...uni, k: mote, col: sunTint, px, drift },
-    vertexShader: `${GLSL.uni} ${field} attribute vec4 off; attribute float kind; uniform float k, px, uNight; uniform vec2 drift; uniform vec3 uTint, col; varying vec4 vC; varying vec2 vR; varying float vL;
+  const dust = new T.Points(pg, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: { ...uni, k: mote, col: sunTint, px, drift, uWetG: U.wetGround },
+    vertexShader: `${GLSL.uni} ${field} attribute vec4 off; attribute float kind; uniform float k, px, uNight, uWetG; uniform vec2 drift; uniform vec3 uTint, col; varying vec4 vC; varying vec2 vR; varying float vL;
       void main(){ float S = kind < .5 ? 22. : 40.; vec2 c = uFocus.xz, w = off.xy + drift * (kind < .5 ? .16 + off.z * .1 : .75 + off.z * .5) + vec2(sin(uTime * .5 + off.w * 40.), cos(uTime * .42 + off.z * 40.)) * (kind < .5 ? .5 : .9);
         vec2 p = c + mod(w - c, S) - S * .5; float g = gustAt(p), y = max(landY(p), 0.), cyc = fract(uTime * (.035 + off.w * .03) + off.z * 7.);
         float hgt = kind < .5 ? .3 + 3.6 * fract(off.z * 5. + uTime * .012) : .12 + (1. - cyc) * (1.6 + 3.2 * off.w) + .8 * g * abs(sin(uTime * 1.3 + off.w * 30.));
         vec4 wp = vec4(p.x, y + hgt, p.y, 1.); float away = length(p - c), fade = smoothstep(S * .5, S * .36, away); ${GLSL.bend} vec4 mv = viewMatrix * wp; gl_Position = projectionMatrix * mv; float d = -mv.z;
         vL = kind; float a = uTime * (1.5 + 3. * off.z) + off.w * 20.; vR = vec2(cos(a), sin(a)) ; 
         if (kind < .5) { float tw = .5 + .5 * sin(uTime * (.8 + off.z * 1.4) + off.w * 50.); vC = vec4(col * k * fade * tw * tw * smoothstep(1., 3., d), 0.); gl_PointSize = min(px * (.05 + .05 * off.w) / d, 26.); }
-        else { float show = fade * smoothstep(0., .08, cyc) * smoothstep(1., .93, cyc) * smoothstep(1.2, 2.5, d); vec3 lf = off.w < .34 ? vec3(.97,.66,.36) : off.w < .62 ? vec3(.98,.74,.78) : off.w < .84 ? vec3(.62,.78,.38) : vec3(.98,.84,.46); vC = vec4(lf * mix(uTint, vec3(.52,.55,.74), uNight), show); gl_PointSize = min(px * (.2 + .1 * off.z) / d, 40.); }
+        else { float show = smoothstep(.15, .6, uWetG) * fade * smoothstep(0., .08, cyc) * smoothstep(1., .93, cyc) * smoothstep(1.2, 2.5, d); vec3 lf = off.w < .34 ? vec3(.97,.66,.36) : off.w < .62 ? vec3(.98,.74,.78) : off.w < .84 ? vec3(.62,.78,.38) : vec3(.98,.84,.46); vC = vec4(lf * mix(uTint, vec3(.52,.55,.74), uNight), show); gl_PointSize = min(px * (.2 + .1 * off.z) / d, 40.); }
       }`,
     fragmentShader: `varying vec4 vC; varying vec2 vR; varying float vL; void main(){ vec2 q = gl_PointCoord - .5; if (vL < .5) { float r = smoothstep(.5, .0, length(q)); gl_FragColor = vec4(vC.rgb * r * r, 0.); return; }
       q = vec2(q.x * vR.x - q.y * vR.y, q.x * vR.y + q.y * vR.x); q.y /= .3 + .7 * abs(vR.y * .8 + .2); float w = .19 * (1. - 4.6 * q.x * q.x), a = smoothstep(.04, -.01, abs(q.y) - w) * vC.a; if (a < .02) discard; gl_FragColor = vec4(vC.rgb * (.88 + .22 * step(0., q.y)) * a, a); }` }));

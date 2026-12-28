@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12281503';
-import * as P from './people.js?v=12281503';
-import { initPoints } from './points.js?v=12281503'; import { EYE_N, BROW_N } from './face2.js?v=12281503'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12281503'; import { AID_OPT, AID_COLOURS, fixAids, makeWith as person } from './include.js?v=12281503'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12281503';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12281536';
+import * as P from './people.js?v=12281536';
+import { initPoints } from './points.js?v=12281536'; import { EYE_N, BROW_N } from './face2.js?v=12281536'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12281536'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from './include.js?v=12281536'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12281536';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -28,7 +28,7 @@ const FIRST = [0, 2, 3, 9], clone = v => JSON.parse(JSON.stringify(v)), same = a
 export const lookToAvatar = i => ({ ...BASE, ...(LOOKS[i] || {}), hat: 'none', hatC: 3 });
 // damaged or old data: every wrong or missing field falls back on its own
 const free = v => !priceOf('outfit:' + v); // clothes everybody has
-export function fixAvatar(o, look = 0) { const a = lookToAvatar(isObj(o) ? 1 : FIRST[look] ?? 0); if (isObj(o)) o = nearest(o); if (!isObj(o)) return fix(pupil(Object.assign(a, fixAids({})), look === 1 || look === 3 ? 'g' : 'b'), free); for (const k in NUM) if (Number.isInteger(o[k]) && o[k] >= 0 && o[k] < NUM[k]) a[k] = o[k]; for (const k in IDS) if (IDS[k].includes(o[k])) a[k] = o[k]; return fix(pupil(Object.assign(a, fixAids(o)), whoIs(o)), free); }
+export function fixAvatar(o, look = 0) { const a = lookToAvatar(isObj(o) ? 1 : FIRST[look] ?? 0); if (isObj(o)) o = nearest(o); if (!isObj(o)) return fix(pupil(Object.assign(a, myAids({})), look === 1 || look === 3 ? 'g' : 'b'), free); for (const k in NUM) if (Number.isInteger(o[k]) && o[k] >= 0 && o[k] < NUM[k]) a[k] = o[k]; for (const k in IDS) if (IDS[k].includes(o[k])) a[k] = o[k]; return fix(pupil(Object.assign(a, myAids(o)), whoIs(o)), free); }
 
 const ZH = {
   hair: ['短发', '侧分', '寸头', '翘翘头', '卷发', '波波头', '长发', '波浪发', '马尾', '双马尾', '丸子头', '麻花辫'], eyes: ['圆圆', '明亮', '豆豆', '闪亮', '睫毛', '困困'], brow: ['弯弯', '粗粗', '细细', '短短'], mark: ['没有', '雀斑'], glasses: ['没有', '圆框', '方框'],
@@ -54,7 +54,7 @@ const LOCK = { 'bag:basket': ['done', 8], 'bag:drum': ['scrolls', 10] }, NEED = 
 const GOALS = { straw: ['done', 3], crown: ['scrolls', 5] }; // these three gave hats before; now each gives 墨宝, also to students who already had the hat
 // tabs: [name, turn of the figure, rows of [title, key, colour list or none, camera]]
 const TABS = [['样子', .2, [...(YUNFAN_MODEL ? [] : [['发型', 'hair', 0, 'hair']]), ...(YUNFAN_MODEL ? [['发型', 'hair', 0, 'hair'], ['眼睛', 'eyeStyle', 0, 'eyes'], ['眉毛', 'browStyle', 0, 'eyes']] : []), ['眼镜', 'glasses', 0, 'face']], 'face'], ['上衣', 0, [['款式', 'outfit', 0, 'body'], ['颜色', 'topC', 'cloth', 'body']], 'shirt'],
-  ['下身', .3, [['款式', 'bottom', 0, 'legs'], ['颜色', 'lowC', 'cloth', 'legs'], ['鞋子', 'shoes', 0, 'feet'], ['鞋子颜色', 'shoeC', 'cloth', 'feet']], 'trousers'], ['背包', 2.55, [['款式', 'bag', 0, 'back'], ['颜色', 'bagC', 'cloth', 'back']], 'bag'], ...(MORE.length ? [['配饰', .2, MORE.flatMap(k => [[SLOT[k] || '配饰', k, 0, k === 'socks' ? 'socks' : k], ...(k === 'socks' ? [['袜子颜色', 'sockC', 'cloth', 'socks']] : [])]), 'watch']] : []), ['辅具', 0, [['耳朵', 'aidEar', 0, 'ear'], ['教师麦克风的接收器', 'aidRM', 0, 'ear'], ['眼睛', 'aidEye', 0, 'face'], ['走路', 'aidWalk', 0, 'full'], ['腿和脚', 'aidLeg', 0, 'legs'], ['手', 'aidArm', 0, 'body'], ['颜色', 'aidC', 'aid', 'full']], 'ear'], ['搭配', 0, null, 'heart']];
+  ['下身', .3, [['款式', 'bottom', 0, 'legs'], ['颜色', 'lowC', 'cloth', 'legs'], ['鞋子', 'shoes', 0, 'feet'], ['鞋子颜色', 'shoeC', 'cloth', 'feet']], 'trousers'], ['背包', 2.55, [['款式', 'bag', 0, 'back'], ['颜色', 'bagC', 'cloth', 'back']], 'bag'], ...(MORE.length ? [['配饰', .2, MORE.flatMap(k => [[SLOT[k] || '配饰', k, 0, k === 'socks' ? 'socks' : k], ...(k === 'socks' ? [['袜子颜色', 'sockC', 'cloth', 'socks']] : [])]), 'watch']] : []), ['辅具', 0, [['耳朵', 'aidEar', 0, 'ear'], ['教师麦克风的接收器', 'aidRM', 0, 'ear'], ['眼睛', 'aidEye', 0, 'face'], ['颜色', 'aidC', 'aid', 'full']], 'ear'], ['搭配', 0, null, 'heart']];
 const FITS = TABS.length - 1;
 // camera for the little pictures: look height, picture height, turn, sideways
 const VIEW = { earL: [1.38, .82, -1.2], earR: [1.38, .82, 1.2], face: [1.40, .84, 0], eyes: [1.385, .40, 0], hair: [1.40, .94, .6], hairB: [1.33, 1.10, 1.95], body: [.85, .70, .28], tunic: [.74, .98, .28], gown: [.60, 1.24, .28], legs: [.36, .84, .3], feet: [.09, .46, .75], socks: [.16, .52, .5], back: [.86, 1.98, 2.5], side: [.86, 1.98, .42], full: [.86, 1.98, .28], watch: [.665, .25, .35, .235], badge: [.95, .24, .1, .065], hold: [.86, 1.98, -.35], clip: [1.45, .66, 1.05] };
@@ -180,7 +180,7 @@ export function initWardrobe(ctx) {
   function close() { if (!host) return; off?.(); seen?.disconnect(); trial = {}; removeEventListener('keydown', keys, true); clearTimeout(bubT); clearTimeout(blurT); const next = after && after(); if (!next) view.stop(); else { view.pause(); next(); view.stop(); } host.remove(); host = null; ctx.pause?.(false); if (same(S.avatar) !== start) ctx.onChange?.(S.avatar); }
   // bind: the start card runs before the game has loaded; the game then hands over its own save data and hooks
   function bind(c) { const keep = { avatar: S.avatar, outfits: S.outfits, unlocked: S.unlocked, mobao: pts.mirror() }; ctx = { ...ctx, ...c }; if (c.S && c.S !== S) { Object.assign(c.S, keep); S = c.S; save = c.save; pts.bind({ S, save, toast: c.toast, sfx: c.sfx }); mend(); save?.(); } tidy(); if (host) ctx.pause?.(true); }
-  return { open, close, check, bind, dice, set after(f) { after = f; }, get isOpen() { return !!host; }, get figure() { return view?.me; }, get worn() { return worn(); }, get avatar() { return S.avatar; }, set avatar(a) { S.avatar = legal(fixAvatar({ ...fixAids(S.avatar), ...a })); save?.(); if (!host) ctx.onChange?.(S.avatar); } };
+  return { open, close, check, bind, dice, set after(f) { after = f; }, get isOpen() { return !!host; }, get figure() { return view?.me; }, get worn() { return worn(); }, get avatar() { return S.avatar; }, set avatar(a) { S.avatar = legal(fixAvatar({ ...myAids(S.avatar), ...a })); save?.(); if (!host) ctx.onChange?.(S.avatar); } };
 }
 
 /* ---------- the start card: a live figure, 男生 or 女生, and 换装 ---------- */

@@ -1,7 +1,7 @@
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { GROUND, ORDER } from './birds.js?v=12281503';
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281503';
+import { GROUND, ORDER } from './birds.js?v=12281536';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from './core.js?v=12281536';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -105,7 +105,7 @@ export function initExplore(ctx) {
     for (const s of [-1, 1]) { lobe(s, .17, .09, .16, .13); lobe(s, .13, -.11, .11, .1); } const w = P.length / 3; const b = new Paint(); b.ball('#4a3a33', 0, .01, 0, [.022, .022, .17], {}, 0); P.push(...b.p); C.push(...b.c);
     for (let i = 0; i < P.length / 3; i++) { K.push(i < w ? 1 : 0); N.push(0, 1, 0); } g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setAttribute('part', new T.Float32BufferAttribute(K, 1)); return g;
   })();
-  const BN = low ? 8 : hi ? 18 : 12, SN = low ? 4 : hi ? 12 : 8;
+  const BN = 3, SN = low ? 4 : hi ? 12 : 8;
   const flies = swarm(wing, shape(soft({ glow: 1 }, { side: T.DoubleSide }), 'fly', DECL, 'if (part > .5) { float a_ = .35 + .95 * sin(uTime * 13. + iVal); transformed.y += abs(position.x) * sin(a_); transformed.x *= cos(a_); }', DYE), BN);
   const BIRDM = shape(soft({}), 'bird', DECL, 'float up_ = step(.5, fract(iVal)); if (part > 2.5) transformed *= 1. - up_; else if (part > 1.5) { float a_ = sin(uTime * 24. + iVal * 7.), d_ = abs(position.x) - .09; transformed.x = sign(position.x) * (.09 + max(d_, 0.) * cos(a_)); transformed.y += max(d_, 0.) * sin(a_); transformed *= up_; }', DYE);
   const FLOCK = Object.fromEntries(Object.entries(GROUND).map(([k, v]) => { const m = swarm(parts(v.parts), BIRDM, SN); for (let i = 0; i < SN; i++) m.iCol.setXYZ(i, 1, 1, 1); return [k, { ...v, m, n: 0, many: v.n }]; }));
@@ -224,7 +224,7 @@ export function initExplore(ctx) {
     const play = mode() === 'play'; dn = 0;
     updateSpirits(dt, t, play); updateFlies(dt, t); updateBirds(dt, t); updateFish(dt); updateTrail(dt, t, play); updateView(dt, t, play);
     dg.instanceCount = dn; marks.visible = dn > 0; if (dn) dA.needsUpdate = dB.needsUpdate = true;
-    if (drift) { drift.visible = pos.x > -900 && !trail.visible; if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
+    if (drift) { drift.visible = U.wetGround.value > .35 && pos.x > -900 && !trail.visible; if ((tick -= dt) < 0) { tick = .5; drift.r = regionAt(); } const r = drift.r, m = drift.material.uniforms, k = 1 - Math.exp(-dt); m.cA.value.lerp(DYES[r][0], k); m.cB.value.lerp(DYES[r][1], k); m.slim.value = lerp(m.slim.value, SLIM[r], k); }
   }
   function dispose() { EV.forEach(n => removeEventListener(n, stop, { capture: true })); chip.remove(); look.remove(); scene.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); o.dispose?.(); }); }
   return { update, dispose, root, spirits: list, views: vs, hint: () => { const g = goal(); if (g) { show = 0; seek(g); } } };

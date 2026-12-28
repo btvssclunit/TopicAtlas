@@ -1,5 +1,5 @@
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from './music.js?v=12281503';
+import { initMusic } from './music.js?v=12281536';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 // Phones only let sound begin when a finger is lifted or a key is pressed, not when it touches down, and they stop it after a call or another app.
 // So every lift of the finger checks that the sound is really running.

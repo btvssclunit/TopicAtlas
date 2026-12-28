@@ -12,10 +12,6 @@
   "steep": "这里太陡了",
   "steepMore": "轮子上不去。换一条平坦的路，或者找一找坡道。",
   "inside": "车子停在门口等你。",
-  "how": "我怎么出行",
-  "walk": "走路",
-  "chairShort": "坐轮椅",
-  "chairSaved": "所有话题都可以这样完成。",
   "bookSub": "这些提醒根据新加坡陆路交通管理局的规则写成。",
   "words": "出行词语",
   "noWord": "还没学到",
@@ -27,7 +23,6 @@
   "liftDown": "乘电梯下去",
   "liftTop": "到天桥上了",
   "liftLow": "到地面了",
-  "standChair": "轮椅借用处",
   "saved": "设定好了",
   "stop": "巴士站"
  },
@@ -60,35 +55,6 @@
      "stop",
      "放开方向，刹车停下来。",
      "刹车"
-    ]
-   ]
-  },
-  "chair": {
-   "zh": "轮椅",
-   "py": "lúnyǐ",
-   "en": "wheelchair",
-   "horn": "挥手",
-   "hello": "双手推动轮圈，就可以前进。",
-   "rules": [
-    "轮椅可以走人行道、行人专用道、脚踏车道和共用道。",
-    "上下坡的时候，走坡道比较安全。",
-    "想帮忙推轮椅，先问一问对方。"
-   ],
-   "task": [
-    [
-     "go",
-     "双手推轮圈，向前走一段。",
-     "轮椅"
-    ],
-    [
-     "turn",
-     "慢慢转一个弯。",
-     "坡道"
-    ],
-    [
-     "stop",
-     "停稳了，再和别人打招呼。",
-     "无障碍"
     ]
    ]
   },
@@ -182,11 +148,6 @@
    "handrail; handle",
    "可以用手握住、保持平稳的地方"
   ],
-  "无障碍": [
-   "wúzhàng'ài",
-   "barrier-free",
-   "方便每一个人进出和使用的"
-  ],
   "车铃": [
    "chēlíng",
    "bicycle bell",
@@ -196,16 +157,6 @@
    "tóukuī",
    "helmet",
    "保护头部的硬帽子"
-  ],
-  "轮椅": [
-   "lúnyǐ",
-   "wheelchair",
-   "有轮子的椅子，帮助人们移动"
-  ],
-  "坡道": [
-   "pōdào",
-   "ramp",
-   "连接高处和低处的斜路"
   ],
   "滑行": [
    "huáxíng",
@@ -235,8 +186,7 @@
  },
  "links": {
   "bike": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
-  "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html",
-  "chair": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct/personal_mobility_aids.html"
+  "kick": "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html"
  },
  "places": {
   "park": "公园连道旁",

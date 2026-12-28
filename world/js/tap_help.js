@@ -16,7 +16,7 @@ const introEn = on => { for (const [q, t] of INTRO) { const e = document.querySe
 
 // the first screen: drawn as early as possible, before the world is ready
 export function introHelp() {
-  const go = document.querySelector('#go'); if (!go || document.querySelector('.tp-pick') || stored()) return; const a = document.createElement('div'), s = document.createElement('div'), v = window.__aids = { py: false, en: false, aloud: true }; a.className = 'label'; a.textContent = '需要什么帮助？随时可以改。'; s.className = 'tp-pick'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', a.textContent); s.innerHTML = buttons(v, 'data-h'); go.before(a, s);
+  const go = document.querySelector('#go'); if (!go || document.querySelector('.tp-pick') || stored()) return; const a = document.createElement('div'), s = document.createElement('div'), v = window.__aids = { py: false, en: false, aloud: true }; a.className = 'label'; a.textContent = '需要什么帮助？随时可以改。'; s.className = 'tp-pick'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', a.textContent); s.innerHTML = buttons(v, 'data-h'); (go.closest('.gobar') || go).before(a, s);
   s.addEventListener('click', e => { const b = e.target.closest('button'), k = b?.dataset.h; if (!b) return; v[k] = !v[k]; b.setAttribute('aria-checked', v[k]); if (k === 'aloud' ? v.aloud : v.aloud !== false) window.__helpSaid?.(b.querySelector('b').textContent); });
 }
 
