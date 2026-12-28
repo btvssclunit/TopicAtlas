@@ -10,3 +10,5 @@
 @media(max-width:640px){.dl-three{grid-template-columns:1fr;gap:10px}.dl-c>button[data-i]{display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto 1fr auto;gap:2px 0;padding:0;min-height:112px}.dl-c .dl-pic{grid-row:1/4;height:100%;aspect-ratio:auto}.dl-c b{font-size:18px;padding-right:14px}.dl-c .qear{top:auto;bottom:6px}.dl-row{padding-right:12px!important}.dl-row{padding:8px 58px 0 12px}.dl-at{padding-bottom:8px}.dl-o.birds{grid-template-columns:1fr 1fr}.dl-top img{width:66px;height:66px}.dl-top h2{font-size:25px}}
 @media(max-height:480px) and (orientation:landscape){.dl-top img{width:54px;height:54px}.dl-c .dl-pic{aspect-ratio:5/2}.sheet.dl>.dl-pic{max-height:34vh}}
 .sheet.dl .dl-q{margin:0 0 10px!important;padding-right:64px}
+
+.signread .rpic{display:block;width:100%;max-height:38vh;object-fit:cover;border-radius:12px;margin:0 0 12px}
