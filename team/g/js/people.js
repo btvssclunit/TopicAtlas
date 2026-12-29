@@ -46,7 +46,7 @@ export const SETS = {
   coat: { topC: 8, bottom: 'trousers', lowC: 12, shoes: 'boot', shoeC: 12 }, explorer: { topC: 0, bottom: 'shorts', lowC: 12, shoes: 'boot', shoeC: 12 }, ink: { topC: 16, bottom: 'trousers', lowC: 16, shoes: 'sneaker', shoeC: 16 }
 };
 // newer outfits are cut from one of the ten basic shapes; what makes each of them its own is added in makePerson under 'details'
-const CUT = { raglan: 'tee', stripe: 'tee', camp: 'uniform', raincoat: 'hoodie', national: 'tee', batik: 'polo', kebaya: 'tee', melayu: 'tee', saree: 'tee', tang: 'cheong', qipao: 'dress', football: 'sports', basket: 'sports', shuttle: 'sports', dance: 'dress', chef: 'cheong', garden: 'tee', nurse: 'tee', engineer: 'polo', pilot: 'uniform', station: 'polo', coat: 'hoodie', explorer: 'uniform', ink: 'hoodie' }, LONGARM = ['kebaya', 'melayu', 'tang', 'chef'];
+const CUT = { guard: 'polo', raglan: 'tee', stripe: 'tee', camp: 'uniform', raincoat: 'hoodie', national: 'tee', batik: 'polo', kebaya: 'tee', melayu: 'tee', saree: 'tee', tang: 'cheong', qipao: 'dress', football: 'sports', basket: 'sports', shuttle: 'sports', dance: 'dress', chef: 'cheong', garden: 'tee', nurse: 'tee', engineer: 'polo', pilot: 'uniform', station: 'polo', coat: 'hoodie', explorer: 'uniform', ink: 'hoodie' }, LONGARM = ['kebaya', 'melayu', 'tang', 'chef'];
 export const DEFAULT_AVATAR = { skin: 2, hair: 'crop', hairC: 0, face: 'oval', height: 2, build: 2, nose: 0, mouth: 0, eyes: 0, brow: 0, mark: 0, glasses: 'none', outfit: 'pe', topC: 19, bottom: 'peshorts', lowC: 16, shoes: 'sneaker', shoeC: 0, socks: 'ankle', sockC: 0, bag: 'none', bagC: 14, watch: 'none', badge: 'none', hold: 'none', clip: 'none' };
 const col = (v, p) => typeof v === 'string' ? v : PAL[p][v] ?? PAL[p][0];
 

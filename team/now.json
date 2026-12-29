@@ -1,0 +1,339 @@
+{
+ "when": [
+  "29 Dec 2026, 21:50",
+  "2026年12月29日 21:50"
+ ],
+ "crux": [
+  "The chess quest 棋桌上的纸条 is in the game. Next: new clue pictures for the bird quest.",
+  "“棋桌上的纸条”已经放进游戏。接下来：重画小鸟任务的线索图。"
+ ],
+ "items": [
+  {
+   "id": "office",
+   "room": "review",
+   "t": "Office: faces and walking",
+   "z": "办公室：五官和走路",
+   "who": [
+    "guanwei",
+    "wenbu",
+    "danqing"
+   ],
+   "say": [
+    [
+     "guanwei",
+     "We all had the same eyes. Now each of us looks like our own photo."
+    ],
+    [
+     "wenbu",
+     "And we stop for each other. Nobody walks through anybody."
+    ],
+    [
+     "danqing",
+     "The skin tones follow the portraits too."
+    ]
+   ]
+  },
+  {
+   "id": "chessplay",
+   "room": "meet",
+   "t": "Chess quest: playing it on a phone",
+   "z": "棋桌任务：在手机上试玩",
+   "who": [
+    "shihang",
+    "wenbu",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "shihang",
+     "On a phone, the pavilion roof covered half the screen."
+    ],
+    [
+     "wenbu",
+     "Now only the roof moves away. The table and the stools stay."
+    ],
+    [
+     "shihang",
+     "I played it again from start to end, on phone and iPad sizes. No problems."
+    ],
+    [
+     "jiangxin",
+     "Then it goes into the game tonight."
+    ]
+   ]
+  },
+  {
+   "id": "proof",
+   "room": "high",
+   "t": "Chess quest: choosing the clues",
+   "z": "棋桌任务：选线索",
+   "who": [
+    "shihang",
+    "qisi",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "shihang",
+     "The ending needed four clues, but players may pick only three."
+    ],
+    [
+     "qisi",
+     "So even a good answer could not pass. That is not fair."
+    ],
+    [
+     "jiangxin",
+     "Three clues are enough now."
+    ]
+   ]
+  },
+  {
+   "id": "chesslogic",
+   "room": "meet",
+   "t": "Chess quest: a hole in the story",
+   "z": "棋桌任务：故事里的漏洞",
+   "who": [
+    "mingxi",
+    "shiyan"
+   ],
+   "say": [
+    [
+     "mingxi",
+     "伟伦 went home at nine, but the shouting was after ten."
+    ],
+    [
+     "shiyan",
+     "Then he cannot know who shouted."
+    ],
+    [
+     "mingxi",
+     "Let him stay, and see it for himself."
+    ],
+    [
+     "shiyan",
+     "Changed. Now he says only what he saw."
+    ]
+   ]
+  },
+  {
+   "id": "film",
+   "room": "model",
+   "t": "Chess quest: the short film",
+   "z": "棋桌任务：短片",
+   "who": [
+    "zhangjing",
+    "wenbu"
+   ],
+   "say": [
+    [
+     "zhangjing",
+     "A pillar filled half of the last shot."
+    ],
+    [
+     "wenbu",
+     "I moved the camera. Now we see the players and the people watching."
+    ],
+    [
+     "zhangjing",
+     "Good. The two players say nothing. That is the clue."
+    ]
+   ]
+  },
+  {
+   "id": "guard",
+   "room": "review",
+   "t": "The guard at the school gate",
+   "z": "校门口的保安员",
+   "who": [
+    "caifeng",
+    "nishang",
+    "yinlu",
+    "wenbu"
+   ],
+   "say": [
+    [
+     "caifeng",
+     "Guards here often wear a navy polo, with SECURITY on the back."
+    ],
+    [
+     "nishang",
+     "Done, with long navy trousers."
+    ],
+    [
+     "yinlu",
+     "He just says hello. 云帆 is a student here, not a visitor."
+    ],
+    [
+     "wenbu",
+     "And 云帆 cannot walk in through the car lane."
+    ]
+   ]
+  },
+  {
+   "id": "gate",
+   "room": "lounge",
+   "t": "The front of our school",
+   "z": "学校的正门",
+   "who": [
+    "caifeng",
+    "jiangxin",
+    "guanwei"
+   ],
+   "say": [
+    [
+     "caifeng",
+     "The name wall is on the left of the gate, in four languages."
+    ],
+    [
+     "jiangxin",
+     "I moved it there, and added the driveway."
+    ],
+    [
+     "guanwei",
+     "Now it looks like the real one."
+    ]
+   ]
+  },
+  {
+   "id": "split",
+   "room": "high",
+   "t": "Who reads a new quest first",
+   "z": "谁先看新任务",
+   "who": [
+    "zhiheng",
+    "mingxi"
+   ],
+   "say": [
+    [
+     "zhiheng",
+     "From today, the first readers work on Codex."
+    ],
+    [
+     "mingxi",
+     "We found the same hole twice, without being told."
+    ],
+    [
+     "zhiheng",
+     "Good. I still read everything last."
+    ]
+   ]
+  },
+  {
+   "id": "pe",
+   "room": "lounge",
+   "t": "The PE shirt",
+   "z": "体育服",
+   "who": [
+    "nishang",
+    "guanwei"
+   ],
+   "say": [
+    [
+     "nishang",
+     "The white panel is only on the wearer’s right side."
+    ],
+    [
+     "guanwei",
+     "There was a white smear on the left."
+    ],
+    [
+     "nishang",
+     "It is gone. The left side is all blue now."
+    ]
+   ]
+  },
+  {
+   "id": "bird",
+   "room": "high",
+   "t": "Bird quest: the first picture",
+   "z": "小鸟任务：第一张图",
+   "who": [
+    "qisi",
+    "danqing"
+   ],
+   "say": [
+    [
+     "qisi",
+     "The first picture already shows the bird. That gives the answer away."
+    ],
+    [
+     "danqing",
+     "I will draw it again. Only the leaves this time."
+    ]
+   ]
+  },
+  {
+   "id": "order",
+   "room": "meet",
+   "t": "Which quests come next",
+   "z": "接着做哪些任务",
+   "who": [
+    "mouyuan",
+    "wenqu"
+   ],
+   "say": [
+    [
+     "mouyuan",
+     "After the chess table: the garden, and the cups."
+    ],
+    [
+     "wenqu",
+     "What is the big question for the garden?"
+    ],
+    [
+     "mouyuan",
+     "That is your first job tomorrow."
+    ]
+   ]
+  }
+ ],
+ "T": {
+  "Office: faces and walking": "办公室：五官和走路",
+  "Chess quest: playing it on a phone": "棋桌任务：在手机上试玩",
+  "Chess quest: choosing the clues": "棋桌任务：选线索",
+  "Chess quest: a hole in the story": "棋桌任务：故事里的漏洞",
+  "Chess quest: the short film": "棋桌任务：短片",
+  "The guard at the school gate": "校门口的保安员",
+  "The front of our school": "学校的正门",
+  "Who reads a new quest first": "谁先看新任务",
+  "The PE shirt": "体育服",
+  "Bird quest: the first picture": "小鸟任务：第一张图",
+  "Which quests come next": "接着做哪些任务",
+  "We all had the same eyes. Now each of us looks like our own photo.": "我们的眼睛本来都一样。现在，每个人都像自己的照片了。",
+  "And we stop for each other. Nobody walks through anybody.": "走路也会互相让一让，不会再撞在一起。",
+  "The skin tones follow the portraits too.": "肤色也跟着画像调整了。",
+  "On a phone, the pavilion roof covered half the screen.": "在手机上，棋亭的屋顶挡住了半个画面。",
+  "Now only the roof moves away. The table and the stools stay.": "现在只收起屋顶，桌子和凳子都还在。",
+  "I played it again from start to end, on phone and iPad sizes. No problems.": "我用手机和 iPad 的尺寸，从头到尾又玩了一次，没有问题。",
+  "Then it goes into the game tonight.": "那今晚就放进游戏。",
+  "The ending needed four clues, but players may pick only three.": "结尾要四条线索才算对，可是玩家最多只能选三条。",
+  "So even a good answer could not pass. That is not fair.": "那么，答得好也过不了关，这不公平。",
+  "Three clues are enough now.": "现在选三条就够了。",
+  "伟伦 went home at nine, but the shouting was after ten.": "伟伦九点就回家了，可是喊声是十点多才有的。",
+  "Then he cannot know who shouted.": "那他就不可能知道是谁在喊。",
+  "Let him stay, and see it for himself.": "让他留下来，自己看见。",
+  "Changed. Now he says only what he saw.": "改好了。现在，他只说自己看到的事。",
+  "A pillar filled half of the last shot.": "最后一个镜头，柱子占了半个画面。",
+  "I moved the camera. Now we see the players and the people watching.": "我移了镜头。现在，下棋的人和看棋的人都看得到。",
+  "Good. The two players say nothing. That is the clue.": "很好。下棋的两个人都没说话，这就是线索。",
+  "Guards here often wear a navy polo, with SECURITY on the back.": "这里的保安员常穿深蓝色的上衣，背后写着 SECURITY。",
+  "Done, with long navy trousers.": "做好了，长裤也是深蓝色的。",
+  "He just says hello. 云帆 is a student here, not a visitor.": "他只是跟云帆打招呼。云帆是学生，不是访客。",
+  "And 云帆 cannot walk in through the car lane.": "云帆也不能从车道走进去。",
+  "The name wall is on the left of the gate, in four languages.": "校名墙在大门的左边，有四种语文。",
+  "I moved it there, and added the driveway.": "我把它移过去了，也加了车道。",
+  "Now it looks like the real one.": "现在跟真的很像。",
+  "From today, the first readers work on Codex.": "从今天起，先由 Codex 那边的同事看。",
+  "We found the same hole twice, without being told.": "没有人提醒，我们两次都找到同一个漏洞。",
+  "Good. I still read everything last.": "很好。最后还是由我来看一遍。",
+  "The white panel is only on the wearer’s right side.": "白色的那一块，只在穿衣服的人的右边。",
+  "There was a white smear on the left.": "左边本来有一片白色。",
+  "It is gone. The left side is all blue now.": "已经去掉了。现在左边全是蓝色。",
+  "The first picture already shows the bird. That gives the answer away.": "第一张图就看得到小鸟，答案都说出来了。",
+  "I will draw it again. Only the leaves this time.": "我重画一张，这次只画树叶。",
+  "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
+  "What is the big question for the garden?": "花园任务要探究什么大问题？",
+  "That is your first job tomorrow.": "这是你明天的第一件事。",
+  "The chess quest 棋桌上的纸条 is in the game. Next: new clue pictures for the bird quest.": "“棋桌上的纸条”已经放进游戏。接下来：重画小鸟任务的线索图。"
+ }
+}

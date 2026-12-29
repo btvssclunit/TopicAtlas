@@ -547,6 +547,21 @@
    ],
    "l": [
     [
+     "jiangxin",
+     "棋桌任务、学校的正门和保安员",
+     "The chess quest, the school’s front gate and the guard"
+    ],
+    [
+     "zhangjing",
+     "棋桌任务的两段短片",
+     "Two short films for the chess quest"
+    ],
+    [
+     "mingxi",
+     "在制作以前，找到棋桌故事的漏洞",
+     "Found a hole in the chess story before it was built"
+    ],
+    [
      "kaixin",
      "在手机上试玩，发现声音太小、下雨没撑伞、校门换衣服和体育服的问题",
      "Played on a phone and found the soft voice, the rain, the school gate and the PE shirt"
@@ -1198,8 +1213,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务以后，接着做哪些任务",
-    "Which quests to make after the chess table"
+    "安排接下来的任务",
+    "The order of the next quests"
    ],
    "does": "Plans the story, decides what comes next, and watches the first ten minutes of play.",
    "s": "wait"
@@ -1225,8 +1240,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务：人物的对话",
-    "Chess table quest: the conversations"
+    "花园任务：人物的对话",
+    "Garden quest: the conversations"
    ],
    "does": "Writes the conversations, the clues and the short checks after each clue.",
    "s": "wait"
@@ -1281,8 +1296,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务：动手制作",
-    "Chess table quest: building it"
+    "改进衣服的袖口和下摆",
+    "Better sleeves and hems on the clothes"
    ],
    "does": "Builds the game and releases each update.",
    "s": "wait"
@@ -1560,8 +1575,8 @@
    ],
    "st": "next",
    "job": [
-    "组屋楼下真实棋桌的照片",
-    "Photos of real chess tables under HDB blocks"
+    "真实社区园圃的照片",
+    "Photos of real community gardens"
    ],
    "does": "Finds real Singapore reference photos before anything is built.",
    "s": "wait"
@@ -1840,8 +1855,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务：每一步怎么走",
-    "Chess table quest: the route, step by step"
+    "花园任务：每一步怎么走",
+    "Garden quest: the route, step by step"
    ],
    "does": "Lays out each quest step by step, so players never get lost.",
    "s": "wait"
@@ -1869,8 +1884,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务：要探究的大问题",
-    "Chess table quest: the big question"
+    "花园任务：要探究的大问题",
+    "Garden quest: the big question"
    ],
    "does": "Sets the big question and the thinking each quest needs.",
    "s": "wait"
@@ -1896,8 +1911,8 @@
    ],
    "st": "next",
    "job": [
-    "棋桌任务：两段短片",
-    "Chess table quest: two short films"
+    "花园任务：需不需要短片",
+    "Garden quest: does it need a short film?"
    ],
    "does": "Plans the short films shot by shot.",
    "s": "wait"
@@ -2014,8 +2029,8 @@
    "郑凯欣 is the only real person here. Everyone else is an AI helper with a written job description.",
    "丹青 works on Codex. The other helpers work on Claude. Codex also gives a second opinion when we ask for one.",
    "The six students are made up. They help us guess what may go wrong. They do not replace trying the game with real students.",
-   "The walking and the talk are an animation that shows how we work. They are not a live record.",
-   "What each helper is on is updated by hand when work changes. It is not live."
+   "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.",
+   "The line at the top says what the work is about now. Tap it to read today’s talks."
   ],
   "link": [
    "Play 谈天说地",
@@ -2200,7 +2215,6 @@
   "Each helper has one reporting officer. When 郑凯欣 finds a mistake, that officer notes who missed it and adds a new test.": "每位助手都有一位上司。郑凯欣发现错误时，那位上司会记下是谁漏看了，并加一项新的检查。",
   "郑凯欣 is the only real person here. Everyone else is an AI helper with a written job description.": "这里只有郑凯欣是真人。其他都是人工智能助手，各有写明的职责。",
   "The six students are made up. They help us guess what may go wrong. They do not replace trying the game with real students.": "六位学生是虚构的。他们帮我们预想可能出现的问题，但不能代替真正的学生试玩。",
-  "The walking and the talk are an animation that shows how we work. They are not a live record.": "走动和谈话是动画，用来说明我们怎样工作，不是实时记录。",
   "丹青 works on Codex. The other helpers work on Claude. Codex also gives a second opinion when we ask for one.": "丹青用的是 Codex，其他助手用的是 Claude。需要时，我们也会请 Codex 提供另一种看法。",
   "Play 谈天说地": "玩《谈天说地》",
   "Story logic analyst": "故事逻辑分析",
@@ -2328,6 +2342,7 @@
   "Then one hand holds the umbrella. Put the bottle away.": "那么，一只手要拿伞，先把水瓶收起来。",
   "And under the roof, the umbrella closes.": "到了楼下，再把伞收起来。",
   "Taking a break": "休息一下",
-  "What each helper is on is updated by hand when work changes. It is not live.": "每个人正在做什么，是工作有变动时由人更新的，不是实时的。"
+  "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.": "这里的对话根据真实的工作改写，工作有进展就会更新。页面开着时，也会自动换上新的对话。",
+  "The line at the top says what the work is about now. Tap it to read today’s talks.": "最上面的一行字写着现在的工作。点一下，可以看今天的对话。"
  }
 }
