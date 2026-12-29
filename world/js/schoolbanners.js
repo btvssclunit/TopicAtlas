@@ -1,15 +1,15 @@
 // the long alumni banners round the Parade Square, their close-up, and the school flag (owner's photos and request, 29 Dec 2026).
 // Names and facts are copied from the real banners; the alumni agreed to public publicity (owner, 29 Dec 2026). Clay figures in place of the photos.
-import { T, soft } from './core.js?v=12291617';
+import { T, soft } from './core.js?v=12291633';
 const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, import.meta.url).href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const ALUMNI = [ // n: Chinese name from 联合早报 or the school's own 40 Stories; e: name on the banner; t: theme; v: the school's value, no Chinese version yet
-  { n: '黄宝云', e: 'Ellis Eng', t: ['理工领域的', '女性领袖'], v: 'ADAPTIVE LEARNER', p: ['从职员做起，后来成为 Certact Engineering 的老板和董事经理', '李显龙总理在2022年五一劳动节群众大会上提到这家公司', '采用自动化，提升员工的技能，公司的营业额翻了一倍'], zh: '从职员做起，后来成了工程公司的老板。' },
-  { n: '陈家兴', e: 'Derrick Tan', t: ['倡导', '动物福利'], v: 'ETHICAL CHANGEMAKER', p: ['动物福利组织“为动物发声”（Voices for Animals）的创办人兼会长', '设立规模最大、专为流浪动物而建的收容所', '从2013年到现在，已为超过1500只动物找到新家'], zh: '帮助流浪动物，已经为一千五百多只动物找到新家。' },
+  { n: '黄宝云', e: 'Ellis Eng', t: ['STEM 领域的', '女性领袖'], v: 'ADAPTIVE LEARNER', p: ['从职员做起，后来成为 Certact Engineering 的老板和董事经理', '李显龙总理在2022年五一劳动节群众大会上提到这家公司', '通过自动化和提升员工技能，公司的营业额增加到原来的两倍'], zh: '从职员做起，后来成了工程公司的老板。' },
+  { n: '陈家兴', e: 'Derrick Tan', t: ['倡导', '动物福利'], v: 'ETHICAL CHANGEMAKER', p: ['动物福利组织“为动物发声”（Voices for Animals）的创办人兼会长', '设有规模最大、专为流浪动物建造的收容设施', '从2013年到现在，已为超过1500只动物找到新家'], zh: '帮助流浪动物，已经为一千五百多只动物找到新家。' },
   { n: '阿都马利博士', e: 'Dr Malik Hasan', t: ['支持社区的', '企业'], v: 'CARING LEADER', p: ['椰浆饭品牌 CRAVE 的联合创办人', '回教社会发展理事会（Mendaki）的青年创业顾问', '2022年获提名新加坡年度人物'], zh: '和伙伴一起创业，也指导年轻的创业者。' },
   { n: '沈素卉', e: 'Yasmin Sim Su Hui', t: ['可持续发展', '与绿色金融'], v: 'ETHICAL CHANGEMAKER', p: ['2016年获汇丰银行和全国青年成就奖颁发的青年环境奖，是历来最年轻的得奖者', '2019年获国家环境局颁发的环境之友奖', '法国农业信贷银行（Crédit Agricole）可持续银行业务团队成员'], zh: '很年轻就得了环保奖，后来在银行工作，也关心环境。' },
-  { n: 'Jonathan Loh 博士', e: '', t: ['科学与研究', '新科研 A*STAR'], v: 'ADAPTIVE LEARNER', p: ['获麻省理工学院 TR35 亚太区奖', '新科研分子与细胞生物学研究院副执行院长兼研究主任', '获新科研奖学金，在新加坡基因组研究院完成博士研究'], zh: '是一位科学家，在研究院带领大家做研究。' },
-  { n: 'Richard Kong', e: '', t: ['数码服务', '创新'], v: 'ADAPTIVE LEARNER', p: ['人力部高级产品交付经理', '改善人力部网站的内容和搜索体验', '南洋理工大学工程系荣誉学位毕业生，也是工艺教育学院的毕业生大使和讲者'], zh: '让人力部的网站更好用，大家更容易找到资料。' },
-  { n: '李哲凯', e: 'Darryl Lee', t: ['医疗护理', '与紧急救援'], v: 'CARING LEADER', p: ['获新加坡民防部队颁发的社区急救员奖', '2025年《海峡时报》新加坡年度人物入围者', '通过 myResponder 应用，回应了77次求助'], zh: '有人需要急救，就赶去帮忙，一共回应了七十七次。' }];
+  { n: 'Jonathan Loh 博士', e: '', t: ['科学与研究', '新科研 A*STAR'], v: 'ADAPTIVE LEARNER', p: ['获《麻省理工科技评论》TR35 亚太区奖', '新科研分子与细胞生物学研究院副院长兼研究主任', '获新科研奖学金，在新加坡基因组研究院完成博士研究'], zh: '是一位科学家，在研究院带领大家做研究。' },
+  { n: 'Richard Kong', e: '', t: ['数码服务', '创新'], v: 'ADAPTIVE LEARNER', p: ['人力部高级产品交付经理', '改善人力部网站的内容和搜索体验', '南洋理工大学工程系荣誉学位毕业生，也是工艺教育学院毕业生大使、分享嘉宾'], zh: '让人力部的网站更好用，大家更容易找到资料。' },
+  { n: '李哲凯', e: 'Darryl Lee', t: ['医疗保健', '与紧急应对'], v: 'CARING LEADER', p: ['获新加坡民防部队颁发的社区急救员奖', '2025年《海峡时报》新加坡年度人物入围者', '通过 myResponder 应用，回应了77次求助'], zh: '有人需要急救，就赶去帮忙，一共回应了七十七次。' }];
 const load = f => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url(f); });
 const fit = (g, t, x, y, w, q, k = 700) => { do g.font = `${k} ${q}px "Noto Sans SC","PingFang SC",sans-serif`; while (g.measureText(t).width > w && (q -= .5) > 6); g.fillText(t, x, y); };
 const lines = (g, t, w) => { const L = ['']; for (const a of t.match(/[A-Za-z0-9&’*.é-]+|./gu)) { const s = L[L.length - 1] + a; if (g.measureText(s).width > w && !/[，。、；：）”》]/.test(a)) L.push(a.trim()); else L[L.length - 1] = s; } return L; };
