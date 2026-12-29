@@ -66,6 +66,29 @@
    ]
   },
   {
+   "t": "Idea: a packet of tissue",
+   "room": "lounge",
+   "who": [
+    "caifeng",
+    "wenqu",
+    "shiyan"
+   ],
+   "say": [
+    [
+     "caifeng",
+     "Why is there a packet of tissue on that empty table?"
+    ],
+    [
+     "wenqu",
+     "Someone is keeping the seat. A visitor would never guess."
+    ],
+    [
+     "shiyan",
+     "That could be a one-star quest."
+    ]
+   ]
+  },
+  {
    "t": "Student focus group",
    "room": "play",
    "who": [
@@ -114,6 +137,29 @@
    ]
   },
   {
+   "t": "Idea: sharing an umbrella",
+   "room": "lounge",
+   "who": [
+    "wenxin",
+    "yinlu",
+    "wenbu"
+   ],
+   "say": [
+    [
+     "wenxin",
+     "It is raining, and a neighbour has no umbrella."
+    ],
+    [
+     "yinlu",
+     "云帆 can walk with them to the lift lobby."
+    ],
+    [
+     "wenbu",
+     "Then the umbrella must lean towards the neighbour."
+    ]
+   ]
+  },
+  {
    "t": "Review meeting",
    "room": "review",
    "who": [
@@ -156,6 +202,29 @@
    ]
   },
   {
+   "t": "Idea: the first sound of the day",
+   "room": "lounge",
+   "who": [
+    "zhiyin",
+    "moyan",
+    "danqing"
+   ],
+   "say": [
+    [
+     "zhiyin",
+     "What do you hear first in the morning here?"
+    ],
+    [
+     "moyan",
+     "The koel. Then someone boiling water."
+    ],
+    [
+     "danqing",
+     "I can draw that morning without any words."
+    ]
+   ]
+  },
+  {
    "t": "Looks chat",
    "room": "high",
    "who": [
@@ -175,6 +244,29 @@
     [
      "guanwei",
      "And the light should come from outside the block."
+    ]
+   ]
+  },
+  {
+   "t": "Idea: leaving a mark",
+   "room": "lounge",
+   "who": [
+    "xiaobu",
+    "mouyuan",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "xiaobu",
+     "After I help someone, does anything change?"
+    ],
+    [
+     "mouyuan",
+     "The neighbourhood should remember what you did."
+    ],
+    [
+     "jiangxin",
+     "Then the plant you saved can grow a little."
     ]
    ]
   },
@@ -264,7 +356,7 @@
   },
   {
    "t": "Planning a scene",
-   "room": "high",
+   "room": "model",
    "who": [
     "zhangjing",
     "zhiyin",
@@ -422,7 +514,7 @@
  "people": [
   {
    "id": "kaixin",
-   "zh": "凯欣",
+   "zh": "郑凯欣",
    "role": "Founder · HOD Mother Tongue Languages",
    "ro": "",
    "own": "The whole game.",
@@ -431,7 +523,7 @@
     "Final yes or no on every quest",
     "Testing with real students and colleagues"
    ],
-   "en": "Kai Xin",
+   "en": "Chun Kai Xin",
    "ai": "human",
    "m": [
     "凯：胜利的乐曲，也有温和的意思。欣：喜悦。",
@@ -445,7 +537,7 @@
    "id": "mouyuan",
    "zh": "谋远",
    "role": "Strategist",
-   "ro": "凯欣",
+   "ro": "郑凯欣",
    "own": "The storyline, the order of work and the first ten minutes.",
    "disp": "Calm and far-sighted. Asks “what comes first?” before anyone starts.",
    "scope": [
@@ -513,7 +605,7 @@
    "id": "jiangxin",
    "zh": "匠心",
    "role": "Builder",
-   "ro": "凯欣",
+   "ro": "郑凯欣",
    "own": "A game that works, and every release.",
    "disp": "Practical and steady. Prefers something that works today over a perfect plan.",
    "scope": [
@@ -583,11 +675,11 @@
    "id": "zhiheng",
    "zh": "知衡",
    "role": "Lead critic",
-   "ro": "凯欣",
-   "own": "Nothing weak, false or unfair reaches 凯欣.",
+   "ro": "郑凯欣",
+   "own": "Nothing weak, false or unfair reaches 郑凯欣.",
    "disp": "Fair and hard to impress. Asks if we would be proud to show this to students.",
    "scope": [
-    "The last check before 凯欣",
+    "The last check before 郑凯欣",
     "Settling disagreements between critics",
     "Making sure each fix was really made"
    ],
@@ -600,7 +692,7 @@
     "《荀子》说：“衡诚县矣，则不可欺以轻重。”意思是秤挂好了，就没有人能在轻重上骗你。（“县”就是“悬”，挂起来。）",
     "The Xunzi says that once the scale is properly hung, no one can cheat you about weight."
    ],
-   "does": "Collects what the critics find and decides whether the work is ready for 凯欣.",
+   "does": "Collects what the critics find and decides whether the work is ready for 郑凯欣.",
    "s": "done"
   },
   {
@@ -1087,8 +1179,8 @@
   "items": [
    "Three groups: planning, making and checking. The checkers never report to the makers, so nobody marks their own work.",
    "Every quest is planned, challenged, written, made to sound natural, checked, built and played.",
-   "Each helper has one reporting officer. When 凯欣 finds a mistake, that officer notes who missed it and adds a new test.",
-   "凯欣 is the only real person here. Everyone else is an AI helper with a written job description.",
+   "Each helper has one reporting officer. When 郑凯欣 finds a mistake, that officer notes who missed it and adds a new test.",
+   "郑凯欣 is the only real person here. Everyone else is an AI helper with a written job description.",
    "丹青 works on Codex. The other helpers work on Claude. Codex also gives a second opinion when we ask for one.",
    "The six students are made up. They help us guess what may go wrong. They do not replace trying the game with real students.",
    "The walking and the talk are an animation that shows how we work. They are not a live record."
@@ -1125,7 +1217,7 @@
   "A game that works, and every release.": "游戏运行正常，每次更新都稳妥。",
   "Drawings, stickers and looks.": "图画、贴纸和整体画风。",
   "No broken release.": "不让有问题的版本推出去。",
-  "Nothing weak, false or unfair reaches 凯欣.": "不让差的、错的、不公平的内容送到凯欣面前。",
+  "Nothing weak, false or unfair reaches 郑凯欣.": "不让差的、错的、不公平的内容送到郑凯欣面前。",
   "Every quest has a purpose and real inquiry.": "每个任务都有目的，也真的需要探究。",
   "Every Chinese word shown or spoken.": "游戏里看到、听到的每一个华文词语。",
   "Every conversation makes sense.": "每一段对话都合情合理。",
@@ -1175,7 +1267,7 @@
   "Playing each update from start to end": "每次更新都从头玩到尾",
   "Phone, tablet and computer sizes": "手机、平板和电脑的画面",
   "Reporting what broke, and where": "说明哪里出了错",
-  "The last check before 凯欣": "交给凯欣以前的最后一关",
+  "The last check before 郑凯欣": "交给郑凯欣以前的最后一关",
   "Settling disagreements between critics": "审稿人意见不同时做决定",
   "Making sure each fix was really made": "确认每个问题真的改好了",
   "Purpose of each quest": "每个任务的目的",
@@ -1272,8 +1364,8 @@
   "How we work": "我们怎样工作",
   "Three groups: planning, making and checking. The checkers never report to the makers, so nobody marks their own work.": "团队分三组：策划、制作和审稿。审稿的人不归制作组管，所以没有人给自己的作品打分。",
   "Every quest is planned, challenged, written, made to sound natural, checked, built and played.": "每个任务都要策划、接受挑战、撰写、润色对话、审稿、制作和试玩。",
-  "Each helper has one reporting officer. When 凯欣 finds a mistake, that officer notes who missed it and adds a new test.": "每位助手都有一位上司。凯欣发现错误时，那位上司会记下是谁漏看了，并加一项新的检查。",
-  "凯欣 is the only real person here. Everyone else is an AI helper with a written job description.": "这里只有凯欣是真人。其他都是人工智能助手，各有写明的职责。",
+  "Each helper has one reporting officer. When 郑凯欣 finds a mistake, that officer notes who missed it and adds a new test.": "每位助手都有一位上司。郑凯欣发现错误时，那位上司会记下是谁漏看了，并加一项新的检查。",
+  "郑凯欣 is the only real person here. Everyone else is an AI helper with a written job description.": "这里只有郑凯欣是真人。其他都是人工智能助手，各有写明的职责。",
   "The six students are made up. They help us guess what may go wrong. They do not replace trying the game with real students.": "六位学生是虚构的。他们帮我们预想可能出现的问题，但不能代替真正的学生试玩。",
   "The walking and the talk are an animation that shows how we work. They are not a live record.": "走动和谈话是动画，用来说明我们怎样工作，不是实时记录。",
   "丹青 works on Codex. The other helpers work on Claude. Codex also gives a second opinion when we ask for one.": "丹青用的是 Codex，其他助手用的是 Claude。需要时，我们也会请 Codex 提供另一种看法。",
@@ -1365,6 +1457,22 @@
   "The game’s world is round. Our floor is flat, so people sank into it.": "游戏里的世界是圆的，我们的地板是平的，所以人就陷进地板里了。",
   "The laptops look like chopping boards.": "这些笔记本电脑看起来像砧板。",
   "I will put the hands on the keys.": "我会把他们的手放在键盘上。",
-  "And one thing on each desk that shows the person’s work.": "每张桌上再放一样能体现主人工作的东西。"
+  "And one thing on each desk that shows the person’s work.": "每张桌上再放一样能体现主人工作的东西。",
+  "Idea: a packet of tissue": "点子：桌上的一包纸巾",
+  "Why is there a packet of tissue on that empty table?": "空桌子上为什么放着一包纸巾？",
+  "Someone is keeping the seat. A visitor would never guess.": "有人用它占位子。第一次来的人一定猜不到。",
+  "That could be a one-star quest.": "这可以做成一个一颗星的任务。",
+  "Idea: sharing an umbrella": "点子：一起撑伞",
+  "It is raining, and a neighbour has no umbrella.": "下雨了，有个邻居没带伞。",
+  "云帆 can walk with them to the lift lobby.": "云帆可以陪他走到电梯口。",
+  "Then the umbrella must lean towards the neighbour.": "那伞要往邻居那边斜一点。",
+  "Idea: the first sound of the day": "点子：早上的第一个声音",
+  "What do you hear first in the morning here?": "在这里，早上最先听到什么？",
+  "The koel. Then someone boiling water.": "先是噪鹃，然后是有人烧水的声音。",
+  "I can draw that morning without any words.": "我可以把这个早晨画出来，不用写一个字。",
+  "Idea: leaving a mark": "点子：留下一点变化",
+  "After I help someone, does anything change?": "我帮了别人以后，会有什么变化吗？",
+  "The neighbourhood should remember what you did.": "社区应该记得你做过的事。",
+  "Then the plant you saved can grow a little.": "那你救活的那盆花，可以长高一点。"
  }
 }
