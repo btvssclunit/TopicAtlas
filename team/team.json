@@ -1,4 +1,292 @@
 {
+ "meetings": [
+  {
+   "t": "Planning meeting",
+   "room": "meet",
+   "who": [
+    "mouyuan",
+    "shiyan",
+    "qisi",
+    "xiaobu",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "mouyuan",
+     "What should students be able to say after this quest?"
+    ],
+    [
+     "qisi",
+     "Why the shady chair feels cooler. In their own words."
+    ],
+    [
+     "shiyan",
+     "Then each clue gives one reason."
+    ],
+    [
+     "xiaobu",
+     "Keep it short. I stopped reading at line three."
+    ],
+    [
+     "jiangxin",
+     "I will build the chair test first."
+    ]
+   ]
+  },
+  {
+   "t": "Student focus group",
+   "room": "play",
+   "who": [
+    "xiaobu",
+    "shihang",
+    "xiaoya",
+    "ale",
+    "xiaotang",
+    "ashu",
+    "ache",
+    "xiaolan"
+   ],
+   "say": [
+    [
+     "xiaobu",
+     "What did you think you had to do first?"
+    ],
+    [
+     "xiaoya",
+     "I was not sure. Too many words."
+    ],
+    [
+     "ale",
+     "I skipped them. Can I just try it?"
+    ],
+    [
+     "xiaotang",
+     "Nobody talks like that to a friend."
+    ],
+    [
+     "ashu",
+     "The question was easy. Ask me why."
+    ],
+    [
+     "ache",
+     "I found the bird by listening!"
+    ],
+    [
+     "xiaolan",
+     "My sound was off. I need captions."
+    ],
+    [
+     "shihang",
+     "I will test it again with the sound off."
+    ]
+   ]
+  },
+  {
+   "t": "Review meeting",
+   "room": "review",
+   "who": [
+    "zhiheng",
+    "moyan",
+    "qiuzhen",
+    "wenxin",
+    "guanwei",
+    "qisi"
+   ],
+   "say": [
+    [
+     "zhiheng",
+     "One reader at a time. Worst problem first."
+    ],
+    [
+     "wenxin",
+     "Would a teacher really ask a student to do this?"
+    ],
+    [
+     "moyan",
+     "This word is not what people say in Singapore."
+    ],
+    [
+     "qiuzhen",
+     "I found no local source for it."
+    ],
+    [
+     "guanwei",
+     "The sign looks like a stone. A park board is low and slanted."
+    ],
+    [
+     "qisi",
+     "One check comes too late. Move it next to the clue."
+    ],
+    [
+     "zhiheng",
+     "Fix these five. Then we look again."
+    ]
+   ]
+  },
+  {
+   "t": "Looks chat",
+   "room": "high",
+   "who": [
+    "danqing",
+    "caifeng",
+    "guanwei"
+   ],
+   "say": [
+    [
+     "caifeng",
+     "I have three photos of real chess tables."
+    ],
+    [
+     "danqing",
+     "Good. I will draw the stools round, not square."
+    ],
+    [
+     "guanwei",
+     "And the light should come from outside the block."
+    ]
+   ]
+  },
+  {
+   "t": "Before it goes live",
+   "room": "meet",
+   "who": [
+    "kaixin",
+    "mouyuan",
+    "zhiheng",
+    "jiangxin",
+    "shihang"
+   ],
+   "say": [
+    [
+     "jiangxin",
+     "It is ready to play."
+    ],
+    [
+     "shihang",
+     "I played it on a phone and an iPad size."
+    ],
+    [
+     "zhiheng",
+     "All five problems are fixed."
+    ],
+    [
+     "mouyuan",
+     "It opens on the second day, after the bird."
+    ]
+   ]
+  }
+ ],
+ "errands": [
+  {
+   "who": "xunyuan",
+   "t": "Bringing a source to 求真",
+   "go": [
+    [
+     "shelf",
+     1,
+     ""
+    ],
+    [
+     "qiuzhen",
+     1,
+     "Here is the official page."
+    ]
+   ]
+  },
+  {
+   "who": "shihang",
+   "t": "Reporting a fault to 匠心",
+   "go": [
+    [
+     "jiangxin",
+     0,
+     "It stops at step four."
+    ]
+   ]
+  },
+  {
+   "who": "mouyuan",
+   "t": "Reading on the sofa",
+   "go": [
+    [
+     "sofa",
+     1,
+     ""
+    ]
+   ]
+  },
+  {
+   "who": "moyan",
+   "t": "Making a drink",
+   "go": [
+    [
+     "coffee",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "who": "wenxin",
+   "t": "Stretching",
+   "go": [
+    [
+     "mat",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "who": "caifeng",
+   "t": "Showing photos to 丹青",
+   "go": [
+    [
+     "photos",
+     1,
+     ""
+    ],
+    [
+     "danqing",
+     1,
+     "This is how the lamp really looks."
+    ]
+   ]
+  },
+  {
+   "who": "danqing",
+   "t": "Mixing colours",
+   "go": [
+    [
+     "paint",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "who": "shiyan",
+   "t": "Asking 墨言 about a word",
+   "go": [
+    [
+     "moyan",
+     1,
+     "Is this how a neighbour would say it?"
+    ]
+   ]
+  },
+  {
+   "who": "jiangxin",
+   "t": "Making a drink",
+   "go": [
+    [
+     "coffee",
+     0,
+     ""
+    ]
+   ]
+  }
+ ],
  "people": [
   {
    "id": "kaixin",
@@ -189,5 +477,22 @@
    "does": "Wears a hearing aid, needs captions.",
    "s": "rest"
   }
- ]
+ ],
+ "now": "The AI helpers who plan, make and check our game. Tap a person or a meeting.",
+ "panel": {
+  "button": "How we work",
+  "title": "How we work",
+  "items": [
+   "Three groups: planning, making and checking. The checkers never report to the makers, so nobody marks their own work.",
+   "Every quest is planned, checked, written, checked again, built, then played before 凯欣 sees it.",
+   "Each helper has one reporting officer. When 凯欣 finds a mistake, that officer notes who missed it and adds a new test.",
+   "凯欣 is the only real person here. Everyone else is an AI helper with a written job description.",
+   "The six students are made up. They help us guess what may go wrong. They do not replace trying the game with real students.",
+   "The walking and the talk are an animation that shows how we work. They are not a live record."
+  ],
+  "link": [
+   "Play 谈天说地",
+   "../"
+  ]
+ }
 }
