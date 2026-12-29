@@ -201,6 +201,57 @@
      "I will make it sound like him."
     ]
    ]
+  },
+  {
+   "t": "Finding the big question",
+   "room": "meet",
+   "who": [
+    "wenqu",
+    "yinlu",
+    "mouyuan",
+    "qisi"
+   ],
+   "say": [
+    [
+     "wenqu",
+     "Why can’t one person just tell them the answer?"
+    ],
+    [
+     "mouyuan",
+     "Because each neighbour saw only one part."
+    ],
+    [
+     "yinlu",
+     "Good. Then the walk goes past all three."
+    ],
+    [
+     "qisi",
+     "I will check that every answer is fair."
+    ]
+   ]
+  },
+  {
+   "t": "Planning a scene",
+   "room": "high",
+   "who": [
+    "zhangjing",
+    "zhiyin",
+    "wenbu"
+   ],
+   "say": [
+    [
+     "zhangjing",
+     "Start on the hands, then show the face."
+    ],
+    [
+     "zhiyin",
+     "Let us hear the chess piece touch the table."
+    ],
+    [
+     "wenbu",
+     "I will make the hand really hold it."
+    ]
+   ]
   }
  ],
  "errands": [
@@ -764,6 +815,96 @@
    "ai": "codex",
    "does": "Looks for bugs in big changes before they go live.",
    "s": "done"
+  },
+  {
+   "id": "yinlu",
+   "zh": "引路",
+   "role": "Quest experience designer",
+   "ro": "谋远",
+   "own": "The player always knows what to do next, and wants to.",
+   "disp": "Walks every route before drawing it.",
+   "scope": [
+    "Each step of a quest, from start to end",
+    "Pace, distance and variety",
+    "Never getting lost"
+   ],
+   "not": "Wording and building",
+   "en": "Yinlu",
+   "ai": "claude",
+   "does": "Lays out each quest step by step, so players never get lost.",
+   "s": "done"
+  },
+  {
+   "id": "wenqu",
+   "zh": "问渠",
+   "role": "Inquiry and E21CC designer",
+   "ro": "谋远",
+   "own": "Every big question needs real thinking to answer.",
+   "disp": "Curious. Answers a question with a better one.",
+   "scope": [
+    "The big question and the first guess",
+    "Which clues must be compared",
+    "The E21CC skill students really use"
+   ],
+   "not": "Checking their own questions",
+   "en": "Wenqu",
+   "ai": "claude",
+   "does": "Sets the big question and the thinking each quest needs.",
+   "s": "done"
+  },
+  {
+   "id": "zhangjing",
+   "zh": "掌镜",
+   "role": "Film director",
+   "ro": "匠心",
+   "own": "Each scene shows the feeling before the words do.",
+   "disp": "Sees everything in shots. Asks “whose face matters here?”",
+   "scope": [
+    "Shot lists for cut scenes",
+    "Where people and the camera stand",
+    "Timing on phones and iPads"
+   ],
+   "not": "Story and lines",
+   "en": "Zhangjing",
+   "ai": "claude",
+   "does": "Plans the short films shot by shot.",
+   "s": "done"
+  },
+  {
+   "id": "zhiyin",
+   "zh": "知音",
+   "role": "Sound and music designer",
+   "ro": "匠心",
+   "own": "Every place has its own sound, and speech is always clear.",
+   "disp": "Hears the lift bell before anyone else does.",
+   "scope": [
+    "Music for each place",
+    "Sound effects",
+    "Voices that fit age and character"
+   ],
+   "not": "What people say",
+   "en": "Zhiyin",
+   "ai": "claude",
+   "does": "Plans music, sound effects and voices.",
+   "s": "done"
+  },
+  {
+   "id": "wenbu",
+   "zh": "稳步",
+   "role": "Movement and physics builder",
+   "ro": "匠心",
+   "own": "Feet stay on the ground, and nobody walks through anything.",
+   "disp": "Steady. Tests a slope ten times before trusting it.",
+   "scope": [
+    "Walking and the camera",
+    "Playground and exercise corner",
+    "Holding, carrying and sitting"
+   ],
+   "not": "How things look",
+   "en": "Wenbu",
+   "ai": "claude",
+   "does": "Looks after walking, the camera and play equipment.",
+   "s": "done"
   }
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
@@ -1000,6 +1141,50 @@
   "Showing 匠心 a bug": "让匠心看一个错误",
   "This step can run twice.": "这一步可能会重复执行。",
   "Reading a line to 拾言": "把一句话念给拾言听",
-  "Would she really say it this way?": "她真的会这样说吗？"
+  "Would she really say it this way?": "她真的会这样说吗？",
+  "Quest experience designer": "任务体验设计",
+  "The player always knows what to do next, and wants to.": "玩家总是知道下一步做什么，也很想继续。",
+  "Walks every route before drawing it.": "每条路都先走一遍，才画下来。",
+  "Wording and building": "用词和制作",
+  "Each step of a quest, from start to end": "任务从开始到结束的每一步",
+  "Pace, distance and variety": "节奏、路程和变化",
+  "Never getting lost": "不让玩家迷路",
+  "Inquiry and E21CC designer": "探究与21世纪技能设计",
+  "Every big question needs real thinking to answer.": "每个大问题都要真正动脑筋才能回答。",
+  "Curious. Answers a question with a better one.": "好奇。别人问一个问题，会再问一个更好的。",
+  "Checking their own questions": "检查自己出的题",
+  "The big question and the first guess": "大问题和第一个猜想",
+  "Which clues must be compared": "哪些线索要互相比较",
+  "The E21CC skill students really use": "学生真正用到的21世纪技能",
+  "Film director": "影片导演",
+  "Each scene shows the feeling before the words do.": "画面先让人感受到，然后才是台词。",
+  "Sees everything in shots. Asks “whose face matters here?”": "看什么都像在看镜头，常问：“这里该看谁的脸？”",
+  "Story and lines": "故事和台词",
+  "Shot lists for cut scenes": "影片的分镜表",
+  "Where people and the camera stand": "人物和镜头的位置",
+  "Timing on phones and iPads": "手机和 iPad 上的节奏",
+  "Sound and music designer": "声音与音乐设计",
+  "Every place has its own sound, and speech is always clear.": "每个地方都有自己的声音，说话一定听得清楚。",
+  "Hears the lift bell before anyone else does.": "总是最先听到电梯的铃声。",
+  "What people say": "人物说什么",
+  "Music for each place": "每个地方的音乐",
+  "Sound effects": "音效",
+  "Voices that fit age and character": "适合年龄和性格的声音",
+  "Movement and physics builder": "动作与物理制作",
+  "Feet stay on the ground, and nobody walks through anything.": "脚踏实地，谁也不会穿过东西。",
+  "Steady. Tests a slope ten times before trusting it.": "稳重。一个斜坡试十次才放心。",
+  "How things look": "外观",
+  "Walking and the camera": "走路和镜头",
+  "Playground and exercise corner": "游乐场和健身角落",
+  "Holding, carrying and sitting": "拿东西、提东西和坐下",
+  "Finding the big question": "找出大问题",
+  "Why can’t one person just tell them the answer?": "为什么不能只问一个人就知道答案？",
+  "Because each neighbour saw only one part.": "因为每位邻居只看见一部分。",
+  "Good. Then the walk goes past all three.": "好，那么路线就经过这三个人。",
+  "I will check that every answer is fair.": "我来检查每个答案公不公平。",
+  "Planning a scene": "设计一段影片",
+  "Start on the hands, then show the face.": "先拍手，再拍脸。",
+  "Let us hear the chess piece touch the table.": "让大家听见棋子放在桌上的声音。",
+  "I will make the hand really hold it.": "我会让手真的拿住棋子。"
  }
 }
