@@ -1174,7 +1174,7 @@
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
  "panel": {
-  "button": "How we work",
+  "button": "Topic Atlas dev team",
   "title": "How we work",
   "items": [
    "Three groups: planning, making and checking. The checkers never report to the makers, so nobody marks their own work.",
@@ -1473,6 +1473,7 @@
   "Idea: leaving a mark": "点子：留下一点变化",
   "After I help someone, does anything change?": "我帮了别人以后，会有什么变化吗？",
   "The neighbourhood should remember what you did.": "社区应该记得你做过的事。",
-  "Then the plant you saved can grow a little.": "那你救活的那盆花，可以长高一点。"
+  "Then the plant you saved can grow a little.": "那你救活的那盆花，可以长高一点。",
+  "Topic Atlas dev team": "谈天说地开发团队"
  }
 }
