@@ -1,11 +1,11 @@
 // 云帆's first morning: get dressed, 外婆's empty notebook, the bird downstairs, and home again to tell her. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from './skip.js?v=12291845'; import { G, Paint, MAT } from './core.js?v=12291845'; import { makePerson } from './people.js?v=12291845'; import { strike } from './life.js?v=12291845';
+import { sign } from './skip.js?v=12291957'; import { G, Paint, MAT } from './core.js?v=12291957'; import { makePerson } from './people.js?v=12291957'; import { strike } from './life.js?v=12291957';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9 && !O.p, /* p: put aside, the bird waits in 任务本 */ H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
-  const ready = O.s < 9 ? fetch('data/opening.json?v=12291845').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = O.s < 9 ? fetch('data/opening.json?v=12291957').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };
@@ -50,7 +50,7 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
   async function walkOut() { toDoor(); busy = 0; css(); if (on() && O.s === 1) await lesson(0); }
   async function book() { if (busy) return; busy = 1; css(); await talk(D.po.slice(0, 3)); ctx.sfx.get?.(); give(); await nap(350); await talk(D.po.slice(3, 4)); ctx.sfx.page?.(); H.cast(null); give(1); await nap(250); await talk(O.d === 'mon' ? [...D.po.slice(4), ...D.monday] : D.po.slice(4)); ctx.sfx.bloom?.(); H.cast(null); const k = await first(); await down(k); }
   // out of the door: find the bird, just walk about, or go to school. The last two put the story aside; it goes on when the bird has been found
-  async function down(k = 'stroll') { busy = 1; const mon = k === 'school', find = k === 'find'; if (O.s === 0) outfit(); lay(0); to(2); ctx.hush(); box.hidden = true; if (H.active) await H.leave(); ctx.wear({ bag: 'pack' }); if (mon) ctx.uniformOn(); ctx.sleep(0); ctx.play(k === 'stroll' ? 'free' : 'mission'); if (find) ctx.daily.begin(D.star, 1);
+  async function down(k = 'stroll') { busy = 1; const mon = k === 'school', find = k === 'find'; if (O.s === 0) outfit(); lay(0); to(2); ctx.hush(); box.hidden = true; if (H.active) await H.leave(); ctx.wear({ bag: 'pack' }); if (mon) ctx.uniformOn(); ctx.sleep(mon ? 3 : 0); ctx.play(k === 'stroll' ? 'free' : 'mission'); if (find) ctx.daily.begin(D.star, 1);
     if (mon) { ctx.put(-18, 11.6); view = () => ctx.face(Math.PI, 0); } else { const [x, z] = D.at.street; ctx.put(x, z); const y = find ? Math.atan2(D.at.tree[0] - x, D.at.tree[1] - z) : Math.PI / 2; view = () => ctx.face(y, y + Math.PI); } view(); busy = 0; css(); await nap(1200); if (ctx.getMode() === 'play' && !H.active) { await lesson(1); view(); }
     if (!find) { O.p = 1; save(); css(); ctx.aside?.(); ctx.toast(...D[mon ? 'atSchool' : 'strolling']); } }
   /* 外婆 shows where the clothes are: 菜单, then 衣柜. The whole wardrobe opens; 以后再换 leaves at any time */
