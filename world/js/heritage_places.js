@@ -1,6 +1,6 @@
 // What each old-street place looks like. One shophouse builder with many variations, then one function per place.
-import { T, G, MAT, clamp, lerp, BRUSH } from './core.js?v=12292037';
-import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S as CELL, VEH, SET, prop, pupil, hour } from './streets.js?v=12292037';
+import { T, G, MAT, clamp, lerp, BRUSH } from './core.js?v=12292140';
+import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S as CELL, VEH, SET, prop, pupil, hour } from './streets.js?v=12292140';
 export const FONT = '"Noto Sans SC","PingFang SC",sans-serif', KAI = BRUSH;
 export const rand = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, H2 = PI / 2;
@@ -206,7 +206,7 @@ export const PLACE = {
     for (const [x, z, w, e] of [[2.8, -11, 8, .5], [16.2, -11, 8, .5], [11.5, 18.2, 10.4, .5], [27.6, 18.2, 14.6, .5]]) { k.b.box('#6aa556', x, 0, z, w, .55, e, .08).box('#7fb866', x, .5, z, w - .1, .1, e - .06, .04); k.solid(x, z, w, e); for (let i = 0; i < 5; i++) ball(k, i % 2 ? C.pink : '#fffaf0', x - w * .4 + i * w * .2, .62, z + .12, .09, 0, k.b); }
     // lion-headed fish on a stand, water arching into the river
     k.at(21.4, 0, 9, PI, k => { k.p.cyl('#dfe9e6', 0, 0, 0, 1.5, 1.35, .7, {}, 24).cyl('#5fb6cf', 0, .68, 0, 1.2, 1.2, .05, {}, 22); k.round(0, 0, 1.6); }); // the statue is the one of the whole game
-    { const o = k.add(new T.Group()); import('./merlion.js?v=12292037').then(Q => { const z = .55, a = Q.merlion({ s: z, x: 21.4, y: .7, z: 9, ry: H2, mat: MAT.pass, far: k.tier === 'low' ? 1 : 0 }), w = Q.waterJet({ s: z, reach: 8.2, drop: 9.4 }); w.mesh.position.set(21.4, .7 + Q.MOUTH[1] * z, 9 - Q.MOUTH[0] * z); w.mesh.rotation.y = H2; o.add(a, w.mesh); k.anim.push(w.tick); }).catch(e => console.error('merlion', e)); }
+    { const o = k.add(new T.Group()); import('./merlion.js?v=12292140').then(Q => { const z = .55, a = Q.merlion({ s: z, x: 21.4, y: .7, z: 9, ry: H2, mat: MAT.pass, far: k.tier === 'low' ? 1 : 0 }), w = Q.waterJet({ s: z, reach: 8.2, drop: 9.4 }); w.mesh.position.set(21.4, .7 + Q.MOUTH[1] * z, 9 - Q.MOUTH[0] * z); w.mesh.rotation.y = H2; o.add(a, w.mesh); k.anim.push(w.tick); }).catch(e => console.error('merlion', e)); }
     // joints and a round pattern in the paving of the quay
     for (let x = -30; x < 31; x += 3.4) k.ground.rect(x, 9, x + .3, 17, '#cbb896', 0); for (let x = -30; x < 31; x += 3.4) k.ground.rect(x, -10.6, x + .3, -5.4, '#cbb896', 0); for (const [q, r, y] of [['#c9a07f', 2, .012], ['#efe2cd', 1.7, .02], ['#c9a07f', 1, .028], ['#efe2cd', .8, .036]]) k.b.add(G.cyl(1, 1, 40), q, [13.4, y, 10.9], { s: [r, .02, r], j: 0, grad: [1, 1] });
     // flower beds along the quay and by the seats, so that the ground in front is not bare

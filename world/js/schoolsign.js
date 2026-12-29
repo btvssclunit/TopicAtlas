@@ -1,7 +1,7 @@
 // the school's name wall at the gate, after the owner's own video (28 Dec 2026): taupe wall, cream panel,
 // four white strips with the name in Malay, Chinese, Tamil and English, and the round crest at the end.
 // The lettering is a picture (art/gate-sign.webp), so the Tamil looks the same on every device. The crest is the school's own file, unaltered.
-import { T, Paint, MAT } from './core.js?v=12292037';
+import { T, Paint, MAT } from './core.js?v=12292140';
 const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, import.meta.url).href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
 export function nameWall({ w = 7.2, h = 2.5, k = 1 } = {}) { // stands on y 0, faces +z
   const g = new T.Group(), p = new Paint(), pw = 5.3 * k, ph = 2.02 * k, px = w / 2 - pw / 2 - .22 * k, py = .22 + ph / 2; g.name = 'nameWall';
@@ -20,7 +20,6 @@ export function guardPost() { // 2.6 wide, 2.2 deep, stands on y 0; the door sid
   p.box(TEAL, 0, 2.12, 1.14, 2.66, .44, .1, .03).box(TEAL, -1.34, 2.12, 0, .1, .44, 2.3, .03); p.box('#f7f2e6', -.12, 2.66, .22, 3.3, .16, 3.1, .06).box('#d8d2c3', -.12, 2.6, .22, 3.14, .08, 2.94, .03); // fascia, wide flat roof
   word(g, 'SECURITY', 2.1, .3, 0, 2.34, 1.197, 0, '#1f8a9c', '#ffffff', 58); word(g, 'SECURITY', 1.9, .28, -1.397, 2.34, 0, -Math.PI / 2, '#1f8a9c', '#ffffff', 58);
   for (const [x, z] of [[-1.62, -.75], [-1.62, -1.2]]) { p.box('#3b3b42', x, .12, z, .34, .05, .34, .02); p.add(new T.CylinderGeometry(.045, .14, .52, 14).toNonIndexed(), '#e8622c', [x, .43, z], { j: 0 }).add(new T.CylinderGeometry(.078, .104, .13, 14).toNonIndexed(), '#fffaf0', [x, .45, z], { j: 0 }); } // two cones
-  p.box('#f7f2e6', -1.75, .12, 1.15, .62, .95, .05, .02); p.box('#8b979b', -1.98, 0, .98, .05, .3, .3, .01).box('#8b979b', -1.52, 0, .98, .05, .3, .3, .01); word(g, ['访客请', '先登记', 'Visitors, please', 'register here'], .56, .86, -1.75, .6, 1.18, 0, '#fffaf0', '#b23a2e', 92);
   g.add(p.mesh(MAT.solid)); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); return g;
 }
 // cream double rails beside the path: from [x, z0] to [x, z1]
