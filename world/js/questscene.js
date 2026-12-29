@@ -1,5 +1,5 @@
 // what a quest asks the student to look at must really be there. Shown one way while the quest is open, another way after it: chess pieces (lost), the chilli bed (garden)
-import { T, Paint, G, MAT } from './core.js?v=12291511'; import { SPOT, groundAt } from './world.js?v=12291511';
+import { T, Paint, G, MAT } from './core.js?v=12291517'; import { SPOT, groundAt } from './world.js?v=12291517';
 const { cos, sin } = Math;
 export function initQuestScene({ scene, done }) {
   const L = [], add = (topic, id, build) => { const [x, z] = SPOT[topic], g = new T.Group(), v = [new T.Group(), new T.Group()]; g.position.set(x, groundAt(x, z) - .02, z); v.forEach((w, i) => { const p = new Paint(), f = new Paint(); build(p, f, !!i); if (p.p.length) w.add(p.mesh(MAT.solid, true)); if (f.p.length) w.add(f.mesh(MAT.leaf, true)); g.add(w); }); scene.add(g); L.push({ id, v }); };
