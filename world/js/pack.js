@@ -1,15 +1,15 @@
 
-//@@FILE main.js?v=12291533
-import { initDrill } from '@@J/drill.js?v=12291533'; import { initDeck, deckLife } from '@@J/deck.js?v=12291533'; import { initQuestScene } from '@@J/questscene.js?v=12291533'; import { initCutscene } from '@@J/cutscene.js?v=12291533'; import { initDaily } from '@@J/daily.js?v=12291533'; import { initOpening } from '@@J/opening.js?v=12291533';
-import { initHeard } from '@@J/heard.js?v=12291533'; import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from '@@J/core.js?v=12291533';
-import * as W0 from '@@J/world.js?v=12291533'; import { initTravel } from '@@J/travel.js?v=12291533';
+//@@FILE main.js?v=12291556
+import { initDrill } from '@@J/drill.js?v=12291556'; import { initDeck, deckLife } from '@@J/deck.js?v=12291556'; import { initQuestScene } from '@@J/questscene.js?v=12291556'; import { initCutscene } from '@@J/cutscene.js?v=12291556'; import { initDaily } from '@@J/daily.js?v=12291556'; import { initOpening } from '@@J/opening.js?v=12291556';
+import { initHeard } from '@@J/heard.js?v=12291556'; import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from '@@J/core.js?v=12291556';
+import * as W0 from '@@J/world.js?v=12291556'; import { initTravel } from '@@J/travel.js?v=12291556';
 let travel = null; const W = { ...W0, floorAt: (x, z, y) => Far.inside(x, z) ? Far.floorAt(x, z) : Sch.inside(x, z) ? Sch.floorAt(x, z, y) : travel?.active ? travel.floorAt(x, z, y) : W0.floorAt(x, z, y), groundAt: (x, z) => Far.inside(x, z) ? Far.groundAt(x, z) : Sch.inside(x, z) ? Sch.groundAt(x, z) : travel?.active ? travel.groundAt(x, z) : W0.groundAt(x, z), deckAt: (x, z, ...a) => Far.inside(x, z) || Sch.inside(x, z) ? -9 : W0.deckAt(x, z, ...a), pathAt: (x, z, ...a) => Far.inside(x, z) || Sch.inside(x, z) ? 0 : W0.pathAt(x, z, ...a) };
-import * as P from '@@J/props.js?v=12291533'; import * as Sch from '@@J/bvss.js?v=12291533'; import { initSolid, kept as solidKept } from '@@J/solid.js?v=12291533'; import walk, { initWalk, walkOut } from '@@J/walk.js?v=12291533'; import * as Kept from '@@J/kept.js?v=12291533'; import { buildCampus } from '@@J/campus.js?v=12291533';
-import { makePerson, umbrella, whenFigures, loadFigures, SETS as OUTFITS, PAL as TINTS } from '@@J/people.js?v=12291533'; import { initWeather } from '@@J/weather.js?v=12291533'; import { initWardrobe, fixAvatar, whoIs } from '@@J/wardrobe.js?v=12291533'; import { initPoints } from '@@J/points.js?v=12291533';
-import { schoolLife } from '@@J/bvss_life.js?v=12291533'; import { initLife, placeNpcs, dayFromClock } from '@@J/life.js?v=12291533'; import * as A from '@@J/audio.js?v=12291533';
-import { SKY, flyer, fly, skyOf } from '@@J/birds.js?v=12291533'; import { senseWater } from '@@J/music.js?v=12291533'; import { initDialogue, hash } from '@@J/dialogue.js?v=12291533'; import { initInclude, makeWith } from '@@J/include.js?v=12291533';
-import { initTraffic, roadScenes, kerb } from '@@J/traffic.js?v=12291533'; import { initTalkers } from '@@J/talkers.js?v=12291533'; import { initLoading } from '@@J/loading.js?v=12291533'; import { initInvite } from '@@J/invite.js?v=12291533'; import { initOccasion } from '@@J/occasion.js?v=12291533'; import * as Far from '@@J/farstage.js?v=12291533'; import { initFeedback } from '@@J/feedback.js?v=12291533'; import { initExplore } from '@@J/explore.js?v=12291533'; import { initMenu, makeSay, savedView } from '@@J/menu.js?v=12291533';
-import { initIntro } from '@@J/intro.js?v=12291533'; import { initTap } from '@@J/tap.js?v=12291533'; import { initHelp } from '@@J/tap_help.js?v=12291533'; import { initInteriors } from '@@J/interiors.js?v=12291533'; import { initPlayground, playLife } from '@@J/playground.js?v=12291533'; import { initHome } from '@@J/home.js?v=12291533'; import { initFestInvite } from '@@J/festinvite.js?v=12291533'; import { initReadables } from '@@J/readables.js?v=12291533'; import { initWordTap } from '@@J/wordtap.js?v=12291533'; import { roundLinks, seasonNear } from '@@J/round_links.js?v=12291533'; import { initThoughts } from '@@J/thoughts.js?v=12291533'; import { initJournal } from '@@J/journal.js?v=12291533'; import { initProfile } from '@@J/profile.js?v=12291533'; import { initClear } from '@@J/clearview.js?v=12291533'; import { indoors } from '@@J/indoors.js?v=12291533'; import { initLater } from '@@J/later.js?v=12291533'; import { bayLife } from '@@J/farlife.js?v=12291533'; import { readable, initRead, tapSign, nearSign } from '@@J/signread.js?v=12291533'; import { initSeasons } from '@@J/seasons.js?v=12291533'; import { initRides } from '@@J/rides.js?v=12291533'; import { initSkip } from '@@J/skip.js?v=12291533'; import { initBridgeLift } from '@@J/bridge_lift.js?v=12291533'; import { initTransit } from '@@J/transit.js?v=12291533'; import { initBusFolk } from '@@J/transit_bus.js?v=12291533'; import { setWheels } from '@@J/transit_cityhall.js?v=12291533'; import { initPlantbook } from '@@J/plantbook.js?v=12291533'; import { initQuests } from '@@J/quests.js?v=12291533'; import { buildEstate } from '@@J/estate.js?v=12291533'; import { initAtmosphere } from '@@J/atmosphere.js?v=12291533'; import { initAtlasMap } from '@@J/atlasmap.js?v=12291533'; import { DOORS } from '@@J/singapore.js?v=12291533'; import { OX, AREA } from '@@J/bvss_kit.js?v=12291533'; import { initLights, plantLamps } from '@@J/lights.js?v=12291533';
+import * as P from '@@J/props.js?v=12291556'; import * as Sch from '@@J/bvss.js?v=12291556'; import { initSolid, kept as solidKept } from '@@J/solid.js?v=12291556'; import walk, { initWalk, walkOut } from '@@J/walk.js?v=12291556'; import * as Kept from '@@J/kept.js?v=12291556'; import { buildCampus } from '@@J/campus.js?v=12291556';
+import { makePerson, umbrella, whenFigures, loadFigures, SETS as OUTFITS, PAL as TINTS } from '@@J/people.js?v=12291556'; import { initWeather } from '@@J/weather.js?v=12291556'; import { initWardrobe, fixAvatar, whoIs } from '@@J/wardrobe.js?v=12291556'; import { initPoints } from '@@J/points.js?v=12291556';
+import { schoolLife } from '@@J/bvss_life.js?v=12291556'; import { initLife, placeNpcs, dayFromClock } from '@@J/life.js?v=12291556'; import * as A from '@@J/audio.js?v=12291556';
+import { SKY, flyer, fly, skyOf } from '@@J/birds.js?v=12291556'; import { senseWater } from '@@J/music.js?v=12291556'; import { initDialogue, hash } from '@@J/dialogue.js?v=12291556'; import { initInclude, makeWith } from '@@J/include.js?v=12291556';
+import { initTraffic, roadScenes, kerb } from '@@J/traffic.js?v=12291556'; import { initTalkers } from '@@J/talkers.js?v=12291556'; import { initLoading } from '@@J/loading.js?v=12291556'; import { initInvite } from '@@J/invite.js?v=12291556'; import { initOccasion } from '@@J/occasion.js?v=12291556'; import * as Far from '@@J/farstage.js?v=12291556'; import { initFeedback } from '@@J/feedback.js?v=12291556'; import { initExplore } from '@@J/explore.js?v=12291556'; import { initMenu, makeSay, savedView } from '@@J/menu.js?v=12291556';
+import { bannerAt, showAlumnus } from '@@J/schoolbanners.js?v=12291556'; import { initIntro } from '@@J/intro.js?v=12291556'; import { initTap } from '@@J/tap.js?v=12291556'; import { initHelp } from '@@J/tap_help.js?v=12291556'; import { initInteriors } from '@@J/interiors.js?v=12291556'; import { initPlayground, playLife } from '@@J/playground.js?v=12291556'; import { initHome } from '@@J/home.js?v=12291556'; import { initFestInvite } from '@@J/festinvite.js?v=12291556'; import { initReadables } from '@@J/readables.js?v=12291556'; import { initWordTap } from '@@J/wordtap.js?v=12291556'; import { roundLinks, seasonNear } from '@@J/round_links.js?v=12291556'; import { initThoughts } from '@@J/thoughts.js?v=12291556'; import { initJournal } from '@@J/journal.js?v=12291556'; import { initProfile } from '@@J/profile.js?v=12291556'; import { initClear } from '@@J/clearview.js?v=12291556'; import { indoors } from '@@J/indoors.js?v=12291556'; import { initLater } from '@@J/later.js?v=12291556'; import { bayLife } from '@@J/farlife.js?v=12291556'; import { readable, initRead, tapSign, nearSign } from '@@J/signread.js?v=12291556'; import { initSeasons } from '@@J/seasons.js?v=12291556'; import { initRides } from '@@J/rides.js?v=12291556'; import { initSkip } from '@@J/skip.js?v=12291556'; import { initBridgeLift } from '@@J/bridge_lift.js?v=12291556'; import { initTransit } from '@@J/transit.js?v=12291556'; import { initBusFolk } from '@@J/transit_bus.js?v=12291556'; import { setWheels } from '@@J/transit_cityhall.js?v=12291556'; import { initPlantbook } from '@@J/plantbook.js?v=12291556'; import { initQuests } from '@@J/quests.js?v=12291556'; import { buildEstate } from '@@J/estate.js?v=12291556'; import { initAtmosphere } from '@@J/atmosphere.js?v=12291556'; import { initAtlasMap } from '@@J/atlasmap.js?v=12291556'; import { DOORS } from '@@J/singapore.js?v=12291556'; import { OX, AREA } from '@@J/bvss_kit.js?v=12291556'; import { initLights, plantLamps } from '@@J/lights.js?v=12291556';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), view = savedView(), calm = view.calm ?? matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -22,7 +22,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
 const BOOT = 'ta3d.boot', boots = (() => { try { const n = +localStorage.getItem(BOOT) || 0; localStorage.setItem(BOOT, n + 1); return n; } catch { return 0; } })(), SAFE = Q.has('safe') || boots >= 2; if (SAFE) S.pos = null; // the last starts never finished: begin at the usual place, with the lighter picture
 S.stream = 'G2'; // one open world for everybody: every topic is open and there is one version of the text
 
-const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=12291533').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
+const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=12291556').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
 const fail = m => { $('#go').textContent = m; $('#go').disabled = true; setTimeout(again, 2500); };
 // the start card works while the world is still being painted: choose a level, change the look, press start; an early press is remembered
 let eager = false, parts = 0, ready = false, stuckT = 0; const PARTS = 74, painted = n => { parts += n; if (!eager || ready) return; $('#go').textContent = `正在加载 ${Math.min(99, Math.round(parts / PARTS * 100))}%`; clearTimeout(stuckT); stuckT = setTimeout(again, 25000); };
@@ -43,7 +43,7 @@ A.wakeUp(); A.whenOff(() => toast('声音关了', '可以在“设置”里打�
 const TOPIC = {}; for (const t of index.topics) TOPIC[t.id] = { ...t, ...topics.topics.find(x => x.id === t.id) }; const REG = Object.fromEntries(index.regions.map(r => [r.id, r]));
 // level and unit of a topic for this student's course, e.g. 中一 单元四; `units` lists every course
 const doorText = L => { const m = new Map(); for (const [k, a, b] of L) m.set(a + ' ' + b, [...(m.get(a + ' ' + b) || []), k]); return m; }, tagOf = L => { const d = L.find(q => q[0] === S.atlas) || L[0]; return d ? d[1] + ' ' + d[2] : ''; }, unit = t => profile?.tag(t.doors) || '', units = t => { const u = unit(t); return u && '课文：' + u; }; let profile = null;
-let placeUnits = null; fetch('data/units.json?v=12291533').then(r => r.ok ? r.json() : null).then(d => placeUnits = d).catch(() => { }); const placeUnit = id => { if (!placeUnits || !id) return ''; for (const f in placeUnits) if (placeUnits[f]?.[id]) return profile?.tag(placeUnits[f][id]) || ''; return ''; };
+let placeUnits = null; fetch('data/units.json?v=12291556').then(r => r.ok ? r.json() : null).then(d => placeUnits = d).catch(() => { }); const placeUnit = id => { if (!placeUnits || !id) return ''; for (const f in placeUnits) if (placeUnits[f]?.[id]) return profile?.tag(placeUnits[f][id]) || ''; return ''; };
 S.atlas = '全部'; // one world and one map for everyone: no course buttons
 const mine = t => S.atlas === '全部' || t.doors.some(d => d[0] === S.atlas), bank = id => { const b = words[id] || {}; return b[S.stream]?.length >= 3 ? b[S.stream] : (S.stream === 'HCL' ? b.G3 || b.G2 : b.G2 || b.G3 || b.G1) || Object.values(b).find(x => x.length >= 3) || []; };
 
@@ -157,6 +157,7 @@ const playGo = q => { const near = () => Math.hypot(q.x - pos.x, q.z - pos.z) < 
 const playTap = (x, y) => { const q = playAt(x, y); return !!q && q.k < .85 && playGo(q); };
 let holdSaid = -99, holdN = 0; const rayC = new T.Raycaster(), tapGo = e => { // a quick tap: use the thing under the finger. (e.walk: only the test robot walks by tapping)
   if (mode === 'play' && !eyes && playTap(e.clientX, e.clientY)) return;
+  if (mode === 'play' && zone() === bvss) { rayC.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, cam); const i = bannerAt(rayC); if (i >= 0) { showAlumnus(i, { ...zctx, canSpeak: A.canSpeak }); return; } }
   if (tapper?.touch(e)) return;
   if (mode !== 'play' || eyes || rides.kind === 'bus') return; rayC.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, cam); if (tapSign(rayC)) return; if (walkTo) { walkTo = null; jx = jy = 0; mark.visible = false; return; } if (!e.walk) { if (S.view?.steer !== 'pad' && time - holdSaid > 25 && holdN < 3) { holdSaid = time; holdN++; toast('怎么走路', touch ? '用一根手指按住地面，云帆就会走。放开手指，云帆就停下来。' : '按上、下、左、右键走路。'); } return; } const o = rayC.ray.origin, d = rayC.ray.direction, Z = zone(); for (let t = 1.5; t < 42; t += .2) { const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t, f = Z ? walk.under(Z, x, z, y + .3) : W.floorAt(x, z, y + .3); if (y <= f + .02 || !Z && !travel.active && t > 3 && solid.inside(x, y, z, .1)) { if (!Z && f < -.4) return noWay(); const L = wayTo(x, z, y + .3); if (!L) return noWay(); walkTo = { x: L.at(-1)[0], z: L.at(-1)[1], L, i: 0, best: 1e9, t: 0, again: 0, tap: 1 }; mark.position.set(walkTo.x, L.at(-1)[2] + .06, walkTo.z); mark.visible = true; return; } } };
 const stick = $('#stick'), knob = stick.firstElementChild; let sid = null; const sm = e => { const r = stick.getBoundingClientRect(); let a = (e.clientX - r.left - r.width / 2) / 46, b = (e.clientY - r.top - r.height / 2) / 46; const l = Math.hypot(a, b); if (l > 1) { a /= l; b /= l; } jx = a; jy = b; knob.style.transform = `translate(${a * 40}px,${b * 40}px) rotate(${Math.atan2(a, -b)}rad)`; walkTo = null; }, su = e => { if (e.pointerId === sid) { sid = null; jx = jy = 0; knob.style.transform = ''; } }; stick.onpointerdown = e => { if (sid !== null) return; sid = e.pointerId; stick.setPointerCapture(sid); sm(e); }; stick.onpointermove = e => e.pointerId === sid && sm(e); stick.onpointerup = stick.onpointercancel = su;
@@ -220,7 +221,7 @@ function light() { let i = 0; while (i < KEYS.length - 2 && day > KEYS[i + 1][0]
 
 const zctx = { steady: (...a) => steady(...a), load, note: say, scene, cam, renderer, pos, vel, W, P, S, save, npcs, makePerson, toast, open, close, sfx: A.sfx, say: A.say, hush: A.hush, puff, burst, tier, calm, touch, put, setMode: m => mode = m, getMode: () => mode, face: (a, b) => { yaw = a; camYaw = b; } };
 folk = initLife({ ...zctx, reach, rk, blocked, canSpeak: A.canSpeak, away: () => !!zone() && zone() !== bvss && zone() !== farZ || !!travel?.active, need: id => id === 'chess' && !!deck?.need(), extra: h => [...deckLife(h), ...schoolLife(h, () => bvss?.level() ?? 0), ...roadScenes(h), ...bayLife(h), ...playLife(h, tier)], roads: () => roads }); const access = initInclude({ ...zctx, A, U, trip: id => { if (!farZ.needs(id)) return false; atlas.toTopic(id); return true; }, reach, rk, blocked, me: () => me, aim: id => aim(id), goal: () => goal(), orbs: () => orbs, near: () => near, act: () => act(), talking: () => mode === 'talk', inside: () => !!zone() || !!travel?.active || rides.kind === 'bus', riding: () => rides.active || brolly.visible, roads: () => roads }); zctx.access = access; const helper = initHelp({ S, save, A, access, touch, calm, getMode: () => mode, setMode: m => mode = m, toast }); zctx.say = helper.say; zctx.me = () => me; zctx.riding = () => rides.active;
-estate.attach(zctx); initRead({ scene, clear: (o, r, d) => { if (zone() || travel.active) return true; for (let t = 3; t < d - .8; t += .25) if (solid.inside(o.x + r.x * t, o.y + r.y * t, o.z + r.z * t, .05)) return false; return true; }, open, say: (...a) => zctx.say(...a), canSpeak: A.canSpeak, sfx: A.sfx, full: (...a) => readables.take(...a) }); const plantbook = initPlantbook(zctx), interiors = initInteriors(zctx), later = initLater({ loading: (...a) => loading(...a), say }), city = later.place('./city.js', () => import('@@J/city.js?v=12291533'), m => m.initCity(zctx)), chapter3 = later.place('./chapter3.js', () => import('@@J/chapter3.js?v=12291533'), m => m.initChapter3({ ...zctx, far: () => farZ })), heritage = later.place('./heritage.js', () => import('@@J/heritage.js?v=12291533'), m => m.initHeritage(zctx)), ubin = later.place('./ubin.js', () => import('@@J/ubin.js?v=12291533'), m => m.initUbin(zctx)), abroad = later.place('./abroad.js', () => import('@@J/abroad.js?v=12291533'), m => m.initAbroad(zctx)), bvss = Sch.initBvss({ ...zctx, land, me: () => me, folkBodies: r => folk.bodies(r) }), farZ = Far.initFar({ ...zctx, street: id => { mode = 'play'; chapter3.enter(id); }, questDone: id => { try { return !!quests.stamped(id); } catch { return false; } }, guest: () => chapter3, hemi, sun, land, LM, loading: () => loading, chat: n => chat(n), arrived: id => { hint = id; invite.topic(id); }, go: id => atlas.go(id), readables: () => { try { return readables; } catch { return null; } } }), ZONES = [interiors, city, chapter3, heritage, ubin, abroad, farZ, bvss], zone = () => ZONES.find(z => z.active) || null;
+estate.attach(zctx); initRead({ scene, clear: (o, r, d) => { if (zone() || travel.active) return true; for (let t = 3; t < d - .8; t += .25) if (solid.inside(o.x + r.x * t, o.y + r.y * t, o.z + r.z * t, .05)) return false; return true; }, open, say: (...a) => zctx.say(...a), canSpeak: A.canSpeak, sfx: A.sfx, full: (...a) => readables.take(...a) }); const plantbook = initPlantbook(zctx), interiors = initInteriors(zctx), later = initLater({ loading: (...a) => loading(...a), say }), city = later.place('./city.js', () => import('@@J/city.js?v=12291556'), m => m.initCity(zctx)), chapter3 = later.place('./chapter3.js', () => import('@@J/chapter3.js?v=12291556'), m => m.initChapter3({ ...zctx, far: () => farZ })), heritage = later.place('./heritage.js', () => import('@@J/heritage.js?v=12291556'), m => m.initHeritage(zctx)), ubin = later.place('./ubin.js', () => import('@@J/ubin.js?v=12291556'), m => m.initUbin(zctx)), abroad = later.place('./abroad.js', () => import('@@J/abroad.js?v=12291556'), m => m.initAbroad(zctx)), bvss = Sch.initBvss({ ...zctx, canSpeak: A.canSpeak, land, me: () => me, folkBodies: r => folk.bodies(r) }), farZ = Far.initFar({ ...zctx, street: id => { mode = 'play'; chapter3.enter(id); }, questDone: id => { try { return !!quests.stamped(id); } catch { return false; } }, guest: () => chapter3, hemi, sun, land, LM, loading: () => loading, chat: n => chat(n), arrived: id => { hint = id; invite.topic(id); }, go: id => atlas.go(id), readables: () => { try { return readables; } catch { return null; } } }), ZONES = [interiors, city, chapter3, heritage, ubin, abroad, farZ, bvss], zone = () => ZONES.find(z => z.active) || null;
 const bridge = initBridgeLift({ ...zctx, me: () => me, rides: () => rides, away: () => !!zone() || !!travel?.active || rides.kind === 'bus', still: () => { walkTo = null; } });
 const rides = initRides({ ...zctx, roads: () => roads, bridge, me: () => me, fast: () => !!keys.ShiftLeft, indoors: () => !!zone(), held: () => playground.active, free: (x, z) => bridge.around(x, z) || !walk.stops(x, z, W.floorAt(x, z, pos.y), .42) });
 const playground = initPlayground({ ...zctx, voice: A.say, me: () => me, rides: () => rides, turn: a => yaw = a, view: (y, p, k) => { if (time - lastDrag > 1) { camYaw += Math.atan2(Math.sin(y - camYaw), Math.cos(y - camYaw)) * k; camPitch += (p - camPitch) * k; } }, away: () => !!zone() || travel.active });
@@ -229,8 +230,8 @@ const seasons = initSeasons({ ...zctx, sky, sun, hemi, reach, rk, blocked: (x, z
 const explore = initExplore({ scene, cam, pos, vel, W, reach, rk, blocked, npcs, aim: id => aim(id), goal: () => goal(), mode: () => mode, toast, sfx: A.sfx, puff, burst, tier, calm });
 const atmosphere = initAtmosphere({ scene, cam, renderer, W, U, tier, calm }), lights = initLights({ scene, cam, tier, calm, sky, sun, hemi });
 travel = initTravel({ scene, cam, renderer, pos, vel, W, P, S, npcs, makePerson, toast, open, close, sfx: A.sfx, say: access.say, hush: A.hush, canSpeak: A.canSpeak, puff, burst, tier, calm, touch, put, me: () => me, face: y => { camYaw = y; yaw = y + Math.PI; }, setMode: m => mode = m, getMode: () => mode });
-const journeys = later.place('./journeys.js', () => import('@@J/journeys.js?v=12291533'), m => m.initJourneys({ ...zctx, pickFrom: id => atlas.port(id), canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), travel, abroad, ride: () => rides.kind, turn: a => yaw = a, zoom: () => camDist / 9.5, mods: () => ({ city, chapter3, heritage, ubin, far: farZ, interiors, hawker, transit, home, dragonboat, zoo }) }), () => later.part('./abroad.js')); ZONES.unshift(journeys); const hawker = later.place('./hawker.js', () => import('@@J/hawker.js?v=12291533'), m => m.initHawker({ ...zctx, A, me: () => me, ride: () => rides.kind, radius: () => rides.radius, day: () => day, hawkerDoor: [24, 45.6], outside: () => !zone() && !travel.active })); ZONES.unshift(hawker); const dragonboat = later.place('./dragonboat.js', () => import('@@J/dragonboat.js?v=12291533'), m => m.initDragonBoat({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(dragonboat);
-const zoo = later.place('./zoo.js', () => import('@@J/zoo.js?v=12291533'), m => m.initZoo({ ...zctx, found: k => daily?.found(k), me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(zoo); const cablecar = later.place('./cablecar.js', () => import('@@J/cablecar.js?v=12291533'), m => m.initCableCar({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap(), chapter3: () => chapter3 })); ZONES.unshift(cablecar); const transit = initTransit({ ...zctx, me: () => me, wheels: () => rides.kind, say: A.say }); ZONES.unshift(transit); city.rideTo = transit.rideTo; setWheels(() => /^chair$/.test(rides.kind || '')); const busFolk = initBusFolk({ ...zctx, bus: rides.test.bus, transit }); // the MRT ride and the people on bus 18
+const journeys = later.place('./journeys.js', () => import('@@J/journeys.js?v=12291556'), m => m.initJourneys({ ...zctx, pickFrom: id => atlas.port(id), canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), travel, abroad, ride: () => rides.kind, turn: a => yaw = a, zoom: () => camDist / 9.5, mods: () => ({ city, chapter3, heritage, ubin, far: farZ, interiors, hawker, transit, home, dragonboat, zoo }) }), () => later.part('./abroad.js')); ZONES.unshift(journeys); const hawker = later.place('./hawker.js', () => import('@@J/hawker.js?v=12291556'), m => m.initHawker({ ...zctx, A, me: () => me, ride: () => rides.kind, radius: () => rides.radius, day: () => day, hawkerDoor: [24, 45.6], outside: () => !zone() && !travel.active })); ZONES.unshift(hawker); const dragonboat = later.place('./dragonboat.js', () => import('@@J/dragonboat.js?v=12291556'), m => m.initDragonBoat({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(dragonboat);
+const zoo = later.place('./zoo.js', () => import('@@J/zoo.js?v=12291556'), m => m.initZoo({ ...zctx, found: k => daily?.found(k), me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(zoo); const cablecar = later.place('./cablecar.js', () => import('@@J/cablecar.js?v=12291556'), m => m.initCableCar({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap(), chapter3: () => chapter3 })); ZONES.unshift(cablecar); const transit = initTransit({ ...zctx, me: () => me, wheels: () => rides.kind, say: A.say }); ZONES.unshift(transit); city.rideTo = transit.rideTo; setWheels(() => /^chair$/.test(rides.kind || '')); const busFolk = initBusFolk({ ...zctx, bus: rides.test.bus, transit }); // the MRT ride and the people on bus 18
 let opening = null; const home = initHome({ ...zctx, opening: () => opening, offer: id => thoughts.offer(id), say: A.say, day: () => day, season: () => seasons.current(), did: () => ({ topic: Object.keys(S.done).map(k => TOPIC[k]?.name), quest: (quests._?.Q?.quests || []).filter(q => quests._.D?.stamps?.[q.id]).map(q => q.zh), trip: (travel.places || []).filter(p => travel.stamps().includes(p.id)).map(p => p.city) }) }); ZONES.unshift(home); const festinvite = initFestInvite({ ...zctx, me: () => me, rides: () => rides, bare, seasons: () => seasons, home: () => home, invite: () => invite, journal: () => journal, snap: (...a) => snap(...a), goHome: () => goHome(), away: () => !!zone() || !!travel.active }); ZONES.unshift(festinvite); seasons.link(festinvite); // neighbours who ask the student over for a festival
 const talkers = initTalkers({ scene, cam, pos, calm, people: () => tapper?.people() || [] });
 initWordTap({ load, canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), speak: w => zctx.say(w), aids: () => { try { return JSON.parse(localStorage.getItem('topicatlas3d.aids.v1')) || {}; } catch { return {}; } } }); // tap a word in a mission: word card, never whole sentences
@@ -364,7 +365,7 @@ const seg = (id, get, set) => { const L = [...$(id).children]; const f = () => L
 if (!past?.ground) { let p = await painting; if (!p || !W.sameHeights(p)) { await W.buildTextures(rest); p = W.landOut(); } W.picturesIn(p); colour(); if (keeping) { Object.assign(keeping, p); setTimeout(() => Kept.keep(KEEP, keeping).then(ok => window.__kept = ok), 9000); } }
 try { await Promise.race([renderer.compileAsync(scene, cam), new Promise(r => setTimeout(r, 1500))]); } catch { } // colours are mixed in the background, so the first picture does not freeze the card
 renderer.setAnimationLoop(loop); await new Promise(r => setTimeout(r, 30)); if (document.activeElement === document.body) $('#go').focus({ preventScroll: true }); window.__parts = parts; ready = true; clearTimeout(stuckT); $('#go').textContent = S.pos || Object.keys(S.heard).length ? '接着玩' : '出发'; try { localStorage.removeItem(BOOT); } catch { } $('#go').disabled = false; const enter = $('#go').onclick = () => { if (eager) setTimeout(A.start, 1200); /* the first touch starts it sooner; here the picture comes first */ else A.start(); A.sfx.get(); window.__look?.dispose(); $('#intro').remove(); $('#hud').hidden = false; mode = 'play'; { const f = W.floorAt(pos.x, pos.z, 99); if (!zone() && f > pos.y + .2 && f < pos.y + 3) put(pos.x, pos.z); } /* saved on steps or a platform that was built after the spot was found again */ save(); navigator.storage?.persist?.().catch(() => { }); if (opening.on) opening.begin(); else if (!S.tipTalk) { S.tipTalk = 1; setTimeout(() => say('step', '头上有对话泡泡的人，可以聊天', '走近一点，再按“聊天”。'), 5200); } if (Q.has('zone')) later.need(() => feedback.arrive()); else feedback.arrive(); }; if (eager) enter();
-const actsIn = import('@@J/acts.js?v=12291533').catch(() => new Promise(r => setTimeout(r, 1500)).then(() => import('@@J/acts.js?v=12291533'))).catch(e => { console.warn('acts', e); return null; }), clipsIn = load('voices.json').then(d => A.setClips(d.clips)).catch(() => { });
+const actsIn = import('@@J/acts.js?v=12291556').catch(() => new Promise(r => setTimeout(r, 1500)).then(() => import('@@J/acts.js?v=12291556'))).catch(e => { console.warn('acts', e); return null; }), clipsIn = load('voices.json').then(d => A.setClips(d.clips)).catch(() => { });
 const lineKey = t => `me-${whoIs(S.avatar)}-${hash(t)}`; acts = (await actsIn)?.initActs({ scene, cam, pos, W, A, npcs, renderer, folk, rides, solid, arm: (l, y, p, D) => bvss.active ? bvss.arm(l, y, p, D, 1, true) : zone() || travel.active ? [D, p] : solid.arm(l, y, p, D, 1, true), blocked, reach, rk, puff, tier, calm, makePerson, me: () => me, key: lineKey, saying: () => dialogue?.mine || skipper?.speaking }); skipper = initSkip({ A, dialogue: () => dialogue, acts: () => acts, me: () => me, calm, key: lineKey });
 { const [dd, rr, cc, gg, ss] = await Promise.all([...['dialogue.json', 'relations.json', 'care.json', 'greetings.json', 'smalltalk.json'].map(f => load(f).catch(() => null)), clipsIn]), FEST = /^(pongal|chuxi|cny|yuanxiao|hariraya|haji|duanwu|national|zhongqiu|deepavali|dongzhi|christmas)$/; if (dd && rr) dialogue = initDialogue({ unitOf: () => '', data: dd, relations: rr, care: cc, greetings: gg, me: () => 'one', world: () => { // what people may notice and mention; everything here is already on this device
     const night = U.night.value > .5, h = new Date().getHours(), sn = seasons.current(), rain = !!weather?.raining, Q0 = quests._?.Q?.quests || [], done = quests._?.D?.stamps || {}, q = Q0.find(x => x.id === quests.active), av = S.avatar || {}; let tv = {}; try { tv = JSON.parse(localStorage.getItem('topicatlas3d.travel.v1') || '{}').stamps || {}; } catch { }
@@ -380,13 +381,13 @@ function unjam() { jam.t = jam.d = 0; const x = pos.x, z = pos.z, y = pos.y, Q0 
 function freeMe() { const x = pos.x, z = pos.z, y = pos.y, why = sealed(x, z, y) ? 'wall' : pocket(x, z, y) ? 'pocket' : ''; if (!why) return false; const Q0 = zone(), q = walk.nearest(x, z, (X, Z) => { const f = stepTo(X, Z, y); return f !== null && f !== undefined && (Q0 || reach.has(rk(Math.round(X * 2) / 2, Math.round(Z * 2) / 2))) && !pocket(X, Z, f); }, 14); if (!q) return false; freed.push([why, +x.toFixed(1), +z.toFixed(1), +q[0].toFixed(1), +q[1].toFixed(1)]); pos.x = q[0]; pos.z = q[1]; vel.set(0, 0, 0); walkTo = null; return true; }
 window.__atlas = { get daily() { return daily; }, get drill() { return drill; }, festinvite, intro, hawker, dragonboat, cablecar, zoo, playground, get tapper() { return tapper; }, later, roads, folkIn: access.folk, pocket, freeMe, freed, far: farZ, transit, acts, skipper, A, invite, loading, atlasmap: atlas, walk, wayTo, stepTo, byHand, trim, tapGo, get walking() { return walkTo; }, zone, home, journeys, bvss, reachBvss: Sch, estate, quests, get dialogue() { return dialogue; }, access, feedback, solid, menu, say, lights, folk, abroad, chapter3, heritage, ubin, seasons, rides, bridge, city, points, plantbook, travel, interiors, wardrobe, get me() { return me; }, atmosphere, explore, progress, S, pos, put, npcs, orbs: () => orbs, step, render: () => renderer.render(scene, cam), info: renderer.info, camObj: cam, bloom, chat, chatNext, cloze, readables, thoughts, journal, album, map, blocked, reach, rk, act, W, P, TOPIC, scrolls, cam: (y, p, d) => { camYaw = y; camPitch = p ?? camPitch; camDist = d ?? camDist; camPos.set(0, 0, 0); }, day: d => day = d, get mode() { return mode; }, get near() { return near; }, spotNear, size, renderer, scene, U };
 
-//@@FILE wardrobe.js?v=12291533
+//@@FILE wardrobe.js?v=12291556
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from '@@J/core.js?v=12291533';
-import * as P from '@@J/people.js?v=12291533';
-import { initPoints } from '@@J/points.js?v=12291533'; import { EYE_N, BROW_N } from '@@J/face2.js?v=12291533'; import { YUNFAN_MODEL, YUNFAN as FACES } from '@@J/yunfan.js?v=12291533'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from '@@J/include.js?v=12291533'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from '@@J/dresscode.js?v=12291533';
+import { T, U, Paint, soft, clamp, lerp } from '@@J/core.js?v=12291556';
+import * as P from '@@J/people.js?v=12291556';
+import { initPoints } from '@@J/points.js?v=12291556'; import { EYE_N, BROW_N } from '@@J/face2.js?v=12291556'; import { YUNFAN_MODEL, YUNFAN as FACES } from '@@J/yunfan.js?v=12291556'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from '@@J/include.js?v=12291556'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from '@@J/dresscode.js?v=12291556';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -587,9 +588,9 @@ export function mountPreview(el, ctx = {}) {
   return { wardrobe, dispose, refresh: () => { if (!gone && cur === view) view.build(); }, attach(c) { sounds = c.sfx || sounds; wardrobe.bind(c); return wardrobe; } };
 }
 
-//@@FILE carry.js?v=12291533
+//@@FILE carry.js?v=12291556
 // Opening a personal link (…/world/#go=CODE) puts that progress on this device before the game starts. The code after # never leaves the browser.
-import { openSave, join } from '@@J/menu.js?v=12291533';
+import { openSave, join } from '@@J/menu.js?v=12291556';
 const MAIN = 'topicatlas3d.v2', read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 export function carry(hash = location.hash) {
   const m = /^#go=(.+)$/.exec(hash); if (!m) return ''; let code = m[1]; try { code = decodeURIComponent(code); } catch { } const got = openSave(code); let ok = 'bad';
@@ -598,10 +599,10 @@ export function carry(hash = location.hash) {
 }
 window.__carried = carry(); addEventListener('hashchange', () => { if (/^#go=/.test(location.hash) && carry() === 'ok') { Storage.prototype.setItem = () => { }; location.reload(); } });
 
-//@@FILE drill.js?v=12291533
+//@@FILE drill.js?v=12291556
 // 郑爷爷去哪儿了？ (data/quests.json, music): 朵朵 and her pink water bottle, and two short films: that evening at the pavilion, and Tuesday morning at the exercise corner.
-import { T, Paint, MAT } from '@@J/core.js?v=12291533';
-import { makePerson } from '@@J/people.js?v=12291533'; import { strike } from '@@J/life.js?v=12291533';
+import { T, Paint, MAT } from '@@J/core.js?v=12291556';
+import { makePerson } from '@@J/people.js?v=12291556'; import { strike } from '@@J/life.js?v=12291556';
 const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], PINK = '#ee8fae', HOME = [-87.35, 4.55, -.9], KID = { name: '朵朵', g: 'c', fem: true, avatar: { hair: 'pigs', hairC: '#4a3630', outfit: 'tee', topC: '#f4cf7d', bottom: 'shorts', lowC: '#4f86b8', shoes: 'sneaker', shoeC: '#fffaf0', socks: 'ankle', sockC: 0, bag: 'none', glasses: 'none', hold: 'none', watch: 'none', skin: 1 } };
 export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, morning, me, getMode }) {
   const floor = (x, z) => W.groundAt(x, z); // the paving itself, never the roof above it
@@ -656,10 +657,10 @@ export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, mo
   return { update, hear, quiet, film, folk, get on() { return cast.length > 0; } };
 }
 
-//@@FILE deck.js?v=12291533
+//@@FILE deck.js?v=12291556
 // Under block 108: a long table and a round table for 为什么喜欢“圆”？ (data/quests.json, round). The bay right of the lift is free at every hour.
 // It also tells js/quests.js where the people of that question stand, in the shape { on, at, who, go } of js/round_links.js.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, G, Paint, MAT } from '@@J/core.js?v=12291556';
 export const LONG = [-86.3, -28], ROUND = [-83.2, -28], CHESS = [-96.8, -27.6], MID = [-84.7, -28];
 const TOP = .74, lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), SEAT = '#e2604d';
 const WHO = { aunt: ['林阿姨', -84.75, -29.55, .25], rav: ['拉维叔叔', -84.15, -26.6, 1.57], wei: ['伟强叔叔', -82.25, -26.6, -1.57] };
@@ -697,9 +698,9 @@ export function initDeck({ scene, pos, W, away, walkTo, home, back, folk, quests
   return { update, link, scene: s => { forced = s; if (s === 'carry') k = 0; }, place: n => { put[n] = 1; }, get phase() { return phase; }, need: () => { const s = quests?.()?.begun('round') && quests().state('round'); return !!s && s.on === 'round' && !!s.ev.a && !s.ev.c; }, at };
 }
 
-//@@FILE questscene.js?v=12291533
+//@@FILE questscene.js?v=12291556
 // what a quest asks the student to look at must really be there. Shown one way while the quest is open, another way after it: chess pieces (lost), the chilli bed (garden)
-import { T, Paint, G, MAT } from '@@J/core.js?v=12291533'; import { SPOT, groundAt } from '@@J/world.js?v=12291533';
+import { T, Paint, G, MAT } from '@@J/core.js?v=12291556'; import { SPOT, groundAt } from '@@J/world.js?v=12291556';
 const { cos, sin } = Math;
 export function initQuestScene({ scene, done }) {
   const L = [], add = (topic, id, build) => { const [x, z] = SPOT[topic], g = new T.Group(), v = [new T.Group(), new T.Group()]; g.position.set(x, groundAt(x, z) - .02, z); v.forEach((w, i) => { const p = new Paint(), f = new Paint(); build(p, f, !!i); if (p.p.length) w.add(p.mesh(MAT.solid, true)); if (f.p.length) w.add(f.mesh(MAT.leaf, true)); g.add(w); }); scene.add(g); L.push({ id, v }); };
@@ -712,10 +713,10 @@ export function initQuestScene({ scene, done }) {
   let t = 9; const api = { update(dt) { if ((t += dt) < .7) return; t = 0; for (const q of L) { const ok = !!done(q.id); q.v[0].visible = !ok; q.v[1].visible = ok; } }, refresh() { t = 9; } }; api.update(1); return api;
 }
 
-//@@FILE cutscene.js?v=12291533
+//@@FILE cutscene.js?v=12291556
 // short directed scenes, for a question that begins with something 云帆 sees. The words are in data/quests.json ("scene" of a quest), the camera is here.
 // Rules: about 20 seconds; only what is really there, or a memory in a cloud; it ends on the question, never on an answer; 跳过 is always there; every line can be tapped forward; it plays once.
-import { T, U, G, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, U, G, Paint, MAT } from '@@J/core.js?v=12291556';
 const { hypot, atan2, max, min, floor } = Math, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // small sets for things 云帆 remembers. They are modelled like everything else in the game (never painted pictures), about ten times life size so that small round shapes stay smooth
 const { cos, sin, PI } = Math, ring = (a, b) => new T.TorusGeometry(a, b, 12, 72).toNonIndexed(), SETS = {
@@ -774,10 +775,10 @@ export function initCutscene({ scene, cam, sky, pos, W, me, turn, still, setMode
   return { update, play, reel, get on() { return !!(S || R); }, ready: q => { const st = STAGE[q.scene?.stage]; return !!st && st.on(env); }, test: { STAGE, show, get i() { return i; } } };
 }
 
-//@@FILE daily.js?v=12291533
+//@@FILE daily.js?v=12291556
 // 今日任务: a letter that opens the day. Three questions to choose from, ★ ★★ ★★★ (how many pieces must be joined, not how "good" a student is).
 // ★★ and ★★★ are inquiries of 任务本 (js/quests.js). ★ ones are played here: one or two clues in one place, about three minutes. Words: data/daily.json (待审).
-import { T, G, Paint, MAT } from '@@J/core.js?v=12291533'; import { readable } from '@@J/signread.js?v=12291533'; import { sign } from '@@J/skip.js?v=12291533'; import { flyer, GROUND } from '@@J/birds.js?v=12291533';
+import { T, G, Paint, MAT } from '@@J/core.js?v=12291556'; import { readable } from '@@J/signread.js?v=12291556'; import { sign } from '@@J/skip.js?v=12291556'; import { flyer, GROUND } from '@@J/birds.js?v=12291556';
 const KEY = 'topicatlas3d.daily.v1', { hypot, cos, sin, PI } = Math, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const SPOT = { tree: [-104, -9], board: [-101.6, -6.6], drain: [-90, -4.2] };
 export function initDaily(ctx) {
@@ -820,19 +821,19 @@ export function initDaily(ctx) {
   function update(dt, time) { if (!Q) return; const play = getMode() === 'play'; if (play) card = 0; if (root) { root.visible = outside(); if (root.visible && bird) { const near = hypot(SPOT.tree[0] - pos.x, SPOT.tree[1] - pos.z) < 26; bird.rotation.x = -.45 + (near && !ctx.calm ? Math.max(0, sin(time * 1.1)) ** 8 * .22 : 0); if (water && !ctx.calm) water.position.x = sin(time * .7) * .05; } }
     if (won && play) { const o = byId(won); won = ''; if (o && D.on === o.id) { (D.c[o.id] ||= {})[o.steps[0].id] = 1; finish(o); } }
     if (D.seen !== today() && play && !ctx.busy() && !document.body.classList.contains('inviting') && outside() && (wait -= dt) < 0) letter(); }
-  const ready = fetch('data/daily.json?v=12291533').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
+  const ready = fetch('data/daily.json?v=12291556').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
   return { ready, update, step, spot, letter, found, get on() { return D.on; }, begin, koel, stop: () => { D.on = ''; save(); }, done: id => D.done[id] || '', get list() { return Q?.one || []; }, _: { kit: { T, Paint, MAT, GROUND, flyer }, D, begin, ask, finish, run, three, byId, get root() { return root; }, get bird() { return bird; } } };
 }
 
-//@@FILE opening.js?v=12291533
+//@@FILE opening.js?v=12291556
 // 云帆's first morning: get dressed, 外婆's empty notebook, the bird downstairs, and home again to tell her. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from '@@J/skip.js?v=12291533'; import { G, Paint, MAT } from '@@J/core.js?v=12291533'; import { makePerson } from '@@J/people.js?v=12291533'; import { strike } from '@@J/life.js?v=12291533';
+import { sign } from '@@J/skip.js?v=12291556'; import { G, Paint, MAT } from '@@J/core.js?v=12291556'; import { makePerson } from '@@J/people.js?v=12291556'; import { strike } from '@@J/life.js?v=12291556';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9, H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
-  const ready = on() ? fetch('data/opening.json?v=12291533').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = on() ? fetch('data/opening.json?v=12291556').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };
@@ -883,7 +884,7 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
   css(); return { begin, step, only, po, update, get on() { return on(); }, get early() { return on() && O.s < 3; }, get at() { return O.s; }, dawn: () => on() && (O.s < 2 || O.s === 3), start: () => D?.at.start, once: id => on() && id === D?.star, _: { O, to, down, dress, book, told } };
 }
 
-//@@FILE heard.js?v=12291533
+//@@FILE heard.js?v=12291556
 // Words are learnt from people, not picked up from the air: a word of a place counts once the student has seen it in a talk, a sign or a notice there.
 // want(w, valid, take, done): w = { w, py, zh }; valid() is false after leaving; take() saves it; done() true = the place's task is finished, so the words nobody happened to say are shown too.
 let L = [], fresh = [], tell = null, mode = null, wait = 0;
@@ -898,7 +899,7 @@ export function initHeard({ toast, getMode }) {
   setInterval(() => { if (L.length) { L = L.filter(o => o.valid()); for (const o of [...L]) if (o.done?.()) got(o); } if (!fresh.length || mode() !== 'play' || (wait -= .3) > 0) return; const F = fresh.splice(0, 3); tell('学到新词：' + F.map(w => w.w).join('、'), F.length === 1 ? [F[0].py, F[0].zh].filter(Boolean).join('　') : F.map(w => w.zh ? `${w.w}：${w.zh}` : '').filter(Boolean).join('　'), 5600); wait = 4; }, 300);
 }
 
-//@@FILE core.js?v=12291533
+//@@FILE core.js?v=12291556
 // Shared look: soft toon light, gently curved world, wind, ink-to-colour, and a builder for rounded painted shapes.
 import * as T from '@@J/three.module.min.js';
 export { T };
@@ -1087,9 +1088,9 @@ export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return 
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const bendAt = (x, z) => { const f = U.focus.value; return ((x - f.x) ** 2 + (z - f.z) ** 2) * U.bend.value; };
 
-//@@FILE world.js?v=12291533
+//@@FILE world.js?v=12291556
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from '@@J/core.js?v=12291533';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from '@@J/core.js?v=12291556';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -1476,11 +1477,11 @@ export function buildMeadow(scene, blades, flowers) {
   return { grass, flower };
 }
 
-//@@FILE travel.js?v=12291533
+//@@FILE travel.js?v=12291556
 // 环球旅行: an airport with unlimited tickets, a short flight above the clouds, and small walkable versions of real places.
 // Each place is built only when visited and thrown away on leaving. Text lives in data/travel.json. See docs/travel_integration.md.
-import { want } from '@@J/heard.js?v=12291533';
-import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
+import { want } from '@@J/heard.js?v=12291556';
+import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
 const OX = 900, OZ = 0, OY = 1, KEY = 'topicatlas3d.travel.v1', PI = Math.PI, sin = Math.sin, cos = Math.cos, V = (x, y, z) => new T.Vector3(x, y, z);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const C = { cream: '#fff3d9', wall: '#f8e6c4', red: '#e2604d', coral: '#ef8468', teal: '#4fb0b0', blue: '#5a9fd0', navy: '#3f5f8a', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', stone: '#cfc8ba', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', white: '#fffaf0', grey: '#8d8a88', ink: '#4a3a33' };
@@ -1656,7 +1657,7 @@ export function initTravel(ctx) {
     { const [x, z] = k.fact, p = new Paint(), y = k.floor(x, z, 99); p.cyl(C.wood, 0, 0, 0, .09, .08, 1.5, {}, 8).box(C.cream, 0, 1.2, 0, 1.5, 1.05, .16, .09).box(C.teal, 0, 1.12, -.01, 1.66, 1.2, .1, .08); const m = p.mesh(MAT.body); m.position.set(x, y, z); k.g.add(m); const s = sign('？', 1.2, .8, '#fff8ea', '#c8452f'); s.position.set(x, y + 1.73, z + .09); k.g.add(s); k.hits.push([x, z, .3]); k.spots.push({ x, z, r: 2.4, label: txt().fact, run: fact }); }
     { const [x, z] = k.photo, y = k.floor(x, z, 99); k.ring(x, z, '#9fe0d6'); const l = label(txt().photo, '#4fb0b0', .7); l.position.set(x, y + 2.7, z); k.g.add(l); k.photoTag = l; k.spots.push({ x, z, r: 1.6, label: txt().photo, run: photo }); }
     { const [x, z] = k.expAt, y = k.floor(x, z, 99); k.ring(x, z); const l = label(d.exp, '#f4bf4b', .8); k.g.add(l); k.expTag = l; l.position.set(x, y + 3, z); k.anim.push(t => l.position.y = y + 3 + sin(t * 2) * .12); k.spots.push({ x, z, r: 2.2, label: d.exp, run: exp }); }
-    if (k.planeAt) { const p = makePlane(), [x, z, a] = k.planeAt; p.position.set(x, k.floor(x, z, 99), z); p.rotation.y = a || 0; p.scale.setScalar(.8); k.g.add(p); k.hits.push([x, z, 2]); k.spots.push({ x, z, r: 4.2, label: txt().plane, run: () => (api.goHome || leave)() }); } scene.add(k.g); k.folk = import('@@J/crowd.js?v=12291533').then(m => { if (cur === k) k.crowd = new m.City(k, d, { makePerson: ctx.makePerson, tier, calm }); }).catch(e => console.warn('nobody in ' + d.id, e)); }
+    if (k.planeAt) { const p = makePlane(), [x, z, a] = k.planeAt; p.position.set(x, k.floor(x, z, 99), z); p.rotation.y = a || 0; p.scale.setScalar(.8); k.g.add(p); k.hits.push([x, z, 2]); k.spots.push({ x, z, r: 4.2, label: txt().plane, run: () => (api.goHome || leave)() }); } scene.add(k.g); k.folk = import('@@J/crowd.js?v=12291556').then(m => { if (cur === k) k.crowd = new m.City(k, d, { makePerson: ctx.makePerson, tier, calm }); }).catch(e => console.warn('nobody in ' + d.id, e)); }
   const place = (x, z, yaw = 0) => { ctx.put(x + OX, z + OZ); ctx.face?.(yaw); };
   async function arrive(d) { landing = true; try { await Promise.race([cur?.folk, new Promise(r => setTimeout(r, 5000))]); } finally { landing = false; } if (!cur) throw CUT; noteOff(); if (clouds) { dispose(clouds.g); clouds = null; } cur.g.visible = true; ctx.me().root.visible = true; camOff(); mix = 0; place(...cur.spawn); U.bend.value = cur.bend; chips(); await new Promise(r => setTimeout(r, 60)); if (!api.active) throw CUT; hide('.tvskip'); onEsc = null; busy = false; bsy(false); ctx.setMode('play'); document.activeElement?.blur?.(); const t = q('.tvtitle'); t.innerHTML = `<small>${esc(txt().arrive)}</small><b>${esc(d.city)}</b><span>${esc(d.py)} · ${esc(d.site)}</span>`; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(t0); t0 = setTimeout(() => { t.hidden = true; if (api.active && cur?.d === d && !busy) toast(d.city, d.hello, 5200); }, calm ? 1800 : 2600); ctx.me().wave = 1.4; sfx.get(); await fade(false); }
   function leave(quiet) { if (!api.active) return; clearTimeout(t0); stopAll(); ctx.hush?.(); if (cur?.pose != null) ctx.me().wave = ctx.me().happy = 0; const f = q('.tvfade'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 420); if (clouds) { dispose(clouds.g); clouds = null; } if (cur) { cur.reset?.(); cur.crowd?.dispose(); dispose(cur.g); cur = null; } showWorld(); sky.visible = false; api.active = false; busy = false; camOff(); mix = 0; U.bend.value = bend0; U.night.value = 0; [scene.fog.near, scene.fog.far] = light0; water.uniforms.dark.value = 0; document.body.classList.remove('travelling'); bsy(false); ctx.me().root.visible = true; ctx.put(home[0], home[1]); ctx.face?.(0); ctx.setMode('play'); if (quiet !== true) toast(txt().homeok, txt().homesub); }
@@ -1700,7 +1701,7 @@ export function initTravel(ctx) {
   const greet = async () => { if (busy) return; busy = true; ctx.setMode('travel'); bsy(true); const st = D.airport.staff; port.staff.wave = 1; onEsc = stopAll; let ok = false; try { for (let i = 0; i < st.lines.length; i++) await ask(st.lines[i], [i < st.lines.length - 1 ? txt().next : txt().choose], { who: st.name, job: st.who, n: { v: st } }); ok = true; } catch { } busy = false; onEsc = null; bsy(false); ctx.setMode('play'); if (ok) board(); };
   Object.assign(api, { stamps: () => Object.keys(store.stamps), words: () => store.words, leave, go, board, passport, OX, info: () => ({ x: port.x, z: port.z, y: port.y, spread: port.spread, ok: port.ok }) }); Object.defineProperties(api, { cur: { get: () => cur }, busy: { get: () => busy }, port: { get: () => port } });
   q('.tvhome').onclick = () => leave(); q('.tvpass').onclick = () => { if (!busy) { sfx.tap(); passport(); } };
-  api.loaded = fetch('data/travel.json?v=12291533').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
+  api.loaded = fetch('data/travel.json?v=12291556').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
   return api;
 }
 
@@ -1938,13 +1939,13 @@ BUILD.kyoto = k => {
 };
 
 
-//@@FILE props.js?v=12291533
+//@@FILE props.js?v=12291556
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { drawDragon } from '@@J/playground_kit.js?v=12291533';
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from '@@J/core.js?v=12291533';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from '@@J/singapore.js?v=12291533';
-import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from '@@J/world.js?v=12291533';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from '@@J/flora.js?v=12291533';
+import { drawDragon } from '@@J/playground_kit.js?v=12291556';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from '@@J/core.js?v=12291556';
+import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from '@@J/singapore.js?v=12291556';
+import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from '@@J/world.js?v=12291556';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from '@@J/flora.js?v=12291556';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -2193,13 +2194,13 @@ export function buildScenery(scene) {
 }
 export const lamps = [];
 
-//@@FILE bvss.js?v=12291533
+//@@FILE bvss.js?v=12291556
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from '@@J/core.js?v=12291533';
-import { FLORA, PARTS } from '@@J/flora.js?v=12291533'; import { nameWall } from '@@J/schoolsign.js?v=12291533'; import { hangBanners, schoolFlag } from '@@J/schoolbanners.js?v=12291533'; let gateWall = null;
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from '@@J/bvss_kit.js?v=12291533';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from '@@J/core.js?v=12291556';
+import { FLORA, PARTS } from '@@J/flora.js?v=12291556'; import { nameWall } from '@@J/schoolsign.js?v=12291556'; import { hangBanners, schoolFlag, showAlumnus } from '@@J/schoolbanners.js?v=12291556'; let gateWall = null;
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from '@@J/bvss_kit.js?v=12291556';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f6f1e6', wall: '#eee7da', shade: '#cdbfb6', ledge: '#f7f3e9', speck: '#dedfda', green: '#a39086', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#2f9b57', red: '#b04338', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
@@ -2286,6 +2287,7 @@ const touch = []; // [x0, x1, z0, z1, strength] where something stands on the gr
 const roofed = (x0, x1, z0, z1, k) => shaded.push([x0, x1, z0, z1, k]);
 
 export const GX = -9, GD = 8.5, BAY = 31 / 7, HUB = { x0: GX + 3 * BAY, x1: GX + 6 * BAY, y: LV[2], z0: -2.5 - GD, z1: -2.5 }; // the Learning Hub, on level 3 of the block behind the square
+const HUNG = [[GX + 5.5 * BAY, 10.15, 1, 0], [GX + 6.42 * BAY, 10.15, 1, 0], ...[0, 1, 2, 3, 4].map(i => [22.95, 10.15, 3.25 + i * 4.5, -PI / 2])]; // the alumni banners
 export const LIFT = { x0: GX + .5, x1: GX + 2.7, z0: -5.1, z1: -2.7, door: [GX + .8, GX + 2.4], stair: GX + 3.55 };
 function blockG(P) { // wide block behind the Parade Square: lift and stairs at its left end, the General Office in the middle
   P.at(GX, 0, 0, 0, P => wing(P, 31, GD, { bay: 4.43, walk: 1, hollow: [[-1, 0, 1, GD - 2.75], [2, 3, 6, .16]], ground: (P, n, s, z) => { for (const i of [1, 2, 5, 6]) classroom(P, i * s, s, z, i); office(P, 3 * s, 2 * s, z); } })); roofed(GX, 22, -11, .2, .9);
@@ -2599,9 +2601,9 @@ export function buildBvss({ scene, tier }) {
   hubPane = mk(P => P.b('#4f6e78', (HUB.x0 + HUB.x1) / 2, HUB.y, HUB.z1 - .16, 3 * BAY, LV[3] - LV[2], .02, { skip: 4, g: [.75, 1.1] }));
   { const P = new Place('fan'), pt = P.L.s; P.cyl('#f4e4c8', 0, -.32, 0, .03, .03, .32, { n: 6 }).cyl('#fdeed2', 0, -.42, 0, .13, .13, .12, { n: 10 }); for (let i = 0; i < 4; i++) { const a = i * PI / 2; P.add(G.rbox(1, .02, .2, .008), '#fdeed2', cos(a) * .62, -.38, sin(a) * .62, { r: [0, -a, 0] }); } fanM = new T.InstancedMesh(pt.geometry(), MAT.solid, R.fans.length); fanM.frustumCulled = true; root.add(fanM); fanM.userData.far = 30; }
   { const c = document.createElement('canvas'); c.width = 256; c.height = 171; FLAGSG(c.getContext('2d'), 256, 171); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; flagM = [[R.flag, t, 'bvssflag'], [R.flag2, schoolFlag(), 'bvssflag2']].map(([f, map, key]) => { const g = new T.PlaneGeometry(2.1, 1.4, 12, 1), m = new T.Mesh(g, soft({ [key]: 1 }, { vertexColors: false, map, side: T.DoubleSide })); m.position.set(f[0] + 1.1, f[1] - .85, f[2]); m.userData.base = g.attributes.position.array.slice(); root.add(m); return m; }); }
-  hangBanners(root, [[GX + 5.5 * BAY, 10.15, 1, 0], [GX + 6.42 * BAY, 10.15, 1, 0], ...[0, 1, 2, 3, 4].map(i => [22.95, 10.15, 3.25 + i * 4.5, -PI / 2])]);
+  hangBanners(root, HUNG);
   { const P = new Place('bowl'); P.b('#d98a4a', 0, 0, 0, .46, .025, .34).cyl('#fbf6ea', 0, .025, 0, .09, .13, .09).cyl('#e8b45a', 0, .1, 0, .115, .115, .015).cyl('#7fae52', .03, .11, .02, .05, .05, .012, { n: 7 }); bowl = P.L.s.mesh(MAT.solid); bowl.visible = false; root.add(bowl); }
-  new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/bvss.js?v=12291533').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.7), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.name = 'crest'; m.position.set(-15, 10.2, 2.66); root.add(m); m.updateMatrixWorld(true); });
+  new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/bvss.js?v=12291556').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.7), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.name = 'crest'; m.position.set(-15, 10.2, 2.66); root.add(m); m.updateMatrixWorld(true); });
   if (gateWall) { const w = nameWall(); w.position.set(gateWall[0], 0, gateWall[1]); root.add(w); }
   scene.add(root); root.updateMatrixWorld(true); fansTurn(0); root.visible = false; return { root };
 }
@@ -2645,7 +2647,7 @@ export function initBvss(ctx) {
   const down = s => { out = [pos.x, pos.y, pos.z]; sit = s; pos.set(OX + s.x, FY + s.h - .45, s.z); ctx.vel.set(0, 0, 0); face(s.yaw, s.yaw + PI - .7); sfx.tap?.(); if (food && s.x < CAN.x1 && s.x > CAN.x0 && s.h < 1) { bowl.visible = true; bowl.position.set(s.x + sin(s.yaw) * .52, .75, s.z + cos(s.yaw) * .52); toast('慢慢吃', '吃完了，记得把碗碟放回去。'); food = 0; } else if (book) { toast(book[0], book[1], 6000); book = null; } }, stand = () => { if (!sit) return; pos.set(...out); sit = null; bowl.visible = false; };
   const BOOKS = [['《会走路的雨伞》', '一把旧雨伞找主人，走过了整条街。'], ['《海边的灯》', '姐弟俩每天傍晚去看一座灯塔。'], ['《种子怎样醒来》', '水、空气和温度，都能叫醒一颗种子。'], ['《为什么天空是蓝的》', '阳光里藏着很多颜色，蓝色最爱到处跑。'], ['《一笔一画》', '写字的人，先学会慢下来。'], ['《纸的旅行》', '一张纸，可以变成船、鸟和灯笼。']];
   function near(all) { if (!here || sit || ride) return sit ? { label: '站起来', run: stand } : null; const [x, y, z] = L(), k = level(), c = []; const T = (px, pz, r, label, run) => { all?.push([OX + px, pz, r, { label, run }]); const d = hypot(px - x, pz - z) / r; if (d < 1) c.push([d, { label, run }]); };
-    if (k === 0) { T(-2, 44.6, 3, '走出校门', leave); if (x < CAN.x0 + 2.6 && x > CAN.x0 && z > 7 && z < 27) { const i = clamp(Math.round((z - 8.4) / 3.35), 0, 5), [n] = STALLS[i]; if (!food) T(CAN.x0 + 1.3, 8.4 + i * 3.35, 1.9, i === 5 ? '买一杯饮料' : n === '清真' ? '买清真食品' : `买${n}`, () => { food = 1; sfx.get?.(); toast('拿好了', '找个位子，坐下来慢慢吃。'); }); } }
+    if (k === 0) { T(-2, 44.6, 3, '走出校门', leave); { const foot = ([bx, , bz], i) => i < 2 ? [bx, 8.6] : [20.2, bz], j = HUNG.reduce((b, h, i) => { const f = foot(h, i), e = hypot(f[0] - x, f[1] - z); return e < b[1] ? [i, e, f] : b; }, [0, 1e9, [0, 0]]); if (j[1] < 9) T(j[2][0], j[2][1], 1.7, '认识这位校友', () => showAlumnus(j[0], ctx)); } if (x < CAN.x0 + 2.6 && x > CAN.x0 && z > 7 && z < 27) { const i = clamp(Math.round((z - 8.4) / 3.35), 0, 5), [n] = STALLS[i]; if (!food) T(CAN.x0 + 1.3, 8.4 + i * 3.35, 1.9, i === 5 ? '买一杯饮料' : n === '清真' ? '买清真食品' : `买${n}`, () => { food = 1; sfx.get?.(); toast('拿好了', '找个位子，坐下来慢慢吃。'); }); } }
     if (y < 11) T(LIFT.stair, -1.9, 1.15, '走楼梯', () => choose('stairs')); if (inCar()) c.push([.1, { label: '选楼层', run: () => choose('lift') }]);
     if (k === 2 && x > HUB.x0 && x < HUB.x0 + 4.7 && z < HUB.z1 && !book) c.push([.6, { label: '挑一本书', run: () => { const g = [0, 1, 2].reduce((b, i) => abs(HUB.z1 - .16 + SHELFZ[i] - z) < abs(HUB.z1 - .16 + SHELFZ[b] - z) ? i : b, 0); book = BOOKS[g * 2 + (tally++ % 2)]; sfx.get?.(); toast('你拿了' + book[0], '找个位子，坐下来看。', 4200); } }]);
     const s = spot(); if (s) c.push([hypot(s.x - x, s.z - z) / 1.15 * .8 + .12, { label: food && k === 0 ? '坐下来吃' : book ? '坐下来看书' : '坐一坐', run: () => down(s) }]); c.sort((a, b) => a[0] - b[0]); return c[0]?.[1] || null; }
@@ -2681,14 +2683,14 @@ export function initBvss(ctx) {
 }
 export const wordsUsed = () => [...WORDS];
 
-//@@FILE solid.js?v=12291533
+//@@FILE solid.js?v=12291556
 // One record of what is solid, made from the real shapes in the scene, shared by the walker, the camera and everything placed later.
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from '@@J/core.js?v=12291533';
-import * as LAND from '@@J/world.js?v=12291533'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from '@@J/props.js?v=12291533'; import { planted } from '@@J/flora.js?v=12291533'; import { thin, fatten } from '@@J/kept.js?v=12291533';
+import { T, WORLD, MAT, clamp, lerp } from '@@J/core.js?v=12291556';
+import * as LAND from '@@J/world.js?v=12291556'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from '@@J/props.js?v=12291556'; import { planted } from '@@J/flora.js?v=12291556'; import { thin, fatten } from '@@J/kept.js?v=12291556';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -2803,17 +2805,17 @@ export function aside(x, z) {
   if (f > 0) B.busy = 20; const k = clamp((6 - far) / 4.5), t = o >= 0 ? 1 : -1; let best = null; for (const s of [t, -t]) { const m = (s * need - o) * k, X = x + B.c * m, Z = z - B.s * m; if (!hit(X, Z, .2, .4, 1.5) && groundAt(X, Z) > .4) { best = [X, Z]; break; } } return best || [x + B.c * (t * need - o) * k, z - B.s * (t * need - o) * k];
 }
 
-//@@FILE walk.js?v=12291533
+//@@FILE walk.js?v=12291556
 // What a walking body meets. The real shapes that js/solid.js reads are kept here once more on a finer grid (12.5 cm columns, 20 cm slices
 // up to 6.4 m), so that anything drawn in the world stops the student by itself, with nothing to write by hand.
 // Low things (under about 40 cm) are stepped over, things above the head are walked under, stairs and ramps are climbed.
 // This file answers: is there room to stand here (stops), which way does a blocked step slide (slide), where is the nearest free
 // place (nearest) and what is the way round (path). See docs/solid_integration.md.
-import { T, WORLD, MAT, clamp } from '@@J/core.js?v=12291533';
-import * as LAND from '@@J/world.js?v=12291533';
-import { also, raster, baseAt } from '@@J/solid.js?v=12291533'; import { thin, fatten } from '@@J/kept.js?v=12291533';
-import { movers, circles } from '@@J/props.js?v=12291533';
-import { planted, SHRUBS } from '@@J/flora.js?v=12291533';
+import { T, WORLD, MAT, clamp } from '@@J/core.js?v=12291556';
+import * as LAND from '@@J/world.js?v=12291556';
+import { also, raster, baseAt } from '@@J/solid.js?v=12291556'; import { thin, fatten } from '@@J/kept.js?v=12291556';
+import { movers, circles } from '@@J/props.js?v=12291556';
+import { planted, SHRUBS } from '@@J/flora.js?v=12291556';
 
 const FS = 8, SL = .2, NX = WORLD.w * FS, NZ = WORLD.d * FS; // finer than the .25 m of solid.js: a doorway needs it
 const STEP = .36, HEAD = 1.45; // what the feet pass over, and how high the body reaches above the floor
@@ -2907,11 +2909,11 @@ export const layers = { still, feast, get props() { return props; }, get room() 
 const api = { info, under, stops, solidAt, slide, nearest, path, visit, setFeast, setProps, eye, inRoom, layers, BODY };
 export default api;
 
-//@@FILE kept.js?v=12291533
+//@@FILE kept.js?v=12291556
 // What this device worked out about the land last time: heights, the painted ground, what is solid, where one can walk.
 // It is only a shortcut. Another version of the game, another picture quality, a private window or a full device: everything is simply worked out again.
 const BOX = 'ta3d-ready', TYPES = [Float32Array, Uint16Array, Uint8Array, Uint32Array, Int32Array, Float64Array];
-export const version = new URL('@@J/kept.js?v=12291533').searchParams.get('v') || '';
+export const version = new URL('@@J/kept.js?v=12291556').searchParams.get('v') || '';
 const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
 // mostly empty lists are kept as runs: how many empty, how many full, then the full ones
 export function thin(a) { const runs = [], n = a.length; let full = 0; for (let i = 0; i < n;) { let s = i; while (i < n && !a[i]) i++; runs.push(i - s); s = i; while (i < n && a[i]) i++; runs.push(i - s); full += i - s; } const v = new a.constructor(full); for (let i = 0, k = 0, r = 0; r < runs.length; r += 2) { i += runs[r]; v.set(a.subarray(i, i + runs[r + 1]), k); i += runs[r + 1]; k += runs[r + 1]; } return { runs: Uint32Array.from(runs), v }; }
@@ -2929,15 +2931,15 @@ export async function keep(key, data) {
 }
 export const forget = async () => { try { await caches.delete(BOX); } catch { } };
 // the ground pictures, painted by a helper beside the game (world_paint.js); null when this device cannot do that
-export function paintAside(tables) { /* tables: the lists in world.js that other files add to while they load */ return new Promise(ok => { let w, t; const end = v => { clearTimeout(t); try { w?.terminate(); } catch { } ok(v); }; try { const here = new URL('@@J/kept.js?v=12291533'); w = new Worker(new URL('./world_paint.js' + here.search, here), { type: 'module' }); } catch { return end(null); } t = setTimeout(end, 45000, null); w.onerror = () => end(null); w.onmessage = e => end(e.data); w.postMessage(tables); }); }
+export function paintAside(tables) { /* tables: the lists in world.js that other files add to while they load */ return new Promise(ok => { let w, t; const end = v => { clearTimeout(t); try { w?.terminate(); } catch { } ok(v); }; try { const here = new URL('@@J/kept.js?v=12291556'); w = new Worker(new URL('./world_paint.js' + here.search, here), { type: 'module' }); } catch { return end(null); } t = setTimeout(end, 45000, null); w.onerror = () => end(null); w.onmessage = e => end(e.data); w.postMessage(tables); }); }
 
-//@@FILE campus.js?v=12291533
+//@@FILE campus.js?v=12291556
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from '@@J/core.js?v=12291533';
-import { groundAt } from '@@J/world.js?v=12291533'; import { nameWall } from '@@J/schoolsign.js?v=12291533';
-import { circles, boxes, movers as shared } from '@@J/props.js?v=12291533';
+import { T, G, Paint, MAT, soft } from '@@J/core.js?v=12291556';
+import { groundAt } from '@@J/world.js?v=12291556'; import { nameWall } from '@@J/schoolsign.js?v=12291556';
+import { circles, boxes, movers as shared } from '@@J/props.js?v=12291556';
 
 const K = { white: '#f3ecdd', shade: '#cdbfb6', green: '#a39086', mesh: '#98a3a4', pin: '#f4d02e', pin2: '#2f45a5', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
@@ -2957,7 +2959,7 @@ function ring(p, c, x, z, r, w, lift, a0 = 0, a1 = PI * 2) {
 function signTexture() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), t = new T.CanvasTexture(c); g.fillStyle = '#f7f3e9'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#2f5648'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   const line = (s, y, big, wide) => { const parts = s.split(' ').flatMap(w => [[w[0], big], [w.slice(1), big * .78], [' ', big * .8]]).slice(0, -1), f = q => `700 ${q}px Georgia, "Times New Roman", serif`; let L = 0; for (const [a, q] of parts) { g.font = f(q); L += g.measureText(a).width; } const k = Math.min(1, wide / L); let x = (1024 - L * k) / 2; for (const [a, q] of parts) { g.font = f(q * k); g.fillText(a, x, y); x += g.measureText(a).width; } }; line('BUKIT VIEW', 385, 110, 640); line('SECONDARY SCHOOL', 488, 110, 960);
-  const m = new Image(); m.onload = () => { g.drawImage(m, 512 - 135, 12, 270, 270); t.needsUpdate = true; }; m.src = new URL('../art/bvss-crest.webp', '@@J/campus.js?v=12291533').href;
+  const m = new Image(); m.onload = () => { g.drawImage(m, 512 - 135, 12, 270, 270); t.needsUpdate = true; }; m.src = new URL('../art/bvss-crest.webp', '@@J/campus.js?v=12291556').href;
   t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
@@ -3041,12 +3043,12 @@ export function buildCampus(scene) {
 }
 const FLAG = soft({ wind: 'position.x * .13' });
 
-//@@FILE people.js?v=12291533
+//@@FILE people.js?v=12291556
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from '@@J/core.js?v=12291533';
-import * as sculpted from '@@J/figure.js?v=12291533';
-import { fixPerson } from '@@J/dresscode.js?v=12291533';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from '@@J/core.js?v=12291556';
+import * as sculpted from '@@J/figure.js?v=12291556';
+import { fixPerson } from '@@J/dresscode.js?v=12291556';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -3558,10 +3560,10 @@ export function umbrella() { // 油纸伞
   const g = new T.Group(), p = new Paint(), pts = [[0, .34], [.3, .29], [.7, .14], [1.02, -.06], [.98, -.09], [0, .28]]; p.add(G.lathe(pts, 16), '#e2604d', [0, .74, 0], { grad: [.85, 1.12] }).add(G.torus(1, .03), '#fff3d9', [0, .82, 0], { s: [.74, .74, .74], r: [Math.PI / 2, 0, 0] }).cyl('#8a5f3e', 0, -.31, 0, .025, .025, 1.45, {}, 6).ball('#f4bf4b', 0, 1.15, 0, .05, {}, 1); g.add(p.mesh(MAT.body)); return g;
 }
 
-//@@FILE weather.js?v=12291533
+//@@FILE weather.js?v=12291556
 // 下雨: a short shower now and then, as in Singapore. In town the player opens an umbrella; among trees and by the sea the player puts on a raincoat.
 // Under a roof the umbrella closes. People of the town come under shelter (js/life.js), and those who stand in the open hold an umbrella too.
-import { T, G, Paint, MAT, U } from '@@J/core.js?v=12291533';
+import { T, G, Paint, MAT, U } from '@@J/core.js?v=12291556';
 const NATURE = { city: ['botanic', 'eastcoast', 'gardens'], ubin: ['ubin', 'chekjawa'], far: ['macritchie'] };
 const COL = ['#3f8f8d', '#e2604d', '#f4bf4b', '#5a7fb5', '#b56a8f', '#6d9a3c'];
 export function initWeather(c) {
@@ -3601,7 +3603,7 @@ export function initWeather(c) {
     } };
 }
 
-//@@FILE points.js?v=12291533
+//@@FILE points.js?v=12291556
 // 金币: points earned by learning, kept on this device only. Nothing here depends on luck, waiting, streaks or other students.
 // Every amount is stored under a key that names the task, so the same task can never pay twice. The balance is always
 // worked out again (all earned minus all exchanged), so a damaged number cannot take anything away.
@@ -3675,11 +3677,11 @@ function make(ctx) {
     get fresh() { return !D.seen; }, unsee(k) { D.seen = (D.seen || []).filter(q => q !== k); keep(); }, isNew: k => Array.isArray(D.seen) && !D.seen.includes(k), saw(keys) { D.seen ||= []; const n = keys.filter(k => !D.seen.includes(k)); if (n.length) { D.seen.push(...n); keep(); } } };
 }
 
-//@@FILE bvss_life.js?v=12291533
+//@@FILE bvss_life.js?v=12291556
 // School life on the campus: small scenes of students doing ordinary things. Places are [x, z] on the campus plan, turned into world places at the end.
 // The look of a figure is one line (stu = uniform, pe = royal blue top); change those two and every scene follows.
-import { G, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
-import { OX, FY } from '@@J/bvss_kit.js?v=12291533'; import { HUB, HEX } from '@@J/bvss.js?v=12291533';
+import { G, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
+import { OX, FY } from '@@J/bvss_kit.js?v=12291556'; import { HUB, HEX } from '@@J/bvss.js?v=12291556';
 const { PI, sin, abs } = Math, HB = PI / 2;
 
 export function schoolLife({ stu, cast, SET, rod }, level) {
@@ -3715,11 +3717,11 @@ export function schoolLife({ stu, cast, SET, rod }, level) {
   for (const d of L) { if (d.way) d.way = d.way.map(([x, z]) => [x + OX, z]); for (const w of d.who) if (w.at) w.at = [w.at[0] + OX, w.at[1]]; } return L;
 }
 
-//@@FILE life.js?v=12291533
+//@@FILE life.js?v=12291556
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from '@@J/core.js?v=12291533'; import { aside, force as claimed, raster } from '@@J/solid.js?v=12291533'; import { boxes } from '@@J/props.js?v=12291533';
-import { makePerson, RIG } from '@@J/people.js?v=12291533'; import { dressAs } from '@@J/include.js?v=12291533';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from '@@J/core.js?v=12291556'; import { aside, force as claimed, raster } from '@@J/solid.js?v=12291556'; import { boxes } from '@@J/props.js?v=12291556';
+import { makePerson, RIG } from '@@J/people.js?v=12291556'; import { dressAs } from '@@J/include.js?v=12291556';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -4156,7 +4158,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12291533').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12291556').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -4263,9 +4265,9 @@ export function give(p, hold, act = 'hold') { const own = [], grips = []; let ha
 
 export { Troupe, pose as strike, HOLD, RIDE, SET }; // the crowd on trains, platforms and buses (transit_crowd.js) is made of the same people
 
-//@@FILE audio.js?v=12291533
+//@@FILE audio.js?v=12291556
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from '@@J/music.js?v=12291533';
+import { initMusic } from '@@J/music.js?v=12291556';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 // Phones only let sound begin when a finger is lifted or a key is pressed, not when it touches down, and they stop it after a call or another app.
 // So every lift of the finger checks that the sound is really running.
@@ -4334,10 +4336,10 @@ let thenT; export function sayThen(t, g, key, f) { clearInterval(thenT); if (!on
 export const sounding = () => !!clip || loading === turn && Date.now() - asked < 4000 || (Date.now() - asked < 260 || Date.now() - asked < 40000 && !!(window.speechSynthesis?.speaking || window.speechSynthesis?.pending)) && !!asked;
 export const hush = () => { turn++; loading = asked = 0; clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };
 
-//@@FILE birds.js?v=12291533
+//@@FILE birds.js?v=12291556
 // Birds seen every day in Singapore housing estates and parks (owner, 28 Dec 2026: "they should be modelled after the ones in SG").
 // Colours and shapes from NParks' Garden Bird Watch guides. Model units: a bird about .6 long, feet at y = 0; `size` makes it true to the student's height.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, G, Paint, MAT } from '@@J/core.js?v=12291556';
 const eye = (p, x, y, z, ring) => { for (const s of [-1, 1]) { if (ring) p.ball(ring, s * (x - .008), y, z, .024, {}, 1); p.ball('#1f1b1d', s * (x + (ring ? .003 : -.006)), y, z + (ring ? .006 : 0), ring ? .018 : .02, {}, 1); } };
 const beak = (p, c, y, z, l = .1, w = .026) => p.add(G.cyl(0, 1, 7), c, [0, y, z + l / 2], { s: [w, l, w], r: [1.571, 0, 0] });
 const legs = (p, c, h = .1, x = .05) => { for (const s of [-1, 1]) p.cyl(c, s * x, 0, .01, .009, .009, h, {}, 5).box(c, s * x, 0, .035, .045, .012, .075, .005); };
@@ -4378,7 +4380,7 @@ export function fly(b, i, t, pos) { const k = b.kind; let x, y, z, a, w;
   else { a = t * (.42 + i * .03) + i * 1.9; x = Math.cos(a) * (15 + i * 2.5) + Math.sin(a * 2.3 + i) * 4; z = Math.sin(a * 1.15) * (12 + i * 2) - 8; const A2 = a + .03, X = Math.cos(A2) * (15 + i * 2.5) + Math.sin(A2 * 2.3 + i) * 4, Z = Math.sin(A2 * 1.15) * (12 + i * 2) - 8; y = 14 + i * 1.3 + Math.sin(t * .8 + i * 2) * 1.6; b.rotation.set(0, Math.atan2(X - x, Z - z), Math.sin(a * 2.3) * .5); w = Math.sin(t * .9 + i) > .3 ? .15 : Math.sin(t * b.beat + i * 2) * .5; }
   b.position.set(pos.x + x, y, pos.z + z); b.children[0].rotation.z = -w; b.children[1].rotation.z = w; }
 
-//@@FILE music.js?v=12291533
+//@@FILE music.js?v=12291556
 // Original score for 彩墨世界. Every theme, chord and sound below was written for this game and is generated live:
 // no recordings, no downloads, no licences. Melodies are in numbered notation (简谱): 1 to 7, ' = octave up, , = octave down, 0 = rest, /n = beats.
 // Shared leitmotif ("horizon"): 2 5 6 3' | 2' 1' 6 5. It opens the second part of every region in that region's own rhythm.
@@ -4592,10 +4594,10 @@ export function initMusic(ac, out, opt = {}) {
   return api;
 }
 
-//@@FILE dialogue.js?v=12291533
+//@@FILE dialogue.js?v=12291556
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from '@@J/skip.js?v=12291533';
+import { makeReader, sign, signOf, aids } from '@@J/skip.js?v=12291556';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -4770,12 +4772,12 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     get marks() { return mem.marks; }, setMarks(v) { mem.marks = !!v; save(); if (S) { S.seg = split(S.text, S.id); show(); if (S.pick) choose(S.pick); } }, ff, get canFf() { return !!S && (!S.pick || !!S.lone); }, get mine() { return spoken; }, stop() { if (S) { rd.stop(); acts?.release(); spoken = false; A.hush(); unCard(); S = null; box.hidden = true; } }, get active() { return !!S; }, get now() { return S; }, split, forget() { mem = { v: 1, p: {}, words: {}, marks: mem.marks, w: null, ev: [], g: [] }; save(); } };
 }
 
-//@@FILE include.js?v=12291533
+//@@FILE include.js?v=12291556
 // 共融: assistive devices people wear or use, walking that suits them, and the ways to play that every student can set.
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from '@@J/core.js?v=12291533'; import { makePerson } from '@@J/people.js?v=12291533';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from '@@J/core.js?v=12291556'; import { makePerson } from '@@J/people.js?v=12291556';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -5042,15 +5044,15 @@ export function initInclude(ctx) {
     setters: Object.fromEntries(ACCESS.filter(a => a[3]).map(a => ['in_' + a[0], v => set(a[0], v)])), switches: Object.fromEntries(ACCESS.filter(a => !a[3]).map(a => ['in_' + a[0], () => set(a[0])])) };
 }
 
-//@@FILE traffic.js?v=12291533
+//@@FILE traffic.js?v=12291556
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from '@@J/core.js?v=12291533';
-import * as W from '@@J/world.js?v=12291533';
-import { makeKerb, streetKerb, EDGE } from '@@J/kerb.js?v=12291533';
-import { townRoadAt } from '@@J/townplan.js?v=12291533';
-import { shell, vanShell, driverIn, paneMat, TOWN } from '@@J/carkit.js?v=12291533';
+import { T, Paint, G, MAT, patch, clamp, lerp } from '@@J/core.js?v=12291556';
+import * as W from '@@J/world.js?v=12291556';
+import { makeKerb, streetKerb, EDGE } from '@@J/kerb.js?v=12291556';
+import { townRoadAt } from '@@J/townplan.js?v=12291556';
+import { shell, vanShell, driverIn, paneMat, TOWN } from '@@J/carkit.js?v=12291556';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
 // outside the walking area the roads of js/townplan.js count too: no crossing there, so nobody on foot, ever
@@ -5203,13 +5205,13 @@ export function initTraffic(ctx) {
     get on() { return onX; }, get light() { return L; }, test: { L, LINES, LEN, all, busy, want, folk, safe, open, over, limit, hint, nearestWay, get block() { return block; }, get waitAt() { return waitAt; }, walkLeft, SIG } };
 }
 
-//@@FILE talkers.js?v=12291533
+//@@FILE talkers.js?v=12291556
 // Who can I talk to? ONE rule for every place: everybody who answers has the same speech bubble over the head, and nobody else has one.
 //   coral, three dots  = has something new to say          gold, ! = has a task to give, or is waiting for the player
 //   small and pale     = talked before (small talk)
 // No place draws its own bubble. A place only offers its people in near(all) (see js/tap.js, collect): whoever can be tapped to talk is on that list, so nobody can be forgotten.
 // Bubbles fade out between 11 and 14 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
-import { T, bendAt } from '@@J/core.js?v=12291533';
+import { T, bendAt } from '@@J/core.js?v=12291556';
 const FAR = 14, FADE = 11, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
 const v = new T.Vector3(), q = new T.Vector3();
 /** the place of the crown of a figure (js/people.js) in world numbers; works for people who sit, stand, ride or are children */
@@ -5236,7 +5238,7 @@ export function initTalkers({ scene, cam, pos, W, calm, people, outside = () => 
   return { update, ring, mesh, meet, met: k => met.has(k), get list() { return list; }, get near() { return list[0] || null; } };
 }
 
-//@@FILE loading.js?v=12291533
+//@@FILE loading.js?v=12291556
 // 正在加载: shown whenever the picture has to wait, so that nobody thinks the game is broken.
 // It also looks after a phone that takes the drawing memory away: wait, then draw again, or reopen the page where the student was.
 export function initLoading({ canvas, save }) {
@@ -5253,7 +5255,7 @@ export function initLoading({ canvas, save }) {
   Object.defineProperty(loading, 'lost', { get: () => lost }); return loading;
 }
 
-//@@FILE invite.js?v=12291533
+//@@FILE invite.js?v=12291556
 // An invitation the student can follow: who is calling, what they say, and 带我去, which walks there and starts the talk.
 // Rule for every message that asks the student to come, look or help: name the person or place, and give a way to get there.
 const BY = { s1u4: '黄伯伯', s2u4: '嘉欣', s3u2: '拉维', s3u5: '福来爷爷', xwzj: '秀英阿姨', s4G11: '可欣', s4G12: '俊杰', s4G15: '国强叔叔', s4G21: '阿旺伯', s4G22: '梅姨', s4HCL1: '静怡', s4HCL2: '苏雅阿姨', s4HCL3: '振宇', s4HCL5: '玉兰奶奶', s1u2: '林奶奶', s2u1: '郑爷爷', s3u6: '何伯', s1u1: '子轩', s3u1: '心怡', s3u4: '俊豪', s4HCL4: '雅文', s1u6: '彩凤阿姨', s2u2: '小雨', s3u3: '莉莉阿姨', s4G25: '小杰', s4G31: '蒂娜阿姨', s1u3: '佩珊', s2u5: '志远', s4G13: '许爷爷', s4G14: '西蒂', s4G23: '添福伯', s1u5: '博文', s2u3: '芷晴', s2u6: '迪帕克叔叔', s4G32: '沛琪', s4G33: '石师傅', s4G34: '子谦' };
@@ -5267,10 +5269,10 @@ export function initInvite({ npcs, TOPIC, pos, getMode, walkTo, chat, say, sfx, 
   return { topic, show, off, by: id => BY[id] };
 }
 
-//@@FILE occasion.js?v=12291533
+//@@FILE occasion.js?v=12291556
 // The right clothes for the place, as in The Sims: the clothes change at the door and change back outside. The student's own choice (S.avatar) is never touched.
 // To add a place: one line in RULE and one in where() of js/main.js.
-import { SCHOOL, bottomsFor } from '@@J/dresscode.js?v=12291533';
+import { SCHOOL, bottomsFor } from '@@J/dresscode.js?v=12291556';
 const SMART = ['dress', 'qipao', 'cheong', 'tang', 'baju', 'kebaya', 'melayu', 'kurta', 'saree', 'batik'], LONG = ['trousers', 'slacks', 'long'];
 const RULE = {
   school: { ok: a => /^(uniform|pe)$/.test(a.outfit), wear: who => ({ outfit: 'uniform', topC: 0, bottom: SCHOOL[who][0], lowC: 18, shoes: 'school', shoeC: 0, socks: 'ankle', sockC: 0 }), say: ['换上校服', '上学要穿校服。离开学校，就换回刚才的衣服。'], no: ['在学校要穿校服', '离开学校以后，就可以穿这件衣服。'] },
@@ -5289,13 +5291,13 @@ export function initOccasion({ where, who, avatar, dress, toast, busy }) {
   };
 }
 
-//@@FILE farstage.js?v=12291533
+//@@FILE farstage.js?v=12291556
 // Topics on small stages of their own, far beyond the main land, because they need the sea or the city: 与世界相连 (s2u6) at the container port of 巴西班让 is drawn here, four more in js/farbay.js.
 // The topic keeps its id, so its three people, words, quests, seal and saved progress are the same as before; only the ground under them is new.
 // Floors and walls are plain numbers, known from the start (main.js asks for them before anything is drawn). The shapes are made on the first visit.
 // Words are in data/farstage.json. See docs/farstage_integration.md.
-import { T, U, G, Paint, MAT, lerp, clamp, smooth } from '@@J/core.js?v=12291533';
-import { FLORA } from '@@J/flora.js?v=12291533'; import { readable } from '@@J/signread.js?v=12291533'; import { bayStages } from '@@J/farbay.js?v=12291533'; import * as Water from '@@J/farstage_feast.js?v=12291533'; // 滨海堤坝, 麦里芝蓄水池 and the wedding dinner: places without a topic
+import { T, U, G, Paint, MAT, lerp, clamp, smooth } from '@@J/core.js?v=12291556';
+import { FLORA } from '@@J/flora.js?v=12291556'; import { readable } from '@@J/signread.js?v=12291556'; import { bayStages } from '@@J/farbay.js?v=12291556'; import * as Water from '@@J/farstage_feast.js?v=12291556'; // 滨海堤坝, 麦里芝蓄水池 and the wedding dinner: places without a topic
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hypot = Math.hypot, FY = 1, HALF = 180;
 
 /* ---------- where things are: [x0, x1, z0, z1] in stage places; the topic stands at [0, 0] and the sea is towards -z ---------- */
@@ -5425,7 +5427,7 @@ let VEST; const vest = () => { if (!VEST) { // a plain safety vest with bright b
 /* ---------- while playing ---------- */
 export function initFar(ctx) {
   const { cam, hemi, sun, scene, pos, vel, put, face, toast, sfx, setMode, getMode, calm, tier, makePerson, land, LM, loading, touch } = ctx, built = {}, home = [-74, 61]; let D = null, here = '', R = null, hidden = [], was = null, busy = false, bend = .0013;
-  const ready = fetch('data/farstage.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
+  const ready = fetch('data/farstage.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
   const bar = document.createElement('div'); bar.id = 'far-bar'; bar.hidden = true; bar.innerHTML = '<button type="button"></button>'; document.body.append(bar); bar.firstChild.onclick = () => { sfx.tap?.(); leave(); };
   const veil = document.createElement('div'); veil.id = 'far-veil'; veil.hidden = true; veil.innerHTML = '<div><b></b><span></span></div>'; document.body.append(veil); const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(a, b, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.hidden = !a; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 420); loading?.()?.(true, 'far'); await later(40); try { mid(); } catch (e) { console.error('farstage', e); } await later(calm ? 60 : 450); loading?.()?.(false, 'far'); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -5451,10 +5453,10 @@ export function initFar(ctx) {
   return { room, get active() { return inside(pos.x, pos.z); }, get here() { return stageAt(pos.x, pos.z) || ''; }, name: '远处', has, near, blocked, floorAt, peek: floorAt, update, enter, leave, list: () => IDS.map(id => ({ id, zh: D?.places[id].zh || id, en: D?.places[id].en || '', station: STAGES[id].place ? D?.places[id].station : undefined, got: !!seen.been[id] })), get short() { const p = D?.places[stageAt(pos.x, pos.z)]; return p?.short || p?.zh || ''; }, depart: (id, go) => id && has(id) && !here && hypot(pos.x - STATION[0], pos.z - STATION[1]) < 6 ? { label: `坐地铁 · ${D?.places[id].zh || ''}`, run: () => go(id) } : null, look, mission: id => { const M0 = Water.MISSION[id]; if (!M0) return null; const at = {}, who = {}, ox = STAGES[id].ox, S0 = Water.SPOTS[id]; for (const k in M0) { if (S0[M0[k]]) { const [x, z, r] = S0[M0[k]]; at[k] = [ox + x, z, r]; } else { const n = built[id]?.people.find(q => q.v.name === M0[k]); if (n) { at[k] = [ox + n.x, n.z, n.reach]; who[k] = { p: n.p }; } } } return { on: here === id, at, who, go: () => ctx.go?.(id) }; }, seen: () => JSON.parse(JSON.stringify(seen)), spots: id => spotsOf(id).map(s => ({ id: s, ...text(id, s), got: !!seen.spots[`${id}.${s}`] })), needs: id => has(id) && stageAt(pos.x, pos.z) !== id, test: { get here() { return stageAt(pos.x, pos.z) || ''; }, get R() { return R; }, get busy() { return busy; }, vel } };
 }
 
-//@@FILE feedback.js?v=12291533
+//@@FILE feedback.js?v=12291556
 // 意见反馈: a short form a student can open at any moment. See docs/feedback_integration.md.
 // Nothing leaves the device while CONFIG.live is false. No name, no account, no device id is ever part of an item.
-const VERSION = new URL('@@J/feedback.js?v=12291533').searchParams.get('v') || 'dev';
+const VERSION = new URL('@@J/feedback.js?v=12291556').searchParams.get('v') || 'dev';
 export const CONFIG = {
   live: true,           // turned on by the owner on 27 Dec 2026; nobody else changes this
   adapter: 'inbox',     // which sender in ADAPTERS is used when live is true
@@ -5605,11 +5607,11 @@ export function initFeedback(ctx) {
   tell(); return { open, flush, arrive, gather, count: waiting, tell, row: () => `<button type="button" class="gm-btn" data-a="feedback">意见反馈<i class="fb-n" data-fb-count ${waiting() ? '' : 'hidden'}>${waiting() || ''}</i></button>` };
 }
 
-//@@FILE explore.js?v=12291533
+//@@FILE explore.js?v=12291556
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { GROUND, ORDER } from '@@J/birds.js?v=12291533';
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
+import { GROUND, ORDER } from '@@J/birds.js?v=12291556';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -5838,13 +5840,13 @@ export function initExplore(ctx) {
   return { update, dispose, root, spirits: list, views: vs, hint: () => { const g = goal(); if (g) { show = 0; seek(g); } } };
 }
 
-//@@FILE menu.js?v=12291533
+//@@FILE menu.js?v=12291556
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from '@@J/core.js?v=12291533';
-import { makeWith as makePerson } from '@@J/include.js?v=12291533';
-import { initPoints } from '@@J/points.js?v=12291533';
-import { sign } from '@@J/skip.js?v=12291533';
+import { T, U } from '@@J/core.js?v=12291556';
+import { makeWith as makePerson } from '@@J/include.js?v=12291556';
+import { initPoints } from '@@J/points.js?v=12291556';
+import { sign } from '@@J/skip.js?v=12291556';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -6035,7 +6037,7 @@ export function initMenu(ctx) {
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')
         + card('更多资源', `<div class="gm-row"><a class="gm-btn" href="https://btvssclunit.github.io/VocabSummit/" target="_blank" rel="noopener">词山学海</a><a class="gm-btn" href="https://btvssclunit.github.io/TopicAtlas/topics.html" target="_blank" rel="noopener">话题资源</a></div>${tip('原型，内容待审。')}`); },
     help() { // short looping films of the real game (art/how, made with tools/check/film)
-      const T = ctx.touch, clip = (k, t) => `<figure class="gm-clip"><video src="${new URL(`../art/how/${k}.mp4`, '@@J/menu.js?v=12291533').href}" poster="${new URL(`../art/how/${k}.jpg`, '@@J/menu.js?v=12291533').href}" muted loop playsinline preload="none" aria-label="${t}"></video><figcaption><span>${t}</span><button type="button" class="gm-hear" data-hear="${t}" aria-label="朗读：${t}">${sign('loud')}</button></figcaption></figure>`, set = L => `<div class="gm-clips">${L.map(x => clip(...x)).join('')}</div>`;
+      const T = ctx.touch, clip = (k, t) => `<figure class="gm-clip"><video src="${new URL(`../art/how/${k}.mp4`, '@@J/menu.js?v=12291556').href}" poster="${new URL(`../art/how/${k}.jpg`, '@@J/menu.js?v=12291556').href}" muted loop playsinline preload="none" aria-label="${t}"></video><figcaption><span>${t}</span><button type="button" class="gm-hear" data-hear="${t}" aria-label="朗读：${t}">${sign('loud')}</button></figcaption></figure>`, set = L => `<div class="gm-clips">${L.map(x => clip(...x)).join('')}</div>`;
       requestAnimationFrame(films);
       return card('走路和看四周', set(T ? [['walk', '用一根手指按住地面，云帆就跟着走。放开手指，云帆就停下来。'], ['look', '用两根手指一起滑动，看看四周。'], ['zoom', '两根手指张开，看近一点。合起来，看远一点。']] : [['keys', '按上、下、左、右键走路。'], ['mlook', '按住鼠标拖一拖，看看四周。'], ['mzoom', '滚动滑轮，看近一点，看远一点。']]) + row(btn('intro', '自己试一试', 'main', off())), 'teal')
         + card('和人聊天', set([['talk', '头上有泡泡的人，可以聊天。点红色按钮。'], ['reply', '选一句话回答。点喇叭，可以先听一听。'], ['word', '点有颜色的词语，看看意思。']]), 'coral')
@@ -6095,7 +6097,55 @@ export function initMenu(ctx) {
   return { open, close, news, get isOpen() { return !!host; }, places, view, test: { next, aim, placeWords, acts, show, mods } };
 }
 
-//@@FILE intro.js?v=12291533
+//@@FILE schoolbanners.js?v=12291556
+// the long alumni banners round the Parade Square, their close-up, and the school flag (owner's photos and request, 29 Dec 2026).
+// Names and facts are copied from the real banners; the alumni agreed to public publicity (owner, 29 Dec 2026). Clay figures in place of the photos.
+import { T, soft } from '@@J/core.js?v=12291556';
+const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, '@@J/schoolbanners.js?v=12291556').href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const ALUMNI = [
+  { n: 'ELLIS ENG', t: ['Women in', 'STEM', 'Leadership'], v: 'ADAPTIVE LEARNER', p: ['Rose from staff to Owner & MD of Certact Engineering', 'Cited by PM Lee Hsien Loong at May Day Rally 2022', 'Doubled revenue through automation & upskilling'], zh: '从职员做起，后来成了工程公司的老板。' },
+  { n: 'DERRICK TAN', t: ['Animal', 'Welfare', 'Advocacy'], v: 'ETHICAL CHANGEMAKER', p: ['Founder & President of Voices for Animals', 'Largest purpose-built facility for stray animals', 'Successfully rehomed over 1,500 animals since 2013'], zh: '帮助流浪动物，已经为一千五百多只动物找到新家。' },
+  { n: 'DR MALIK HASAN', t: ['Business that', 'Supports', 'Communities'], v: 'CARING LEADER', p: ['Co-founder of Crave', 'Advisor for Mendaki Youth Entrepreneur', 'Nominated Singaporean of the Year 2022'], zh: '和伙伴一起创业，也指导年轻的创业者。' },
+  { n: 'YASMIN SIM SU HUI', t: ['Sustainability', 'and Green', 'Finance'], v: 'ETHICAL CHANGEMAKER', p: ['Youngest-ever HSBC-NYAA Youth Environmental Award Winner (2016)', 'NEA EcoFriend Award (2019)', 'Sustainable Banking Team, Crédit Agricole'], zh: '很年轻就得了环保奖，后来在银行工作，也关心环境。' },
+  { n: 'DR JONATHAN LOH', t: ['Science and', 'Research', 'A*STAR'], v: 'ADAPTIVE LEARNER', p: ['MIT TR35 Asia Pacific Award', 'Deputy Executive Director and Research Director, A*STAR Institute of Molecular and Cell Biology', 'PhD as A*STAR Scholar at the Genome Institute of Singapore'], zh: '是一位科学家，在研究院带领大家做研究。' },
+  { n: 'RICHARD KONG', t: ['Digital', 'Service', 'Innovation'], v: 'ADAPTIVE LEARNER', p: ['Senior Product Delivery Manager at MOM', 'Enhanced MOM’s website content and search experience', 'NTU Engineering (Hons) Graduate & ITE Graduate Ambassador Speaker'], zh: '让人力部的网站更好用，大家更容易找到资料。' },
+  { n: 'DARRYL LEE', t: ['Healthcare and', 'Emergency', 'Response'], v: 'CARING LEADER', p: ['Community First Responder Awards (SCDF)', 'Singaporean of the Year finalist 2025', 'Responded to 77 calls for assistance on myResponder app'], zh: '有人需要急救，就赶去帮忙，一共回应了七十七次。' }];
+const load = f => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url(f); });
+const fit = (g, t, x, y, w, q, k = 700) => { do g.font = `${k} ${q}px "Noto Sans SC","PingFang SC",sans-serif`; while (g.measureText(t).width > w && (q -= .5) > 6); g.fillText(t, x, y); };
+const lines = (g, t, w) => { const L = ['']; for (const a of t.split(' ')) { const s = (L[L.length - 1] + ' ' + a).trim(); if (g.measureText(s).width > w && L[L.length - 1]) L.push(a); else L[L.length - 1] = s; } return L; };
+function paint(g, o, k, crest, people) {
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 8; y < 150; y += 9) for (let x = 100; x < 190; x += 9) g.fillRect(x, y, 2, 2);
+  g.fillStyle = SHELL; g.beginPath(); g.moveTo(W, -6); g.bezierCurveTo(W * .74, 40, W * .84, 142, -4, 184); g.lineTo(-4, 290); g.lineTo(W, 290); g.fill();
+  g.fillStyle = GOLD; g.beginPath(); g.moveTo(W, 2); g.bezierCurveTo(W * .82, 48, W * .9, 140, W * .5, 176); g.lineTo(W * .5, 290); g.lineTo(W, 290); g.fill();
+  g.fillStyle = GREEN; g.beginPath(); g.ellipse(W * .5, 270, W * .47, 104, 0, 0, 7); g.fill();
+  if (people) { const s = people.height / 2; g.drawImage(people, (k % 4) * s, (k >> 2) * s, s, s, W * .56 - 92, 98, 184, 184); }
+  g.fillStyle = GOLD; g.beginPath(); g.moveTo(-4, 272); g.quadraticCurveTo(W * .5, 258, W + 4, 284); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill(); g.fillStyle = NAVY; g.beginPath(); g.moveTo(-4, 276); g.quadraticCurveTo(W * .5, 262, W + 4, 288); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill();
+  if (crest) g.drawImage(crest, 12, 10, 44, 44); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = SHELL; o.t.forEach((t, i) => fit(g, t, 14, 76 + i * 19, 130, 17.5));
+  fit(g, o.n, 14, 312, W - 28, 27, 900); g.fillStyle = GOLD; g.fillRect(15, 321, 42, 3); let y = 339; g.font = '700 10.5px "Noto Sans SC","PingFang SC",sans-serif';
+  for (const p of o.p) { const L = lines(g, p, W - 50); g.beginPath(); g.moveTo(18, y - 8); g.lineTo(22, y - 4); g.lineTo(18, y); g.lineTo(14, y - 4); g.fill(); L.forEach(t => { g.fillText(t, 28, y); y += 12; }); y += 3; }
+  g.fillStyle = SHELL; g.beginPath(); g.moveTo(-4, 416); g.lineTo(W + 4, 416); g.lineTo(W + 4, 440); g.quadraticCurveTo(W - 4, H - 6, W - 50, H - 5); g.lineTo(-4, H - 5); g.fill(); g.fillStyle = GREEN; g.beginPath(); g.moveTo(W, 446); g.quadraticCurveTo(W - 10, H - 5, W - 48, H); g.lineTo(W, H); g.fill();
+  g.fillStyle = NAVY; o.v.split(' ').forEach((t, i) => fit(g, t, 20, 438 + i * 21, W - 80, 20, 900)); g.restore(); }
+let glass = null; // the mesh a finger can touch; four corners for each banner
+/* spots: [x, y (top), z, turn] in the place of root; w is the width of one banner */
+export function hangBanners(root, spots, w = 2.5) { const K = 1.5, c = document.createElement('canvas'); c.width = W * 4 * K; c.height = H * 2 * K; const g = c.getContext('2d'), t = new T.CanvasTexture(c); g.scale(K, K); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  const draw = (a, b) => { ALUMNI.forEach((o, i) => { g.save(); g.translate((i % 4) * W, (i >> 2) * H); paint(g, o, i, a, b); g.restore(); }); t.needsUpdate = true; }; draw();
+  Promise.all([load('bvss-crest.webp'), load('alumni.webp?v=1'), document.fonts?.load?.('900 38px "Noto Sans SC"', 'ELLIS').catch(() => { })]).then(([a, b]) => draw(a, b));
+  const mat = new T.MeshLambertMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .16, side: T.DoubleSide }), steel = new T.MeshLambertMaterial({ color: '#c9ced0' }), h = w * H / W, group = new T.Group(), P = [], N = [], U0 = [], I = [];
+  spots.forEach(([x, y, z, r], i) => { const n = P.length / 3, cs = Math.cos(r), sn = Math.sin(r), u = (i % 4) / 4, v = 1 - (i >> 2) / 2; for (const [a, b, p, q] of [[-1, 0, 0, 0], [1, 0, 1, 0], [1, -1, 1, 1], [-1, -1, 0, 1]]) { P.push(x + a * w / 2 * cs, y + b * h, z - a * w / 2 * sn); N.push(sn, 0, cs); U0.push(u + p / 4 * .999, v - q / 2 * .999); } I.push(n, n + 2, n + 1, n, n + 3, n + 2);
+    for (const b of [0, -1]) { const s = new T.Mesh(new T.CylinderGeometry(.035, .035, w + .16, 10), steel); s.rotation.set(0, r, Math.PI / 2, 'YXZ'); s.position.set(x, y + b * h, z); group.add(s); } for (const a of [-.42, .42]) { const s = new T.Mesh(new T.CylinderGeometry(.012, .012, 1.1, 6), steel); s.position.set(x + a * w * cs, y + .55, z - a * w * sn); group.add(s); } });
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U0, 2)); geo.setIndex(I); const m = new T.Mesh(geo, mat); m.name = 'alumni banners'; group.add(m); root.add(group); group.updateMatrixWorld(true); glass = m; return group; }
+/* which banner a ray meets from its printed side, or -1 */
+export function bannerAt(ray) { const h = glass?.parent?.parent?.visible ? ray.intersectObject(glass, false)[0] : null; if (!h || h.distance > 70) return -1; const i = Math.floor(h.faceIndex / 2), N = glass.geometry.attributes.normal, d = ray.ray.direction; return d.x * N.getX(i * 4) + d.z * N.getZ(i * 4) < 0 ? i : -1; }
+/* the close-up: one clay figure in front of the colours of the banner, the real words beside it */
+export function showAlumnus(i, ctx) { const n = ALUMNI.length, o = ALUMNI[i = (i + n) % n], { open, close, say, hush, sfx } = ctx, can = ctx.canSpeak?.(); sfx?.tap?.(); hush?.();
+  const s = open(`<div class="al-pic" style="--x:${(i % 4) * 100 / 3}%;--y:${(i >> 2) * 100}%"><img class="al-crest" src="${url('bvss-crest.webp')}" alt=""><p class="al-t" lang="en">${o.t.map(esc).join('<br>')}</p><i class="al-fig"></i></div><div class="al-w"><p class="al-k">百德校友</p><h2 lang="en">${esc(o.n)}</h2><p class="al-zh">${o.zh}</p><ul lang="en">${o.p.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b class="al-v" lang="en">${esc(o.v)}</b></div><button class="x" aria-label="关闭">×</button><div class="row"><button class="alt" data-d="-1">上一位</button>${can ? '<button class="say">朗读</button>' : ''}<button class="alt" data-d="1">下一位</button></div>`);
+  s.classList.add('alsheet'); s.querySelector('.x').onclick = () => { hush?.(); close(); }; s.querySelectorAll('[data-d]').forEach(b => b.onclick = () => showAlumnus(i + +b.dataset.d, ctx)); s.querySelector('.say')?.addEventListener('click', () => say?.(o.zh, 'f')); s.scrollTop = 0;
+  if (!ctx.calm) { const p = s.querySelector('.al-pic'), f = p.querySelector('.al-fig'); p.onpointermove = e => { const r = p.getBoundingClientRect(), a = (e.clientX - r.left) / r.width - .5, b = (e.clientY - r.top) / r.height - .5; f.style.transform = `perspective(700px) translate(${a * 14}px,${b * 6}px) rotateY(${a * 22}deg) rotateX(${-b * 8}deg)`; }; p.onpointerleave = () => f.style.transform = ''; } }
+/* the school flag: yellow with the school's own crest */
+export function schoolFlag() { const c = document.createElement('canvas'); c.width = 256; c.height = 171; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; g.fillStyle = '#f2df4e'; g.fillRect(0, 0, 256, 171); load('bvss-crest.webp').then(i => { if (i) { g.drawImage(i, 68, 25, 120, 120); t.needsUpdate = true; } }); return t; }
+
+//@@FILE intro.js?v=12291556
 // first visit: a moving picture lesson in the real world. A drawn hand shows each move while 云帆 or the view follows it, then the player tries.
 // One finger walks; two fingers turn and zoom. With a mouse: keys, dragging, the wheel. Any real touch ends the showing and starts the trying.
 export function initIntro(c) { // c: touch, calm, S, save, sfx, voice, getMode, walk(x,y)|walk(null), turn(d), zoom(k), state() -> [x,z,yaw,dist], pad(), onEnd
@@ -6139,13 +6189,13 @@ export function initIntro(c) { // c: touch, calm, S, save, sfx, voice, getMode, 
   return { start, finish, get active() { return on; }, get at() { return [at, phase]; } };
 }
 
-//@@FILE tap.js?v=12291533
+//@@FILE tap.js?v=12291556
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from '@@J/core.js?v=12291533';
-import { makeMarker } from '@@J/beacon.js?v=12291533'; import { crown } from '@@J/talkers.js?v=12291533';
-import { initDoors } from '@@J/doors.js?v=12291533'; import { STAGES, STATION } from '@@J/farstage.js?v=12291533';
+import { T, bendAt } from '@@J/core.js?v=12291556';
+import { makeMarker } from '@@J/beacon.js?v=12291556'; import { crown } from '@@J/talkers.js?v=12291556';
+import { initDoors } from '@@J/doors.js?v=12291556'; import { STAGES, STATION } from '@@J/farstage.js?v=12291556';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -6329,7 +6379,7 @@ export function initTap(ctx) {
   };
 }
 
-//@@FILE tap_help.js?v=12291533
+//@@FILE tap_help.js?v=12291556
 // 帮助: how much help a student wants with reading. The world and its Chinese stay the same; only the help around the words changes.
 // Four switches, each by itself: 拼音 (S.py), 英文 (S.en), 朗读 (S.aloud), 多给我一点提示 (S.easy: hints come sooner, fewer choices).
 // This file also draws the one red cross that always means "leave" and puts 📣 beside instructions.
@@ -6361,7 +6411,7 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   window.__helpSaid = t => { if (can()) aloud(t); };
   const pick = () => { const v = window.__aids; if (!v) return; S.py = v.py; S.aloud = v.aloud; window.__aids = undefined; };
   if (first) { introHelp(); const go = document.querySelector('#go'); const w = setInterval(() => { if (getMode() === 'intro') return; clearInterval(w); pick(); save(); paint(); }, 300); void go; }
-  fetch(new URL('../data/tap.json', '@@J/tap_help.js?v=12291533')).then(r => r.json()).then(j => { dict = j; dict.max = Math.max(...Object.keys(j.ph).map(k => k.length)); paint(); }).catch(e => console.warn('tap.json', e));
+  fetch(new URL('../data/tap.json', '@@J/tap_help.js?v=12291556')).then(r => r.json()).then(j => { dict = j; dict.max = Math.max(...Object.keys(j.ph).map(k => k.length)); paint(); }).catch(e => console.warn('tap.json', e));
 
   /* ---------- pinyin and English for the words around the game ---------- */
   const HAN = /[\u4e00-\u9fff]/;
@@ -6410,10 +6460,10 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   return { say, readOut: aloud, html, setters, switches, cross, keepX, mine, pinyin, english, tagBtn, can, get level() { return S.easy ? 2 : 0; }, get py() { return S.py; }, get en() { return S.en; }, get aloud() { return S.aloud; }, get miss() { return miss; }, clearMiss: () => miss = 0, on: f => listeners.push(f), hints: S.hints, learnt: k => { if (!S.hints[k]) { S.hints[k] = 1; save(); } }, ZONES };
 }
 
-//@@FILE interiors.js?v=12291533
+//@@FILE interiors.js?v=12291556
 // Walk-in places: 总统府, 民众俱乐部, 健身房. Each room is built when entered and thrown away on leaving. All text is in data/interiors.json.
-import { want } from '@@J/heard.js?v=12291533';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12291533';
+import { want } from '@@J/heard.js?v=12291556';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12291556';
 
 const KEY = 'topicatlas3d.interiors.v1', OX = 0, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#fbecd0', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', brass: '#dda63c', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#e6ddcb', ink: '#4a3a33' };
@@ -6595,7 +6645,7 @@ export function initInteriors(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('inn-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('inn-talk'), card = mk('inn-card'), pad = mk('inn-pad'), veil = mk('inn-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) list(); };
-  const ready = fetch('data/interiors.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
+  const ready = fetch('data/interiors.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
@@ -6707,11 +6757,11 @@ export function initInteriors(ctx) {
   const api = { room: inRoom, get active() { return !!here; }, enter, update, floorAt, blocked, near, places, stamps, leave, quit: shut }; Object.defineProperty(api, 'test', { enumerable: false, value: { get data() { return D; }, get here() { return here; }, enter, sites, ready, place, hit, list, store, people, orbs, get room() { return room; }, get zone() { return zone; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; } } }); return api;
 }
 
-//@@FILE playground.js?v=12291533
+//@@FILE playground.js?v=12291556
 // 游乐场 and 健身角落 that can really be played with: climbing, sliding, swinging, machines, and the children and elders who share them.
 // initPlayground(ctx) moves the student while something is in use; playLife(h) gives js/life.js the people. Shapes and positions: js/playground_kit.js. Text: data/playground.json (待审).
-import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12291533'; import { RIG } from '@@J/people.js?v=12291533'; import { ACT, periodOf } from '@@J/life.js?v=12291533';
-import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from '@@J/playground_kit.js?v=12291533';
+import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12291556'; import { RIG } from '@@J/people.js?v=12291556'; import { ACT, periodOf } from '@@J/life.js?v=12291556';
+import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from '@@J/playground_kit.js?v=12291556';
 const PI = Math.PI, { sin, cos, abs, hypot, min, max } = Math, wrap = a => Math.atan2(sin(a), cos(a)), two = (x, z, e) => [x, z, e, x, -z, e], pick = l => l[Math.random() * l.length | 0], bump = u => sin(PI * clamp(u)) ** 2;
 const copyMat = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; };
 
@@ -6786,7 +6836,7 @@ export function playLife({ cast }, tier) { const low = tier === 'low', K = (n, s
 export function initPlayground(ctx) {
   const { scene, cam, pos, vel, W, P: props, S, sfx, calm, tier } = ctx, me = () => ctx.me(), KEY = 'topicatlas3d.playground.v1', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); X.calm = calm;
   const store = { v: 1, m: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.m && typeof o.m === 'object') for (const k in o.m) if (FIT[k] && o.m[k]) store.m[k] = 1; } catch { } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
-  let D = null; fetch('data/playground.json?v=12291533').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
+  let D = null; fetch('data/playground.json?v=12291556').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
   const mat = copyMat(MAT.solid), rigs = { play: rigOf(PARTS.play(), mat), fit: rigOf(PARTS.fit(), mat) }; for (const k in rigs) { const r = rigs[k], D0 = X[k].D; r.root.position.set(D0.x, X[k].y, D0.z); r.mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 1.2, 0), k === 'play' ? 7.6 : 5.4); r.mesh.castShadow = tier === 'high'; scene.add(r.root); }
   const B0 = { ...rigs.play.at, ...rigs.fit.at };
 
@@ -6916,13 +6966,13 @@ export function initPlayground(ctx) {
   return { get active() { return A.on; }, hold, aim, tower, near: offer, update, roots: Object.values(rigs).map(r => r.root), rain: v => { X.wet = !!v; }, leave: () => leave(true), board, test: { A, B, X, M, body, start, climb, slideAct, upWall, upNet, swingAct, sawAct, springAct, roundAct, bellAct, machine, pushAct, countAct, queueUp, PLACES, leave, store, bub, get D() { return D; } } };
 }
 
-//@@FILE home.js?v=12291533
+//@@FILE home.js?v=12291556
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12291533';
-import { ACT, periodOf } from '@@J/life.js?v=12291533';
-import { YUNFAN } from '@@J/wardrobe.js?v=12291533';
-import { RIG } from '@@J/people.js?v=12291533';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12291556';
+import { ACT, periodOf } from '@@J/life.js?v=12291556';
+import { YUNFAN } from '@@J/wardrobe.js?v=12291556';
+import { RIG } from '@@J/people.js?v=12291556';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -7233,7 +7283,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */
@@ -7369,16 +7419,16 @@ export function initHome(ctx) {
   Object.defineProperty(api, 'test', { enumerable: false, value: { ready, store, people, chat, enter, read, get here() { return flat ? 'home' : null; }, get flat() { return flat; }, get D() { return D; }, get dlg() { return dlg; }, get act() { return act; }, get task() { return task; }, get period() { return period; }, get busy() { return busy; }, OX, OZ, school, today } }); return api;
 }
 
-//@@FILE festinvite.js?v=12291533
+//@@FILE festinvite.js?v=12291556
 // 邻居请客: a neighbour asks 云帆 over for a festival. One shell with four dressings (three homes and the space under the block),
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from '@@J/blockview.js?v=12291533';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from '@@J/core.js?v=12291533';
-import { ACT, strike } from '@@J/life.js?v=12291533';
-import { PAL } from '@@J/people.js?v=12291533';
-import { texOf, floorOf } from '@@J/home.js?v=12291533';
+import { blockView } from '@@J/blockview.js?v=12291556';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from '@@J/core.js?v=12291556';
+import { ACT, strike } from '@@J/life.js?v=12291556';
+import { PAL } from '@@J/people.js?v=12291556';
+import { texOf, floorOf } from '@@J/home.js?v=12291556';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-90.6, -24.2]; // under block 108, in front of its lift, the same place as js/home.js
@@ -7544,7 +7594,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');
@@ -7740,10 +7790,10 @@ export function initFestInvite(ctx) {
   return api;
 }
 
-//@@FILE readables.js?v=12291533
+//@@FILE readables.js?v=12291556
 // 读一读: the full words of signs, noticeboards, screens, menus and labels. All words are in data/readables.json. Same page, button and 朗读 as js/signread.js.
 // Most of them already stand in the world. Eight plain boards are added where one would really stand; they share one mesh and one picture.
-import { T, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12291533'; import { addWalls, STAGES } from '@@J/farstage.js?v=12291533'; import { reads } from '@@J/signread.js?v=12291533';
+import { T, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12291556'; import { addWalls, STAGES } from '@@J/farstage.js?v=12291556'; import { reads } from '@@J/signread.js?v=12291556';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // [x, z, heading, line, colour]; every board faces +z. Three stand in far places (js/farstage.js)
@@ -7793,7 +7843,7 @@ export function initReadables(ctx) {
     s.querySelector('[data-note]')?.addEventListener('click', () => { const t = L.find(q => q.includes(want.key)); if (!t) { sfx.tap?.(); s.querySelector('.rn').textContent = '这一张和你的问题有什么关系？再看看其他的。'; return; } shut(); want.done(t); }); s.scrollTop = 0; }
   function show(id) { const r = D.list.find(o => o.id === id); if (!r) return; cur = r; r.got = 1; if (r.post) { sfx.tap?.(); return wall(r); } const want = api.want?.(id), can = ctx.canSpeak?.(); sfx.tap?.();
     const s = open(`<div class="top"><div><h2>${esc(r.t)}</h2><p class="sub">${esc(D.kinds[r.k])}</p></div><button class="x" aria-label="关闭">×</button></div><div class="signread long k-${r.k}">${r.pic ? `<img class="rpic" src="${r.pic}" alt="" onerror="this.remove()">` : ''}${r.rows ? `<table>${r.rows.map(a => `<tr>${a.map((c, i) => i ? `<td>${paint(c)}</td>` : `<th scope="row">${paint(c)}</th>`).join('')}</tr>`).join('')}</table>` : ''}${r.p.map(t => `<p>${paint(t)}</p>`).join('')}${r.f ? `<p class="rf">${paint(r.f)}</p>` : ''}${r.play ? '<button class="rplay">看水怎样变干净</button>' : ''}${can ? '<button class="say">朗读</button>' : ''}</div><div class="row">${want ? '<button data-note>记进任务本</button>' : '<button data-ok>看完了</button>'}</div>`);
-    s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('.rplay')?.addEventListener('click', async () => { hush?.(); const { waterShow } = await import('@@J/watershow.js?v=12291533'); if (cur !== r) return; api.film = waterShow({ open, close, say, hush, canSpeak: can, sfx, back: () => show(r.id) }); }); s.querySelector('[data-ok]')?.addEventListener('click', shut); s.querySelector('.say')?.addEventListener('click', () => say?.([r.t, ...parts(r)].join('。').replace(/　/g, '，').replace(/([。！？])。/g, '$1'), 'f')); s.querySelector('[data-note]')?.addEventListener('click', () => note(r, want)); s.querySelector('.x').focus({ preventScroll: true }); s.scrollTop = 0; }
+    s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('.rplay')?.addEventListener('click', async () => { hush?.(); const { waterShow } = await import('@@J/watershow.js?v=12291556'); if (cur !== r) return; api.film = waterShow({ open, close, say, hush, canSpeak: can, sfx, back: () => show(r.id) }); }); s.querySelector('[data-ok]')?.addEventListener('click', shut); s.querySelector('.say')?.addEventListener('click', () => say?.([r.t, ...parts(r)].join('。').replace(/　/g, '，').replace(/([。！？])。/g, '$1'), 'f')); s.querySelector('[data-note]')?.addEventListener('click', () => note(r, want)); s.querySelector('.x').focus({ preventScroll: true }); s.scrollTop = 0; }
   // the student decides which line helps with the question; nothing is wrong, but a line that does not help gets a gentle nudge
   function note(r, want) { hush?.(); const L = parts(r), s = open(`<div class="top"><div><h2>哪一句最有用？</h2><p class="sub">${esc(want.ask)}</p></div><button class="x" aria-label="关闭">×</button></div><div class="rpick">${L.map(t => `<button>${esc(t)}</button>`).join('')}</div><p class="rn" role="status"></p><div class="row"><button class="alt" data-b>再看一次</button></div>`); s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('[data-b]').onclick = () => show(r.id);
     s.querySelectorAll('.rpick button').forEach((b, i) => b.onclick = () => { if (!L[i].includes(want.key)) { sfx.tap?.(); b.classList.add('no'); s.querySelector('.rn').textContent = '这一句和你的问题有什么关系？再找一找更有用的。'; return; } shut(); want.done(L[i]); }); }
@@ -7810,7 +7860,7 @@ export function initReadables(ctx) {
   return api;
 }
 
-//@@FILE wordtap.js?v=12291533
+//@@FILE wordtap.js?v=12291556
 // Tap a word in a mission card or the notebook to open a small word card: Chinese meaning first, English for that one word only.
 // Whole sentences are never translated. Words: data/wordhelp.json (first) and the vocab of data/dialogue.json.
 const SKIP = 'ol,.qsteps,.qstep,button,a,input,select,rt,rp,svg,small,.tp-say,.wt,#wtcard,.who,.qbank,.watershow .sub,.ws-s', NOISE = /\p{Script=Han}/u;
@@ -7826,15 +7876,15 @@ export function initWordTap({ load, canSpeak, speak, aids, onAsk } = {}) {
     for (let n of L) for (let guard = 0; guard < 6; guard++) { let at = 1e9, k = ''; for (const w of keys) { if (seen.has(w)) continue; const i = n.data.indexOf(w); if (i >= 0 && (i < at || (i === at && w.length > k.length))) { at = i; k = w; } } if (!k) break; seen.add(k); const m = n.splitText(at), r = m.splitText(k.length), e = document.createElement('span'); e.className = 'wt'; e.dataset.w = k; e.dataset.rt = V[k][0]; e.tabIndex = 0; e.setAttribute('role', 'button'); m.replaceWith(e); e.append(m); n = r; } }
   addEventListener('click', e => { const w = e.target.closest?.('.wt'); if (w) { e.preventDefault(); e.stopPropagation(); open(w.dataset.w, w); } else if (!card.hidden && !card.contains(e.target)) { e.stopPropagation(); e.preventDefault(); shut(); } }, true);
   addEventListener('keydown', e => { if (!card.hidden && e.code === 'Escape') { e.stopPropagation(); shut(); } else if (/^(Enter|Space)$/.test(e.code) && e.target.classList?.contains('wt')) { e.preventDefault(); e.stopPropagation(); open(e.target.dataset.w, e.target); } }, true);
-  const ready = Promise.all([fetch('data/wordhelp.json?v=12291533').then(r => r.json()), load ? load('dialogue.json') : fetch('data/dialogue.json?v=12291533').then(r => r.json())]).then(([h, d]) => { V = { ...d.vocab, ...h.words }; keys = Object.keys(V).filter(k => k.length > 1);
+  const ready = Promise.all([fetch('data/wordhelp.json?v=12291556').then(r => r.json()), load ? load('dialogue.json') : fetch('data/dialogue.json?v=12291556').then(r => r.json())]).then(([h, d]) => { V = { ...d.vocab, ...h.words }; keys = Object.keys(V).filter(k => k.length > 1);
     for (const q of ['#qtalk', '#panel']) { const box = document.querySelector(q); if (!box) continue; let t = 0; const go = () => { t = 0; if (box.hidden) return shut(); if (q === '#panel' && !box.querySelector('.qpage,.qask,.qclue,.qh,.ws-t')) return; try { dress(box); } catch (e) { console.warn('wordtap', e); } }; new MutationObserver(() => { if (!t) t = setTimeout(go, 70); }).observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); go(); } }).catch(e => console.warn('wordtap', e));
   return { open, shut, ready };
 }
 
-//@@FILE round_links.js?v=12291533
+//@@FILE round_links.js?v=12291556
 // 为什么华人喜欢“圆”？ also looks for clues in two places that were here before: 牛车水 (js/heritage.js) and 云帆的家 (js/home.js).
 // Neither file is changed. This reads where their people and things stand and hands them to js/quests.js in the shape { on, at, who, go }.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, G, Paint, MAT } from '@@J/core.js?v=12291556';
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', BOARD = [4.62, -1.7]; // in the middle of the front of 饼家, facing the street: 1.2 m stays free on both sides
 export function roundLinks({ heritage, home, chinatown, goHome }) {
   let made = null;
@@ -7854,12 +7904,12 @@ export function seasonNear(list, a, days, b, now = new URLSearchParams(location.
   const D = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }, n = new Date(), t = /^\d{4}-\d\d-\d\d$/.test(now || '') ? D(now) : Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5, of = id => (list.find(s => s.id === id)?.dates || []).map(d => D(Array.isArray(d) ? d[0] : d));
   return of(a).some(x => t >= x - days && t <= Math.min(...of(b).filter(y => y >= x))); }
 
-//@@FILE thoughts.js?v=12291533
+//@@FILE thoughts.js?v=12291556
 // 云帆 sometimes thinks aloud in a soft cloud above the head: a thing noticed, a question, two clues that belong together.
 // Never during a talk, at most one a minute, short and skippable; a tap opens 任务本. The words come from data/quests.json (js/quests.js: thought()).
 // 任务探索: the thought is a question with three choices: 我想知道 / 等一下 / 换一个问题. It comes once, only right beside its place, never blocks walking, and goes away by itself.
 // One other person nearby may show a small picture thought, without words.
-import { T, bendAt } from '@@J/core.js?v=12291533';
+import { T, bendAt } from '@@J/core.js?v=12291556';
 export function initThoughts({ scene, cam, pos, npcs, W, say, hush, sounding, key, quests, getMode, busy = () => false, calm }) {
   const el = document.createElement('div'); el.id = 'think'; el.hidden = true; el.innerHTML = '<button type="button" class="tb" aria-label="打开任务本"><span></span></button><div class="tm" hidden><button type="button" data-m="go">我想知道</button><button type="button" data-m="wait">等一下</button><button type="button" data-m="other">换一个问题</button></div><button type="button" class="tx" aria-label="关闭">×</button><i></i><i></i>'; document.body.append(el); el.addEventListener('pointerdown', e => e.stopPropagation());
   const v = new T.Vector3(); let cur = null, left = 0, rest = 12, look = 0, spoke = 0, ask = 25; const GAP = 60, LATER = 240, tm = el.querySelector('.tm');
@@ -7881,11 +7931,11 @@ export function initThoughts({ scene, cam, pos, npcs, W, say, hush, sounding, ke
   return { update, offer, get on() { return cur; }, shut, _: { sp, now: () => { rest = look = -1; }, ask: () => { ask = -1; } } };
 }
 
-//@@FILE journal.js?v=12291533
+//@@FILE journal.js?v=12291556
 // 我的足迹: every finished question becomes a post that looks like a photo feed. Private: kept on this device, nobody else sees it, no likes, no comments.
 // Date, place, picture, question, clues and conclusion fill themselves in. The student only chooses: 我学到了 (one of three sentences and one blank), 我的感受, 我还想知道.
 // No free typing. `own` is kept empty in every post for a text box that a teacher may switch on later: draw it at the line marked OWN.
-import { sign } from '@@J/skip.js?v=12291533';
+import { sign } from '@@J/skip.js?v=12291556';
 const KEY = 'topicatlas3d.journal.v1', PICS = 'topicatlas3d.photos.v1', MAX = 18, obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FEEL = ['很好奇', '吓了一跳', '很开心', '很佩服', '有点难', '很感动', '想再去一次', '要再想一想'];
@@ -7941,7 +7991,7 @@ export function initJournal({ open, close, say, sfx = {}, canSpeak, quests, toas
   return { add, shot, write, open: feed, due, recall, get count() { return Object.keys(J.posts).length; }, _: { get J() { return J; }, get P() { return P; }, keep, today } };
 }
 
-//@@FILE profile.js?v=12291533
+//@@FILE profile.js?v=12291556
 // 我的档案: the student's year and course. They only decide which syllabus tag is shown; every place and question stays open to all.
 const YEAR = ['中一', '中二', '中三', '中四'], COURSE = ['G1', 'G2', 'G3', 'HCL'];
 export function initProfile({ S, save, open, close, esc, sfx = {}, stats = () => [], dress }) {
@@ -7956,9 +8006,9 @@ export function initProfile({ S, save, open, close, esc, sfx = {}, stats = () =>
   return { tag, own, badge, chip, page, line };
 }
 
-//@@FILE clearview.js?v=12291533
+//@@FILE clearview.js?v=12291556
 // When the camera backs into a small set (a pavilion, a stall), that set steps out of the picture, so its roof never fills the screen.
-import { T } from '@@J/core.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
 export function initClear({ scene, cam, pos }) {
   let L = null, t = 0; const IN = (b, p, m, up) => p.x > b.min.x - m && p.x < b.max.x + m && p.z > b.min.z - m && p.z < b.max.z + m && p.y < b.max.y + up;
   const box = m => { m.geometry.boundingBox || m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); }, plain = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && !!m.geometry.attributes.position;
@@ -7967,10 +8017,10 @@ export function initClear({ scene, cam, pos }) {
   return dt => { if ((t -= dt) > 0) return; t = .1; if (!L || !L.length) { find(); if (!L.length) { t = 2; return; } } const c = cam.position; for (const q of L) { const off = IN(q.b, c, q.off ? 1.6 : 1, q.off ? 5 : 4.2) && !IN(q.b, pos, -.6, 9); if (off === q.off) continue; q.off = off; for (const m of q.parts) { if (off) { m.userData.lay ??= m.layers.mask; m.layers.mask = 0; } else m.layers.mask = m.userData.lay ?? 1; } } };
 }
 
-//@@FILE indoors.js?v=12291533
+//@@FILE indoors.js?v=12291556
 // Rooms feel like rooms: the camera never leaves them, so no wall has to vanish, and a ceiling closes the top.
 // A place says what its room is with room(): { x0, x1, z0, z1, y0, h, own } in world metres (own: it has a ceiling already); null = open air.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, G, Paint, MAT } from '@@J/core.js?v=12291556';
 const lids = new WeakMap(); // one for each room, inside the room's own group, so it comes and goes with it
 function lid(r) { // seen from below only, so it can never stand between the camera and the student
   const k = r.g; if (lids.has(k)) return lids.get(k); const w = r.x1 - r.x0, d = r.z1 - r.z0, g = new T.Group(), top = new T.Mesh(new T.PlaneGeometry(w + .4, d + .4).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: '#f4ead6' })), p = new Paint(), nx = Math.max(1, Math.round(w / 5)), nz = Math.max(1, Math.round(d / 5));
@@ -7988,14 +8038,14 @@ export function indoors(r, p, look, tall) { // p: the camera's place, moved into
   p.x = x; p.z = z; if (now < Math.min(was - .3, 2.6)) p.y = Math.max(p.y, look.y + (tall ? 1.2 : 1) * (1 - now / 2.6)); /* back against a wall: look down over the head */ p.y = Math.min(p.y, hi);
 }
 
-//@@FILE later.js?v=12291533
+//@@FILE later.js?v=12291556
 // Places far from the neighbourhood are fetched after the student is in, in quiet moments, or at once when somebody asks for one.
 // Until then a stand-in answers for each of them: "not active, nothing near". It stays the same object afterwards, so whoever holds it keeps working.
-import { brushReady } from '@@J/core.js?v=12291533';
+import { brushReady } from '@@J/core.js?v=12291556';
 export function initLater({ loading, say }) {
   const L = [], pause = ms => new Promise(r => setTimeout(r, ms)); let hurry = false, run = null, done = false, last = null, passing = false;
   const idle = { active: false, near: () => null, update() { }, list: () => [], blocked: () => false, crossClear: () => true };
-  // file: the path of a module; load: () => import('@@J/x.js?v=12291533'); init: module => the real place; first: the place it is built upon
+  // file: the path of a module; load: () => import('@@J/x.js?v=12291556'); init: module => the real place; first: the place it is built upon
   function place(file, load, init, first) {
     const q = { file, load, init, first, real: null, mod: null, set: new Map(), tries: 0 }; L.push(q);
     const go = k => (...a) => need(() => q.real?.[k]?.(...a)), ways = { enter: go('enter'), travelBy: go('travelBy'), depart: go('depart') };
@@ -8003,7 +8053,7 @@ export function initLater({ loading, say }) {
       set: (_, k, v) => { if (q.real) return Reflect.set(q.real, k, v); q.set.set(k, v); return true; }, has: (_, k) => q.real ? k in q.real : k in idle || k in ways });
   }
   const fetchIt = q => q.mod ||= (async () => q.tries++ ? import(again(q)) : q.load())().catch(e => { q.mod = null; throw e; });
-  const again = q => { const u = new URL(q.file, '@@J/later.js?v=12291533'); u.search = new URL('@@J/later.js?v=12291533').search; u.searchParams.set('r', q.tries); return u.href; }; // a file that did not arrive is asked for under a new address
+  const again = q => { const u = new URL(q.file, '@@J/later.js?v=12291556'); u.search = new URL('@@J/later.js?v=12291556').search; u.searchParams.set('r', q.tries); return u.href; }; // a file that did not arrive is asked for under a new address
   const rest = async () => { for (let t = 0; !hurry && t < 160; t += 40) await pause(40); }; // a few pictures between two places, none when somebody is waiting
   async function one(q) {
     if (q.real) return; if (q.first && !q.first().real) { q.broken = q.first().broken; throw Error('waits for ' + q.first().file); }
@@ -8022,10 +8072,10 @@ export function initLater({ loading, say }) {
   return { place, need, wait, start: () => { if (!done) start(); }, get done() { return done; }, get waiting() { return !!last; }, part: q => L.find(p => p.file === q), list: L };
 }
 
-//@@FILE farlife.js?v=12291533
+//@@FILE farlife.js?v=12291556
 // The people who happen to be at the places by the bay (js/farstage.js). They are scenes of js/life.js, so they sit, talk, take photos and leave with the hour and the rain like the people of the town.
 // They stand in the picture only: nothing here is a conversation, a word or a task.
-import { T } from '@@J/core.js?v=12291533'; import { STAGES } from '@@J/farstage.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556'; import { STAGES } from '@@J/farstage.js?v=12291556';
 const PI = Math.PI, FY = 1;
 export const bayLife = ({ stu, cast }) => {
   const old = (n, g, o) => cast(n, g === 'm' ? 'om' : 'of', o), kid = (n, skin, hair, topC, o) => cast(n, 'c', { skin, hair, topC, outfit: 'tee', bottom: 'shorts', bag: 'none', ...o }), tee = (n, g, skin, hair, topC, o) => cast(n, g, { skin, hair, topC, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker', ...o });
@@ -8074,9 +8124,9 @@ export const bayLife = ({ stu, cast }) => {
   ];
 };
 
-//@@FILE signread.js?v=12291533
+//@@FILE signread.js?v=12291556
 // 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
-import { T } from '@@J/core.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
 const LIST = new Map(), P = new T.Vector3(), M4 = new T.Matrix4(), A = new T.Vector3(), B = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
 const worth = rows => /[\u4e00-\u9fff].*[\u4e00-\u9fff]/.test(rows.join('')); // a flat number or one letter needs no page of its own
 // one flat board that is a mesh. rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
@@ -8091,12 +8141,12 @@ export function tapSign(ray) { if (!ctx) return false; let b = null, d = 26; con
   if (!b || ctx.clear && !ctx.clear(o, r, d)) return false; /* something solid stands in front of it */ if (!ctx.full?.(b.rows, o.x + r.x * d, o.z + r.z * d)) showSign(b); return true; }
 export function nearSign(pos) { let b = null, d = 2.4; for (const [m, q] of LIST) { if (!q.near || !shown(m)) continue; P.setFromMatrixPosition(m.matrixWorld); const e = Math.hypot(P.x - pos.x, P.z - pos.z); if (e < d) { d = e; b = q; } } return b && ctx ? { label: '读一读 · ' + (b.title || b.rows[0]), run: () => showSign(b) } : null; }
 
-//@@FILE seasons.js?v=12291533
+//@@FILE seasons.js?v=12291556
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { reads } from '@@J/signread.js?v=12291533'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from '@@J/core.js?v=12291533'; import { give } from '@@J/life.js?v=12291533';
-import { Paint, G, C } from '@@J/singapore.js?v=12291533';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from '@@J/world.js?v=12291533';
+import { reads } from '@@J/signread.js?v=12291556'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from '@@J/core.js?v=12291556'; import { give } from '@@J/life.js?v=12291556';
+import { Paint, G, C } from '@@J/singapore.js?v=12291556';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from '@@J/world.js?v=12291556';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -8341,13 +8391,13 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = all => { const H = live?.host; if (!H || !root.visible) return null; all?.push([H.x, H.z, 3, { label: byId(id).act, kind: 'talk', run: play, who: H }]); return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12291533').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=12291556').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { link: g => guest = g, stamp: k => { if (byId(k) && !S.stamps[k]) { S.stamps[k] = 1; save(); } }, update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }
 
-//@@FILE rides.js?v=12291533
+//@@FILE rides.js?v=12291556
 // Ways to get around: bicycle, wheelchair, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from '@@J/core.js?v=12291533'; import { onRoad, force, busAt, hit } from '@@J/solid.js?v=12291533';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from '@@J/core.js?v=12291556'; import { onRoad, force, busAt, hit } from '@@J/solid.js?v=12291556';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -8539,7 +8589,7 @@ export function initRides(z) {
 
   addEventListener('keydown', e => { if (e.repeat || !cur || !playing() || cur === 'bus') return; if (e.code === 'KeyR' && cur !== store.own) { e.preventDefault(); stop(); } if (e.code === 'KeyB') horn(); });
   document.addEventListener('click', e => { const b = e.target.closest?.('.ridechair'); if (b) { sfx.tap?.(); setOwn(b.dataset.own); if (store.own) toast(D.ui.saved, D.ui.chairSaved); } if (e.target.closest?.('.ridebook')) book(); }); addEventListener('pagehide', keep);
-  const ready = fetch(new URL('../data/rides.json', '@@J/rides.js?v=12291533')).then(r => r.json()).then(d => { D = d; sign(); store.own = ''; /* the start card no longer asks how you get around: everybody starts on foot */ startBus?.(); }).catch(e => console.warn('rides', e));
+  const ready = fetch(new URL('../data/rides.json', '@@J/rides.js?v=12291556')).then(r => r.json()).then(d => { D = d; sign(); store.own = ''; /* the start card no longer asks how you get around: everybody starts on foot */ startBus?.(); }).catch(e => console.warn('rides', e));
   let startBus = null;
   /* ---------- the public bus ---------- */
   startBus = () => {
@@ -8606,7 +8656,7 @@ export function initRides(z) {
     test: { rails, mount, inst, stands, store, ready, bus, hits, KIND, BODY, depth, solid, look, get seen() { return seen; }, get looking() { return !!todo; }, meshes: () => [...Object.values(fleet), bus.group].filter(Boolean), get spd() { return spd; }, get D() { return D; } } };
 }
 
-//@@FILE skip.js?v=12291533
+//@@FILE skip.js?v=12291556
 // 听得见，跳得过: one ⏩ button in one place for every talk in the game, lines that speak by themselves, and choices that are read aloud.
 // Boxes only have to say what they are showing: box.dataset.t (the whole line) and box.dataset.g (whose voice). See docs/speak_integration.md.
 export const sign = k => `<img class="sg" src="art/st-${k}.webp" alt="" draggable="false">`;
@@ -8657,13 +8707,13 @@ export function initSkip({ A, dialogue, acts, me, calm, key }) {
   return { update, step, run, get speaking() { return !!mouth; }, get reader() { return rd; }, get turbo() { return turbo; }, stop: () => { turbo = 0; } };
 }
 
-//@@FILE bridge_lift.js?v=12291533
+//@@FILE bridge_lift.js?v=12291556
 // The two lifts of the road bridge (行人天桥): glass shafts, sliding doors, a car that the student walks into, and the ride.
 // Everything about them is here. Other files only call: buildBridgeLifts (singapore.js), and initBridgeLift().step / view / near (main.js, rides.js).
 // One mesh holds all steel, one all glass, one all signs and lamps; cars and doors are moved in the shader, so both lifts cost 3 draws and 1 shadow draw.
-import { T, G, Paint, U, soft, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
-import { WALKS, groundAt } from '@@J/world.js?v=12291533';
-import { circles, movers } from '@@J/props.js?v=12291533';
+import { T, G, Paint, U, soft, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
+import { WALKS, groundAt } from '@@J/world.js?v=12291556';
+import { circles, movers } from '@@J/props.js?v=12291556';
 
 const PI = Math.PI, hypot = Math.hypot, abs = Math.abs, max = Math.max, min = Math.min;
 const DECK = 5.98, X0 = 39.8, X1 = 42, XD = 43.15, HZ = 1.25, HD = .66, SLIDE = .59, LW = 1, SPOT = 40.86; // back and front of the shaft, edge of the bridge deck, half widths of shaft, door leaf pair and landing, where a rider stands
@@ -8806,13 +8856,13 @@ export function initBridgeLift(ctx) {
   return { step, view, late, near, around, get riding() { return !!cab; }, test: { LIFTS, walls, shape, inCar, pick, reopen, push, meshes: () => draw.meshes, dims: { X0, X1, XD, HZ, HD, LW, DECK } } };
 }
 
-//@@FILE transit.js?v=12291533
+//@@FILE transit.js?v=12291556
 // A real ride on the MRT: find the platform, wait for the train, travel two or three stations with other passengers, listen for the stop, take the right exit.
 // It is one more zone of the game (same interface as city.js). Pictures and shapes: transit_build.js. People: transit_crowd.js. Words: data/transit.json (all 待审).
-import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12291533';
-import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from '@@J/transit_build.js?v=12291533';
-import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from '@@J/transit_crowd.js?v=12291533';
-import { strike } from '@@J/life.js?v=12291533'; import { notices, initFines } from '@@J/transit_fines.js?v=12291533';
+import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12291556';
+import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from '@@J/transit_build.js?v=12291556';
+import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from '@@J/transit_crowd.js?v=12291556';
+import { strike } from '@@J/life.js?v=12291556'; import { notices, initFines } from '@@J/transit_fines.js?v=12291556';
 const OX = 1300, OZ = 1040, FY = 1, { PI, sin, cos, abs, hypot, atan2, min, max } = Math, later = ms => new Promise(r => setTimeout(r, ms)), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export let WORDS = {}; let SEG = [];
 const cut = t => { const out = []; let i = 0, buf = ''; while (i < t.length) { const w = SEG.find(k => t.startsWith(k, i)); if (w) { if (buf) out.push([buf]); buf = ''; out.push([w, 1]); i += w.length; } else buf += t[i++]; } if (buf) out.push([buf]); return out; };
@@ -8830,7 +8880,7 @@ export function initTransit(ctx) {
   const { scene, cam, pos, vel, toast, sfx, say, hush, burst, calm, touch, put, getMode } = ctx, setMode = m => ctx.setMode(m), wheels = () => /^chair$/.test(ctx.wheels?.() || '');
   let rest = 'play', D = null, room = null, here = null, busy = false, was = null, back = null, hidden = null, sit = null, talk = null, tick = 0, plan = null, best_ = null; const good = [0, 0, 0], log = [];
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('tr-bar'), goal = mk('tr-goal'), hop = mk('tr-hop'), dlg = mk('tr-talk'), pad = mk('tr-map'), veil = mk('tr-veil', '<i></i><i></i><b></b>'), cap = initCaption({ say: (t, g) => { log.push(t); if (dlg.hidden) say(t, g); /* while someone is talking to the player an announcement is only written */ }, hush: () => { if (dlg.hidden) hush(); }, sfx });
-  const loaded = fetch('data/transit.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
+  const loaded = fetch('data/transit.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
   const f = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''), ST = c => D.stations[c], ann = (key, o = {}) => ({ zh: f(D.say[key][0], o), en: f(D.say[key][1], o), title: room?.aboard ? D.ui.anntrain : D.ui.ann });
   const tone = up => { sfx.blip?.(up ? 660 : 880); setTimeout(() => sfx.blip?.(up ? 880 : 660), 170); };
   async function curtain(name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', plan ? D.lines[plan.line][2] : '#3a8f8d'); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); try { await mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -8982,11 +9032,11 @@ export function initTransit(ctx) {
   const api = { fine, notes: more_, quit, get active() { return !!here; }, near, blocked, floorAt, update, rideTo, leave: cancel, list: () => [], loaded, caption: cap, get data() { return D; }, cap: dt => { if (!here) cap.update(dt); }, ask: (o, mode) => { rest = mode; open_({ ...o, pick: i => { const L = o.lines[i]; speak(L, () => { rest = 'play'; o.then?.(i); }); } }); } }; Object.defineProperty(api, 'test', { value: { get room() { return room; }, get plan() { return plan; }, get sit() { return sit; }, get busy() { return busy; }, get talk() { return talk; }, log, place, left, OX, OZ, FY, near, finish, turnBack } }); return api;
 }
 
-//@@FILE transit_bus.js?v=12291533
+//@@FILE transit_bus.js?v=12291556
 // Bus 18 with people in it: passengers who sit, stand and hold on, get on at the front and off in the middle, and wait at the three stops.
 // The bus itself, its road and its stops belong to rides.js; this file only adds what is inside. All words are 待审 (data/transit.json).
-import { T, U, MAT, clamp } from '@@J/core.js?v=12291533'; import { Paint, C } from '@@J/singapore.js?v=12291533';
-import { Crowd, cast, doing, standing, PAPA } from '@@J/transit_crowd.js?v=12291533'; import { Signs, text } from '@@J/transit_build.js?v=12291533'; import { periodOf } from '@@J/life.js?v=12291533'; import { notices } from '@@J/transit_fines.js?v=12291533';
+import { T, U, MAT, clamp } from '@@J/core.js?v=12291556'; import { Paint, C } from '@@J/singapore.js?v=12291556';
+import { Crowd, cast, doing, standing, PAPA } from '@@J/transit_crowd.js?v=12291556'; import { Signs, text } from '@@J/transit_build.js?v=12291556'; import { periodOf } from '@@J/life.js?v=12291556'; import { notices } from '@@J/transit_fines.js?v=12291556';
 const { PI, sin, cos, abs, hypot, atan2 } = Math, HOW = { dawn: [8, 4], day: [5, 2], after: [7, 3], dusk: [8, 4], night: [3, 1] }; // people on board (five seats besides the student's), people at each stop
 const SEATS = [[-.82, -3.05], [-.82, -1.95], [-.82, -.85], [-.82, .25, 1], [.82, -3.05]], STAND = [[-.08, -1.72, -.4, -1.4], [.12, .62, -.4, 1.2], [.1, -2.55, .42, -2.18, 1], [-.12, -.42, -.5, -.6, 2]];
 export function initBusFolk({ scene, pos, cam, W, tier, bus, transit, toast }) {
@@ -9021,10 +9071,10 @@ export function initBusFolk({ scene, pos, cam, W, tier, bus, transit, toast }) {
   bus.hook = hook; return { get people() { return L.filter(a => !a.hid); }, get crowd() { return crowd; } };
 }
 
-//@@FILE transit_cityhall.js?v=12291533
+//@@FILE transit_cityhall.js?v=12291556
 // The MRT station one can visit (地铁站): 政府大厦, built from the same parts as the stations of the ride, with other passengers. city.js runs the words and the task.
-import { U, Paint } from '@@J/core.js?v=12291533'; import { station, setLines, HALL, LANES } from '@@J/transit_build.js?v=12291533'; import { Crowd, cast, crowdOf, standing } from '@@J/transit_crowd.js?v=12291533';
-let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=12291533').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
+import { U, Paint } from '@@J/core.js?v=12291556'; import { station, setLines, HALL, LANES } from '@@J/transit_build.js?v=12291556'; import { Crowd, cast, crowdOf, standing } from '@@J/transit_crowd.js?v=12291556';
+let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=12291556').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
 export function cityHall(Stage, d, tier) {
   if (!D) return null; const R = new Stage(null, { under: '#e6e6e0', hemi: ['#ffffff', 2.15], sun: ['#fffaf0', 1.2], fog: ['#cfd6d4', 80, 220] }), st = station(D, { near: 1 }), S = c => D.stations[c], PI = Math.PI; R.g.add(st.g); R.tilt = [0, 0]; R.hide = 1.1;
   st.set(S('NS25'), [{ k: 'C', to: ['NS28', '滨海南码头', 'Marina South Pier'] }, { k: 'D', to: ['EW1', '巴西立', 'Pasir Ris'] }], { C: [S('NS25'), S('NS26'), { ...S('TE20'), codes: ['NS27', 'CC33', 'TE20'] }, { codes: ['NS28'], zh: '滨海南码头', en: 'Marina South Pier', ta: '' }], D: ['EW13', 'EW12', 'EW11', 'EW10'].map(S) }, D.exits.mrt.slice().reverse(), 0, 1);
@@ -9039,10 +9089,10 @@ export function cityHall(Stage, d, tier) {
   R.crowd = () => crowd; R.end = () => { crowd?.dispose(); st.gone(); }; return R;
 }
 
-//@@FILE plantbook.js?v=12291533
+//@@FILE plantbook.js?v=12291556
 // 植物图鉴: stand beside a plant, look closely, answer one question, collect the page. Pictures are drawn from the same shapes as the plants in the world.
-import { T } from '@@J/core.js?v=12291533';
-import { FLORA, SHRUBS, planted } from '@@J/flora.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
+import { FLORA, SHRUBS, planted } from '@@J/flora.js?v=12291556';
 
 const KEY = 'topicatlas3d.plants.v1', PALM = new Set(['royal', 'macarthur', 'coco']);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9052,7 +9102,7 @@ export function initPlantbook(ctx) {
   const { renderer, pos, open, sfx = {}, say, puff, calm, getMode } = ctx, found = {}, book = new Map(), pics = {}; let spots = null, wait = 1, order = [];
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k in o) if (o[k] === 1 || o[k] === 2) found[k] = o[k]; } catch { /* private mode: finds last for this visit */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch { /* as above */ } };
-  const ready = fetch('data/flora.json?v=12291533').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
+  const ready = fetch('data/flora.json?v=12291556').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
   const all = () => { if (!spots && book.size) { spots = []; for (const id of order) for (const [x, z, s] of planted[id] || []) spots.push({ id, x, z, r: SHRUBS.has(id) ? 1.7 : 2 + .45 * s }); } return spots || []; };
   const closest = (reach, ok = () => true) => { let best = null, k = 1; for (const s of all()) { const d = Math.hypot(s.x - pos.x, s.z - pos.z) / (reach || s.r); if (d < k && ok(s)) { k = d; best = s; } } return best; };
   const count = () => order.filter(id => found[id]).length, nearby = r => all().filter(s => Math.hypot(s.x - pos.x, s.z - pos.z) < r);
@@ -9100,12 +9150,12 @@ export function initPlantbook(ctx) {
   };
 }
 
-//@@FILE quests.js?v=12291533
+//@@FILE quests.js?v=12291556
 // 任务本: small inquiries, one picture card and one question each. All words are in data/quests.json, signs that can be read are in data/readables.json.
 // 想一想 (a guess) → 找线索 (go, look, listen, try) → 比一比 (sort and link clues) → 得出结论 (claim, clues, fill in the blanks) → 还想知道什么.
 // 自由探索 / 任务探索 and 只给线索 / 带我去 are the student's choice (设置). A finished question becomes a post in 我的足迹 (js/journal.js).
 // Nothing here asks a student to record, speak or write freely. Kept on this device only; what was finished under an older version stays finished.
-import { T, G, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12291533'; import { sign } from '@@J/skip.js?v=12291533'; import { readable, forget } from '@@J/signread.js?v=12291533'; import { COURT, hoop } from '@@J/props.js?v=12291533'; import { inside as onStage, addWalls, STAGES } from '@@J/farstage.js?v=12291533'; import { draw } from '@@J/farstage_feast.js?v=12291533';
+import { T, G, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12291556'; import { sign } from '@@J/skip.js?v=12291556'; import { readable, forget } from '@@J/signread.js?v=12291556'; import { COURT, hoop } from '@@J/props.js?v=12291556'; import { inside as onStage, addWalls, STAGES } from '@@J/farstage.js?v=12291556'; import { draw } from '@@J/farstage_feast.js?v=12291556';
 
 const KEY = 'topicatlas3d.quests.v1', IKEY = 'topicatlas3d.inquiry.v1', obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9387,21 +9437,21 @@ export function initQuests(ctx) {
   // the topic whose light to follow; '' = nothing in this world to walk to just now
   const goal = () => { const q = now(); if (!q) return lead; const t = goalAt(); if (!t || t.pl) return ''; if (!t.at || there(t.at)) return t.id; const a = area(...t.at), far1 = id => id in STAGES; return a && a !== 'bvss' ? a : onStage(pos.x, pos.z) || far1(t.id) ? '' : t.id; };
   const aim = id => { const t = Q && goalAt(); return t?.at && t.id === id && there(t.at) ? [t.at[0], t.at[1]] : null; };
-  const ready = Promise.all([fetch('data/quests.json?v=12291533').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
+  const ready = Promise.all([fetch('data/quests.json?v=12291556').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
     for (const id of new Set([...Object.keys(D.at), D.on])) if (byId(id) && !D.stamps[id]) { I.q[id] ||= { st: 'new' }; if (id === D.on && !I.on) I.on = id; } if (D.on || Object.keys(D.at).length) { D.on = ''; D.at = {}; save(); } // half-done favours of the older version start from their question
     for (const id in I.q) if (!byId(id)) delete I.q[id]; else { const q = byId(id), s = st(q); for (const k in s.ev) if (!evOf(q, k)) delete s.ev[k]; if (s.st === 'act' && !q.end[s.end]) s.st = 'look'; } if (I.on && (!byId(I.on) || D.stamps[I.on])) I.on = '';
     plan(); for (const q of Q.quests) if (D.stamps[q.id] || D.made[q.id]) build(q); }).catch(e => console.warn('quests', e));
   return { isOpen: id => isOpen(byId(id)), placeOf: id => placeOf(byId(id)), startFrom: id => { const q = byId(id); if (q) { if (I.q[id]?.st === 'look' || I.q[id]?.st === 'act') { begin(q); step()?.go(); } else seek(q, 1); } }, goOn: () => step()?.go(), sceneFor, scened, tagFor, stamped: id => !!D.stamps[id], begun: id => !!I.q[id] || !!D.stamps[id], state: id => { const q = byId(id); return q ? { on: I.on, ...st(q), guide, step: step()?.t || '' } : null; }, begin: id => { const q = byId(id); if (q) { begin(q); talk(q); } }, finished: () => done().length, ready, update, near, spot, aim, thought, marked: n => marks.some(m => m.visible && m.on === n), open: page, page: topic => { const q = Q?.quests.find(q => !q.self && q.by[0] === topic && isOpen(q)); return q ? (I.q[q.id] || D.stamps[q.id] ? notes(q) : one(q), true) : false; }, stageOf: topic => { const q = Q?.quests.find(q => q.by[0] === topic); return q ? stage(q) : -1; }, notes: () => { const q = now(); q ? notes(q) : page(); }, dream: n => Q?.dream[n], get count() { return count(); }, get total() { return Q ? Q.quests.filter(q => !(q.needs && !far(q.needs))).length : 0; }, mission, wild, tabs, wireTabs, done, notesOf: id => notes(byId(id), 1), prints: () => book?.open(), byId, get mode() { return I.mode; }, set mode(v) { I.mode = v === 'free' ? 'free' : 'mission'; save(); }, get help() { return I.help; }, set help(v) { I.help = v === 'guide' ? 'guide' : 'clue'; if (I.help === 'clue') guide = ''; else if (now()) lead1(now()); save(); }, get active() { return now()?.id || null; }, goal, line, hooks, _: { D, get I() { return I; }, get Q() { return Q; }, place, built, npc: man, target, save, where, picOf } };
 }
 
-//@@FILE estate.js?v=12291533
+//@@FILE estate.js?v=12291556
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { reads } from '@@J/signread.js?v=12291533'; import { T, G, MAT, Paint, clamp } from '@@J/core.js?v=12291533';
-import { groundAt, FLAT, PATHS } from '@@J/world.js?v=12291533';
-import { circles, boxes, movers } from '@@J/props.js?v=12291533';
-import { initLod, plain } from '@@J/lod.js?v=12291533';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from '@@J/flats.js?v=12291533'; // every HDB front, back and end wall
+import { reads } from '@@J/signread.js?v=12291556'; import { T, G, MAT, Paint, clamp } from '@@J/core.js?v=12291556';
+import { groundAt, FLAT, PATHS } from '@@J/world.js?v=12291556';
+import { circles, boxes, movers } from '@@J/props.js?v=12291556';
+import { initLod, plain } from '@@J/lod.js?v=12291556';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from '@@J/flats.js?v=12291556'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -9735,11 +9785,11 @@ export function buildEstate({ scene, tier = 'high' }) {
 }
 export { CARDS, Kit, TYPES, K0, FH, VD, run, core, window_ };
 
-//@@FILE atmosphere.js?v=12291533
+//@@FILE atmosphere.js?v=12291556
 // Living air: sun shafts, dust, gusts, wind streaks, carried leaves, cloud shadows, water glitter, dawn mist, golden hour and lamp halos.
 // Everything is anchored in the world or wraps around the player, moves on the GPU, and costs at most five small draw calls.
-import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
-import * as P from '@@J/props.js?v=12291533';
+import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
+import * as P from '@@J/props.js?v=12291556';
 
 const DIR = [.93, .37], SUN = new T.Vector3(22, 42, 24).normalize(); // the same direction as the shadow light in main.js
 let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // own seed, so the rest of the world stays as it was
@@ -9859,11 +9909,11 @@ export function initAtmosphere({ scene, cam, renderer, W, U: u0 = U, tier = 'hig
   return { update, root, get gust() { return gust; }, burst() { want = 1.15; end = (next = U.time.value + 5) ; next += 6; } };
 }
 
-//@@FILE atlasmap.js?v=12291533
+//@@FILE atlasmap.js?v=12291556
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from '@@J/ports.js?v=12291533';
+import * as Ports from '@@J/ports.js?v=12291556';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -9882,10 +9932,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12291533').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=12291556').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -10109,12 +10159,12 @@ export function initAtlasMap(ctx) {
   return api = { open, ready, whereAmI, go, travelTo, toTopic, port: id => { fromPort = id; return open(); } }; // port: the map of what can be reached from one port
 }
 
-//@@FILE singapore.js?v=12291533
+//@@FILE singapore.js?v=12291556
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { PLAY, FIT, TOWERS, drawPlay, drawFit, drawTower } from '@@J/playground_kit.js?v=12291533';
-import { reads } from '@@J/signread.js?v=12291533'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from '@@J/core.js?v=12291533';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from '@@J/world.js?v=12291533';
-import { circles, boxes, movers } from '@@J/props.js?v=12291533'; import { onRoad } from '@@J/solid.js?v=12291533'; import { buildRoad } from '@@J/road.js?v=12291533'; import { buildBridgeLifts } from '@@J/bridge_lift.js?v=12291533'; import { buildTownland } from '@@J/townland.js?v=12291533'; import { buildCanal, buildGreens } from '@@J/canal.js?v=12291533';
+import { PLAY, FIT, TOWERS, drawPlay, drawFit, drawTower } from '@@J/playground_kit.js?v=12291556';
+import { reads } from '@@J/signread.js?v=12291556'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from '@@J/core.js?v=12291556';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from '@@J/world.js?v=12291556';
+import { circles, boxes, movers } from '@@J/props.js?v=12291556'; import { onRoad } from '@@J/solid.js?v=12291556'; import { buildRoad } from '@@J/road.js?v=12291556'; import { buildBridgeLifts } from '@@J/bridge_lift.js?v=12291556'; import { buildTownland } from '@@J/townland.js?v=12291556'; import { buildCanal, buildGreens } from '@@J/canal.js?v=12291556';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -10353,10 +10403,10 @@ function parkCorners(scene) {
   for (const [x, z] of [[58, -47], [106, -45]]) place(scene, x, z, p => { p.q('#d8cdb8', 0, -.4, 0, 5, .46, 4); for (const a of [-1, 1]) for (const b of [-1, 1]) { p.q(C.wood, a * 2, 0, b * 1.5, .2, 2.7, .2); circles.push([a * 2, b * 1.5, .2]); } for (const s of [-1, 1]) p.add(rbox(5.6, .16, 2.7, .05), s > 0 ? C.teal : '#4aa79f', [0, 3.05, s * 1.15], { r: [s * .38, 0, 0] }); for (const s of [-.9, .9]) { p.q('#a8693f', s, .42, -.9, 1.6, .09, .5); for (const e of [-.6, .6]) p.q('#8d877b', s + e, .06, -.9, .12, .38, .42); } boxes.push([-1.8, 1.8, -1.2, -.6]); });
 }
 
-//@@FILE bvss_kit.js?v=12291533
+//@@FILE bvss_kit.js?v=12291556
 // Tools for building the school campus (js/bvss.js): boxes and shapes gathered by place, one sheet of painted signs,
 // a ground that knows grass from tiles, and exact solid boxes for walking, sitting and the camera.
-import { T, U, G, Paint, MAT, soft, clamp } from '@@J/core.js?v=12291533';
+import { T, U, G, Paint, MAT, soft, clamp } from '@@J/core.js?v=12291556';
 
 export const OX = -1100, FY = 1; // where the campus stands, far beyond the main land; and the height of its ground
 const { sin, cos, PI, abs, min, max, floor, ceil, hypot } = Math;
@@ -10508,18 +10558,18 @@ export function shadePicture(trees, walls, touch = []) {
   const t = new T.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; return t;
 }
 
-//@@FILE lights.js?v=12291533
+//@@FILE lights.js?v=12291556
 // Singapore after dark. Real lamp posts for each kind of way, light that falls on ground, walls, trees and people,
 // HDB corridors and void decks, homes that light up and go dark at their own times, far towns, and light on water.
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from '@@J/world.js?v=12291533'; 
-import { circles, boxes, drums, lamps as lanterns } from '@@J/props.js?v=12291533';
-import { DOORS } from '@@J/singapore.js?v=12291533';
-import { SITES, FH, VD } from '@@J/estate.js?v=12291533';
-import { NIGHT } from '@@J/flats.js?v=12291533'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from '@@J/world.js?v=12291556'; 
+import { circles, boxes, drums, lamps as lanterns } from '@@J/props.js?v=12291556';
+import { DOORS } from '@@J/singapore.js?v=12291556';
+import { SITES, FH, VD } from '@@J/estate.js?v=12291556';
+import { NIGHT } from '@@J/flats.js?v=12291556'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -10748,10 +10798,10 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
   return api;
 }
 
-//@@FILE face2.js?v=12291533
+//@@FILE face2.js?v=12291556
 // The player's painted face. Six eye styles and four eyebrow styles, open to everyone; nose and mouth are fixed for now.
 // Every style sits on the same measured place, so any mix keeps the proportions of the drawing. One picture (atlas) for all of them; one small mesh per face.
-import { T, lerp, clamp, smooth } from '@@J/core.js?v=12291533';
+import { T, lerp, clamp, smooth } from '@@J/core.js?v=12291556';
 const COLS = 8, ROWS = 11, Q = 192, INK = '#2b1b17', IRIS = '#543c32', RIM = '#32211b', BROW = 8, LIPS = 9, PLAIN = 6; let tex = null;
 export const EYE_N = 6, BROW_N = 4;
 // Style 0 is the approved drawing's own eye: dark, slightly oval, one light, no white. The others have a round iris under a lash line, with white only at the two sides, never below.
@@ -10822,7 +10872,7 @@ export class Face2 {
   }
 }
 
-//@@FILE yunfan.js?v=12291533
+//@@FILE yunfan.js?v=12291556
 // 云帆, the player: a boy or a girl on one shared body (models/yunfan.glb), with a face of their own (face2.js).
 export const TOWN_LIKE_YUNFAN = true; // everybody in the town has 云帆's body and face for now (owner, 27 Dec 2026); false: the town's own figures again
 export const YUNFAN_MODEL = true; // false: the player is an ordinary figure again, as before. The same happens by itself if the file cannot be loaded
@@ -10835,7 +10885,7 @@ export const YHAIR = { crop: 'ycrop', bob: 'ybob' }, YHAIR2 = { bun: 'ytopbun', 
 export const YHAIRC = '#6b4c40'; // warm dark brown as it looks in the drawing, after the game's light
 export const YHEAD = 1.105; // size of the head: with it the head is about a third of the whole height, as in the concept art
 
-//@@FILE dresscode.js?v=12291533
+//@@FILE dresscode.js?v=12291556
 // Who may wear what. One table for the wardrobe, its pictures, 随机, 撤销, saved outfits, old saves, the start card and every townsperson.
 // who: 'b' or 'g'. Nothing that is not allowed is ever listed. Change a rule here and it changes everywhere.
 const GIRL = ['qipao', 'saree', 'kebaya', 'baju', 'cheong', 'dress', 'dance'], BOY = ['melayu', 'kurta', 'tang']; // clothes cut for women, clothes cut for men; every other top is for both
@@ -10882,11 +10932,11 @@ export function fixPerson(a, fem, h = 0) {
 // with a tudong only the face and the hands are seen (owner, 27 Dec 2026): long sleeves (inner sleeves under a short-sleeved uniform, see figure.js), skirt or trousers to the ankle, socks and closed shoes
 export function modest(a) { if (a.hat !== 'scarf') return a; if (/^(dress|qipao|saree|dance|basket|cheong|kurta|uniform|pe)$/.test(a.outfit)) a.outfit = 'baju'; if (a.outfit === 'baju' || a.outfit === 'kebaya') a.bottom = 'long'; else if (a.bottom !== 'long') a.bottom = 'trousers'; if (!a.unshod) { a.shoes = 'sneaker'; a.socks = 'ankle'; a.sockC = a.lowC; } return a; }
 
-//@@FILE playground_kit.js?v=12291533
+//@@FILE playground_kit.js?v=12291556
 // What stands in the playgrounds and the fitness corner: positions, still shapes, and the parts that move.
 // Heights and positions are measured from the middle of each ground. js/singapore.js and js/props.js draw the still shapes with their own places,
 // so they join the scenery they stand in; js/playground.js moves the rest. Looks studied from HDB and NParks playgrounds, nothing copied.
-import { T, G, Paint, clamp, lerp } from '@@J/core.js?v=12291533';
+import { T, G, Paint, clamp, lerp } from '@@J/core.js?v=12291556';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const F = .08; // top of the rubber floor
 const Y = '#f7c04a', R = '#e2604d', B = '#3c7ec0', GR = '#7ccb5c', T1 = '#3fb3ac', OR = '#f0836a', ST = '#c9d2d4', DK = '#4d5a58', WH = '#fffaf0', FB = '#2f7fb0';
@@ -11012,11 +11062,11 @@ export const PARTS = {
 export function rigOf(parts, mat) { const names = Object.keys(parts), P = [], N = [], C = [], SI = [], SW = [], bones = [], root = new T.Group(), at = {}; names.forEach((n, i) => { const p = new Paint(); parts[n].draw(p); for (const v of p.p) P.push(v); for (const v of p.n) N.push(v); for (const v of p.c) C.push(v); for (let k = p.p.length / 3; k--;) { SI.push(i, 0, 0, 0); SW.push(1, 0, 0, 0); } const b = new T.Bone(); b.position.set(...parts[n].at); b.userData.at = parts[n].at; root.add(b); bones.push(b); at[n] = b; });
   const g = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); g.setAttribute('position', f(P, 3)); g.setAttribute('normal', f(N, 3)); g.setAttribute('color', f(C, 3)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); g.setAttribute('skinWeight', f(SW, 4)); const m = new T.SkinnedMesh(g, mat); m.bind(new T.Skeleton(bones, bones.map(() => new T.Matrix4())), new T.Matrix4()); m.castShadow = m.receiveShadow = true; root.add(m); return { root, mesh: m, at }; }
 
-//@@FILE flora.js?v=12291533
+//@@FILE flora.js?v=12291556
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from '@@J/core.js?v=12291533';
-import { G, Paint } from '@@J/singapore.js?v=12291533';
+import { T, clamp, smooth, lerp } from '@@J/core.js?v=12291556';
+import { G, Paint } from '@@J/singapore.js?v=12291556';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');
@@ -11154,12 +11204,12 @@ export const KEEP_CLEAR = [[63, 69, -11, 15]];
 export const planted = {}; // kind -> [[x, z, size]], filled by plantTrees; use it to find the nearest real specimen
 export const nearestPlant = (id, x, z) => (planted[id] || []).reduce((b, t) => { const d = hypot(t[0] - x, t[1] - z); return !b || d < b.d ? { x: t[0], z: t[1], s: t[2], d } : b; }, null);
 
-//@@FILE schoolsign.js?v=12291533
+//@@FILE schoolsign.js?v=12291556
 // the school's name wall at the gate, after the owner's own video (28 Dec 2026): taupe wall, cream panel,
 // four white strips with the name in Malay, Chinese, Tamil and English, and the round crest at the end.
 // The lettering is a picture (art/gate-sign.webp), so the Tamil looks the same on every device. The crest is the school's own file, unaltered.
-import { T, Paint, MAT } from '@@J/core.js?v=12291533';
-const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, '@@J/schoolsign.js?v=12291533').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
+import { T, Paint, MAT } from '@@J/core.js?v=12291556';
+const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, '@@J/schoolsign.js?v=12291556').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
 export function nameWall({ w = 7.2, h = 2.5, k = 1 } = {}) { // stands on y 0, faces +z
   const g = new T.Group(), p = new Paint(), pw = 5.3 * k, ph = 2.02 * k, px = w / 2 - pw / 2 - .22 * k, py = .22 + ph / 2; g.name = 'nameWall';
   p.box('#a8958b', 0, -.4, 0, w, h + .4, .34, .03); p.box('#e6dfcc', px, py - ph / 2 - .06, .2, pw + .12, ph + .12, .1, .02); p.box('#b9ab9f', 0, h, 0, w + .06, .07, .4, .02);
@@ -11168,43 +11218,10 @@ export function nameWall({ w = 7.2, h = 2.5, k = 1 } = {}) { // stands on y 0, f
   return g;
 }
 
-//@@FILE schoolbanners.js?v=12291533
-// the long banners on the two blocks round the Parade Square, and the school flag (owner's photos and request, 29 Dec 2026).
-// The real design and themes; objects in place of the portraits: no real names, faces or achievements in a public game.
-import { T, soft } from '@@J/core.js?v=12291533';
-const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, '@@J/schoolbanners.js?v=12291533').href;
-//            theme in the words of the real banners                       strip              picture
-const LIST = [[['Women in', 'STEM', 'Leadership'], 'ADAPTIVE LEARNER', 0], [['Animal', 'Welfare', 'Advocacy'], 'ETHICAL CHANGEMAKER', 1], [['Business that', 'Supports', 'Communities'], 'CARING LEADER', 2], [['Sustainability', 'and Green', 'Finance'], 'ETHICAL CHANGEMAKER', 3], [['Science and', 'Research'], 'ADAPTIVE LEARNER', 4], [['Digital', 'Service', 'Innovation'], 'ADAPTIVE LEARNER', 5], [['Healthcare and', 'Emergency', 'Response'], 'CARING LEADER', 6]];
-const load = f => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url(f); });
-function paint(g, [theme, strip, k], crest, objects) {
-  const F = (q, w = 700) => `${w} ${q}px "Noto Sans SC","PingFang SC",sans-serif`; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 8; y < 150; y += 9) for (let x = 100; x < 190; x += 9) g.fillRect(x, y, 2, 2);
-  // gold at the upper right, a white sweep, then green behind the picture
-  g.fillStyle = SHELL; g.beginPath(); g.moveTo(W, -6); g.bezierCurveTo(W * .74, 40, W * .84, 142, -4, 184); g.lineTo(-4, 290); g.lineTo(W, 290); g.fill();
-  g.fillStyle = GOLD; g.beginPath(); g.moveTo(W, 2); g.bezierCurveTo(W * .82, 48, W * .9, 140, W * .5, 176); g.lineTo(W * .5, 290); g.lineTo(W, 290); g.fill();
-  g.fillStyle = GREEN; g.beginPath(); g.ellipse(W * .5, 262, W * .46, 104, 0, 0, 7); g.fill();
-  if (objects) { const s = objects.height / 2; g.drawImage(objects, (k % 4) * s, (k >> 2) * s, s, s, W * .5 - 74, 138, 148, 148); }
-  // the navy half, with a gold line on top
-  g.fillStyle = GOLD; g.beginPath(); g.moveTo(-4, 276); g.quadraticCurveTo(W * .5, 258, W + 4, 288); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill(); g.fillStyle = NAVY; g.beginPath(); g.moveTo(-4, 281); g.quadraticCurveTo(W * .5, 263, W + 4, 293); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill();
-  if (crest) g.drawImage(crest, 12, 10, 48, 48); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = SHELL; g.font = F(21); theme.forEach((t, i) => g.fillText(t, 14, 82 + i * 23, 168));
-  g.font = F(38, 900); g.fillText('百德校友', 16, 336); g.fillStyle = GOLD; g.fillRect(17, 350, 48, 4);
-  g.fillStyle = SHELL; g.beginPath(); g.moveTo(-4, 392); g.lineTo(W + 4, 392); g.lineTo(W + 4, 430); g.quadraticCurveTo(W - 4, H - 6, W - 60, H - 5); g.lineTo(-4, H - 5); g.fill(); g.fillStyle = GREEN; g.beginPath(); g.moveTo(W, 438); g.quadraticCurveTo(W - 10, H - 5, W - 58, H); g.lineTo(W, H); g.fill();
-  g.fillStyle = NAVY; g.font = F(24, 900); strip.split(' ').forEach((t, i) => g.fillText(t, 20, 420 + i * 27, W - 60)); g.restore(); }
-/* spots: [x, y (top), z, turn] in the place of root; w is the width of one banner */
-export function hangBanners(root, spots, w = 2.5) { const c = document.createElement('canvas'); c.width = W * 4; c.height = H * 2; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
-  const draw = (a, b) => { LIST.forEach((o, i) => { g.save(); g.translate((i % 4) * W, (i >> 2) * H); paint(g, o, a, b); g.restore(); }); t.needsUpdate = true; }; draw();
-  Promise.all([load('bvss-crest.webp'), load('school-banners.webp'), document.fonts?.load?.('900 38px "Noto Sans SC"', '百德校友').catch(() => { })]).then(([a, b]) => draw(a, b));
-  const mat = new T.MeshLambertMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .16, side: T.DoubleSide }), steel = new T.MeshLambertMaterial({ color: '#c9ced0' }), h = w * H / W, group = new T.Group(), P = [], N = [], U0 = [], I = [];
-  spots.forEach(([x, y, z, r], i) => { const n = P.length / 3, cs = Math.cos(r), sn = Math.sin(r), u = (i % 4) / 4, v = 1 - (i >> 2) / 2; for (const [a, b, p, q] of [[-1, 0, 0, 0], [1, 0, 1, 0], [1, -1, 1, 1], [-1, -1, 0, 1]]) { P.push(x + a * w / 2 * cs, y + b * h, z - a * w / 2 * sn); N.push(sn, 0, cs); U0.push(u + p / 4 * .999, v - q / 2 * .999); } I.push(n, n + 2, n + 1, n, n + 3, n + 2);
-    for (const b of [0, -1]) { const s = new T.Mesh(new T.CylinderGeometry(.035, .035, w + .16, 10), steel); s.rotation.set(0, r, Math.PI / 2, 'YXZ'); s.position.set(x, y + b * h, z); group.add(s); } for (const a of [-.42, .42]) { const s = new T.Mesh(new T.CylinderGeometry(.012, .012, 1.1, 6), steel); s.position.set(x + a * w * cs, y + .55, z - a * w * sn); group.add(s); } });
-  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U0, 2)); geo.setIndex(I); const m = new T.Mesh(geo, mat); m.name = 'alumni banners'; group.add(m); root.add(group); group.updateMatrixWorld(true); return group; }
-/* the school flag: yellow with the school's own crest */
-export function schoolFlag() { const c = document.createElement('canvas'); c.width = 256; c.height = 171; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; g.fillStyle = '#f2df4e'; g.fillRect(0, 0, 256, 171); load('bvss-crest.webp').then(i => { if (i) { g.drawImage(i, 68, 25, 120, 120); t.needsUpdate = true; } }); return t; }
-
-//@@FILE figure.js?v=12291533
+//@@FILE figure.js?v=12291556
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from '@@J/core.js?v=12291533'; import * as WR from '@@J/wear.js?v=12291533'; import { Face2, paint, SPOT } from '@@J/face2.js?v=12291533'; import { tudong, sculpted, styleOf } from '@@J/tudong.js?v=12291533'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from '@@J/yunfan.js?v=12291533'; import { makeFit } from '@@J/fit.js?v=12291533'; import { makeSwing, weigh } from '@@J/swing.js?v=12291533';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from '@@J/core.js?v=12291556'; import * as WR from '@@J/wear.js?v=12291556'; import { Face2, paint, SPOT } from '@@J/face2.js?v=12291556'; import { tudong, sculpted, styleOf } from '@@J/tudong.js?v=12291556'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from '@@J/yunfan.js?v=12291556'; import { makeFit } from '@@J/fit.js?v=12291556'; import { makeSwing, weigh } from '@@J/swing.js?v=12291556';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
@@ -11221,13 +11238,13 @@ const readGlb = async url => { url = new URL(url, location.href); { const m = MO
   return { parts, X };
 };
 // figures.glb: heads, bodies and everyday clothes. wear/town.glb: the simpler shapes of what the townspeople wear. Everything else comes when somebody puts it on
-export const loadFigures = (url = new URL('../models/figures.glb', '@@J/figure.js?v=12291533')) => wait ||= (async () => {
-  const [{ parts, X }, town, yf] = await Promise.all([readGlb(url), readGlb(new URL('../models/wear/town.glb', '@@J/figure.js?v=12291533')).catch(() => null), YUNFAN_MODEL ? readGlb(new URL('../models/yunfan.glb', '@@J/figure.js?v=12291533')).catch(e => { console.warn('yunfan', e.message); return null; }) : null]); if (town) for (const n in town.parts) parts[n] ||= town.parts[n];
+export const loadFigures = (url = new URL('../models/figures.glb', '@@J/figure.js?v=12291556')) => wait ||= (async () => {
+  const [{ parts, X }, town, yf] = await Promise.all([readGlb(url), readGlb(new URL('../models/wear/town.glb', '@@J/figure.js?v=12291556')).catch(() => null), YUNFAN_MODEL ? readGlb(new URL('../models/yunfan.glb', '@@J/figure.js?v=12291556')).catch(e => { console.warn('yunfan', e.message); return null; }) : null]); if (town) for (const n in town.parts) parts[n] ||= town.parts[n];
   LIB = { parts, X, BONES: X.bones }; if (yf) try { yf.X.skin = (x, y) => skinZ(x, y, yf.X); LIB.Y = { ...yf, fit: makeFit(yf.X, X, skinZ) }; } catch (e) { console.warn('yunfan', e); } /* Y: the player's own body and uniform; without it the player is an ordinary figure as before */
   for (const f of subs.splice(0)) try { f(); } catch (e) { console.warn('figures', e); } return LIB;
 })();
 export const has = name => !!LIB?.parts[name];
-const files = new Map(), wearFile = f => { const own = f.startsWith('yunfan_'); if (!files.has(f)) files.set(f, readGlb(new URL(own ? `../models/${f}.glb` : `../models/wear/${f}.glb`, '@@J/figure.js?v=12291533')).then(q => { Object.assign(own ? LIB.Y.parts : LIB.parts, q.parts); return true; }, e => { files.delete(f); console.warn('wear', f, e.message); return false; })); return files.get(f); };
+const files = new Map(), wearFile = f => { const own = f.startsWith('yunfan_'); if (!files.has(f)) files.set(f, readGlb(new URL(own ? `../models/${f}.glb` : `../models/wear/${f}.glb`, '@@J/figure.js?v=12291556')).then(q => { Object.assign(own ? LIB.Y.parts : LIB.parts, q.parts); return true; }, e => { files.delete(f); console.warn('wear', f, e.message); return false; })); return files.get(f); };
 // which files are still missing for this avatar; and a promise that they are here
 export const missingFor = a => { if (!LIB) return []; const need = new Set(); dress({ ...a }, { skin: '#fff', hair: '#000', top: '#fff', low: '#fff', shoe: '#fff', sock: '#fff', bag: '#fff' }, need, true, a.who ? LIB.Y : null); return [...need]; }, needWear = a => Promise.all(missingFor(a).map(wearFile));
 
@@ -11242,7 +11259,7 @@ const GLOW = `
     vec3 day_ = a_ * lit_ + a_ * vec3(.42,.28,.2) * e_ * e_ * e_ + vec3(.032) * sh_ * pow(max(dot(reflect(-l_, n_), v_), 0.), 12.); if (vS.x > .02) day_ += (a_ * 1.5 + .05) * vec3(1.,.86,.74) * (.85 + .4 * st_) * sh_ * pow(clamp(1. - abs(dot(n_, normalize(l_ + v_)) - .93) * 5., 0., 1.), 2.) * .55;
     outgoingLight = mix(day_, outgoingLight, uNight * .85); outgoingLight = cloudy(outgoingLight, vWp.xz); }
   #endif`;
-const CREST = { value: null }, CREST_ON = { value: 0 }; export const crest = () => { if (CREST.value.image.width > 1 || crest.asked) return; crest.asked = 1; new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/figure.js?v=12291533').href, t => { t.colorSpace = T.SRGBColorSpace; t.premultiplyAlpha = true; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; CREST.value = t; CREST_ON.value = 1; }, undefined, () => { crest.asked = 0; }); }; { const t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; CREST.value = t; } // the school crest is fetched when somebody first wears the uniform
+const CREST = { value: null }, CREST_ON = { value: 0 }; export const crest = () => { if (CREST.value.image.width > 1 || crest.asked) return; crest.asked = 1; new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/figure.js?v=12291556').href, t => { t.colorSpace = T.SRGBColorSpace; t.premultiplyAlpha = true; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; CREST.value = t; CREST_ON.value = 1; }, undefined, () => { crest.asked = 0; }); }; { const t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; CREST.value = t; } // the school crest is fetched when somebody first wears the uniform
 const vinyl = (key, base) => { const m = patch(new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0, ...base }), { face: 1, fig: key }), f = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { f(s, r); if (key === 1) { s.uniforms.uCrest = CREST; s.uniforms.uCrestOn = CREST_ON; } s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aStrand; varying vec2 vS;' + (key === 1 ? '\nattribute vec4 aCloth; attribute vec3 aCol2; varying vec4 vCl; varying vec3 vC2;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = aStrand;' + (key === 1 ? WR.PAT_BEGIN : '')); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vS;' + (key === 1 ? WR.PAT_HEAD : '')).replace('#include <color_fragment>', '#include <color_fragment>' + (key === 1 ? '\nif (vCl.x > .5) diffuseColor.rgb = pattern_(diffuseColor.rgb);' : '')).replace('outgoingLight = lookTone(outgoingLight);', GLOW + '\noutgoingLight = lookTone(outgoingLight);'); }; return m; };
 
 /* ---------- the painted face ---------- */
@@ -11487,7 +11504,7 @@ function move(me, { o, a, h, packed, tail, bag, tailK, girth, stoop, held, foot,
   };
 }
 
-//@@FILE kerb.js?v=12291533
+//@@FILE kerb.js?v=12291556
 // The kerb rule, for any street in the game: nobody stands on the road except on a crossing.
 // makeKerb({ road, cross, ground }) is pure arithmetic: no scene, no pictures, nothing kept. js/traffic.js uses it for the town road;
 // a street that is built on arrival (js/heritage.js, js/chapter3.js, js/journeys.js) can make its own. See docs/roads_integration.md.
@@ -11519,11 +11536,11 @@ export function streetKerb(roads, crossings) {
   return makeKerb({ road, cross });
 }
 
-//@@FILE townplan.js?v=12291533
+//@@FILE townplan.js?v=12291556
 // The plan of the town around the walking area: where the roads, the MRT line and the hill are. Pure arithmetic: no scene, nothing drawn.
 // js/townland.js draws it; js/traffic.js gives these roads to the one kerb rule, so nobody can ever stand on them.
-import { T, WORLD } from '@@J/core.js?v=12291533';
-import { noise } from '@@J/world.js?v=12291533';
+import { T, WORLD } from '@@J/core.js?v=12291556';
+import { noise } from '@@J/world.js?v=12291556';
 const { hypot, min, max } = Math; export const Y0 = 1.3, REACH = 330;
 export const curve = (L, shut) => { const c = new T.CatmullRomCurve3(L.map(a => new T.Vector3(a[0], a[2] ?? 0, a[1])), shut, 'centripetal'); c.arcLengthDivisions = 600; return c; };
 
@@ -11544,10 +11561,10 @@ export const railAt = (x, z) => nearPts(LP, x, z);
 export const farY = (x, z) => { const a = (x + 48) / 92, b = (z + 190) / 56, r = Math.sqrt(a * a + b * b); if (r >= 1) return Y0; const k = 1 - r * r; return Y0 + k * k * (3 - 2 * k) * (36 + 9 * (noise(x * .035, z * .035) - .5)); };
 export const inWorld = (x, z) => x > WORLD.x0 && x < WORLD.x0 + WORLD.w && z > WORLD.z0 && z < WORLD.z0 + WORLD.d;
 
-//@@FILE carkit.js?v=12291533
+//@@FILE carkit.js?v=12291556
 // Cars with real, see-through windows: an open shell (bonnet, sides, roof on thin pillars), seats inside, and the panes as a mesh of their own.
 // The front is +z, the left side is +x. Used by js/traffic.js (the town) and js/journeys.js (the ride in a private-hire car).
-import { T, G, Paint, soft } from '@@J/core.js?v=12291533';
+import { T, G, Paint, soft } from '@@J/core.js?v=12291556';
 const { PI } = Math;
 let pane; export const paneMat = () => pane ||= soft({ plain: 1 }, { transparent: true, opacity: .24, depthWrite: false, side: T.DoubleSide });
 export const TOWN = { w: 1.72, l: 3.9, sill: .82, roof: 1.36, a0: .95, a1: .4, b: -.32, c1: -1.0, c0: -1.35, floor: .3 }, RIDE = { w: 2.12, l: 4.9, sill: 1.02, roof: 2.02, a0: 1.2, a1: .62, b: -.42, c1: -1.42, c0: -1.78, floor: .34 };
@@ -11586,13 +11603,13 @@ export function vanShell(p, g, c, i = 0) {
   box(p, c, 0, 1.84, .76, 1.64, .09, .72, .04); quad(g, [-.84, 1.05, 1.58], [.84, 1.05, 1.58], [.77, 1.8, 1.04], [-.77, 1.8, 1.04]); box(p, '#4d6068', 0, 1.44, -2.19, 1.3, .44, .04, .01);
   p.add(G.torus(1, .14), '#3a3638', [-.42, 1.05, 1.24], { s: [.16, .16, .16], r: [-.6, 0, 0], j: 0 }); driverIn(p, { floor: .5 }, { q: .42, zs: .82 }, i); }
 
-//@@FILE farbay.js?v=12291533
+//@@FILE farbay.js?v=12291556
 // Four topics that need the sea or the city, on stages of their own (js/farstage.js walks them): 相约狮城, 心系家园, 情牵小红点, 创新与改变.
 // The topic things in the middle come from js/props.js (LANDMARK); everything round them is drawn here, on the first visit.
-import { T, MAT } from '@@J/core.js?v=12291533';
-import { LANDMARK, circles, boxes } from '@@J/props.js?v=12291533';
-import { G, Paint, C, supertree, durian } from '@@J/singapore.js?v=12291533';
-import { FLORA } from '@@J/flora.js?v=12291533';
+import { T, MAT } from '@@J/core.js?v=12291556';
+import { LANDMARK, circles, boxes } from '@@J/props.js?v=12291556';
+import { G, Paint, C, supertree, durian } from '@@J/singapore.js?v=12291556';
+import { FLORA } from '@@J/flora.js?v=12291556';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs;
 
 export function bayStages({ bx, many, seaMat, cargo, board }) {
@@ -11628,7 +11645,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       /* the platform of the lion, out over the water */
       p.box('#d9ccb4', L[0] + .9, -3.2, L[2], 7.6, 3.6, 5.6, .12).box('#efe6d4', L[0] + .9, .36, L[2], 7.2, .08, 5.2, .03); for (let i = 0; i < 4; i++) p.cyl('#a99c86', L[0] + 1.6 + i % 2 * 2.4, -5, L[2] + (i > 1 ? 1.9 : -1.9), .34, .34, 2.4, {}, 10);
       { const cub = [-7.4, .3, -5.4]; p.cyl('#e9dfca', cub[0], 0, cub[2], 1.36, 1.3, .36, {}, 26).cyl('#5fb6cf', cub[0], .3, cub[2], 1.18, 1.18, .07, {}, 26); for (let i = 0; i < 9; i++) { const a = -1.1 + i * .275; p.ball(i % 3 ? '#5fa35d' : '#7dbb63', cub[0] + cos(a) * 1.5, .24, cub[2] + sin(a) * 1.5, [.34, .32, .34], { grad: [.7, 1.2] }, 1); }
-        import('@@J/merlion.js?v=12291533').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
+        import('@@J/merlion.js?v=12291556').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* the viewing pier */
       bx(p, '#c99a68', 11, -.3, 8, 16, .33, 5, { grad: [.96, 1] }); for (let i = 0; i < 26; i++) bx(p, '#a97c4f', 3.3 + i * .62, .031, 8, .05, .004, 5, { grad: [1, 1] }); bx(p, '#a57a50', 11, -.62, 8, 16, .34, 4.6); for (const x of [5, 9.6, 14.2, 18.4]) for (const z of [6, 10]) p.cyl('#b7a68d', x, -5, z, .26, .26, 4.5, {}, 9);
@@ -11685,7 +11702,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       land(b, 0, 74, 460, 94, '#cfc6b2'); bx(b, '#7e8283', 0, 0, 36, 420, .03, 10, { grad: [1, 1] }); for (let i = -20; i < 21; i++) bx(b, '#f3ecd6', i * 9, .03, 36, 3, .01, .16, { grad: [1, 1] }); bx(b, '#a9c784', 0, 0, 46, 300, .05, 8, { grad: [1, 1] }); plants(R, 'rain', Array.from({ length: 10 }, (_, i) => [-66 + i * 14.6, 45.5, 1.05])); city(R, -120, 130, 98, 17, 34, 120, 9);
       /* left: the business towers along the bay, then the lion at the river mouth */
       land(b, -122, 0, 150, 150, '#cfc6b2'); city(R, -160, -72, 24, 6, 60, 130, 5); city(R, -170, -74, -22, 7, 50, 120, 19); plants(R, 'rain', [[-52, 12, 1.2], [-52, -4, 1.2], [-52, -20, 1.2], [-52, -36, 1.2], [-52, -52, 1.2]]); land(b, -112, -106, 92, 64, '#d8ccb6'); bx(b, '#8fb9c8', -98, .2, -104, 7, 6, 46); bx(b, '#d8cfbe', -97, 6.2, -104, 9, .6, 48); city(R, -156, -112, -88, 5, 40, 104, 31);
-      import('@@J/merlion.js?v=12291533').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
+      import('@@J/merlion.js?v=12291556').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* across the water: the two spiny domes, a long green bank, the wheel */
       land(b, 10, -200, 300, 90); bx(b, '#a9c784', 10, 0, -159, 260, .05, 8, { grad: [1, 1] }); domes(R, -22, -166, 2.7, .1); plants(R, 'rain', Array.from({ length: 12 }, (_, i) => [2 + i * 9.4, -160 - i % 2 * 3, 1.4])); wheel(R, 78, 3, -168, 3, -.25); city(R, -110, 140, -206, 15, 24, 80, 77);
@@ -11782,11 +11799,11 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
   };
 }
 
-//@@FILE farstage_feast.js?v=12291533
+//@@FILE farstage_feast.js?v=12291556
 // 为什么华人喜欢“圆”？: a wedding dinner in 如意酒店 (a hotel ballroom on 乌节路), one indoor stage of js/farstage.js (place: 1, no topic). Words: data/farstage.json (places.feast), data/quests.json (round).
 // The stages of js/farstage_water.js are joined here, so farstage.js and quests.js ask one module for every place without a topic.
-import { T, G, Paint, MAT, smooth } from '@@J/core.js?v=12291533';
-import * as Water from '@@J/farstage_water.js?v=12291533'; import { Crowd } from '@@J/transit_crowd.js?v=12291533';
+import { T, G, Paint, MAT, smooth } from '@@J/core.js?v=12291556';
+import * as Water from '@@J/farstage_water.js?v=12291556'; import { Crowd } from '@@J/transit_crowd.js?v=12291556';
 const { PI, sin, cos, hypot, min } = Math, flat = { grad: [1, 1] }, RED = '#b8352c', DEEP = '#8f2a24', GOLD = '#e9b949', CREAM = '#fff6e4', WOOD = '#8a5a3c', INK = '#4a3a33';
 const TABLES = [[-9.3, -7.2], [-4.3, -7.2], [4.3, -7.2], [9.3, -7.2], [-9.3, -2.2], [-4.3, -2.2], [4.3, -2.2], [9.3, -2.2], [-4.3, 2.8], [4.3, 2.8]], CHAIRS = 8, SEAT = 1.42, HIGH = 4.9;
 // a round table with its chairs is three flat boxes, close to an eight-sided shape: no corner to be stuck in
@@ -11873,15 +11890,15 @@ export const BUILD = { ...Water.BUILD,
   }
 };
 
-//@@FILE beacon.js?v=12291533
+//@@FILE beacon.js?v=12291556
 // The one look for "come here": a bright ring that pulses, a soft column of light, a bouncing arrow, and arrows on the floor that lead there.
 // Any module can use it:
-//   import { makeMarker } from '@@J/beacon.js?v=12291533';
+//   import { makeMarker } from '@@J/beacon.js?v=12291556';
 //   const m = makeMarker(); scene.add(m.g);
 //   m.set(x, y, z, { r: 1.2, path: [[x, z, y], ...] });   world places; without a path nothing is drawn on the floor; m.hide() takes it away
 //   m.update(dt, { x: pos.x, z: pos.z, strong: idle > 10, calm });   every frame
 // Two draw calls while it shows (one when there is no path). calm keeps a steady glow with nothing moving. drop(x, z) may lower it on a curved world.
-import { T } from '@@J/core.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
 
 const COL = `uniform float t, strong, still, up; uniform vec3 c1, c2;`;
 export function makeMarker({ color = '#ffc53d', hot = '#ff7a3d', arrow = true, max = 12, gap = 1.25, drop = () => 0 } = {}) {
@@ -11909,14 +11926,14 @@ export function makeMarker({ color = '#ffc53d', hot = '#ff7a3d', arrow = true, m
     update(dt, { x = 0, z = 0, strong = false, calm = false } = {}) { if (!g.visible) return 0; u.t.value += dt; u.still.value = calm ? 1 : 0; u.strong.value += ((strong ? 1 : 0) - u.strong.value) * Math.min(1, dt * 4); main.position.y = at[1] + .08 - drop(at[0], at[2]); if (!path) return 0; let b = 0, m = 1e9; for (let i = 1; i < path.length; i++) { const a = path[i - 1], c = path[i], X = c[0] - a[0], Z = c[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * X + (z - a[1]) * Z) / (X * X + Z * Z || 1))), d = Math.hypot(x - a[0] - X * k, z - a[1] - Z * k); if (d < m) { m = d; b = cum[i - 1] + (cum[i] - cum[i - 1]) * k; } } u.from.value = b; if (Math.abs(b - done) > gap * .5) { done = b; lay(b); } return m; } }; // the answer is how far the student has strayed from the path
 }
 
-//@@FILE doors.js?v=12291533
+//@@FILE doors.js?v=12291556
 // 可以进去的地方: one look for every place that can be entered, so that nobody has to guess which buildings are only scenery.
 // A lit doorway, two leaves that stand open and move a little, a mat, and a round picture sign over it. Scenery never has any of these.
 // One table for the main island. Places inside other places are found by themselves: every near(all) entry with kind 'door' and a `to`, or with enter: 1.
 // To add a door: one line in DOORS, { id, at: [x, z] where the student stands, area: [x0, x1, z0, z1] of the building, pic, label?, sign: [side, up] to move the sign clear of a name board, out: how far the doorway stands before the wall }.
 // pic is the picture of what is inside. If art/st-<pic>.webp exists it is used, otherwise the drawing below.
 // One draw call for all doors together.
-import { T, U } from '@@J/core.js?v=12291533';
+import { T, U } from '@@J/core.js?v=12291556';
 
 export const DOORS = [
   { id: 'cc', at: [54, 28.8], area: [47.5, 65, 14, 28.2], pic: 'dance', sign: [0, 1.75] },
@@ -11939,7 +11956,7 @@ DRAW.house = g => { g.fillStyle = '#e2604d'; g.beginPath(); g.moveTo(24, 7); g.l
 export function initDoors({ scene, W, pos, zone, travel, calm }) {
   const CELL = 192, ROW = 4, cv = document.createElement('canvas'); cv.width = CELL * ROW; cv.height = CELL * ROW; const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4; const slot = new Map();
   function face(pic) { if (slot.has(pic)) return slot.get(pic); const i = slot.size % (ROW * ROW), x = i % ROW * CELL, y = Math.floor(i / ROW) * CELL; slot.set(pic, i); const disc = f => { cx.save(); cx.clearRect(x, y, CELL, CELL); cx.translate(x + CELL / 2, y + CELL / 2); cx.fillStyle = '#e2604d'; cx.beginPath(); cx.arc(0, 0, 94, 0, 7); cx.fill(); cx.fillStyle = '#fffaf0'; cx.beginPath(); cx.arc(0, 0, 81, 0, 7); cx.fill(); f(); cx.restore(); tex.needsUpdate = true; }; disc(() => { cx.scale(2.7, 2.7); cx.translate(-24, -24); (DRAW[pic] || DRAW.door)(cx); });
-    if (!DRAW[pic] || pic === 'house' || pic === 'school' || pic === 'food') { const im = new Image(); im.onload = () => disc(() => { cx.beginPath(); cx.arc(0, 0, 80, 0, 7); cx.clip(); const k = 128 / Math.max(im.width, im.height); cx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); }); im.src = new URL(`../art/st-${pic}.webp`, '@@J/doors.js?v=12291533'); } return i; }
+    if (!DRAW[pic] || pic === 'house' || pic === 'school' || pic === 'food') { const im = new Image(); im.onload = () => disc(() => { cx.beginPath(); cx.arc(0, 0, 80, 0, 7); cx.clip(); const k = 128 / Math.max(im.width, im.height); cx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); }); im.src = new URL(`../art/st-${pic}.webp`, '@@J/doors.js?v=12291556'); } return i; }
   const near = { value: -1 }, still = { value: calm ? 1 : 0 }, mat = new T.ShaderMaterial({ side: T.DoubleSide, fog: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: { value: tex }, near, still, t: U.time, bend: U.bend, foc: U.focus, night: U.night },
     vertexShader: `attribute vec3 col, base; attribute vec4 how; varying vec3 vc; varying vec2 vu; varying float vk; uniform float t, bend, near, still; uniform vec3 foc;
       #include <fog_pars_vertex>
@@ -11976,10 +11993,10 @@ export function initDoors({ scene, W, pos, zone, travel, calm }) {
   return { update, hit, DOORS, get list() { return L; }, get mesh() { return isle; } };
 }
 
-//@@FILE blockview.js?v=12291533
+//@@FILE blockview.js?v=12291556
 // The rest of an HDB block around one flat (owner, 27 Dec 2026: a home must not float in the sky).
 // Neighbours' doors and windows along the corridor, the floors below, the ground far down, other blocks and trees. One mesh per part.
-import { T } from '@@J/core.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
 // o: x0,x1 = our own piece of corridor; zf = front wall; zc = parapet; zb = back wall; h = wall height; trim; night
 export function blockView(Paint, mat, o) {
   const g = new T.Group(), { x0, x1, zf, zc, zb, h, trim } = o, wall = o.wall || '#efe6d2', dark = o.night ? '#e9c46a' : '#7d9aa8', L = 27, D = zc - zb, zm = (zc + zb) / 2, F = 2.9, N = 8;
@@ -12000,12 +12017,12 @@ export function blockView(Paint, mat, o) {
   return g;
 }
 
-//@@FILE transit_build.js?v=12291533
+//@@FILE transit_build.js?v=12291556
 // Stations, carriages and their signs for the MRT: everything is drawn here, with no operator's name or badge.
 // Colours, codes, languages and layout follow docs/20261226_公共交通研究.md.
-import { T, U, MAT, soft, lerp, clamp, smooth } from '@@J/core.js?v=12291533';
-import { G, Paint, C } from '@@J/singapore.js?v=12291533';
-import { FLORA } from '@@J/flora.js?v=12291533';
+import { T, U, MAT, soft, lerp, clamp, smooth } from '@@J/core.js?v=12291556';
+import { G, Paint, C } from '@@J/singapore.js?v=12291556';
+import { FLORA } from '@@J/flora.js?v=12291556';
 
 const { PI, sin, cos, abs, min, max } = Math, FONT = '"Noto Sans SC","PingFang SC","Noto Sans Tamil","Tamil MN",sans-serif';
 export const TW = 2.35, DOORS = [-7.5, 0, 7.5], HALL = 5, ST = [14, 24]; // half a carriage, its doors, height of the ticket hall, where the stairs start and end
@@ -12188,10 +12205,10 @@ export function outside() {
     update(s, a, b, stop) { lid.visible = !stop; for (const [h, per, k] of strips) h.position.x = -((s * k) % per); const x0 = a - s, x1 = b - s; if (x1 < -140 || x0 > 140) { tun.visible = false; } else { tun.visible = true; tun.position.x = x0 > -122 ? x0 + TL / 2 : x1 < 122 ? x1 - TL / 2 : -(s % 8); } sky.visible = !(x0 < -100 && x1 > 100); return { dark: x0 < 0 && x1 > 0 }; } };
 }
 
-//@@FILE transit_crowd.js?v=12291533
+//@@FILE transit_crowd.js?v=12291556
 // People on trains, platforms and buses. They share the body, poses and hand-held things of life.js; a group of eight is three draws.
-import { T, clamp, lerp } from '@@J/core.js?v=12291533'; import { G } from '@@J/singapore.js?v=12291533';
-import { makePerson } from '@@J/people.js?v=12291533'; import { Troupe, strike, ACT, HOLD, periodOf } from '@@J/life.js?v=12291533';
+import { T, clamp, lerp } from '@@J/core.js?v=12291556'; import { G } from '@@J/singapore.js?v=12291556';
+import { makePerson } from '@@J/people.js?v=12291556'; import { Troupe, strike, ACT, HOLD, periodOf } from '@@J/life.js?v=12291556';
 const { PI, sin, cos, abs, hypot, max, min, atan2 } = Math, two = (x, z, e) => [x, z, e, x, -z, e], wrap = a => atan2(sin(a), cos(a));
 const L = [-1.5, 1.42, -1.5, 1.42, -.1, .1], sy = (a, o = {}) => ({ ...ACT.sit(0, a), ...o });
 Object.assign(ACT, { // quiet things people do on a train
@@ -12264,14 +12281,14 @@ export const cast = (n, extra = [], k) => k === 'night' ? [...extra, ...LATE.sli
 export const doing = a => a.sleepy ? 't_doze' : ({ stu: a.hold.includes('phone') ? 't_phone' : a.hold.includes('book') ? 't_read' : 't_music', adult: a.hold.includes('phone') ? 't_phone' : a.hold.includes('book') ? 't_read' : a.seed > 5 ? 't_look' : 't_sit', old: a.hold.includes('paper') ? 'paper' : 't_sit', music: 't_music', parent: 't_chat', kid: 't_chat', chat: 't_chat', doze: 't_doze', chair: 'handrest' })[a.kind] || 't_sit';
 export const standing = a => a.kind === 'chat' ? 't_standchat' : a.hold.includes('phone') ? 't_standphone' : a.hold.includes('book') ? 't_standread' : a.hold.includes('paper') ? 't_carry' : a.seed > 5 ? 't_out' : 't_stand';
 
-//@@FILE transit_fines.js?v=12291533
+//@@FILE transit_fines.js?v=12291556
 // The "fine" notices of trains, stations and buses: drawn by us after the well-known sign (four pictures, the amount in a red band).
 // Tap a notice, or press the button beside it, to read it large. Words and amounts: data/transit.json, `fines` (all 待审).
-import { T } from '@@J/core.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
 // false: pictures, the English of the real sign and the plain words 罚款 Fine. true: also our Chinese wording and the amounts ($1000, $500, $5000).
 // Turn it on only after comparing both with a sign in a station today: we found no current official page for either.
 export const FINES = false;
-import { Signs, text } from '@@J/transit_build.js?v=12291533';
+import { Signs, text } from '@@J/transit_build.js?v=12291556';
 const { PI, sin, cos } = Math, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PIC = { // each inside a circle of radius 1
   smoke(g) { g.fillRect(-.62, .12, .86, .2); g.fillRect(.3, .12, .09, .2); g.fillRect(.45, .12, .09, .2); g.lineWidth = .09; g.beginPath(); g.moveTo(.36, .02); g.bezierCurveTo(.36, -.3, .02, -.12, .06, -.42); g.moveTo(.52, .02); g.bezierCurveTo(.54, -.46, .2, -.24, .22, -.6); g.stroke(); },
@@ -12294,11 +12311,11 @@ export function initFines({ cam, say, sfx, getMode, setMode, title, close, liste
   return { show, hide, get open() { return !el.hidden; }, close_() { el.hidden = true; } };
 }
 
-//@@FILE lod.js?v=12291533
+//@@FILE lod.js?v=12291556
 // Near things in full, far things simple. js/estate.js starts this; no other file has to know about it.
 // It finds what stands still (landmarks, places, campus, trees), makes a plain copy of each in small steps,
 // and joins the plain copies into a few big meshes, so a far street costs a handful of draws.
-import { T, MAT } from '@@J/core.js?v=12291533';
+import { T, MAT } from '@@J/core.js?v=12291556';
 const hash32 = (x, y, z) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >>> 0, chance = i => { const q = Math.sin(i * 12.9898 + 4.1) * 43758.5; return q - Math.floor(q); };
 
 /* A plain copy: every separate piece (a box, a ball, a leaf) is pulled together onto a few points of its own.
@@ -12398,11 +12415,11 @@ export function initLod({ scene, tier = 'high', movers = [] }) {
   return { items, cells, kinds, root, swaps, queue, work, get ready() { return ready; }, update(dt, pos) { age += dt; idle = 0; if (!planted) plant(); if (queue.length || !ready) work(5); if ((blink -= dt) < 0) { blink = .35; if (ready) hide(pos.x, pos.z); } if ((look -= dt) < 0) { look = 3; find(); if (ready) swap(pos.x, pos.z); } if ((wait -= dt) > 0 || Math.hypot(pos.x - px, pos.z - pz) < 1.5) return; wait = .2; const all = px > 1e8; px = pos.x; pz = pos.z; settle(px, pz, all); } };
 }
 
-//@@FILE flats.js?v=12291533
+//@@FILE flats.js?v=12291556
 // 组屋: fronts, backs and end walls of every HDB block. See docs/20261226_组屋外观研究.md for the study behind it.
 // One drawn picture (the sheet) holds every window, gate, bicycle, plant and shirt, so a whole window costs two triangles near or far.
 // Nothing here blocks a walker: posts and walls (k.post, k.solid) stay exactly where they were in js/estate.js.
-import { T, G, MAT, soft } from '@@J/core.js?v=12291533';
+import { T, G, MAT, soft } from '@@J/core.js?v=12291556';
 
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, round = Math.round;
 const H = (a, b = 0, c = 0) => { const s = sin(a * 12.9898 + b * 78.233 + c * 37.719 + 4.7) * 43758.5453; return s - Math.floor(s); };
@@ -12654,12 +12671,12 @@ export function install(Kit, TYPES, { K0, FH, VD }) {
   return { run, core, rack, cond, pipe, roofing, poles, NEW, C, H, pick, BED, KIT, out };
 }
 
-//@@FILE ports.js?v=12291533
+//@@FILE ports.js?v=12291556
 // The four places where one leaves Singapore, open for a visit: 樟宜机场, 兀兰关卡, 丹那美拉渡轮码头 (the halls of js/journeys.js) and the jetty at 樟宜尾.
 // No destination yet: the student walks about, talks to people, reads the board, and chooses at the glowing spot.
-import { T, Paint, MAT } from '@@J/core.js?v=12291533';
+import { T, Paint, MAT } from '@@J/core.js?v=12291556';
 const { PI, sin, hypot } = Math; export let P = null;
-export const ready = fetch('data/ports.json?v=12291533').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
+export const ready = fetch('data/ports.json?v=12291556').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
 const pad = (p, c, x, y, z, w, h, d, o) => p.box(c, x, y, z, w, h, d, .06, o);
 
 // the board: only places that can really be reached from here, and no invented times
@@ -12703,12 +12720,12 @@ function jetty(k) {
   board(R, k, -6.6, 5.4, k.names); choosing(R, k, -2, 9.4); return R;
 }
 
-//@@FILE road.js?v=12291533
+//@@FILE road.js?v=12291556
 // Everything that stands on or beside the road in js/world.js: kerbs, painted lines, zebra crossings, turning islands and bus stops.
 // The asphalt itself is painted into the ground (js/world.js), so it can never float, sink or let grass through.
-import { T } from '@@J/core.js?v=12291533';
-import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from '@@J/world.js?v=12291533';
-import { circles } from '@@J/props.js?v=12291533';
+import { T } from '@@J/core.js?v=12291556';
+import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from '@@J/world.js?v=12291556';
+import { circles } from '@@J/props.js?v=12291556';
 
 const TOPQ = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).toNonIndexed(), { atan2, hypot, min, max, abs, sin, cos, PI } = Math;
 const zebra = (x, z) => { let m = 99; for (const q of ZEBRA) { const a = x - q.x, b = z - q.z; if (abs(-a * q.u[1] + b * q.u[0]) < 6) m = min(m, abs(a * q.u[0] + b * q.u[1])); } return m; }; // distance along the road from the middle of a crossing
@@ -12750,14 +12767,14 @@ export function buildRoad(scene, { place, board, tactile, C }) {
   for (const q of STOPS) place(scene, q.x, q.z, (p, g) => { busStop(p, g, board, C, q); tactile(p, 1.9, .01, 1.02, .9, .5); }, { ry: q.ry });
 }
 
-//@@FILE townland.js?v=12291533
+//@@FILE townland.js?v=12291556
 // The town around the walking area: land to the horizon, roads, HDB precincts on their own ground, the wooded hill, the MRT line and the hedge.
 // Every builder is a function of its own and can run by itself, in any order. Nothing here can be walked on.
-import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from '@@J/core.js?v=12291533';
-import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from '@@J/world.js?v=12291533';
-import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from '@@J/townplan.js?v=12291533';
-import { circles, boxes, movers } from '@@J/props.js?v=12291533';
-import { G, Paint, C } from '@@J/singapore.js?v=12291533';
+import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from '@@J/core.js?v=12291556';
+import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from '@@J/world.js?v=12291556';
+import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from '@@J/townplan.js?v=12291556';
+import { circles, boxes, movers } from '@@J/props.js?v=12291556';
+import { G, Paint, C } from '@@J/singapore.js?v=12291556';
 const { PI, sin, cos, abs, hypot, floor, round, min, max } = Math;
 
 const landY = (x, z) => inWorld(x, z) ? groundAt(x, z) : farY(x, z);
@@ -12876,13 +12893,13 @@ export function landEdge(scene) {
 }
 export function buildTownland(scene) { landGround(scene); landRoads(scene); landRail(scene); landBlocks(scene); landGreen(scene); landEdge(scene); }
 
-//@@FILE canal.js?v=12291533
+//@@FILE canal.js?v=12291556
 // The storm canal of the town, drawn: concrete floor, walls and edges, rails, the two culvert mouths, and what stands beside it.
 // Its line and widths are in js/world.js (CANAL, CANAL_W, canalAt). buildGreens fills the ground that used to be under water.
-import { T, MAT } from '@@J/core.js?v=12291533';
-import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from '@@J/world.js?v=12291533';
-import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from '@@J/singapore.js?v=12291533';
-import { circles, boxes } from '@@J/props.js?v=12291533';
+import { T, MAT } from '@@J/core.js?v=12291556';
+import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from '@@J/world.js?v=12291556';
+import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from '@@J/singapore.js?v=12291556';
+import { circles, boxes } from '@@J/props.js?v=12291556';
 const { hypot, atan2, PI, cos, sin } = Math;
 
 // points every 2 units along the line, each with its direction [x, z, ux, uz]
@@ -12923,10 +12940,10 @@ export function buildGreens(scene) {
   place(scene, 88.8, 18.6, (p, g, f) => { bloomBox(p, f, 0, 0, 0, 6); circles.push([-2.4, 0, .5], [-1.2, 0, .5], [0, 0, .5], [1.2, 0, .5], [2.4, 0, .5]); });
 }
 
-//@@FILE wear.js?v=12291533
+//@@FILE wear.js?v=12291556
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from '@@J/core.js?v=12291533';
+import { T, lerp, clamp } from '@@J/core.js?v=12291556';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -13091,9 +13108,9 @@ export function small(A, a) {
 // everything a figure needs, as file names; for loading before it is shown
 export const NEEDFOR = parts => [...new Set(parts.map(fileOf).filter(Boolean))];
 
-//@@FILE tudong.js?v=12291533
+//@@FILE tudong.js?v=12291556
 // The tudong of the town's Malay ladies, shaped on 云帆's head: smooth over the head, close round the face, falling over neck, shoulders and chest.
-import { lerp, clamp, smooth } from '@@J/core.js?v=12291533';
+import { lerp, clamp, smooth } from '@@J/core.js?v=12291556';
 const { PI, sin, cos, hypot, atan2, acos, min, max } = Math;
 // The sculpted one (28 Dec 2026, after Google pictures, Codex's drawing and one Tripo run) comes with models/yunfan_hair.glb: folds across the chest, one end over the shoulder. Until that file is here, the simple one below is shown.
 export const sculpted = Y => !!(Y.parts.tudung0 && Y.parts.tudung1 && Y.parts.tudung2);
@@ -13132,11 +13149,11 @@ export function tudong(Y, names, st = '') {
   return [make(48, 22, 14), make(24, 14, 7, .014), make(14, 8, 4, .03)];
 }
 
-//@@FILE fit.js?v=12291533
+//@@FILE fit.js?v=12291556
 // Carries every piece of clothing, hair, glasses and bag from the body it was made on (the town's figure, models/figures.glb) to 云帆's own body (models/yunfan.glb).
 // The numbers were measured on both bodies and travel inside yunfan.glb: [height or distance before, now, sizes before, sizes now]. What lay on the skin lies on the skin again; thickness of cloth stays the same.
 // The same rules in Python: blender/fit.py
-import { lerp, clamp, smooth } from '@@J/core.js?v=12291533';
+import { lerp, clamp, smooth } from '@@J/core.js?v=12291556';
 const at = (T, i, v) => { let k = 1; while (k < T.length - 1 && T[k][i] < v) k++; return [T[k - 1], T[k], clamp((v - T[k - 1][i]) / (T[k][i] - T[k - 1][i]))]; }, mixT = ([a, b, t], c) => a[c] + (b[c] - a[c]) * t;
 export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { rig, armAngle } of the town's figure
   const R = X.rig, O = OLD.rig, H0 = O.head, H1 = R.head, Ao = OLD.armAngle, An = X.armAngle, SO = [O.shoulderX, O.shoulderY], SN = [R.shoulderX, R.shoulderY], { trunk: TR, arm: AR, shoe: SH, skull: SK } = X;
@@ -13166,10 +13183,10 @@ export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { ri
   };
 }
 
-//@@FILE swing.js?v=12291533
+//@@FILE swing.js?v=12291556
 // ponytails, pigtails and plait loops that swing: two points per tail hang from the hair tie on springs and are followed by two bones.
 // a: the tie, m: the middle, e: the end, all as drawn (blender/hair_pony.py, hair_loops.py); n: away from the head; w: how stiff; cone: the furthest it turns
-import { T, clamp, smooth } from '@@J/core.js?v=12291533';
+import { T, clamp, smooth } from '@@J/core.js?v=12291556';
 const two = (a, m, e, o) => [-1, 1].map(s => ({ a: [a[0] * s, a[1], a[2]], m: [m[0] * s, m[1], m[2]], e: [e[0] * s, e[1], e[2]], n: [s * .92, 0, -.39], side: s, ...o }));
 export const SWING = {
   yponyhigh: [{ a: [0, 1.590, -.225], m: [.004, 1.465, -.373], e: [-.012, 1.185, -.355], n: [0, 0, -1], w: 10.5, cone: .75 }],
@@ -13206,12 +13223,12 @@ export function makeSwing(name, head, headAt, headIndex, bone, count, shape, pac
   return S;
 }
 
-//@@FILE farstage_water.js?v=12291533
+//@@FILE farstage_water.js?v=12291556
 // 水从哪里来: two places on the Singapore map that are not topics. 滨海堤坝 (barrage) and 麦里芝蓄水池 (macritchie), on stages of js/farstage.js.
 // place: 1 means no topic, no painted board. Spots are the things to look at; their words and pictures are in data/farstage.json and draw() below.
 // Every exhibit is our own drawing. Facts: docs/20261227_本地社区活动_真实例子.md, part 四.
-import { T, U, G, Paint, MAT, lerp } from '@@J/core.js?v=12291533';
-import { FLORA } from '@@J/flora.js?v=12291533';
+import { T, U, G, Paint, MAT, lerp } from '@@J/core.js?v=12291556';
+import { FLORA } from '@@J/flora.js?v=12291556';
 const { PI, sin, cos, abs, hypot } = Math, BOX = new T.BoxGeometry(1, 1, 1).toNonIndexed(), flat = { grad: [1, 1] };
 const GLASS = '#a9cdd8', FRAME = '#e9eceb';
 // a tower in the distance: slabs of glass and pale floor lines

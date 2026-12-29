@@ -1,31 +1,46 @@
-// the long banners on the two blocks round the Parade Square, and the school flag (owner's photos and request, 29 Dec 2026).
-// The real design and themes; objects in place of the portraits: no real names, faces or achievements in a public game.
-import { T, soft } from './core.js?v=12291533';
-const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, import.meta.url).href;
-//            theme in the words of the real banners                       strip              picture
-const LIST = [[['Women in', 'STEM', 'Leadership'], 'ADAPTIVE LEARNER', 0], [['Animal', 'Welfare', 'Advocacy'], 'ETHICAL CHANGEMAKER', 1], [['Business that', 'Supports', 'Communities'], 'CARING LEADER', 2], [['Sustainability', 'and Green', 'Finance'], 'ETHICAL CHANGEMAKER', 3], [['Science and', 'Research'], 'ADAPTIVE LEARNER', 4], [['Digital', 'Service', 'Innovation'], 'ADAPTIVE LEARNER', 5], [['Healthcare and', 'Emergency', 'Response'], 'CARING LEADER', 6]];
+// the long alumni banners round the Parade Square, their close-up, and the school flag (owner's photos and request, 29 Dec 2026).
+// Names and facts are copied from the real banners; the alumni agreed to public publicity (owner, 29 Dec 2026). Clay figures in place of the photos.
+import { T, soft } from './core.js?v=12291556';
+const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, import.meta.url).href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const ALUMNI = [
+  { n: 'ELLIS ENG', t: ['Women in', 'STEM', 'Leadership'], v: 'ADAPTIVE LEARNER', p: ['Rose from staff to Owner & MD of Certact Engineering', 'Cited by PM Lee Hsien Loong at May Day Rally 2022', 'Doubled revenue through automation & upskilling'], zh: '从职员做起，后来成了工程公司的老板。' },
+  { n: 'DERRICK TAN', t: ['Animal', 'Welfare', 'Advocacy'], v: 'ETHICAL CHANGEMAKER', p: ['Founder & President of Voices for Animals', 'Largest purpose-built facility for stray animals', 'Successfully rehomed over 1,500 animals since 2013'], zh: '帮助流浪动物，已经为一千五百多只动物找到新家。' },
+  { n: 'DR MALIK HASAN', t: ['Business that', 'Supports', 'Communities'], v: 'CARING LEADER', p: ['Co-founder of Crave', 'Advisor for Mendaki Youth Entrepreneur', 'Nominated Singaporean of the Year 2022'], zh: '和伙伴一起创业，也指导年轻的创业者。' },
+  { n: 'YASMIN SIM SU HUI', t: ['Sustainability', 'and Green', 'Finance'], v: 'ETHICAL CHANGEMAKER', p: ['Youngest-ever HSBC-NYAA Youth Environmental Award Winner (2016)', 'NEA EcoFriend Award (2019)', 'Sustainable Banking Team, Crédit Agricole'], zh: '很年轻就得了环保奖，后来在银行工作，也关心环境。' },
+  { n: 'DR JONATHAN LOH', t: ['Science and', 'Research', 'A*STAR'], v: 'ADAPTIVE LEARNER', p: ['MIT TR35 Asia Pacific Award', 'Deputy Executive Director and Research Director, A*STAR Institute of Molecular and Cell Biology', 'PhD as A*STAR Scholar at the Genome Institute of Singapore'], zh: '是一位科学家，在研究院带领大家做研究。' },
+  { n: 'RICHARD KONG', t: ['Digital', 'Service', 'Innovation'], v: 'ADAPTIVE LEARNER', p: ['Senior Product Delivery Manager at MOM', 'Enhanced MOM’s website content and search experience', 'NTU Engineering (Hons) Graduate & ITE Graduate Ambassador Speaker'], zh: '让人力部的网站更好用，大家更容易找到资料。' },
+  { n: 'DARRYL LEE', t: ['Healthcare and', 'Emergency', 'Response'], v: 'CARING LEADER', p: ['Community First Responder Awards (SCDF)', 'Singaporean of the Year finalist 2025', 'Responded to 77 calls for assistance on myResponder app'], zh: '有人需要急救，就赶去帮忙，一共回应了七十七次。' }];
 const load = f => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url(f); });
-function paint(g, [theme, strip, k], crest, objects) {
-  const F = (q, w = 700) => `${w} ${q}px "Noto Sans SC","PingFang SC",sans-serif`; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
+const fit = (g, t, x, y, w, q, k = 700) => { do g.font = `${k} ${q}px "Noto Sans SC","PingFang SC",sans-serif`; while (g.measureText(t).width > w && (q -= .5) > 6); g.fillText(t, x, y); };
+const lines = (g, t, w) => { const L = ['']; for (const a of t.split(' ')) { const s = (L[L.length - 1] + ' ' + a).trim(); if (g.measureText(s).width > w && L[L.length - 1]) L.push(a); else L[L.length - 1] = s; } return L; };
+function paint(g, o, k, crest, people) {
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
   g.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 8; y < 150; y += 9) for (let x = 100; x < 190; x += 9) g.fillRect(x, y, 2, 2);
-  // gold at the upper right, a white sweep, then green behind the picture
   g.fillStyle = SHELL; g.beginPath(); g.moveTo(W, -6); g.bezierCurveTo(W * .74, 40, W * .84, 142, -4, 184); g.lineTo(-4, 290); g.lineTo(W, 290); g.fill();
   g.fillStyle = GOLD; g.beginPath(); g.moveTo(W, 2); g.bezierCurveTo(W * .82, 48, W * .9, 140, W * .5, 176); g.lineTo(W * .5, 290); g.lineTo(W, 290); g.fill();
-  g.fillStyle = GREEN; g.beginPath(); g.ellipse(W * .5, 262, W * .46, 104, 0, 0, 7); g.fill();
-  if (objects) { const s = objects.height / 2; g.drawImage(objects, (k % 4) * s, (k >> 2) * s, s, s, W * .5 - 74, 138, 148, 148); }
-  // the navy half, with a gold line on top
-  g.fillStyle = GOLD; g.beginPath(); g.moveTo(-4, 276); g.quadraticCurveTo(W * .5, 258, W + 4, 288); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill(); g.fillStyle = NAVY; g.beginPath(); g.moveTo(-4, 281); g.quadraticCurveTo(W * .5, 263, W + 4, 293); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill();
-  if (crest) g.drawImage(crest, 12, 10, 48, 48); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = SHELL; g.font = F(21); theme.forEach((t, i) => g.fillText(t, 14, 82 + i * 23, 168));
-  g.font = F(38, 900); g.fillText('百德校友', 16, 336); g.fillStyle = GOLD; g.fillRect(17, 350, 48, 4);
-  g.fillStyle = SHELL; g.beginPath(); g.moveTo(-4, 392); g.lineTo(W + 4, 392); g.lineTo(W + 4, 430); g.quadraticCurveTo(W - 4, H - 6, W - 60, H - 5); g.lineTo(-4, H - 5); g.fill(); g.fillStyle = GREEN; g.beginPath(); g.moveTo(W, 438); g.quadraticCurveTo(W - 10, H - 5, W - 58, H); g.lineTo(W, H); g.fill();
-  g.fillStyle = NAVY; g.font = F(24, 900); strip.split(' ').forEach((t, i) => g.fillText(t, 20, 420 + i * 27, W - 60)); g.restore(); }
+  g.fillStyle = GREEN; g.beginPath(); g.ellipse(W * .5, 270, W * .47, 104, 0, 0, 7); g.fill();
+  if (people) { const s = people.height / 2; g.drawImage(people, (k % 4) * s, (k >> 2) * s, s, s, W * .56 - 92, 98, 184, 184); }
+  g.fillStyle = GOLD; g.beginPath(); g.moveTo(-4, 272); g.quadraticCurveTo(W * .5, 258, W + 4, 284); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill(); g.fillStyle = NAVY; g.beginPath(); g.moveTo(-4, 276); g.quadraticCurveTo(W * .5, 262, W + 4, 288); g.lineTo(W + 4, H); g.lineTo(-4, H); g.fill();
+  if (crest) g.drawImage(crest, 12, 10, 44, 44); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = SHELL; o.t.forEach((t, i) => fit(g, t, 14, 76 + i * 19, 130, 17.5));
+  fit(g, o.n, 14, 312, W - 28, 27, 900); g.fillStyle = GOLD; g.fillRect(15, 321, 42, 3); let y = 339; g.font = '700 10.5px "Noto Sans SC","PingFang SC",sans-serif';
+  for (const p of o.p) { const L = lines(g, p, W - 50); g.beginPath(); g.moveTo(18, y - 8); g.lineTo(22, y - 4); g.lineTo(18, y); g.lineTo(14, y - 4); g.fill(); L.forEach(t => { g.fillText(t, 28, y); y += 12; }); y += 3; }
+  g.fillStyle = SHELL; g.beginPath(); g.moveTo(-4, 416); g.lineTo(W + 4, 416); g.lineTo(W + 4, 440); g.quadraticCurveTo(W - 4, H - 6, W - 50, H - 5); g.lineTo(-4, H - 5); g.fill(); g.fillStyle = GREEN; g.beginPath(); g.moveTo(W, 446); g.quadraticCurveTo(W - 10, H - 5, W - 48, H); g.lineTo(W, H); g.fill();
+  g.fillStyle = NAVY; o.v.split(' ').forEach((t, i) => fit(g, t, 20, 438 + i * 21, W - 80, 20, 900)); g.restore(); }
+let glass = null; // the mesh a finger can touch; four corners for each banner
 /* spots: [x, y (top), z, turn] in the place of root; w is the width of one banner */
-export function hangBanners(root, spots, w = 2.5) { const c = document.createElement('canvas'); c.width = W * 4; c.height = H * 2; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
-  const draw = (a, b) => { LIST.forEach((o, i) => { g.save(); g.translate((i % 4) * W, (i >> 2) * H); paint(g, o, a, b); g.restore(); }); t.needsUpdate = true; }; draw();
-  Promise.all([load('bvss-crest.webp'), load('school-banners.webp'), document.fonts?.load?.('900 38px "Noto Sans SC"', '百德校友').catch(() => { })]).then(([a, b]) => draw(a, b));
+export function hangBanners(root, spots, w = 2.5) { const K = 1.5, c = document.createElement('canvas'); c.width = W * 4 * K; c.height = H * 2 * K; const g = c.getContext('2d'), t = new T.CanvasTexture(c); g.scale(K, K); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  const draw = (a, b) => { ALUMNI.forEach((o, i) => { g.save(); g.translate((i % 4) * W, (i >> 2) * H); paint(g, o, i, a, b); g.restore(); }); t.needsUpdate = true; }; draw();
+  Promise.all([load('bvss-crest.webp'), load('alumni.webp?v=1'), document.fonts?.load?.('900 38px "Noto Sans SC"', 'ELLIS').catch(() => { })]).then(([a, b]) => draw(a, b));
   const mat = new T.MeshLambertMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .16, side: T.DoubleSide }), steel = new T.MeshLambertMaterial({ color: '#c9ced0' }), h = w * H / W, group = new T.Group(), P = [], N = [], U0 = [], I = [];
   spots.forEach(([x, y, z, r], i) => { const n = P.length / 3, cs = Math.cos(r), sn = Math.sin(r), u = (i % 4) / 4, v = 1 - (i >> 2) / 2; for (const [a, b, p, q] of [[-1, 0, 0, 0], [1, 0, 1, 0], [1, -1, 1, 1], [-1, -1, 0, 1]]) { P.push(x + a * w / 2 * cs, y + b * h, z - a * w / 2 * sn); N.push(sn, 0, cs); U0.push(u + p / 4 * .999, v - q / 2 * .999); } I.push(n, n + 2, n + 1, n, n + 3, n + 2);
     for (const b of [0, -1]) { const s = new T.Mesh(new T.CylinderGeometry(.035, .035, w + .16, 10), steel); s.rotation.set(0, r, Math.PI / 2, 'YXZ'); s.position.set(x, y + b * h, z); group.add(s); } for (const a of [-.42, .42]) { const s = new T.Mesh(new T.CylinderGeometry(.012, .012, 1.1, 6), steel); s.position.set(x + a * w * cs, y + .55, z - a * w * sn); group.add(s); } });
-  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U0, 2)); geo.setIndex(I); const m = new T.Mesh(geo, mat); m.name = 'alumni banners'; group.add(m); root.add(group); group.updateMatrixWorld(true); return group; }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U0, 2)); geo.setIndex(I); const m = new T.Mesh(geo, mat); m.name = 'alumni banners'; group.add(m); root.add(group); group.updateMatrixWorld(true); glass = m; return group; }
+/* which banner a ray meets from its printed side, or -1 */
+export function bannerAt(ray) { const h = glass?.parent?.parent?.visible ? ray.intersectObject(glass, false)[0] : null; if (!h || h.distance > 70) return -1; const i = Math.floor(h.faceIndex / 2), N = glass.geometry.attributes.normal, d = ray.ray.direction; return d.x * N.getX(i * 4) + d.z * N.getZ(i * 4) < 0 ? i : -1; }
+/* the close-up: one clay figure in front of the colours of the banner, the real words beside it */
+export function showAlumnus(i, ctx) { const n = ALUMNI.length, o = ALUMNI[i = (i + n) % n], { open, close, say, hush, sfx } = ctx, can = ctx.canSpeak?.(); sfx?.tap?.(); hush?.();
+  const s = open(`<div class="al-pic" style="--x:${(i % 4) * 100 / 3}%;--y:${(i >> 2) * 100}%"><img class="al-crest" src="${url('bvss-crest.webp')}" alt=""><p class="al-t" lang="en">${o.t.map(esc).join('<br>')}</p><i class="al-fig"></i></div><div class="al-w"><p class="al-k">百德校友</p><h2 lang="en">${esc(o.n)}</h2><p class="al-zh">${o.zh}</p><ul lang="en">${o.p.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b class="al-v" lang="en">${esc(o.v)}</b></div><button class="x" aria-label="关闭">×</button><div class="row"><button class="alt" data-d="-1">上一位</button>${can ? '<button class="say">朗读</button>' : ''}<button class="alt" data-d="1">下一位</button></div>`);
+  s.classList.add('alsheet'); s.querySelector('.x').onclick = () => { hush?.(); close(); }; s.querySelectorAll('[data-d]').forEach(b => b.onclick = () => showAlumnus(i + +b.dataset.d, ctx)); s.querySelector('.say')?.addEventListener('click', () => say?.(o.zh, 'f')); s.scrollTop = 0;
+  if (!ctx.calm) { const p = s.querySelector('.al-pic'), f = p.querySelector('.al-fig'); p.onpointermove = e => { const r = p.getBoundingClientRect(), a = (e.clientX - r.left) / r.width - .5, b = (e.clientY - r.top) / r.height - .5; f.style.transform = `perspective(700px) translate(${a * 14}px,${b * 6}px) rotateY(${a * 22}deg) rotateX(${-b * 8}deg)`; }; p.onpointerleave = () => f.style.transform = ''; } }
 /* the school flag: yellow with the school's own crest */
 export function schoolFlag() { const c = document.createElement('canvas'); c.width = 256; c.height = 171; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; g.fillStyle = '#f2df4e'; g.fillRect(0, 0, 256, 171); load('bvss-crest.webp').then(i => { if (i) { g.drawImage(i, 68, 25, 120, 120); t.needsUpdate = true; } }); return t; }
