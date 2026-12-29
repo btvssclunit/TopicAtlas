@@ -24,3 +24,6 @@ body.biking #bquest{display:none!important}
 @media(max-width:480px){#dl-box{gap:10px;padding:24px 16px 14px;flex-direction:column}}
 .dl-say p.dl-call{font-size:1.5em;color:#b23a2e;font-weight:700;letter-spacing:.04em}
 .dl-pic[src*="/bird-"]{object-fit:contain;background:#c6d8de}
+#trip-ask{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(60,44,34,.34);padding:18px}#trip-ask .ta{position:relative;box-sizing:border-box;width:min(420px,100%);background:#fffaf0;border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 5px 0 rgba(90,60,30,.22)}#trip-ask img{width:72px;height:72px;object-fit:contain}#trip-ask h2{margin:6px 0 8px;font-size:23px;line-height:1.35}#trip-ask p{margin:0 0 18px;font-size:18px;line-height:1.6}#trip-ask .ta>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#trip-ask button{flex:1 1 150px;min-height:54px;padding:8px 16px;border:0;border-radius:18px;font:700 18px/1.3 inherit;font-family:inherit;background:#f0e2c8;color:#3b2f28}#trip-ask button.on{background:#b23a2e;color:#fffaf0}
+.jn-trip:not(.jn-door) #tools #bmap{visibility:visible}.jn-trip.op #tools #bmap{visibility:hidden}
+#trip-ask p,#trip-ask h2{text-wrap:balance}

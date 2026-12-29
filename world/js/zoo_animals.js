@@ -1,6 +1,6 @@
 // The animals of 新加坡动物园: read from models/zoo/zoo.glb (built by tools/build_zoo_animals.py), one skinned mesh each, moved by code.
 // An animal looks to +z. a.set(bone, x, y, z) turns a joint; every frame starts from the resting shape.
-import { T, soft, lerp, clamp, smooth } from './core.js?v=12292357';
+import { T, soft, lerp, clamp, smooth } from './core.js?v=12300154';
 const { PI, sin, cos, abs, max, min, hypot, atan2, exp, random, sqrt } = Math, angle = (a, b) => atan2(sin(a - b), cos(a - b));
 
 /* ---------- the file ---------- */
