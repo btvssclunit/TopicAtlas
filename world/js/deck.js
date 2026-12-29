@@ -1,6 +1,6 @@
 // Under block 108: a long table and a round table for 为什么喜欢“圆”？ (data/quests.json, round). The bay right of the lift is free at every hour.
 // It also tells js/quests.js where the people of that question stand, in the shape { on, at, who, go } of js/round_links.js.
-import { T, G, Paint, MAT } from './core.js?v=12291316';
+import { T, G, Paint, MAT } from './core.js?v=12291511';
 export const LONG = [-86.3, -28], ROUND = [-83.2, -28], CHESS = [-96.8, -27.6], MID = [-84.7, -28];
 const TOP = .74, lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), SEAT = '#e2604d';
 const WHO = { aunt: ['林阿姨', -84.75, -29.55, .25], rav: ['拉维叔叔', -84.15, -26.6, 1.57], wei: ['伟强叔叔', -82.25, -26.6, -1.57] };

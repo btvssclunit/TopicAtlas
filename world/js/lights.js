@@ -3,12 +3,12 @@
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12291316';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12291316'; 
-import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12291316';
-import { DOORS } from './singapore.js?v=12291316';
-import { SITES, FH, VD } from './estate.js?v=12291316';
-import { NIGHT } from './flats.js?v=12291316'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from './core.js?v=12291511';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from './world.js?v=12291511'; 
+import { circles, boxes, drums, lamps as lanterns } from './props.js?v=12291511';
+import { DOORS } from './singapore.js?v=12291511';
+import { SITES, FH, VD } from './estate.js?v=12291511';
+import { NIGHT } from './flats.js?v=12291511'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };

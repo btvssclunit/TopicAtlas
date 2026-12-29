@@ -1,39 +1,56 @@
-// 郑爷爷去哪儿了？ (data/quests.json, music): the sound heard from the front and from the back, the speaker 云帆 carries to be mended, and the short film of Saturday morning.
-import { T, Paint, MAT } from './core.js?v=12291316';
-import { makePerson } from './people.js?v=12291316'; import { strike } from './life.js?v=12291316';
-const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], RED = '#e2604d', DARK = '#3b3a40';
-export function initDrill({ scene, npcs, pos, W, away, quests, muted, visible, reel, face, calm, morning }) {
-  /* ---------- the sound: made here, so nothing has to load. near = beside 王奶奶, far = ten steps behind, good = after the repair ---------- */
-  let AC = null, live = [];
-  const quiet = keep => { for (const n of live) try { n.stop(); } catch { } live = []; if (!keep) try { speechSynthesis.cancel(); } catch { } };
-  const call = (t, at, v) => setTimeout(() => { try { const V = speechSynthesis.getVoices().filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang)), u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; if (V[0]) u.voice = V.find(x => /SG|CN/i.test(x.lang)) || V[0]; u.volume = v; u.rate = .95; speechSynthesis.speak(u); } catch { /* the words are on the page too */ } }, at);
-  function hear(kind) { if (muted?.()) return; quiet(kind === 'good'); try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); AC.resume?.(); const t0 = AC.currentTime + .05, D = 4.4, out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination);
-      const hiss = { near: .035, far: .16, good: 0 }[kind], tune = { near: .3, far: .018, good: .2 }[kind];
-      if (hiss) { const b = AC.createBuffer(1, AC.sampleRate * D, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .0009 ? 3 : 1); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 2600; g.gain.value = hiss; s.connect(f); f.connect(g); g.connect(out); s.start(t0); live.push(s); }
-      const note = (f, t, d, v, type = 'triangle') => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0004, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); live.push(o); };
-      [392, 440, 523, 440, 392, 330, 392, 294].forEach((f, i) => { note(f, t0 + i * .5, .45, tune); note(i % 2 ? 196 : 131, t0 + i * .5, .2, tune * 1.1, 'sine'); });
-      if (kind === 'far') for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + .3 + i * 1.4 + k * .16; o.frequency.setValueAtTime(2300, t); o.frequency.linearRampToValueAtTime(3100, t + .09); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .02); g.gain.linearRampToValueAtTime(0, t + .11); o.connect(g); g.connect(out); o.start(t); o.stop(t + .13); live.push(o); }
-      if (kind === 'near') call('向左转！', 1500, 1); if (kind === 'far') { call('向', 1400, .2); call('转', 2500, .2); } } catch { /* the words say what is heard */ } }
-  /* ---------- the speaker: beside 王奶奶, then in 云帆's right hand until it is mended and brought back ---------- */
-  const box = (() => { const p = new Paint(), g = new T.Group(); p.box(RED, 0, 0, 0, .3, .36, .2, .05); for (const [y, r] of [[.12, .085], [.27, .05]]) p.cyl(DARK, 0, y, .1, r, r, .014, { r: [PI / 2, 0, 0] }, 20).cyl('#8b979b', 0, y, .108, r * .45, r * .45, .012, { r: [PI / 2, 0, 0] }, 14); p.box(DARK, 0, .42, 0, .2, .025, .035, .01); for (const s of [-1, 1]) p.box(DARK, s * .09, .35, 0, .022, .08, .03, .008); g.add(p.mesh(MAT.solid, true)); g.visible = false; scene.add(g); return g; })();
-  const has = () => { const Q = quests?.(); if (!Q?.begun('music') || Q.stamped('music')) return ''; const s = Q.state('music'); return s.st === 'new' ? '' : s.st === 'act' ? 'home' : s.ev.p ? 'hand' : 'home'; };
-  let cast = [], clock = 0, turn = 0, mic = null;
-  function update(dt) { const h = away() ? '' : has(); box.visible = !!h && !cast.length; if (h === 'home') { box.position.set(-55.7, W.floorAt(-55.7, 57.5), 57.5); box.rotation.y = 0; } else if (h) { const a = face(); box.position.set(pos.x - cos(a) * .36, pos.y + .2, pos.z + sin(a) * .36); box.rotation.y = a + PI / 2; }
-    if (!cast.length) return; for (const [r] of away1) r.scale.setScalar(.001); clock += dt; for (const c of cast) { c.p.update?.(dt, clock); strike(c, clock * 2, dt); if (c.lead && mic) { c.p.aR.rotation.set(-.95, 0, -.12); c.p.fR.rotation.set(-1.55, 0, 0); c.p.aL.rotation.set(.05, 0, .16); c.p.fL.rotation.set(-.25, 0, 0); } c.y0 += (c.yaw + turn * (c.wrong ? -1 : c.lead ? 0 : 1) - c.y0) * min(1, dt * 3); c.p.root.rotation.y = c.y0; } }
-  /* ---------- 星期六早上 ---------- */
-  let later = null, away1 = []; // the three who really stand here wait out of sight
-  function gather() { if (cast.length) return; later = morning(); for (const n of npcs) if (n.id === 's3u2' && n.p) { away1.push([n.p.root, n.p.root.scale.x]); } visible(false);
-    const add = (o, x, z, yaw, more) => { const p = makePerson(o), y = W.floorAt(x, z); p.root.position.set(x, y, z); p.root.rotation.y = yaw; scene.add(p.root); const c = { p, act: 'stretch', sc: p.root.scale.y || 1, seed: 0, yaw, y0: yaw, ...more }; cast.push(c); return c; };
-    const v = (id, i) => { const n = npcs.find(n => n.id === id && n.i === i); return { name: n.v.name, g: n.v.g }; }, wang = add(v('s3u2', 2), ...LEAD, 0, { lead: 1 });
-    add({ name: '美珍阿姨', g: 'f' }, -57, 59.4, PI); add({ name: '志明叔叔', g: 'm' }, -54.8, 59.4, PI); add(v('s2u1', 1), -57, 61, PI); add({ name: '何阿姨', g: 'f' }, -54.8, 61, PI); add(v('s3u2', 1), -57, 62.6, PI, { wrong: 1 }); add(v('s3u2', 0), -54.8, 62.6, PI);
-    const p = new Paint(); p.cyl(DARK, 0, -.12, 0, .024, .03, .19, {}, 14).ball('#aab4b8', 0, .1, 0, [.052, .056, .052], {}, 2); mic = new T.Group(); mic.add(p.mesh(MAT.solid)); const m = Object.values(wang.p.mounts || {}).find(m => m.bone === wang.p.fR && m.at[1] < -.2); mic.position.set(...(m ? m.at : [0, -.24, .01])); mic.rotation.x = 2.7; wang.p.fR.add(mic); turn = 0; clock = 0; }
-  function part() { for (const c of cast) { c.p.root.removeFromParent(); c.p.dispose?.(); } cast = []; mic = null; quiet(); later?.(); later = null; for (const [r, s] of away1) r.scale.setScalar(s); away1 = []; visible(true); }
-  function film(F) { const y = W.floorAt(...LEAD), S = F.shots, shot = (i, d, p, more) => ({ t: S[i][1], who: S[i][0], g: S[i][2], d, p, ...more }); return reel([
-      shot(0, 6, [[-49, y + 2.1, 57.6], [-49.9, y + 1.9, 57.8], [-56, y + .62, 58.5]], { tall: 56, pre: () => { gather(); hear('good'); } }),
-      shot(1, 5, [[-59.1, y + 1.5, 59.7], [-58.9, y + 1.4, 60], [-56.2, y + .95, 62.4]], { tall: 60, pre: () => { turn = PI / 2; } }),
-      shot(2, 5, [[-58.9, y + 1.35, 58.9], [-58.7, y + 1.3, 59.1], [-56.6, y + 1, 61.6]], { tall: 60 }),
-      shot(3, 4.5, [[-55.6, y + 1.35, 59.2], [-55.75, y + 1.3, 59.4], [-56.8, y + .95, 61]], { tall: 60, pre: () => { turn = 0; } }),
-      shot(4, 5.5, [[-55.5, y + 1.75, 58.9], [-55.7, y + 1.6, 59.2], [-56.7, y + .85, 61.4]], { tall: 60 })
+// 郑爷爷去哪儿了？ (data/quests.json, music): 朵朵 and her pink water bottle, and two short films: that evening at the pavilion, and Tuesday morning at the exercise corner.
+import { T, Paint, MAT } from './core.js?v=12291511';
+import { makePerson } from './people.js?v=12291511'; import { strike } from './life.js?v=12291511';
+const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], PINK = '#ee8fae', HOME = [-87.35, 4.55, -.9], KID = { name: '朵朵', g: 'c', fem: true, avatar: { hair: 'pigs', hairC: '#4a3630', outfit: 'tee', topC: '#f4cf7d', bottom: 'shorts', lowC: '#4f86b8', shoes: 'sneaker', shoeC: '#fffaf0', socks: 'ankle', sockC: 0, bag: 'none', glasses: 'none', hold: 'none', watch: 'none', skin: 1 } };
+export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, morning, me, getMode }) {
+  const floor = (x, z) => W.groundAt(x, z); // the paving itself, never the roof above it
+  const hand = new T.Vector3(), real = (id, i) => npcs.find(n => n.id === id && n.i === i);
+  /* ---------- the bottle: with 郑爷爷, then in 云帆's hand, then with 朵朵 ---------- */
+  const bottle = (() => { const p = new Paint(), g = new T.Group(); p.cyl(PINK, 0, 0, 0, .052, .05, .15, {}, 18).cyl('#fff4ec', 0, .15, 0, .042, .046, .035, {}, 18).cyl('#d9688e', 0, .185, 0, .03, .034, .03, {}, 14); g.add(p.mesh(MAT.solid, true)); const s = new T.Mesh(new T.TorusGeometry(.036, .008, 10, 28).toNonIndexed(), new T.MeshLambertMaterial({ color: '#d9688e' })); s.position.y = .225; g.add(s); g.visible = false; scene.add(g); return g; })();
+  let took = false, gave = false;
+  const hear = k => { if (k === 'take') took = true; if (k === 'give') gave = true; }, quiet = () => { };
+  const stage = () => { const Q = quests?.(); if (!Q || Q.stamped('music') || !Q.begun('music')) return null; const s = Q.state('music'); return s.st === 'new' ? null : s.ev || {}; };
+  const grip = (p, side) => { const g = p?.mounts?.[side]; if (!g) return false; hand.set(...g.at); g.bone.updateWorldMatrix(true, false); g.bone.localToWorld(hand); bottle.position.set(hand.x, hand.y - .235, hand.z); return true; };
+  /* ---------- 朵朵 waits beside her mother while the question is open ---------- */
+  let duo = null, clock = 0; const card = { id: 'duo', i: 0, x: HOME[0], z: HOME[1], p: null, v: { name: '朵朵', g: 'c' } };
+  const folk = name => name === '朵朵' ? card : null;
+  const child = () => { const p = makePerson(KID); scene.add(p.root); return p; };
+  /* ---------- the films ---------- */
+  let cast = [], turn = 0, later = null, away1 = [], stood = null;
+  const hide = (...L) => { for (const [id, i] of L) { const n = real(id, i); if (n) away1.push([n, 0]); } hush1(); };
+  const hush1 = () => { for (const a of away1) { const r = a[0].p?.root; if (!r) continue; a[1] ||= r.scale.x; r.scale.setScalar(.001); } }; // also those who only wake up when the scene comes near
+  const add = (o, x, z, yaw, more) => { const p = o === KID ? child() : makePerson(o), y = floor(x, z); p.root.position.set(x, y, z); p.root.rotation.y = yaw; if (o !== KID) scene.add(p.root); const c = { p, name: o.name, act: 'idle', sc: p.root.scale.y || 1, seed: cast.length, yaw, y0: yaw, ...more }; cast.push(c); return c; };
+  const v = (id, i) => { const n = real(id, i); return { name: n.v.name, g: n.v.g }; }, who = n => cast.find(c => c.name === n), set = (n, o) => { const c = who(n); if (c) Object.assign(c, o); };
+  const talk = n => { for (const c of cast) c.p.talk = c.name === n ? 1 : 0; };
+  function clear() { for (const c of cast) { c.p.root.removeFromParent(); c.p.dispose?.(); } cast = []; }
+  function part() { clear(); later?.(); later = null; for (const [n, s] of away1) if (s) n.p?.root.scale.setScalar(s); away1 = []; if (stood) { [pos.x, pos.y, pos.z] = stood; stood = null; } visible(true); }
+  const EVE = [-89, 3.5]; // on the paving beside the pavilion, where they stand in the day
+  function evening() { if (cast.length) return; later = morning(.6); hide(['s1u2', 0], ['s1u2', 1], ['s1u2', 2], ['s2u1', 1]); visible(false); const [x, z] = EVE; stood = [pos.x, pos.y, pos.z]; pos.x = x; pos.z = z - .2; pos.y = floor(x, z); /* the town lowers what stands between the camera and the player, so the player, unseen, waits here */ add(v('s2u1', 1), x - 1.05, z + .1, .75); add(v('s1u2', 2), x + .95, z, -.75); add(v('s1u2', 0), x - .1, z - .55, 0); add(KID, x + .35, z + .75, -.5); }
+  function tuesday() { if (cast.length) return; later = morning(.07); for (const n of npcs) if (n.id === 's3u2') hide(['s3u2', n.i]); hide(['s2u1', 1], ['s1u2', 0]); visible(false); turn = 0;
+    add(v('s3u2', 2), ...LEAD, 0, { act: 'qigong', lead: 1 }); const q = { act: 'qigong' }; add({ name: '美珍阿姨', g: 'f' }, -57, 59.4, PI, q); add({ name: '志明叔叔', g: 'm' }, -54.8, 59.4, PI, q); add(v('s2u1', 1), -57, 61, PI, q); add({ name: '何阿姨', g: 'f' }, -54.8, 61, PI, q); add({ name: '福安伯伯', g: 'om' }, -54.8, 62.6, PI, q);
+    add(v('s1u2', 0), -62.4, 63.6, PI / 2, { go: .75 }); add(KID, -61.9, 64.15, PI / 2, { go: .75, skipping: 1 }); }
+  function film(F) { const L = F.shots, shot = (i, d, p, more) => ({ t: L[i][1], who: L[i][0], g: L[i][2], d, p, ...more, pre: () => { more?.pre?.(); talk(L[i][0]); } });
+    if (F.id === 'eve') { const [x, z] = EVE, y = floor(x, z), at = (dx, h, dz) => [x + dx, y + h, z + dz]; return reel([
+      shot(0, 6, [at(.5, 1.75, 5.1), at(.3, 1.6, 4.5), at(0, .95, .1)], { tall: 58, pre: evening }),
+      shot(1, 3.5, [at(-.5, 1.45, 2.9), at(-.4, 1.4, 2.7), at(.75, 1.02, 0)], { tall: 56, pre: () => set('秋云阿姨', { act: 'talk' }) }),
+      shot(2, 5, [at(-.75, 1.5, 2.7), at(-.65, 1.45, 2.5), at(-.1, 1.02, -.5)], { tall: 56, pre: () => { set('秋云阿姨', { act: 'idle' }); set('林奶奶', { act: 'talk' }); } }),
+      shot(3, 4, [at(-.7, 1.35, 3.1), at(-.6, 1.3, 2.9), at(.65, .85, .3)], { tall: 56, pre: () => { set('林奶奶', { act: 'idle' }); set('朵朵', { yaw: .9 }); } }),
+      shot(4, 5, [at(-.2, 1.05, 3.2), at(-.1, 1, 2.9), at(.2, .72, .6)], { tall: 54, pre: () => set('朵朵', { yaw: -.9, act: 'clasp' }) }),
+      shot(5, 6, [at(.1, 1.5, 4.2), at(.2, 1.65, 4.9), at(0, .95, .1)], { tall: 58, pre: () => set('朵朵', { yaw: .1 }) })
     ], F).then(part, part); }
-  return { update, hear, quiet, film, get on() { return cast.length > 0; } };
+    const y = floor(...LEAD); return reel([
+      shot(0, 5, [[-59.7, y + 1.7, 59.2], [-59.4, y + 1.55, 59.5], [-56.6, y + .9, 61]], { tall: 60, pre: tuesday }),
+      shot(1, 5.5, [[-57.4, y + 1.35, 67.2], [-56.9, y + 1.3, 67], [-59.4, y + .85, 63.2], [-57.6, y + .85, 63.2]], { tall: 60, pre: () => { set('林奶奶', { x: -61.2 }); set('朵朵', { x: -60.6 }); setTimeout(() => set('郑爷爷', { act: 'idle', yaw: -.35 }), 500); } }),
+      shot(2, 5, [[-59.5, y + 1.45, 61.1], [-59.3, y + 1.4, 61], [-56.95, y + 1, 59.75]], { tall: 56, pre: () => { for (const c of cast) if (!c.go) c.act = 'idle'; set('美珍阿姨', { x: -55.4, z: 58.6 }); set('王奶奶', { x: -56.95, z: 59.7, yaw: 0 }); set('郑爷爷', { yaw: PI }); } }),
+      shot(3, 3.5, [[-59.5, y + 1.45, 59.6], [-59.3, y + 1.4, 59.7], [-57, y + 1, 60.95]], { tall: 56 }),
+      shot(4, 5, [[-60.1, y + 1.5, 60.4], [-60.7, y + 1.6, 60.4], [-57, y + .95, 60.35]], { tall: 58 })
+    ], F).then(part, part); }
+  function update(dt) { clock += dt; const ev = away() ? null : stage(), near = (p, r) => Math.hypot(pos.x - p[0], pos.z - p[1]) < r;
+    if (!ev) took = gave = false;
+    const want = !!ev && !cast.length && near(HOME, 60); if (want && !duo) duo = card.p = child(); if (!want && duo) { duo.root.removeFromParent(); duo.dispose?.(); duo = card.p = null; }
+    if (duo) { const y = floor(HOME[0], HOME[1]); duo.root.position.set(HOME[0], y, HOME[1]); const d = Math.hypot(pos.x - HOME[0], pos.z - HOME[1]), a = d < 3.5 ? Math.atan2(pos.x - HOME[0], pos.z - HOME[1]) : HOME[2]; let k = (a - duo.root.rotation.y) % (2 * PI); if (k > PI) k -= 2 * PI; if (k < -PI) k += 2 * PI; duo.root.rotation.y += k * min(1, dt * 4); duo.level?.(d < 12 ? 0 : d < 28 ? 1 : 2); duo.update(dt, clock); strike({ p: duo, act: 'idle', sc: duo.root.scale.y || 1, seed: 2 }, clock, dt); }
+    bottle.visible = !!ev && !cast.length && (ev.c || gave ? grip(duo, 'gripR') : ev.a && (took || getMode() === 'play') ? grip(me(), me().brolly > .03 ? 'gripL' : 'gripR') : near([-103.1, -10.1], 40) && grip(real('s2u1', 1)?.p, 'gripL'));
+    if (!cast.length) return; hush1();
+    for (const c of cast) { if (c.x != null) { c.p.root.position.x = c.x; c.x = null; } if (c.z != null) { c.p.root.position.z = c.z; c.z = null; } if (c.go) { c.p.pace = c.go; c.p.root.position.x += c.go * dt; c.p.root.position.y = floor(c.p.root.position.x, c.p.root.position.z); } c.p.update?.(dt, clock); if (!c.go) strike(c, clock * 1.6, dt); c.y0 += (c.yaw - c.y0) * min(1, dt * 3); c.p.root.rotation.y = c.y0; } }
+  return { update, hear, quiet, film, folk, get on() { return cast.length > 0; } };
 }

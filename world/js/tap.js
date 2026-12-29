@@ -1,9 +1,9 @@
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from './core.js?v=12291316';
-import { makeMarker } from './beacon.js?v=12291316'; import { crown } from './talkers.js?v=12291316';
-import { initDoors } from './doors.js?v=12291316'; import { STAGES, STATION } from './farstage.js?v=12291316';
+import { T, bendAt } from './core.js?v=12291511';
+import { makeMarker } from './beacon.js?v=12291511'; import { crown } from './talkers.js?v=12291511';
+import { initDoors } from './doors.js?v=12291511'; import { STAGES, STATION } from './farstage.js?v=12291511';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -58,7 +58,7 @@ export function initTap(ctx) {
     return L; }
   // the question of the student: a clue in reach can be tapped, and somebody is only "asked" when the question is about that person, not about a clue that lies closer
   function clue(add) { const s = ctx.quests.spot?.(); if (!s) return; const i = ctx.quests._, e = i.Q?.quests.find(q => q.id === ctx.quests.active)?.ev.find(e => e.id === s.ev), w = e && i.where(e); if (!w) return; const Z = zone(), g = base(Z), n = e.k === 'ask' && g && folk(Z).find(p => p.p && hyp(p.x + g.x - w[0], p.z + g.z - w[1]) < .2); add(w[0], w[1], w[2] || 2.4, { ...s, kind: n ? 'talk' : e.k === 'read' ? 'book' : 'hand' }, null, n ? { p: n } : {}); }
-  function asks(n) { const q = ctx.quests.near(n), s = q && ctx.quests.spot?.(); return q && !(s && s.ev === q.ev && s.label === q.label) ? q : null; }
+  function asks(n) { const q = ctx.quests.near(n, 1), s = q && ctx.quests.spot?.(); return q && !(s && s.ev === q.ev && s.label === q.label) ? q : null; }
   const floor = (Z, x, z) => { const h = Z ? ctx.under(Z, x, z, pos.y + .5) : W.floorAt(x, z, pos.y + .5); return h > -30 ? h : base(Z)?.y ?? pos.y; };
   const pix = (x, y, z) => { v.set(x, y - (zone() || travel.active ? 0 : bendAt(x, z)), z).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z < 1 && v.z > -1]; };
 
