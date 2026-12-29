@@ -1,11 +1,11 @@
 // 云帆's first morning: get dressed, 外婆's empty notebook, the bird downstairs, and home again to tell her. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from './skip.js?v=12291105';
+import { sign } from './skip.js?v=12291139'; import { G, Paint, MAT } from './core.js?v=12291139'; import { makePerson } from './people.js?v=12291139'; import { strike } from './life.js?v=12291139';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9, H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
-  const ready = on() ? fetch('data/opening.json?v=12291105').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = on() ? fetch('data/opening.json?v=12291139').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };
@@ -23,7 +23,21 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
   const lines = L => L.map(([who, t]) => who === '我' ? { t, me: 1 } : { t });
   const talk = L => new Promise(ok => H.tell('po', lines(L), ok));
   /* ---- the morning, step by step ---- */
-  async function begin() { if (!on()) return; save(); B.add('op-wait'); await ready; if (!on()) return void B.remove('op-wait'); ctx.morning(); await H.test.ready; if (O.s < 2) { busy = 1; css(); await H.enter({ start: 1 }); B.remove('op-wait'); came = 1; ctx.face(...D.at.face); await nap(500); busy = 0; css(); if (O.s === 0) { busy = 1; css(); await think(D.wake); busy = 0; css(); if (on()) await lesson(0); } } else B.remove('op-wait'); }
+  /* the short film: where 云帆 lives, the school, the family. Everything in it is the game's own world */
+  const cast = []; const actor = (o, x, z, yaw, act) => { const p = makePerson(o), y = ctx.W.floorAt(x, z); p.root.position.set(x, y, z); p.root.rotation.y = yaw; ctx.scene.add(p.root); cast.push({ p, act, sc: p.root.scale.y || 1, seed: p.seed || 1 }); return p; };
+  const strikeAll = () => { for (const c of cast) { c.p.root.removeFromParent(); c.p.dispose?.(); } cast.length = 0; if (ants) { ants.removeFromParent(); ants.geometry.dispose(); ants = null; } }; let ants = null, clock = 0;
+  const [HX, HZ] = [H.test.OX, H.test.OZ], h = (x, y, z) => [HX + x, 1 + y, HZ + z];
+  function film() { const F = D.film, uni = { outfit: 'uniform', topC: 0, bottom: ctx.avatar().who === 'g' ? 'culottes' : 'bermudas', lowC: 18, shoes: 'school', shoeC: 0, bag: 'pack' }, gx = -9.3, gz = 8.4, gy = ctx.W.floorAt(gx, gz);
+    const school = () => { if (cast.length) return; ctx.put(-6, 12); actor({ avatar: { ...ctx.avatar(), ...uni } }, gx, gz, -.9, 'pet'); const f = actor({ name: '明辉', g: 'm', adult: 0, avatar: { who: 'b', skin: 1, hair: 'crop', hairC: 0, glasses: 'none', ...uni, bottom: 'bermudas' } }, -12.1, 8.0, .75, 'idle'); f.wave = 9; const p = new Paint(); for (let i = 0; i < 12; i++) { const x = gx - .5 - i * .16, z = gz + .42 + Math.sin(i * 1.3) * .05, y = ctx.W.floorAt(x, z) + .035; for (const k of [-1, 0, 1]) p.ball('#3a2a22', x + k * .035, y, z, k ? .022 : .017, {}, 1); } ants = p.mesh(MAT.solid, false); ctx.scene.add(ants); };
+    const home = async () => { strikeAll(); if (!H.active) await H.enter({ start: 1 }); ctx.visible(false); H.cast({ ba: [-2.35, 1.15, -2.2, 'handR'], ma: [-5.35, 1.75, 2.2, 'idle', 0, null, 9], di: [-3.16, 1.8, Math.PI, 'eat', .46, 'spoon'] }); };
+    return ctx.reel([
+      { t: F.t[0], who: F.who[0], d: 6.5, p: [[-54, 27, 27], [-60, 21, 21], [-90, 9, -28], [-91, 8, -28]], tall: 62, pre: () => { ctx.visible(false); } },
+      { t: F.t[1], who: F.who[0], d: 5, tall: 68, p: [[-11.6, gy + 2.3, 13.6], [-10.8, gy + 2, 13.2], [-11, gy + 1.5, 5.4], [-10.7, gy + 1.2, 6.4]], pre: school },
+      { t: F.t[2], who: F.who[1], g: 'm', d: 4.5, tall: 64, p: [[-9.9, gy + 1.7, 13.4], [-10.1, gy + 1.55, 12.8], [-10.55, gy + .75, 8.2]], pre: () => { const f = cast[1]?.p; if (f) f.wave = 9; } },
+      { t: F.t[3], who: F.who[0], d: 6, p: [h(-2.4, 1.95, -4.7), h(-2.6, 1.85, -4.4), h(-3.72, .9, 1.4)], tall: 64, pre: home },
+      { t: F.t[4], who: F.who[0], d: 6, p: [h(-4.1, 1.75, -1.0), h(-5.3, 1.35, -1.9), h(-6.35, 1.05, -3.74), h(-6.35, .85, -3.6)], pre: () => H.cast({ po: [-6.35, -3.74, Math.PI, 'waterhide', 0, 'can', 0, n => { const p = new Paint(); p.box('#b5533f', 0, -.12, 0, .2, .27, .045, .015).box('#fff6e2', .006, -.108, 0, .19, .245, .032, .008).box('#f2c14e', 0, -.03, .024, .1, .06, .006, .002); const m = p.mesh(MAT.solid, true); m.position.set(.02, .84, -.3); m.rotation.set(.12, 0, .12); n.p.root.add(m); n.extra = m; }] }) }
+    ], F).then(() => { strikeAll(); if (H.active) H.cast(null); ctx.visible(true); }); }
+  async function begin() { if (!on()) return; save(); B.add('op-wait'); await ready; if (!on()) return void B.remove('op-wait'); ctx.morning(); await H.test.ready; if (O.s < 2) { busy = 1; css(); if (O.s === 0 && !O.f) { O.f = 1; save(); B.remove('op-wait'); await film(); B.add('op-wait'); } if (!H.active) await H.enter({ start: 1 }); H.home?.(); B.remove('op-wait'); came = 1; ctx.face(...D.at.face); await nap(500); busy = 0; css(); if (O.s === 0) { busy = 1; css(); await think(D.wake); busy = 0; css(); if (on()) await lesson(0); } } else B.remove('op-wait'); }
   async function dress() { if (busy) return; busy = 1; css(); await clothes(); to(1); ctx.koel(); await nap(1500); await think(D.hear); busy = 0; css(); }
   async function book() { if (busy) return; busy = 1; css(); await talk(D.po); ctx.sfx.bloom?.(); await first(); await down(); }
   async function down() { busy = 1; to(2); ctx.hush(); box.hidden = true; if (H.active) await H.leave(); ctx.wear({ bag: 'pack' }); ctx.daily.begin(D.star, 1); { const [x, z] = D.at.street; ctx.put(x, z); const y = Math.atan2(D.at.tree[0] - x, D.at.tree[1] - z); view = () => ctx.face(y, y + Math.PI); view(); } busy = 0; css(); await nap(1200); if (on() && ctx.getMode() === 'play' && !H.active) { await lesson(1); view(); } }
@@ -38,6 +52,6 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
   // what may be touched at home while the morning lasts: null = everything
   function only() { if (!on() || !D || O.s === 2) return null; const p = spot('po'), r = spot('robe'); if (busy) return []; if (O.s === 0) return [[...r, 1.05, { label: D.act[0], run: dress }]]; if (O.s === 1) return [[...p, 2.3, { label: D.act[1], run: book }]]; return null; }
   const po = () => on() && O.s === 3 && !busy ? { label: D.act[1], run: told } : null;
-  function update(dt) { if (!on() || !D) return; if (O.s === 2 && (wait -= dt) < 0) { wait = .5; if (ctx.daily.done(D.star) && ctx.getMode() === 'play') to(3); } }
+  function update(dt) { if (cast.length) { clock += dt; for (const c of cast) { c.p.update(dt, clock); strike(c, clock, dt); } } if (!on() || !D) return; if (O.s === 2 && (wait -= dt) < 0) { wait = .5; if (ctx.daily.done(D.star) && ctx.getMode() === 'play') to(3); } }
   css(); return { begin, step, only, po, update, get on() { return on(); }, get early() { return on() && O.s < 3; }, get at() { return O.s; }, dawn: () => on() && (O.s < 2 || O.s === 3), start: () => D?.at.start, once: id => on() && id === D?.star, _: { O, to, down, dress, book, told } };
 }

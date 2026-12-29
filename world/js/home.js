@@ -1,9 +1,9 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12291105';
-import { ACT, periodOf } from './life.js?v=12291105';
-import { YUNFAN } from './wardrobe.js?v=12291105';
-import { RIG } from './people.js?v=12291105';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12291139';
+import { ACT, periodOf } from './life.js?v=12291139';
+import { YUNFAN } from './wardrobe.js?v=12291139';
+import { RIG } from './people.js?v=12291139';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -35,7 +35,7 @@ const HOST = { dawn: 'ba', day: 'ma', after: 'po', dusk: 'ma', night: 'ba' }, NI
 const two = (x, z, e) => [x, z, e, x, -z, e], SITL = { l: [-1.5, 1.42, -1.5, 1.42, -.1, .1] };
 const MOVE = { ...ACT,
   stir: t => ({ a: [.1, -.25, -.9, -.85 + sin(t * 3) * .06, .05 + cos(t * 3) * .16, -.75], nod: .28 }), wash: t => ({ a: [-.8, .28 + sin(t * 4) * .1, -.75, -.8, -.28 + sin(t * 4 + 1) * .12, -.75], nod: .34 }),
-  water: t => ({ a: [0, -.1, -.2, -.95 + sin(t * .8) * .06, .1, -.35], nod: .24, turn: sin(t * .5) * .16 }), search: t => ({ a: [-.35, -.2, -.5, -.75 + sin(t * .7) * .12, .2, -1.2], nod: .2 + sin(t * .9) * .14, turn: sin(t * .6) * .6, bend: .1 }),
+  water: t => ({ a: [0, -.1, -.2, -.95 + sin(t * .8) * .06, .1, -.35], nod: .24, turn: sin(t * .5) * .16 }), waterhide: t => ({ a: [.62, .1, -1.15, -.95 + sin(t * .8) * .06, .1, -.35], nod: .12, turn: -.5 + sin(t * .5) * .1 }), search: t => ({ a: [-.35, -.2, -.5, -.75 + sin(t * .7) * .12, .2, -1.2], nod: .2 + sin(t * .9) * .14, turn: sin(t * .6) * .6, bend: .1 }),
   foldsit: t => { const k = Math.max(0, sin(t * 1.4)); return { ...SITL, sit: 1, a: two(-.7 - k * .16, .34 - k * .4, -.75), nod: .3 }; }, pick: t => ({ ...SITL, sit: 1, a: [-.8, .3, -.95, -.8 + Math.max(0, sin(t * 2.4)) * .12, -.3, -.95], nod: .34 }),
   videocall: t => ({ ...SITL, sit: 1, a: [-.6, .1, -.6, -1.05, -.05 + sin(t * .7) * .04, -1.0], nod: .04 + Math.max(0, sin(t * 2.2)) * .06, tilt: sin(t * .6) * .06 })
 };
@@ -314,7 +314,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12291105').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12291139').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */
@@ -445,6 +445,7 @@ export function initHome(ctx) {
   const inRoom = () => { if (!flat) return null; const x = pos.x - OX, z = pos.z - OZ, c = cam.position, k = HOMES.filter(q => x >= q[0] && x <= q[1] && z >= q[2] && z <= q[3]).sort((a, b) => (b[1] - b[0]) * (b[3] - b[2]) - (a[1] - a[0]) * (a[3] - a[2]))[0]; if (!k) return z > 3.4 && x < -2.2 ? { x0: OX - 12.4, x1: OX - 2.3, z0: OZ + 3.5, z1: OZ + 6.3, y0: FY, h: TOP, own: 1, soft: 1 } : null; return { x0: OX + k[0], x1: OX + k[1], z0: OZ + k[2], z1: OZ + k[3], y0: FY, h: TOP + .04, plain: 1, soft: 1, own: 1 }; };
   // used by js/opening.js: where something is, talking with written lines, and a view of 云帆 from the front
   const spot = id => { const q = flat && (people.find(n => n.id === id) || flat.spots.find(s => s.id === id)); return q ? [OX + q.x, OZ + q.z] : null; }, tellBy = (id, L, then) => { const n = people.find(q => q.id === id); if (!n) return then(); speak(n, L, null, () => { setMode('play'); then(); }); }, look = on => { if (!on) return void (shot = null); const x = pos.x - OX, z = pos.z - OZ, tall = cam.aspect < 1, r = tall ? 3.1 : 3.5; shot = { p: [x - r, 1.7, z + .5], l: [x, tall ? .15 : .55, z] }; face(-PI / 2, -PI / 2); };
-  const api = { spot, tell: tellBy, look, room: inRoom, get active() { return !!flat; }, quit: () => { if (!pad.hidden) quit(); else if (dlg) { endAll(); setMode('play'); } }, update, floorAt, peek: () => FY, blocked, near, places, enter, leave, get door() { return [...at]; } };
+  const cast = L => { if (!flat) return; for (const n of [...people]) if (n.guest) { n.p.root.removeFromParent(); n.p.dispose(); people.splice(people.indexOf(n), 1); } for (const n of people) if (n.was) { [n.x, n.z, n.yaw, n.move] = n.was; n.was = null; n.p.root.position.set(n.x, 0, n.z); n.p.root.rotation.y = n.yaw; if (n.hold) n.hold.visible = true; if (n.extra) { n.extra.removeFromParent(); n.extra.geometry.dispose(); n.extra = null; } } for (const id in L || {}) { let n = people.find(q => q.id === id); if (!n) { spawn(id, L[id]); n = people.find(q => q.id === id); n.guest = 1; } else { n.was = [n.x, n.z, n.yaw, n.move]; [n.x, n.z, n.yaw, n.move] = L[id]; n.p.root.position.set(n.x, 0, n.z); n.p.root.rotation.y = n.yaw; if (n.hold) n.hold.visible = L[id][5] !== 'none'; } if (L[id][6]) n.p.wave = L[id][6]; L[id][7]?.(n); } };
+  const api = { spot, cast, tell: tellBy, look, room: inRoom, get active() { return !!flat; }, quit: () => { if (!pad.hidden) quit(); else if (dlg) { endAll(); setMode('play'); } }, update, floorAt, peek: () => FY, blocked, near, places, enter, leave, get door() { return [...at]; } };
   Object.defineProperty(api, 'test', { enumerable: false, value: { ready, store, people, chat, enter, read, get here() { return flat ? 'home' : null; }, get flat() { return flat; }, get D() { return D; }, get dlg() { return dlg; }, get act() { return act; }, get task() { return task; }, get period() { return period; }, get busy() { return busy; }, OX, OZ, school, today } }); return api;
 }

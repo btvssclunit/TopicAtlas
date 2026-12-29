@@ -11,3 +11,4 @@
 @media(prefers-reduced-motion:reduce){#cut *{animation:none!important}}
 #cut button{display:grid;place-items:center;padding:0 20px;text-align:center}@media(orientation:landscape){#cut h2.word{right:auto;left:9vw;top:36vh;text-align:left}}
 #cut .skip::before,#cut .skip::after{display:none}
+#cut.reel .box::before,#cut.reel .box::after{display:none}

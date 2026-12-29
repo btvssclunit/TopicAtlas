@@ -1,9 +1,9 @@
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12291105';
-import { FLORA, PARTS } from './flora.js?v=12291105'; import { nameWall } from './schoolsign.js?v=12291105'; let gateWall = null;
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12291105';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from './core.js?v=12291139';
+import { FLORA, PARTS } from './flora.js?v=12291139'; import { nameWall } from './schoolsign.js?v=12291139'; let gateWall = null;
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from './bvss_kit.js?v=12291139';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f6f1e6', wall: '#eee7da', shade: '#cdbfb6', ledge: '#f7f3e9', speck: '#dedfda', green: '#a39086', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#2f9b57', red: '#b04338', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
