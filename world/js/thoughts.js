@@ -2,7 +2,7 @@
 // Never during a talk, at most one a minute, short and skippable; a tap opens 任务本. The words come from data/quests.json (js/quests.js: thought()).
 // 任务探索: the thought is a question with three choices: 我想知道 / 等一下 / 换一个问题. It comes once, only right beside its place, never blocks walking, and goes away by itself.
 // One other person nearby may show a small picture thought, without words.
-import { T, bendAt } from './core.js?v=12291633';
+import { T, bendAt } from './core.js?v=12291647';
 export function initThoughts({ scene, cam, pos, npcs, W, say, hush, sounding, key, quests, getMode, busy = () => false, calm }) {
   const el = document.createElement('div'); el.id = 'think'; el.hidden = true; el.innerHTML = '<button type="button" class="tb" aria-label="打开任务本"><span></span></button><div class="tm" hidden><button type="button" data-m="go">我想知道</button><button type="button" data-m="wait">等一下</button><button type="button" data-m="other">换一个问题</button></div><button type="button" class="tx" aria-label="关闭">×</button><i></i><i></i>'; document.body.append(el); el.addEventListener('pointerdown', e => e.stopPropagation());
   const v = new T.Vector3(); let cur = null, left = 0, rest = 12, look = 0, spoke = 0, ask = 25; const GAP = 60, LATER = 240, tm = el.querySelector('.tm');
