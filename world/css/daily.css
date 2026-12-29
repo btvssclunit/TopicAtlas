@@ -12,3 +12,6 @@
 .sheet.dl .dl-q{margin:0 0 10px!important;padding-right:64px}
 
 .signread .rpic{display:block;width:100%;max-height:38vh;object-fit:cover;border-radius:12px;margin:0 0 12px}
+
+.dl-how{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.dl-how button{display:flex;flex-direction:column;gap:6px;padding:0 0 16px;background:#fff;color:var(--ink,#4a3a33);border:3px solid var(--line);border-radius:22px;overflow:hidden;text-align:center;min-height:0}.dl-how button>*{padding:0 14px}.dl-how .dl-pic{padding:0;aspect-ratio:3/2}.dl-how b{font-size:24px}.dl-how span{font-size:17px;line-height:1.45}.dl-foot{display:block;text-align:center;font-size:16px}
+@media(max-width:640px) and (orientation:portrait){.dl-how{gap:10px}.dl-how button>*{padding:0 8px}}

@@ -1,9 +1,9 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12291715';
-import { makeWith as makePerson } from './include.js?v=12291715';
-import { initPoints } from './points.js?v=12291715';
-import { sign } from './skip.js?v=12291715';
+import { T, U } from './core.js?v=12291720';
+import { makeWith as makePerson } from './include.js?v=12291720';
+import { initPoints } from './points.js?v=12291720';
+import { sign } from './skip.js?v=12291720';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -184,7 +184,7 @@ export function initMenu(ctx) {
     set() { const pick = (k, t, d, opts, cur) => `<div class="gm-set"><div id="gs-${k}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div><div class="gm-seg" role="radiogroup" aria-labelledby="gs-${k}">${opts.map(([v, n]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-set="${k}" data-v="${esc(v)}">${n}</button>`).join('')}</div></div>`, sw = (k, t, d, on) => `<div class="gm-set sw"><div id="gs-${k}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div><button type="button" class="gm-switch" role="switch" aria-checked="${!!on}" aria-labelledby="gs-${k}" data-sw="${k}"><i></i><span aria-hidden="true">${on ? '开' : '关'}</span></button></div>`;
       const se = mods.seasons, cs = se?.current?.(), stale = view.quality !== start.quality || calmWant() !== start.calm; acts.link = linkPage; acts.seasons = () => side(() => se.open()); acts.reload = () => restart(); acts.hear = () => { if (!A.voiceOn() || A.muted()) say_('reply', '先打开“全部声音”和“人物说话”'); else A.say('你好，欢迎来到谈天说地。', 'f'); }; acts.out = exportPage; acts.in = importPage; acts.zero = zeroPage; acts.look = () => { close(); ctx.look(); }; acts.intro = () => { close(); ctx.intro(); }; acts.book = () => side(() => mods.rides.book());
       acts.profile = () => side(() => ctx.profile.page());
-      return (ctx.profile ? card('我的档案', tip(ctx.profile.line() ? '我的课程：' + ctx.profile.line() : '选好年级和课程，就能看到自己的单元。') + row(btn('profile', '打开档案', 'main')), 'gold') : '') + (mods.quests ? card('怎样玩', pick('play', '玩法', '任务探索：路上会遇到问题。自由探索：只走走看看。', [['mission', '任务探索'], ['free', '自由探索']], mods.quests.mode) + pick('lead', '找线索的时候', '', [['clue', '只给线索'], ['guide', '带我去']], mods.quests.help), 'gold') : '') + (ctx.helper ? card('看和听的帮助', ctx.helper.html(pick, sw), 'gold') : '') + card('学习', sw('pinyin', '拼音', '词语旁边的拼音', view.pinyin) + pick('text', '文字大小', '', [['0', '标准'], ['1', '大'], ['2', '特大']], String(view.text)), 'coral')
+      return (ctx.profile ? card('我的档案', tip(ctx.profile.line() ? '我的课程：' + ctx.profile.line() : '选好年级和课程，就能看到自己的单元。') + row(btn('profile', '打开档案', 'main')), 'gold') : '') + (mods.quests ? card('怎样玩', pick('play', '玩法', '慢慢逛：没有问题，想去哪里就去哪里。找答案：路上会遇到问题。', [['free', '慢慢逛'], ['mission', '找答案']], mods.quests.mode) + pick('lead', '找线索的时候', '', [['clue', '只给线索'], ['guide', '带我去']], mods.quests.help), 'gold') : '') + (ctx.helper ? card('看和听的帮助', ctx.helper.html(pick, sw), 'gold') : '') + card('学习', sw('pinyin', '拼音', '词语旁边的拼音', view.pinyin) + pick('text', '文字大小', '', [['0', '标准'], ['1', '大'], ['2', '特大']], String(view.text)), 'coral')
         + card('声音', sw('all', '全部声音', '', !A.muted()) + sw('music', '音乐', '', A.musicOn()) + sw('voice', '人物说话', '也包括朗读', A.voiceOn()) + tip(A.canSpeak() ? '这台设备有华文朗读声音。' : '这台设备没有华文朗读声音，有录音的人物还是可以听到。') + row(btn('hear', '试听')), 'teal')
         + card('世界', pick('clock', '白天和夜晚', '', Object.entries(ctx.clock).map(([k, v]) => [k, v[0]]), S.clock) + (cs ? `<div class="gm-set"><b>岁时</b><small>现在：${esc(cs.zh || '')}</small>${btn('seasons', '换时节')}</div>` : '') + (mods.journeys?.modeText?.() ? pick('trip', ...mods.journeys.modeText(), mods.journeys.mode) : '') + (mods.rides?.book ? row(btn('book', '出行手册')) : ''), 'gold')
         + (ctx.access ? card('方便使用', ctx.access.html(pick, sw), 'coral') : '')
