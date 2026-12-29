@@ -1,6 +1,6 @@
 // Birds seen every day in Singapore housing estates and parks (owner, 28 Dec 2026: "they should be modelled after the ones in SG").
 // Colours and shapes from NParks' Garden Bird Watch guides. Model units: a bird about .6 long, feet at y = 0; `size` makes it true to the student's height.
-import { T, G, Paint, MAT } from './core.js?v=12292248';
+import { T, G, Paint, MAT } from './core.js?v=12292303';
 const eye = (p, x, y, z, ring) => { for (const s of [-1, 1]) { if (ring) p.ball(ring, s * (x - .008), y, z, .024, {}, 1); p.ball('#1f1b1d', s * (x + (ring ? .003 : -.006)), y, z + (ring ? .006 : 0), ring ? .018 : .02, {}, 1); } };
 const beak = (p, c, y, z, l = .1, w = .026) => p.add(G.cyl(0, 1, 7), c, [0, y, z + l / 2], { s: [w, l, w], r: [1.571, 0, 0] });
 const legs = (p, c, h = .1, x = .05) => { for (const s of [-1, 1]) p.cyl(c, s * x, 0, .01, .009, .009, h, {}, 5).box(c, s * x, 0, .035, .045, .012, .075, .005); };
@@ -29,6 +29,17 @@ const AIR = {
   crow: { s: 1.3, w: '#2b2b31', t: '#1f1f24', b: p => { p.ball('#2b2b31', 0, 0, 0, [.1, .095, .22], {}, 2).ball('#85838a', 0, .03, .15, [.082, .078, .09], {}, 2).ball('#232329', 0, .05, .23, [.066, .064, .075], {}, 2).ball('#26262c', 0, 0, -.27, [.07, .018, .13], {}, 1).add(G.cyl(0, 1, 7), '#1c1b1f', [0, .04, .34], { s: [.024, .12, .024], r: [1.571, 0, 0] }); }, f: [.46, .16, .3], beat: 7 },
   kite: { s: 2.1, w: '#a85a32', t: '#3a2c28', b: p => { p.ball('#a85a32', 0, 0, 0, [.1, .085, .28], {}, 2).ball('#fff8ec', 0, .03, .22, [.075, .07, .12], {}, 2).ball('#b9683c', 0, 0, -.3, [.09, .018, .14], {}, 1).add(G.cyl(0, 1, 6), '#5b5148', [0, .015, .35], { s: [.02, .07, .02], r: [1.7, 0, 0] }); }, f: [.62, .2, .1], beat: 1.4 }
 };
+// A male koel at rest, after photographs taken in Singapore: slim and upright, blue-black and glossy, a crimson eye, a pale greenish beak, a long tail. It faces +z; its feet are at y 0.
+export function koelAtRest() {
+  const g = new T.Group(), b = new T.Group(), p = new Paint(), K = '#1d2233', W = '#2c3a5e', q = new Paint(), S = { };
+  p.ball(K, 0, 0, 0, [.106, .108, .21], S, 4).ball('#20263a', 0, -.004, .08, [.1, .1, .15], S, 4).ball(K, 0, .05, .15, [.092, .1, .115], S, 4).ball('#20263a', 0, .105, .2, [.09, .092, .1], S, 4);
+  for (const s of [-1, 1]) { p.ball(W, s * .088, .012, -.05, [.034, .082, .19], { r: [.06, s * -.08, 0] }, 4).ball('#25304e', s * .07, -.004, -.2, [.026, .05, .15], { r: [.08, s * -.16, 0] }, 3); p.ball('#c81e2b', s * .076, .125, .236, [.018, .023, .022], S, 3).ball('#170d10', s * .0868, .126, .241, [.0095, .0135, .0125], S, 3).ball('#ffffff', s * .0925, .132, .247, .0045, S, 1); }
+  for (const [x, y, c, l] of [[0, -.018, '#1a1f2f', .33], [-.028, -.026, '#222a42', .3], [.028, -.026, '#222a42', .3]]) p.ball(c, x, y, -.44, [.034, .014, l], { r: [0, x * -2.2, 0] }, 3);
+  p.add(G.cyl(.12, 1, 12), '#bfc9a2', [0, .098, .322], { s: [.023, .085, .027], r: [1.95, 0, 0] }).add(G.cyl(.15, 1, 12), '#a4ae8a', [0, .084, .308], { s: [.018, .065, .015], r: [1.9, 0, 0] });
+  b.add(p.mesh(MAT.body, true)); b.rotation.x = -.5; b.position.y = .158; g.add(b); g.body = b;
+  for (const s of [-1, 1]) { q.cyl('#8b95a3', s * .042, 0, -.02, .012, .014, .09, {}, 8); for (const t of [-1, 0, 1]) q.ball('#8b95a3', s * .042 + t * .018, .006, .012, [.009, .01, .034], { r: [0, t * .5, 0] }, 2); q.ball('#8b95a3', s * .042, .006, -.045, [.009, .01, .024], S, 2); }
+  g.add(q.mesh(MAT.body, true)); return g;
+}
 export function flyer(k) { const A = AIR[k], g = new T.Group(); for (const s of [-1, 1]) { const w = new T.Group(), q = new Paint(); q.ball(A.w, s * A.f[0] * .62, 0, 0, [A.f[0] * .62, .02, A.f[1]], { r: [0, s * A.f[2] * .35, 0] }, 2).ball(A.t, s * A.f[0] * 1.15, 0, -A.f[2] * .12, [A.f[0] * .42, .016, A.f[1] * .62], { r: [0, s * A.f[2] * .7, 0] }, 2); w.add(q.mesh(MAT.body, false)); g.add(w); } const p = new Paint(); A.b(p); g.add(p.mesh(MAT.body, false)); g.scale.setScalar(A.s); g.beat = A.beat; g.kind = k; return g; }
 // one of each is made; skyOf() says which of them live where the student is now
 export const SKY = ['swift', 'swift', 'swift', 'swift', 'swift', 'oriole', 'koel', 'crow', 'kite'];
