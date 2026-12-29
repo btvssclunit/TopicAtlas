@@ -1,9 +1,9 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12291731';
-import { makeWith as makePerson } from './include.js?v=12291731';
-import { initPoints } from './points.js?v=12291731';
-import { sign } from './skip.js?v=12291731';
+import { T, U } from './core.js?v=12291845';
+import { makeWith as makePerson } from './include.js?v=12291845';
+import { initPoints } from './points.js?v=12291845';
+import { sign } from './skip.js?v=12291845';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -74,7 +74,7 @@ const ICON = {
   trip: I('<path d="M5 26c6 0 4-7 10-7s4 6 11 5"/><path d="M19 15V4l8 3.4-8 3.6"/>'), task: I('<rect x="6" y="5" width="20" height="23" rx="4"/><path d="M11 12l2 2 3.5-4M11 20l2 2 3.5-4M20 13h2M20 21h2"/>'), book: I('<path d="M16 8c-3-2.6-7-3-11-2.5V25c4-.5 8 0 11 2.5 3-2.5 7-3 11-2.5V5.5C23 5 19 5.4 16 8zM16 8v19"/>'),
   pass: I('<rect x="6" y="4" width="20" height="25" rx="4"/><circle cx="16" cy="14" r="5"/><path d="M11 14h10M16 9c-2.5 3-2.5 7 0 10M16 9c2.5 3 2.5 7 0 10M12 24.5h8"/>'), wear: I('<path d="M11 5L4 9.5l2.5 6L10 14v13h12V14l3.5 1.5 2.5-6L21 5c-1 3-9 3-10 0z"/>'), set: I('<circle cx="16" cy="16" r="4.5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.9 2.9M21.6 21.6l2.9 2.9M24.5 7.5l-2.9 2.9M10.4 21.6l-2.9 2.9"/>'), help: I('<circle cx="16" cy="16" r="12"/><path d="M12.5 12.5c0-5 7.5-4.6 7.5-.3 0 2.8-3.8 3-3.8 6M16.2 23v.1"/>')
 }, EAR = I('<path d="M5 12v8h5l7 6V6l-7 6zM21 12c2 2 2 6 0 8M24.5 8.5c4 4 4 11 0 15"/>');
-const TABS = [['trip', '旅程'], ['task', '任务'], ['book', '图鉴'], ['pass', '护照'], ['wear', '衣柜'], ['set', '设置'], ['help', '怎么玩']], REGC = { geren: '#e2604d', jiating: '#e39a2f', xiaoyuan: '#3a918f', shequ: '#6d9a3c', guojia: '#c2506a', shijie: '#4f7fc0' };
+const TABS = [['wear', '衣柜'], ['trip', '旅程'], ['task', '任务'], ['book', '图鉴'], ['pass', '护照'], ['set', '设置'], ['help', '怎么玩']], REGC = { geren: '#e2604d', jiating: '#e39a2f', xiaoyuan: '#3a918f', shequ: '#6d9a3c', guojia: '#c2506a', shijie: '#4f7fc0' };
 const bar = (a, b, l) => `<i class="gm-bar" role="img" aria-label="${esc(l || '')} ${a} / ${b}"><i style="width:${b ? Math.min(100, a / b * 100) : 0}%"></i></i>`, PY = new RegExp(`[A-Za-zü'’\\-${TONE} ]*[${TONE}][A-Za-zü'’\\-${TONE} ]*`, 'g');
 
 export function initMenu(ctx) {
@@ -89,7 +89,7 @@ export function initMenu(ctx) {
   function apply() { root.dataset.text = view.text; root.classList.toggle('stillness', calmWant()); eye.disconnect(); if (!view.pinyin) { hide(document.body); eye.observe(document.body, { childList: true, subtree: true }); } } apply();
 
   /* ---------- the small dot: something new is waiting in the menu ---------- */
-  const button = document.querySelector('#bmenu'), fresh = new Set(); const dot = () => { button?.classList.toggle('new', fresh.size > 0); button?.setAttribute('aria-label', fresh.size ? '设置，有新的收获' : '设置'); }, news = k => { fresh.add(k === 'word' ? 'words' : 'gain'); dot(); }; button?.addEventListener('click', () => { tap(); open(fresh.size ? undefined : 'set'); });
+  const button = document.querySelector('#bmenu'), fresh = new Set(); const dot = () => { button?.classList.toggle('new', fresh.size > 0); button?.setAttribute('aria-label', fresh.size ? '菜单，有新的收获' : '菜单'); }, news = k => { fresh.add(k === 'word' ? 'words' : 'gain'); dot(); }; button?.addEventListener('click', () => { tap(); open(); });
 
   /* ---------- what the student has done ---------- */
   const heard = id => new Set(S.heard[id] || []).size, found = id => { const g = S.words[id] || []; return ctx.pickWords(id).filter(w => g.includes(w.w)).length; }, need = id => ctx.pickWords(id).length || 3;
@@ -239,8 +239,8 @@ export function initMenu(ctx) {
   function keys(e) { if (!host) return; e.stopPropagation(); const o = $('.gm-over'); if (e.key === 'Escape') { e.preventDefault(); tap(); return o ? o.done() : close(); }
     if (e.key === 'Tab') { const L = [...(o || host).querySelectorAll('button:not(:disabled),a[href],textarea,input')].filter(b => b.tabIndex >= 0 && b.offsetParent), i = L.indexOf(document.activeElement); if (i < 0 || (e.shiftKey ? i === 0 : i === L.length - 1)) { e.preventDefault(); L[e.shiftKey ? L.length - 1 : 0]?.focus(); } }
     const g = e.target.closest?.('[role=tablist],[role=radiogroup]'); if (g && /^Arrow/.test(e.key)) { e.preventDefault(); const L = [...g.querySelectorAll('button')], b = L[(L.indexOf(document.activeElement) + (/Right|Down/.test(e.key) ? 1 : -1) + L.length) % L.length], k = b.dataset.tab ? `[data-tab="${b.dataset.tab}"]` : b.dataset.sub ? `[data-sub="${b.dataset.sub}"]` : ''; b.focus(); if (k) { b.click(); $(k)?.focus({ preventScroll: true }); } } }
-  function open(t) { if (host || !['play', 'panel'].includes(ctx.getMode())) return; if (t === 'wear') return wardrobe.open(1); if (ctx.wait?.(() => open(t))) return; ctx.setMode('panel'); ctx.release?.(); A.hush?.(); back = null; jobs++; points.sync?.(); if (TABS.some(q => q[0] === t)) tab = t; fresh.delete('gain'); host = document.createElement('div'); host.id = 'gmenu'; host.setAttribute('role', 'dialog'); host.setAttribute('aria-modal', 'true'); host.setAttribute('aria-label', '设置');
-    host.innerHTML = `<header><h2 class="gm-title"></h2><span class="gm-coin"><i aria-hidden="true"></i><b>0</b><span class="gm-sr">金币</span></span>${ctx.feedback ? `<button type="button" class="gm-btn" data-fb>意见<i class="fb-n" data-fb-count hidden></i></button>` : ''}<button type="button" class="gm-x" aria-label="回到世界">返回</button></header><nav class="gm-tabs" role="tablist" aria-label="设置">${TABS.map(([k, n]) => `<button type="button" role="tab" data-tab="${k}">${ICON[k]}<span>${n}</span></button>`).join('')}</nav><main class="gm-main" role="tabpanel"></main><p class="gm-note" role="status"></p>`;
+  function open(t) { if (host || !['play', 'panel'].includes(ctx.getMode())) return; if (t === 'wear') return wardrobe.open(1); if (ctx.wait?.(() => open(t))) return; ctx.setMode('panel'); ctx.release?.(); A.hush?.(); back = null; jobs++; points.sync?.(); if (TABS.some(q => q[0] === t)) tab = t; fresh.delete('gain'); host = document.createElement('div'); host.id = 'gmenu'; host.setAttribute('role', 'dialog'); host.setAttribute('aria-modal', 'true'); host.setAttribute('aria-label', '菜单');
+    host.innerHTML = `<header><h2 class="gm-title"></h2><span class="gm-coin"><i aria-hidden="true"></i><b>0</b><span class="gm-sr">金币</span></span>${ctx.feedback ? `<button type="button" class="gm-btn" data-fb>意见<i class="fb-n" data-fb-count hidden></i></button>` : ''}<button type="button" class="gm-x" aria-label="回到世界">返回</button></header><nav class="gm-tabs" role="tablist" aria-label="菜单">${TABS.map(([k, n]) => `<button type="button" role="tab" data-tab="${k}">${ICON[k]}<span>${n}</span></button>`).join('')}</nav><main class="gm-main" role="tabpanel"></main><p class="gm-note" role="status"></p>`;
     document.body.append(host); document.body.classList.add('gm-open'); $('.gm-x').onclick = e => { e.stopPropagation(); tap(); close(); }; if (ctx.feedback) { $('[data-fb]').onclick = e => { e.stopPropagation(); ctx.feedback.open(); }; ctx.feedback.tell(); } host.addEventListener('click', click); addEventListener('keydown', keys, true); paint(); dot(); $('.gm-main').scrollTop = scrollAt[tab] || 0; $('.gm-tabs [aria-selected=true]').focus({ preventScroll: true }); }
   function hideHost() { if (!host) return; scrollAt[tab] = $('.gm-main').scrollTop; removeEventListener('keydown', keys, true); host.remove(); host = null; document.body.classList.remove('gm-open'); dot(); }
   function close() { hideHost(); back = null; A.hush?.(); ctx.setMode('play'); ctx.release?.(); document.activeElement?.blur?.(); }
