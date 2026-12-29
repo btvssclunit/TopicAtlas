@@ -1,6 +1,6 @@
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12300216'; import * as WR from './wear.js?v=12300216'; import { Face2, paint, SPOT } from './face2.js?v=12300216'; import { tudong, sculpted, styleOf } from './tudong.js?v=12300216'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12300216'; import { makeFit } from './fit.js?v=12300216'; import { makeSwing, weigh } from './swing.js?v=12300216'; import { beards } from './beard.js?v=12300216';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from './core.js?v=12300224'; import * as WR from './wear.js?v=12300224'; import { Face2, paint, SPOT } from './face2.js?v=12300224'; import { tudong, sculpted, styleOf } from './tudong.js?v=12300224'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from './yunfan.js?v=12300224'; import { makeFit } from './fit.js?v=12300224'; import { makeSwing, weigh } from './swing.js?v=12300224'; import { beards } from './beard.js?v=12300224';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];

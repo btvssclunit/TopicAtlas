@@ -1,9 +1,9 @@
 // Four topics that need the sea or the city, on stages of their own (js/farstage.js walks them): 相约狮城, 心系家园, 情牵小红点, 创新与改变.
 // The topic things in the middle come from js/props.js (LANDMARK); everything round them is drawn here, on the first visit.
-import { T, MAT } from './core.js?v=12300216';
-import { LANDMARK, circles, boxes } from './props.js?v=12300216';
-import { G, Paint, C, supertree, durian } from './singapore.js?v=12300216';
-import { FLORA } from './flora.js?v=12300216';
+import { T, MAT } from './core.js?v=12300224';
+import { LANDMARK, circles, boxes } from './props.js?v=12300224';
+import { G, Paint, C, supertree, durian } from './singapore.js?v=12300224';
+import { FLORA } from './flora.js?v=12300224';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs;
 
 export function bayStages({ bx, many, seaMat, cargo, board }) {
@@ -39,7 +39,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       /* the platform of the lion, out over the water */
       p.box('#d9ccb4', L[0] + .9, -3.2, L[2], 7.6, 3.6, 5.6, .12).box('#efe6d4', L[0] + .9, .36, L[2], 7.2, .08, 5.2, .03); for (let i = 0; i < 4; i++) p.cyl('#a99c86', L[0] + 1.6 + i % 2 * 2.4, -5, L[2] + (i > 1 ? 1.9 : -1.9), .34, .34, 2.4, {}, 10);
       { const cub = [-7.4, .3, -5.4]; p.cyl('#e9dfca', cub[0], 0, cub[2], 1.36, 1.3, .36, {}, 26).cyl('#5fb6cf', cub[0], .3, cub[2], 1.18, 1.18, .07, {}, 26); for (let i = 0; i < 9; i++) { const a = -1.1 + i * .275; p.ball(i % 3 ? '#5fa35d' : '#7dbb63', cub[0] + cos(a) * 1.5, .24, cub[2] + sin(a) * 1.5, [.34, .32, .34], { grad: [.7, 1.2] }, 1); }
-        import('./merlion.js?v=12300216').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
+        import('./merlion.js?v=12300224').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* the viewing pier */
       bx(p, '#c99a68', 11, -.3, 8, 16, .33, 5, { grad: [.96, 1] }); for (let i = 0; i < 26; i++) bx(p, '#a97c4f', 3.3 + i * .62, .031, 8, .05, .004, 5, { grad: [1, 1] }); bx(p, '#a57a50', 11, -.62, 8, 16, .34, 4.6); for (const x of [5, 9.6, 14.2, 18.4]) for (const z of [6, 10]) p.cyl('#b7a68d', x, -5, z, .26, .26, 4.5, {}, 9);
@@ -96,7 +96,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       land(b, 0, 74, 460, 94, '#cfc6b2'); bx(b, '#7e8283', 0, 0, 36, 420, .03, 10, { grad: [1, 1] }); for (let i = -20; i < 21; i++) bx(b, '#f3ecd6', i * 9, .03, 36, 3, .01, .16, { grad: [1, 1] }); bx(b, '#a9c784', 0, 0, 46, 300, .05, 8, { grad: [1, 1] }); plants(R, 'rain', Array.from({ length: 10 }, (_, i) => [-66 + i * 14.6, 45.5, 1.05])); city(R, -120, 130, 98, 17, 34, 120, 9);
       /* left: the business towers along the bay, then the lion at the river mouth */
       land(b, -122, 0, 150, 150, '#cfc6b2'); city(R, -160, -72, 24, 6, 60, 130, 5); city(R, -170, -74, -22, 7, 50, 120, 19); plants(R, 'rain', [[-52, 12, 1.2], [-52, -4, 1.2], [-52, -20, 1.2], [-52, -36, 1.2], [-52, -52, 1.2]]); land(b, -112, -106, 92, 64, '#d8ccb6'); bx(b, '#8fb9c8', -98, .2, -104, 7, 6, 46); bx(b, '#d8cfbe', -97, 6.2, -104, 9, .6, 48); city(R, -156, -112, -88, 5, 40, 104, 31);
-      import('./merlion.js?v=12300216').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
+      import('./merlion.js?v=12300224').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* across the water: the two spiny domes, a long green bank, the wheel */
       land(b, 10, -200, 300, 90); bx(b, '#a9c784', 10, 0, -159, 260, .05, 8, { grad: [1, 1] }); domes(R, -22, -166, 2.7, .1); plants(R, 'rain', Array.from({ length: 12 }, (_, i) => [2 + i * 9.4, -160 - i % 2 * 3, 1.4])); wheel(R, 78, 3, -168, 3, -.25); city(R, -110, 140, -206, 15, 24, 80, 77);
