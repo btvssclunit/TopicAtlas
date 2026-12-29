@@ -1,7 +1,7 @@
 // 为什么华人喜欢“圆”？: a wedding dinner in 如意酒店 (a hotel ballroom on 乌节路), one indoor stage of js/farstage.js (place: 1, no topic). Words: data/farstage.json (places.feast), data/quests.json (round).
 // The stages of js/farstage_water.js are joined here, so farstage.js and quests.js ask one module for every place without a topic.
-import { T, G, Paint, MAT, smooth } from './core.js?v=12300154';
-import * as Water from './farstage_water.js?v=12300154'; import { Crowd } from './transit_crowd.js?v=12300154';
+import { T, G, Paint, MAT, smooth } from './core.js?v=12300157';
+import * as Water from './farstage_water.js?v=12300157'; import { Crowd } from './transit_crowd.js?v=12300157';
 const { PI, sin, cos, hypot, min } = Math, flat = { grad: [1, 1] }, RED = '#b8352c', DEEP = '#8f2a24', GOLD = '#e9b949', CREAM = '#fff6e4', WOOD = '#8a5a3c', INK = '#4a3a33';
 const TABLES = [[-9.3, -7.2], [-4.3, -7.2], [4.3, -7.2], [9.3, -7.2], [-9.3, -2.2], [-4.3, -2.2], [4.3, -2.2], [9.3, -2.2], [-4.3, 2.8], [4.3, 2.8]], CHAIRS = 8, SEAT = 1.42, HIGH = 4.9;
 // a round table with its chairs is three flat boxes, close to an eight-sided shape: no corner to be stuck in

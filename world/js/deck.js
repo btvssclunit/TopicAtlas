@@ -1,6 +1,6 @@
 // Under block 108: a long table and a round table for 为什么喜欢“圆”？ (data/quests.json, round). The bay right of the lift is free at every hour.
 // It also tells js/quests.js where the people of that question stand, in the shape { on, at, who, go } of js/round_links.js.
-import { T, G, Paint, MAT } from './core.js?v=12300154';
+import { T, G, Paint, MAT } from './core.js?v=12300157';
 export const LONG = [-86.3, -28], ROUND = [-83.2, -28], CHESS = [-96.8, -27.6], MID = [-84.7, -28];
 const TOP = .74, lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), SEAT = '#e2604d';
 const WHO = { aunt: ['林阿姨', -84.75, -29.55, .25], rav: ['拉维叔叔', -84.15, -26.6, 1.57], wei: ['伟强叔叔', -82.25, -26.6, -1.57] };
@@ -8,8 +8,8 @@ let phase = 'wait', k = 0;
 // neighbours for js/life.js; a scene like the others there, but it follows the question and not the clock
 export const deckLife = h => [{ id: 'tables', when: 'DAE', dry: 1, must: () => phase !== 'wait' && phase !== 'done', who: [
   { c: h.cast('林阿姨', 'f', { skin: 2, hair: 'wavy', hairC: 1, face: 'oval', outfit: 'tee', topC: 2, bottom: 'trousers', lowC: 8, height: 2, build: 2, mouth: 1 }), at: WHO.aunt.slice(1, 3), yaw: WHO.aunt[3], act: 'clasp', in: 1 },
-  { c: h.cast('拉维叔叔', 'm', { outfit: 'polo', skin: 6, hair: 'swept', hairC: 0, topC: 3, lowC: 0, bottom: 'trousers', height: 3, build: 3, face: 'oval', mouth: 1 }), at: WHO.rav.slice(1, 3), yaw: WHO.rav[3], act: 'talk', in: 1 },
-  { c: h.cast('伟强叔叔', 'm', { skin: 3, hair: 'swept', hairC: 0, face: 'square', outfit: 'polo', topC: 2, bottom: 'trousers', lowC: 14, height: 3, build: 3, glasses: 'square', mouth: 5 }), at: WHO.wei.slice(1, 3), yaw: WHO.wei[3], act: 'listen', in: 1 }],
+  { c: h.cast('拉维叔叔', 'm', { outfit: 'smart', skin: 6, hair: 'swept', hairC: 0, topC: 3, lowC: 0, bottom: 'trousers', height: 3, build: 3, face: 'oval', mouth: 1 }), at: WHO.rav.slice(1, 3), yaw: WHO.rav[3], act: 'talk', in: 1 },
+  { c: h.cast('伟强叔叔', 'm', { skin: 3, hair: 'swept', hairC: 0, face: 'square', outfit: 'stripe', topC: 2, bottom: 'trousers', lowC: 14, height: 3, build: 3, glasses: 'square', mouth: 5 }), at: WHO.wei.slice(1, 3), yaw: WHO.wei[3], act: 'listen', in: 1 }],
   tick(S) { const [l, r, w] = S.actors; if (l) { const c = phase === 'cakes'; l.x = c ? -84.25 : WHO.aunt[1]; l.z = c ? -28.75 : WHO.aunt[2]; l.ry = c ? 1 : WHO.aunt[3]; } if (!w) return; const move = phase === 'carry', z = move ? lerp(-26.6, -28, ease(k)) : phase === 'wait' ? -26.6 : null;
     if (z === null) { r.x = -83.3; r.z = -29.65; r.ry = .1; w.x = -82.05; w.z = -28.9; w.ry = -.9; } else { r.x = -84.2; w.x = -82.2; r.z = w.z = z; r.ry = Math.PI / 2; w.ry = -Math.PI / 2; }
     r.act = move ? 'carry' : phase === 'wait' ? 'talk' : 'watch'; w.act = move ? 'carry' : phase === 'wait' ? 'listen' : 'clasp'; r.run = w.run = move && k > 0 && k < 1 ? .35 : 0; } }];
