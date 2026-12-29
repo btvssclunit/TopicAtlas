@@ -179,13 +179,13 @@
    "t": "Trying to break a story",
    "room": "high",
    "who": [
-    "ziqing",
+    "zhengyou",
     "mingxi",
     "yanchang"
    ],
    "say": [
     [
-     "ziqing",
+     "zhengyou",
      "Why does he not just say so?"
     ],
     [
@@ -193,7 +193,7 @@
      "He is afraid the others will change the time for him."
     ],
     [
-     "ziqing",
+     "zhengyou",
      "Then let him say that. One line is enough."
     ],
     [
@@ -731,8 +731,8 @@
    "s": "done"
   },
   {
-   "id": "ziqing",
-   "zh": "子清",
+   "id": "zhengyou",
+   "zh": "诤友",
    "role": "Outside challenger",
    "ro": "知衡",
    "own": "Weak stories are caught before anyone builds them.",
@@ -743,7 +743,7 @@
     "The moment a player would guess the ending"
    ],
    "not": "Rewriting the story",
-   "en": "Ziqing",
+   "en": "Zhengyou",
    "ai": "codex",
    "does": "Reads each new story from outside and tries to break it.",
    "s": "done"
