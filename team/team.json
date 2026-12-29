@@ -1,0 +1,193 @@
+{
+ "people": [
+  {
+   "id": "kaixin",
+   "zh": "凯欣",
+   "role": "Head (the one human here)",
+   "ro": "",
+   "own": "The whole game.",
+   "does": "Sets the direction, plays every quest and gives the final yes or no.",
+   "s": "boss"
+  },
+  {
+   "id": "mouyuan",
+   "zh": "谋远",
+   "role": "Strategist",
+   "ro": "凯欣",
+   "own": "The storyline, the order of work and the first ten minutes.",
+   "does": "Plans the story, decides what comes next, and watches the first ten minutes of play.",
+   "s": "done"
+  },
+  {
+   "id": "shiyan",
+   "zh": "拾言",
+   "role": "Writer",
+   "ro": "谋远",
+   "own": "Scripts, clues and checks.",
+   "does": "Writes the conversations, the clues and the short checks after each clue.",
+   "s": "work"
+  },
+  {
+   "id": "xiaobu",
+   "zh": "小步",
+   "role": "First-time player critic",
+   "ro": "谋远",
+   "own": "A weak reader can finish alone.",
+   "does": "Plays as someone who reads little Chinese, and stops wherever they would give up.",
+   "s": "done"
+  },
+  {
+   "id": "jiangxin",
+   "zh": "匠心",
+   "role": "Builder (Claude Code)",
+   "ro": "凯欣",
+   "own": "A game that works, and every release.",
+   "does": "Builds the game and releases each update.",
+   "s": "work"
+  },
+  {
+   "id": "danqing",
+   "zh": "丹青",
+   "role": "Artist (Codex)",
+   "ro": "匠心",
+   "own": "Drawings, stickers and looks.",
+   "does": "Draws the characters, stickers and title art.",
+   "s": "work"
+  },
+  {
+   "id": "shihang",
+   "zh": "试航",
+   "role": "Test player",
+   "ro": "匠心",
+   "own": "No broken release.",
+   "does": "Replays the game after each change, on phone and tablet sizes.",
+   "s": "work"
+  },
+  {
+   "id": "zhiheng",
+   "zh": "知衡",
+   "role": "Lead critic",
+   "ro": "凯欣",
+   "own": "Nothing weak, false or unfair reaches 凯欣.",
+   "does": "Collects what the critics find and decides whether the work is ready for 凯欣.",
+   "s": "done"
+  },
+  {
+   "id": "qisi",
+   "zh": "启思",
+   "role": "Learning critic",
+   "ro": "知衡",
+   "own": "Every quest has a purpose and real inquiry.",
+   "does": "Asks what students will know or say afterwards that they could not before.",
+   "s": "done"
+  },
+  {
+   "id": "moyan",
+   "zh": "墨言",
+   "role": "Chinese and culture critic",
+   "ro": "知衡",
+   "own": "Every Chinese word shown or spoken.",
+   "does": "Checks each word, line of verse and custom, and the Chinese used in Singapore.",
+   "s": "done"
+  },
+  {
+   "id": "wenxin",
+   "zh": "闻心",
+   "role": "People and story critic",
+   "ro": "知衡",
+   "own": "Every conversation makes sense.",
+   "does": "Asks whether a real person would say this, to this person, now.",
+   "s": "done"
+  },
+  {
+   "id": "qiuzhen",
+   "zh": "求真",
+   "role": "Facts and Singapore critic",
+   "ro": "知衡",
+   "own": "Every fact, term and permission.",
+   "does": "Checks facts, places and official terms against Singapore sources.",
+   "s": "done"
+  },
+  {
+   "id": "xunyuan",
+   "zh": "寻源",
+   "role": "Librarian, support",
+   "ro": "求真",
+   "own": "A source for each term.",
+   "does": "Finds local Chinese sources before a term is used.",
+   "s": "done"
+  },
+  {
+   "id": "guanwei",
+   "zh": "观微",
+   "role": "Look and movement critic",
+   "ro": "知衡",
+   "own": "Everything looks and moves right.",
+   "does": "Looks at every scene for odd shapes, wrong signs and clumsy movement.",
+   "s": "done"
+  },
+  {
+   "id": "caifeng",
+   "zh": "采风",
+   "role": "Photo scout, support",
+   "ro": "观微",
+   "own": "Real Singapore photos before anything is built.",
+   "does": "Finds real Singapore reference photos before anything is built.",
+   "s": "done"
+  },
+  {
+   "id": "xiaoya",
+   "zh": "小芽",
+   "role": "Student panel, Sec 1, G1",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Reads slowly, stops when the screen is full of words.",
+   "s": "rest"
+  },
+  {
+   "id": "ale",
+   "zh": "阿乐",
+   "role": "Student panel, Sec 2, G2",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Plays many games, skips text.",
+   "s": "rest"
+  },
+  {
+   "id": "xiaotang",
+   "zh": "小棠",
+   "role": "Student panel, Sec 3, G3",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Notices when a line sounds fake.",
+   "s": "rest"
+  },
+  {
+   "id": "ashu",
+   "zh": "阿树",
+   "role": "Student panel, Sec 4, HCL",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Finds easy questions childish.",
+   "s": "rest"
+  },
+  {
+   "id": "ache",
+   "zh": "阿澈",
+   "role": "Student panel, Sec 1, G1",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Listens better than he reads.",
+   "s": "rest"
+  },
+  {
+   "id": "xiaolan",
+   "zh": "小岚",
+   "role": "Student panel, Sec 3, G2",
+   "ro": "小步",
+   "own": "An honest opinion, always marked as simulated.",
+   "does": "Wears a hearing aid, needs captions.",
+   "s": "rest"
+  }
+ ]
+}
