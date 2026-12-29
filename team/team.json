@@ -221,7 +221,7 @@
    "go": [
     [
      "coffee",
-     0,
+     "mug",
      ""
     ]
    ]
@@ -243,12 +243,12 @@
    "go": [
     [
      "photos",
-     1,
+     "photo",
      ""
     ],
     [
      "danqing",
-     1,
+     "photo",
      "This is how the lamp really looks."
     ]
    ]
@@ -281,7 +281,7 @@
    "go": [
     [
      "coffee",
-     0,
+     "mug",
      ""
     ]
    ]
