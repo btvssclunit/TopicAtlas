@@ -74,3 +74,8 @@ body:has(#panel:not([hidden]) .sheet) #ffwd{display:none}
 .qday b{font:400 clamp(44px,9vw,84px)/1.3 "Ma Shan Zheng","Kaiti SC","STKaiti",serif}
 @keyframes qday{0%{opacity:0}18%,70%{opacity:1}100%{opacity:0}}
 .qverse{font-size:21px!important;text-align:center}
+
+.qlisten{display:flex;gap:7px;align-items:center;justify-content:center;height:64px;margin:6px 0}
+.qlisten i{width:8px;height:44px;border-radius:5px;background:#2f8a86;transform:scaleY(.25);animation:qlis .9s ease-in-out infinite alternate}
+.qlisten i:nth-child(3n){animation-duration:.62s}.qlisten i:nth-child(3n+1){animation-duration:.78s;animation-delay:-.3s}
+@keyframes qlis{to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.qlisten i{animation:none;transform:scaleY(.6)}}
