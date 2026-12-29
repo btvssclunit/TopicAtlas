@@ -1,12 +1,12 @@
-import { coo } from './coo.js?v=12292348';
+import { coo } from './coo.js?v=12292357';
 // 云帆's first morning: get dressed, 外婆's empty notebook, the bird downstairs, and home again to tell her. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from './skip.js?v=12292348'; import { T, G, Paint, MAT } from './core.js?v=12292348'; import { makePerson } from './people.js?v=12292348'; import { strike } from './life.js?v=12292348';
+import { sign } from './skip.js?v=12292357'; import { T, G, Paint, MAT } from './core.js?v=12292357'; import { makePerson } from './people.js?v=12292357'; import { strike } from './life.js?v=12292357';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9 && !O.p, /* p: put aside, the bird waits in 任务本 */ H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
-  const ready = O.s < 9 || !O.v ? fetch('data/opening.json?v=12292348').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = O.s < 9 || !O.poem ? fetch('data/opening.json?v=12292357').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };
@@ -53,7 +53,7 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
     if (!find) { O.p = 1; save(); css(); ctx.aside?.(); ctx.toast(...D[mon ? 'atSchool' : 'strolling']); } }
   async function told() { if (busy) return; busy = 1; css(); { const p = H.spot('po'); if (p) ctx.stand(p[0] + 1.25, p[1] + .35); } H.steady(1); await talk(D.back); H.steady(0); to(9); busy = 0; ctx.done?.(); ctx.sfx.bloom?.(); /* she is already dressed: the wardrobe is only a tip, later, while walking about */ let n = 0; const iv = setInterval(() => { if (ctx.getMode() !== 'play' || ctx.zone() || H.active) return; if (++n === 12) return void lesson(1); /* looking around is taught once the story has let go */ if (n < 60) return; clearInterval(iv); ctx.toast(...D.closet); }, 1000); }
   /* the poem with 云帆's name is a present for later: 外婆 shows the last page once five answers have been found (owner, 30 Dec 2026) */
-  async function verse() { if (busy) return; busy = 1; H.steady(1); await talk(D.verse); await poem(); await talk(D.last); H.steady(0); O.v = 1; save(); busy = 0; ctx.sfx.bloom?.(); }
+  async function verse() { if (busy) return; busy = 1; H.steady(1); await talk(D.verse); await poem(); await talk(D.last); H.steady(0); O.poem = 1; save(); busy = 0; ctx.sfx.bloom?.(); }
   skip.onclick = () => { if (busy || ctx.getMode() !== 'play') return; ctx.sfx.tap?.(); if (ctx.intro.active) ctx.intro.finish?.(); down(); };
   const spot = id => H.spot(id), here = () => H.active;
   function step() { if (!on() || !D || busy) return null; const go = (id, r) => () => { const p = spot(id); p && ctx.stroll(p[0], p[1], r, () => { }); };
@@ -63,7 +63,7 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
     return null; }
   // what may be touched at home while the morning lasts: null = everything
   function only() { if (!on() || !D || O.s === 2) return null; const p = spot('po'), r = spot('robe'); if (busy) return []; if (O.s === 0) return [[...r, 1.05, { label: D.act[0], run: dress }]]; if (O.s === 1) return [[...p, 2.3, { label: D.act[1], run: book }]]; return null; }
-  const po = () => on() && O.s === 3 && !busy ? { label: D.act[1], run: told } : O.s === 9 && D && !O.v && !busy && ctx.answers() >= 5 ? { label: D.act[1], run: verse } : null;
+  const po = () => on() && O.s === 3 && !busy ? { label: D.act[1], run: told } : O.s === 9 && D && !O.poem && !busy && ctx.answers() >= 5 ? { label: D.act[1], run: verse } : null;
   function update(dt) { if (O.p && O.s === 2 && D && (wait -= dt) < 0) { wait = 1; if (ctx.daily.done(D.star)) { delete O.p; to(3); } } if (cast.length) { clock += dt; for (const c of cast) { c.p.update(dt, clock); strike(c, clock, dt); } } if (!on() || !D) return; if (O.s === 2 && (wait -= dt) < 0) { wait = .5; if (ctx.daily.done(D.star) && ctx.getMode() === 'play') to(3); } }
   css(); return { begin, step, only, po, update, get on() { return on(); }, get early() { return on() && O.s < 3; }, get at() { return O.s; }, dawn: () => on() && (O.s < 2 || O.s === 3), start: () => D?.at.start, once: id => on() && id === D?.star, _: { O, to, down, dress, book, told, verse } };
 }

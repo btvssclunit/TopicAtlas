@@ -1,6 +1,6 @@
 // Cars with real, see-through windows: an open shell (bonnet, sides, roof on thin pillars), seats inside, and the panes as a mesh of their own.
 // The front is +z, the left side is +x. Used by js/traffic.js (the town) and js/journeys.js (the ride in a private-hire car).
-import { T, G, Paint, soft } from './core.js?v=12292348';
+import { T, G, Paint, soft } from './core.js?v=12292357';
 const { PI } = Math;
 let pane; export const paneMat = () => pane ||= soft({ plain: 1 }, { transparent: true, opacity: .24, depthWrite: false, side: T.DoubleSide });
 export const TOWN = { w: 1.72, l: 3.9, sill: .82, roof: 1.36, a0: .95, a1: .4, b: -.32, c1: -1.0, c0: -1.35, floor: .3 }, RIDE = { w: 2.12, l: 4.9, sill: 1.02, roof: 2.02, a0: 1.2, a1: .62, b: -.42, c1: -1.42, c0: -1.78, floor: .34 };
