@@ -1,13 +1,62 @@
 {
  "when": [
-  "29 Dec 2026, 21:50",
-  "2026年12月29日 21:50"
+  "29 Dec 2026, 22:55",
+  "2026年12月29日 22:55"
  ],
  "crux": [
-  "The chess quest 棋桌上的纸条 is in the game. Next: new clue pictures for the bird quest.",
-  "“棋桌上的纸条”已经放进游戏。接下来：重画小鸟任务的线索图。"
+  "Wind now rolls over the grass, and some men in town have beards. Next: new clue pictures for the bird quest.",
+  "风吹过草地时，小草会一起弯下来；社区里有些大人也有了胡子。接下来：重画小鸟任务的线索图。"
  ],
  "items": [
+  {
+   "id": "grass",
+   "room": "lounge",
+   "t": "Grass and wind",
+   "z": "草地和风",
+   "who": [
+    "shiyu",
+    "wenbu",
+    "shihang"
+   ],
+   "say": [
+    [
+     "shiyu",
+     "When the wind comes, the trees move, but the grass hardly does."
+    ],
+    [
+     "wenbu",
+     "Now the grass bends in waves. It also lies down where 云帆 walks."
+    ],
+    [
+     "shihang",
+     "It stands up again after about three seconds."
+    ]
+   ]
+  },
+  {
+   "id": "beard",
+   "room": "review",
+   "t": "Beards in the game",
+   "z": "游戏里的胡子",
+   "who": [
+    "nishang",
+    "zhiheng"
+   ],
+   "say": [
+    [
+     "nishang",
+     "匠心’s beard fits the people in the game too."
+    ],
+    [
+     "zhiheng",
+     "Only for grown men in town. Students follow the school rules."
+    ],
+    [
+     "nishang",
+     "Yes. 云帆 cannot choose one."
+    ]
+   ]
+  },
   {
    "id": "office",
    "room": "review",
@@ -288,6 +337,8 @@
   }
  ],
  "T": {
+  "Grass and wind": "草地和风",
+  "Beards in the game": "游戏里的胡子",
   "Office: faces and walking": "办公室：五官和走路",
   "Chess quest: playing it on a phone": "棋桌任务：在手机上试玩",
   "Chess quest: choosing the clues": "棋桌任务：选线索",
@@ -299,6 +350,12 @@
   "The PE shirt": "体育服",
   "Bird quest: the first picture": "小鸟任务：第一张图",
   "Which quests come next": "接着做哪些任务",
+  "When the wind comes, the trees move, but the grass hardly does.": "风来的时候，树在动，小草却几乎不动。",
+  "Now the grass bends in waves. It also lies down where 云帆 walks.": "现在，小草会一波一波地弯下去。云帆走过的地方，草也会倒下来。",
+  "It stands up again after about three seconds.": "大约三秒以后，又会站起来。",
+  "匠心’s beard fits the people in the game too.": "匠心的胡子，游戏里的人物也能用。",
+  "Only for grown men in town. Students follow the school rules.": "只给社区里的大人。学生要遵守校规。",
+  "Yes. 云帆 cannot choose one.": "对，云帆不能选胡子。",
   "We all had the same eyes. Now each of us looks like our own photo.": "我们的眼睛本来都一样。现在，每个人都像自己的照片了。",
   "And we stop for each other. Nobody walks through anybody.": "走路也会互相让一让，不会再撞在一起。",
   "The skin tones follow the portraits too.": "肤色也跟着画像调整了。",
@@ -334,6 +391,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "The chess quest 棋桌上的纸条 is in the game. Next: new clue pictures for the bird quest.": "“棋桌上的纸条”已经放进游戏。接下来：重画小鸟任务的线索图。"
+  "Wind now rolls over the grass, and some men in town have beards. Next: new clue pictures for the bird quest.": "风吹过草地时，小草会一起弯下来；社区里有些大人也有了胡子。接下来：重画小鸟任务的线索图。"
  }
 }
