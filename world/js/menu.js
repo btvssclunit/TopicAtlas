@@ -1,9 +1,9 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { T, U } from './core.js?v=12292303';
-import { makeWith as makePerson } from './include.js?v=12292303';
-import { initPoints } from './points.js?v=12292303';
-import { sign } from './skip.js?v=12292303';
+import { T, U } from './core.js?v=12292348';
+import { makeWith as makePerson } from './include.js?v=12292348';
+import { initPoints } from './points.js?v=12292348';
+import { sign } from './skip.js?v=12292348';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -249,7 +249,7 @@ export function initMenu(ctx) {
 
   /* ---------- first visit: one thing at a time, learned by doing it ---------- */
   if (!S.taught && !Object.keys(S.heard).length && ctx.pos) { let at = 0, p0 = null, y0 = 0, t0 = 0, told = -1; const glow = q => { document.querySelectorAll('.teach').forEach(e => e.classList.remove('teach')); if (q) document.querySelector(q)?.classList.add('teach'); };
-    const L = [['', ['朝着光柱走', '去听听大家的故事'], () => document.querySelector('#act')?.classList.contains('on')], ['#act', null, () => Object.keys(S.heard).length > 0 || ctx.getMode() === 'talk']];
+    const L = [['', null, () => document.querySelector('#act')?.classList.contains('on')], ['#act', null, () => Object.keys(S.heard).length > 0 || ctx.getMode() === 'talk']];
     const iv = setInterval(() => { if (ctx.getMode() !== 'play' || document.querySelector('#hud')?.hidden !== false || !S.intro || document.body.classList.contains('introing')) return; if (!p0) { p0 = [ctx.pos.x, ctx.pos.z]; y0 = ctx.yaw(); t0 = Date.now(); } if (at < L.length && L[at][2]()) { at++; y0 = ctx.yaw(); t0 = Date.now(); glow(); } if (at >= L.length || Object.keys(S.heard).length) { clearInterval(iv); glow(); S.taught = 1; return save(); } if (told !== at && Date.now() - t0 > 900) { const w = L[at][1]; if (!w || say_('step', ...w)) { told = at; glow(L[at][0]); } } }, 300); }
   return { open, close, news, get isOpen() { return !!host; }, places, view, test: { next, aim, placeWords, acts, show, mods } };
 }

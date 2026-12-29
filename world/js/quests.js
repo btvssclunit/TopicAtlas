@@ -2,7 +2,7 @@
 // 想一想 (a guess) → 找线索 (go, look, listen, try) → 比一比 (sort and link clues) → 得出结论 (claim, clues, fill in the blanks) → 还想知道什么.
 // 自由探索 / 任务探索 and 只给线索 / 带我去 are the student's choice (设置). A finished question becomes a post in 我的足迹 (js/journal.js).
 // Nothing here asks a student to record, speak or write freely. Kept on this device only; what was finished under an older version stays finished.
-import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12292303'; import { sign } from './skip.js?v=12292303'; import { readable, forget } from './signread.js?v=12292303'; import { COURT, hoop } from './props.js?v=12292303'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12292303'; import { draw } from './farstage_feast.js?v=12292303';
+import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12292348'; import { sign } from './skip.js?v=12292348'; import { readable, forget } from './signread.js?v=12292348'; import { COURT, hoop } from './props.js?v=12292348'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12292348'; import { draw } from './farstage_feast.js?v=12292348';
 
 const KEY = 'topicatlas3d.quests.v1', IKEY = 'topicatlas3d.inquiry.v1', obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -240,7 +240,7 @@ export function initQuests(ctx) {
     s.querySelector('[data-pf]')?.addEventListener('click', () => { sfx.tap?.(); prof().page(page); }); s.querySelector('[data-wild]').onclick = () => { sfx.tap?.(); wild(); }; s.querySelector('[data-mail]').onclick = () => { sfx.tap?.(); ctx.mail?.(); }; wireTabs(s); s.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { sfx.tap?.(); const o = byId(b.dataset.q); D.stamps[o.id] || I.q[o.id] ? notes(o, 1) : one(o); }); }
   function one(q) { hush?.(); const n = giver(q), s = open(`<div class="top"><div><h2>任务本</h2><p class="sub">${esc(q.zh)}　${prof()?.badge(doorsOf(q)) || ''}</p></div><button class="x" aria-label="关闭">×</button></div><div class="qpage qbook"><div class="qhero">${img(q.id)}<p class="qask"><span>${esc(q.q)}</span>${ctx.canSpeak?.() ? `<button class="qear" aria-label="听问题">${sign('loud')}</button>` : ''}</p></div>${track(q)}<p>${q.self ? '这是我自己想知道的问题。先猜一猜，再去找线索。' : `想知道答案，先去找${esc(n.v.name)}。`}</p></div><div class="row"><button class="alt" data-b>返回</button><button data-g>${q.self ? '我想知道' : '带我去'}</button></div>`);
     s.querySelector('.qear')?.addEventListener('click', () => say?.(q.q, 'f')); s.querySelector('[data-b]').onclick = page; s.querySelector('[data-g]').onclick = () => { close(); seek(q, 1); }; }
-  function seek(q, now1) { const n = giver(q); guide = ''; half = null; hid = ''; if (q.self) { begin(q); return talk(q); } I.on = ''; ask1 = q; lead = q.by[0]; came = lead; delete later[q.id]; save(); const a = area(n.x, n.z), w = way(a); if (now1 && ctx.walkTo) return step()?.go(); toast(`去找${n.v.name}`, w ? a ? `到地铁站，坐车去${w[0]}` : '先回到社区' : a !== here0() ? '跟着光柱，走到学校门口' : '朝着光柱走'); }
+  function seek(q, now1) { const n = giver(q); guide = ''; half = null; hid = ''; if (q.self) { begin(q); return talk(q); } I.on = ''; ask1 = q; lead = q.by[0]; came = lead; delete later[q.id]; save(); const a = area(n.x, n.z), w = way(a); if (now1 && ctx.walkTo) return step()?.go(); toast(`去找${n.v.name}`, w ? a ? `到地铁站，坐车去${w[0]}` : '先回到社区' : a !== here0() ? '走到学校门口' : '走近一点，再聊聊'); }
 
   /* ---------- 任务探索: one question at a time, offered as a thought with three choices (js/thoughts.js shows it) ---------- */
   // how far the place of a question is: 0 at one of its places, metres in this area, Infinity when it belongs somewhere else
@@ -257,7 +257,7 @@ export function initQuests(ctx) {
     const s = st(q); if (q.start && s.st === 'new') { const t = far(q.start.pl)?.on && !s.sw && one1(q, 'new', q.th.new); return t ? { ...t, open: () => talk(q) } : null; } if (s.st !== 'look') return null; const l = q.th.link; if (l && l[0].every(k => s.ev[k])) { const t = one1(q, 'link', l[1]); if (t) return t; } for (const k in q.th.at) { const e = evOf(q, k), w = !s.ev[k] && where(e); if (w && hypot(w[0] - pos.x, w[1] - pos.z) < 7) { const t = one1(q, k, q.th.at[k]); if (t) return t; } } return null; }
 
   /* ---------- the goal line: what to do next in a few words, 带我去, and a way to close it ---------- */
-  let hid = '', ask1 = null, tag1 = ''; const LOST = '朝着光柱走。';
+  let hid = '', ask1 = null, tag1 = ''; const LOST = '跟着金色的光带走。';
   const walk = (w, r, sub) => { if (!w || !ctx.walkTo?.(w[0], w[1], r, () => setTimeout(() => document.querySelector('#act.on')?.focus({ preventScroll: true }), 250))) toast(LOST, sub); };
   // what comes next: t the words, b the button, go what it does, at the spot (when it is in this area)
   function step() { const x = ctx.star?.(); if (x) return x; const q = now() || (ask1 && !D.stamps[ask1.id] ? ask1 : null); if (!q) return null; const e = now() ? nextE(q) : null, n = giver(q), s = st0(q), done = s.st === 'look' && enough(q), key = q.id + (done ? '+' : '');
@@ -285,7 +285,7 @@ export function initQuests(ctx) {
   // the topic whose light to follow; '' = nothing in this world to walk to just now
   const goal = () => { const q = now(); if (!q) return lead; const t = goalAt(); if (!t || t.pl) return ''; if (!t.at || there(t.at)) return t.id; const a = area(...t.at), far1 = id => id in STAGES; return a && a !== 'bvss' ? a : onStage(pos.x, pos.z) || far1(t.id) ? '' : t.id; };
   const aim = id => { const t = Q && goalAt(); return t?.at && t.id === id && there(t.at) ? [t.at[0], t.at[1]] : null; };
-  const ready = Promise.all([fetch('data/quests.json?v=12292303').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
+  const ready = Promise.all([fetch('data/quests.json?v=12292348').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
     for (const id of new Set([...Object.keys(D.at), D.on])) if (byId(id) && !D.stamps[id]) { I.q[id] ||= { st: 'new' }; if (id === D.on && !I.on) I.on = id; } if (D.on || Object.keys(D.at).length) { D.on = ''; D.at = {}; save(); } // half-done favours of the older version start from their question
     for (const id in I.q) if (!byId(id)) delete I.q[id]; else { const q = byId(id), s = st(q); for (const k in s.ev) if (!evOf(q, k)) delete s.ev[k]; if (s.st === 'act' && !q.end[s.end]) s.st = 'look'; } if (I.on && (!byId(I.on) || D.stamps[I.on])) I.on = '';
     plan(); for (const q of Q.quests) if (D.stamps[q.id] || D.made[q.id]) build(q); }).catch(e => console.warn('quests', e));

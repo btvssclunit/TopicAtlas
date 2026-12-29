@@ -1,7 +1,7 @@
 // 组屋: fronts, backs and end walls of every HDB block. See docs/20261226_组屋外观研究.md for the study behind it.
 // One drawn picture (the sheet) holds every window, gate, bicycle, plant and shirt, so a whole window costs two triangles near or far.
 // Nothing here blocks a walker: posts and walls (k.post, k.solid) stay exactly where they were in js/estate.js.
-import { T, G, MAT, soft } from './core.js?v=12292303';
+import { T, G, MAT, soft } from './core.js?v=12292348';
 
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, round = Math.round;
 const H = (a, b = 0, c = 0) => { const s = sin(a * 12.9898 + b * 78.233 + c * 37.719 + 4.7) * 43758.5453; return s - Math.floor(s); };
@@ -147,11 +147,11 @@ export function install(Kit, TYPES, { K0, FH, VD }) {
   // stair and lift tower in front of the corridor: open landings with the stairs in view, vents at the sides
   function core(k, x, z, h, o = {}) { const { w = 4.2, d = 3.6, c = K0.wall, num, col = K0.red } = o, zf = z + d / 2, zg = zf - 2.5; k.b(c, x, VD, z, w, h + 1.6 - VD, d).b(col, x, h + 1.6, z, w + .4, .35, d + .4).b(K0.grey, x, h + 1.95, z, w * .6, 1.3, d * .6);
     /* the ground floor is a dry lobby: the lift stands back under the homes, the tower above keeps the rain off (owner, 28 Dec 2026) */
-    k.b(c, x, 0, zg - .8, w, VD, 1.6).solid(x - w / 2, x + w / 2, zg - 1.6, zg); for (const s of [-1, 1]) { k.b(c, x + s * (w / 2 - .2), 0, zf - .2, .4, VD, .4).post(x + s * (w / 2 - .2), zf - .2, .3); } k.s('#e9e3d3', x, VD - .02, z, w, d, 5).s('#ddd6c6', x, .02, zf - 1.25, w, 2.5, 4).d('#fdf8e6', x, VD - .1, zf - 1.2, 1.2, .07, .14).b(col, x, VD - .52, zf - .1, w, .52, .2);
+    k.b(c, x, 0, zg - .8, w, VD, 1.6).solid(x - w / 2, x + w / 2, zg - 1.6, zg); for (const s of [-1, 1]) { k.b(c, x + s * (w / 2 - .2), 0, zf - .2, .4, VD, .4).post(x + s * (w / 2 - .2), zf - .2, .3); } k.s('#e9e3d3', x, VD - .02, z, w, d, 5).s('#ddd6c6', x, .02, zf - 1.25, w, 2.5, 4).d('#fdf8e6', x, VD - .1, zf - 1.2, 1.2, .07, .14).b(col, x, VD - .52, zf - .06, w + .08, .54, .3); /* the band stands a little in front of the pillars: two faces in one plane flicker */
     k.lift(x - .4, zg + .02); k.tx(C.lift, x - .4, 0, zg + .08, 1.8, 2.25, 0, { far: 0 }); lobby(k, x + w / 2 - .4, zg + .03, round((h - VD) / FH), col); const sx = w * (o.glass ? .3 : .22), top = h - (num ? 1.6 : 0);
     for (let y = VD, i = 0; y < h - .4; y += FH, i++) { const free = !num || y + FH < top + .3; if (o.glass) { k.sb('#9fc3cc', x + w * .16, y + .12, zf + .03, w * .5, FH - .24).s('#c6dde1', x + w * .02, y + .12, zf + .045, w * .09, FH - .24); k.ds(K0.white, x + w * .16, y + 1.3, zf + .05, w * .5, .07); if (free) k.tx(C.stair, x - w * .3, y + .35, zf + .03, w * .26, 1.7, 0); } else if (free) { k.tx(C.stair, x - sx, y + .3, zf + .03, w * .4, 1.9, 0, { flip: i % 2 }).tx(C.breeze, x + w * .27, y + .5, zf + .03, w * .26, 1.4, 0); }
       for (const s of [-1, 1]) k.tx(C.breeze, x + s * (w / 2 + .03), y + .5, z + d * .1, Math.min(1.2, d * .42), 1.4, s > 0 ? 1 : 3); k.ds(o.glass ? '#c9d2d2' : '#ddd6c6', x, y - .1, zf + .025, w, .12); if (free) k.stairAt(o.glass ? x + w * .16 : x - sx, y + 1.35, zf + .06, o.glass ? w * .48 : w * .38, o.glass ? 2 : .8, .05 + (h - y) / h * .3); }
-    if (num) k.sign(num, x, h - .4, zf + .06, 2.6, 1.7, { fg: col, bg: c }).sign(num, x, VD - .26, zf + .02, .95, .46, { bg: col, fg: '#fffaf0' }); return k; }
+    if (num) k.sign(num, x, h - .4, zf + .06, 2.6, 1.7, { fg: col, bg: c }).sign(num, x, VD - .26, zf + .115, .95, .44, { bg: col, fg: '#fffaf0' }); return k; }
   const numbers = (k, w, y, num, col, bg, z = 0, sw = 2.6) => { for (const s of [-1, 1]) k.sign(num, s * (w / 2 + .17), y, z, sw, sw * .65, { ry: s * PI / 2, fg: col, bg }); };
   const deck = (k, w, d, chute = 1) => { k.table(-w * .28, 0).letterbox(-w * .06, -d * .22); k.racks(w * .2, d * .18); k.q(K0.wall, w * .4, 0, -d * .2, 2.2, 2.3, 1.7).s('#6f8f5a', w * .4, .1, -d * .2 + .87, .9, 1.8).post(w * .4, -d * .2, 1.1); if (chute) k.q('#5f8f57', w * .4 - .95, 0, -d * .2 + 1.2, .55, 1, .6); };
   // beside every lift: what it is, and the floors it serves

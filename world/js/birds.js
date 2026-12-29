@@ -1,6 +1,6 @@
 // Birds seen every day in Singapore housing estates and parks (owner, 28 Dec 2026: "they should be modelled after the ones in SG").
 // Colours and shapes from NParks' Garden Bird Watch guides. Model units: a bird about .6 long, feet at y = 0; `size` makes it true to the student's height.
-import { T, G, Paint, MAT } from './core.js?v=12292303';
+import { T, G, Paint, MAT } from './core.js?v=12292348';
 const eye = (p, x, y, z, ring) => { for (const s of [-1, 1]) { if (ring) p.ball(ring, s * (x - .008), y, z, .024, {}, 1); p.ball('#1f1b1d', s * (x + (ring ? .003 : -.006)), y, z + (ring ? .006 : 0), ring ? .018 : .02, {}, 1); } };
 const beak = (p, c, y, z, l = .1, w = .026) => p.add(G.cyl(0, 1, 7), c, [0, y, z + l / 2], { s: [w, l, w], r: [1.571, 0, 0] });
 const legs = (p, c, h = .1, x = .05) => { for (const s of [-1, 1]) p.cyl(c, s * x, 0, .01, .009, .009, h, {}, 5).box(c, s * x, 0, .035, .045, .012, .075, .005); };
@@ -51,3 +51,6 @@ export function fly(b, i, t, pos) { const k = b.kind; let x, y, z, a, w;
   else if (k === 'oriole' || k === 'koel' || k === 'crow') { const u = ((t * .05 + (i % 2) * .035) % 1) * 2 - 1; a = Math.floor(t * .05) * 2.4; const d = u * 38, c = Math.cos(a), s = Math.sin(a); x = c * d - s * 9; z = s * d + c * 9 - 6; y = 7.5 + Math.abs(Math.sin(u * 14)) * .9 + (i % 2) * .5; b.rotation.set(0, Math.PI / 2 - a, 0); w = Math.sin(u * 14 * 2) > -.2 ? Math.sin(t * b.beat + i) * .8 : -1.1; }
   else { a = t * (.42 + i * .03) + i * 1.9; x = Math.cos(a) * (15 + i * 2.5) + Math.sin(a * 2.3 + i) * 4; z = Math.sin(a * 1.15) * (12 + i * 2) - 8; const A2 = a + .03, X = Math.cos(A2) * (15 + i * 2.5) + Math.sin(A2 * 2.3 + i) * 4, Z = Math.sin(A2 * 1.15) * (12 + i * 2) - 8; y = 14 + i * 1.3 + Math.sin(t * .8 + i * 2) * 1.6; b.rotation.set(0, Math.atan2(X - x, Z - z), Math.sin(a * 2.3) * .5); w = Math.sin(t * .9 + i) > .3 ? .15 : Math.sin(t * b.beat + i * 2) * .5; }
   b.position.set(pos.x + x, y, pos.z + z); b.children[0].rotation.z = -w; b.children[1].rotation.z = w; }
+
+// one of the ground birds standing still, facing +z, its feet at y 0
+export function perched(k) { const g = new T.Group(), p = new Paint(); for (const [n, f] of GROUND[k].parts) if (n !== 2) f(p); const m = p.mesh(MAT.body, true); m.position.y = -.02; g.add(m); g.scale.setScalar(GROUND[k].size * 1.25); return g; }
