@@ -1,10 +1,10 @@
 // 新加坡动物园: a morning among the animals. The ground and trees are in js/zoo_site.js, the animals in js/zoo_animals.js, all text in data/zoo.json.
 // Nothing here is a quiz list: look at an animal (外形 · 食物 · 习惯), compare it with a clue from the keeper, and say which finding fits.
 // Every await belongs to a run number, so closing a window or leaving starts a new number and nothing is left hanging.
-import { want } from './heard.js?v=12290754'; import { aids } from './skip.js?v=12290754'; import { T, U, MAT, lerp, clamp, smooth } from './core.js?v=12290754';
-import { Paint } from './singapore.js?v=12290754';
-import { loadZoo, makeAnimal, pose, roam, dropCoats, SIZE, angle } from './zoo_animals.js?v=12290754';
-import { buildSite, ENC, PLAT, ROPE, ropeAt, PERCH, TREE3, DK, STOP, SKY, AT, deckY, zone, inE, onE, landY, ringAt, ringYaw } from './zoo_site.js?v=12290754';
+import { want } from './heard.js?v=12291036'; import { aids } from './skip.js?v=12291036'; import { T, U, MAT, lerp, clamp, smooth } from './core.js?v=12291036';
+import { Paint } from './singapore.js?v=12291036';
+import { loadZoo, makeAnimal, pose, roam, dropCoats, SIZE, angle } from './zoo_animals.js?v=12291036';
+import { buildSite, ENC, PLAT, ROPE, ropeAt, PERCH, TREE3, DK, STOP, SKY, AT, deckY, zone, inE, onE, landY, ringAt, ringYaw } from './zoo_site.js?v=12291036';
 
 const KEY = 'topicatlas3d.zoo.v1', [OX, FY, OZ] = AT, { PI, sin, cos, hypot, abs, floor, min, max, atan2, random, exp } = Math, IDS = Object.keys(ENC);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), pause = ms => new Promise(r => setTimeout(r, ms));
@@ -32,7 +32,7 @@ export function initZoo(ctx) {
   const mk = (id, h = '', tag = 'div') => { const e = document.createElement(tag); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('zo-bar', '<button class="go" type="button"></button>'), talk = mk('zo-talk'), scopeBox = mk('zo-scope'), pad = mk('zo-pad'), cue = mk('zo-cue'), clueBox = mk('zo-clue', '', 'button'), photo = mk('zo-photo'), veil = mk('zo-veil', '<i></i><i></i><b></b>'); clueBox.type = 'button';
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); flow ? quit() : leave(); };
-  const ready = fetch('data/zoo.json?v=12290754').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => { dead = true; console.warn('zoo.json', e); });
+  const ready = fetch('data/zoo.json?v=12291036').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => { dead = true; console.warn('zoo.json', e); });
   const files = () => Promise.all([ready, loadZoo().then(k => kinds = k), faces || new Promise(r => { const i = new Image(); i.onload = () => { faces = i; r(); }; i.onerror = () => r(); i.src = 'models/zoo/faces.webp'; })]);
   async function curtain(name, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await pause(calm ? 180 : 420); try { await mid(); } catch (e) { console.error(e); } await pause(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
