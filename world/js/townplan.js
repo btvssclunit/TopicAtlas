@@ -1,7 +1,7 @@
 // The plan of the town around the walking area: where the roads, the MRT line and the hill are. Pure arithmetic: no scene, nothing drawn.
 // js/townland.js draws it; js/traffic.js gives these roads to the one kerb rule, so nobody can ever stand on them.
-import { T, WORLD } from './core.js?v=12291517';
-import { noise } from './world.js?v=12291517';
+import { T, WORLD } from './core.js?v=12291533';
+import { noise } from './world.js?v=12291533';
 const { hypot, min, max } = Math; export const Y0 = 1.3, REACH = 330;
 export const curve = (L, shut) => { const c = new T.CatmullRomCurve3(L.map(a => new T.Vector3(a[0], a[2] ?? 0, a[1])), shut, 'centripetal'); c.arcLengthDivisions = 600; return c; };
 
