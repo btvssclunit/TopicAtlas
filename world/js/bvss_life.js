@@ -1,7 +1,7 @@
 // School life on the campus: small scenes of students doing ordinary things. Places are [x, z] on the campus plan, turned into world places at the end.
 // The look of a figure is one line (stu = uniform, pe = royal blue top); change those two and every scene follows.
-import { G, clamp, smooth, lerp } from './core.js?v=12291957';
-import { OX, FY } from './bvss_kit.js?v=12291957'; import { HUB, HEX } from './bvss.js?v=12291957';
+import { G, clamp, smooth, lerp } from './core.js?v=12292028';
+import { OX, FY } from './bvss_kit.js?v=12292028'; import { HUB, HEX } from './bvss.js?v=12292028';
 const { PI, sin, abs } = Math, HB = PI / 2;
 
 export function schoolLife({ stu, cast, SET, rod }, level) {
@@ -19,6 +19,7 @@ export function schoolLife({ stu, cast, SET, rod }, level) {
     // Parade Square: a shot at the hoop, a warm-up, and friends sweeping leaves by the hedge
     { id: 'bv_hoop', when: 'DA', on: low, who: [{ c: pe('投篮的同学', 'm', 5, 'crop'), at: [13.98, 15.8], yaw: HB, act: 'dribble' }, { c: pe('防守的同学', 'f', 2, 'pony'), at: [15.5, 16.7], yaw: -HB - .45, act: 'guard' }, { c: pe('接应的同学', 'm', 3, 'swept'), at: [15.9, 13.3], yaw: -HB + 1.1, act: 'guard' }], part: p => { p.add(G.ball(2), '#e58a45', [0, 0, 0], { s: .15 }); for (let i = 0; i < 2; i++) p.add(G.torus(1, .035), '#4b3a38', [0, 0, 0], { s: .149, r: [0, i * HB, 0] }); }, tick: (S, t) => { const q = t % 6, [a] = S.actors, y = FY + .05, b = S.nodes[0].position, X = OX + 13.98, R = OX + 18.28, z = 15.8; a.act = q > 2.6 && q < 4 ? 'shoot' : 'dribble'; a.u = clamp((q - 2.6) / 1.4); if (q < 2.6) b.set(X + .45, y + .18 + abs(sin(t * 3.7)) * .42, z + .25); else if (q < 3.05) { const k = smooth(2.6, 3.05, q); b.set(X + .45 - k * .1, y + lerp(.5, 1.75, k), z + .25 * (1 - k)); } else if (q < 4.05) { const k = q - 3.05; b.set(lerp(X + .35, R, k), y + lerp(1.75, 2.86, k) + 4.4 * k * (1 - k), z); } else if (q < 4.6) { const k = (q - 4.05) / .55; b.set(R - k * .1, y + 2.86 - 2.7 * k * k, z); } else { const k = (q - 4.6) / 1.4; b.set(lerp(R - .1, X + .45, k), y + .17 + abs(sin(k * PI * 2.5)) * (1 - k * .4) * .8, lerp(z, z + .25, k)); } S.nodes[0].rotation.x = -t * 4; } },
     { id: 'bv_warm', when: 'DA', on: low, who: [{ c: pe('压腿的同学', 'f', 1, 'bun'), at: [-6.6, 24.6], yaw: .3, act: 'lunge' }, { c: pe('伸展的同学', 'm', 4, 'crop'), at: [-4.5, 25.4], yaw: -.4, act: 'stretch' }, { c: pe('休息的同学', 'f', 6, 'pony'), at: [-3.3, 23.4], yaw: -1.4, act: 'drink', hold: ['bottle'] }] },
+    { id: 'bv_guard', when: 'MDAE', dry: 1, who: [{ c: cast('保安员叔叔', 'm', { skin: 4, hair: 'crop', outfit: 'polo', topC: 0, bottom: 'trousers', lowC: 16, shoes: 'sneaker', shoeC: 16, bag: 'none', hat: 'none' }), at: [1.95, 43.95], yaw: PI - .2, act: 'idle', in: 1 }] },
     { id: 'bv_sweep', when: 'DA', on: low, who: [{ c: u('扫落叶的同学', 'm', 2, 'spiky'), at: [-17.4, 15.6], yaw: .6, act: 'sweep', hold: ['broom'] }, { c: u('帮忙的同学', 'f', 5, 'bob'), at: [-16.2, 17.4], yaw: -2.6, act: 'talk' }], set: p => { for (let i = 0; i < 16; i++) p.add(G.ball(0), ['#d9a441', '#b5763a', '#8fae4a'][i % 3], [OX - 16.9 + sin(i * 2.4) * .34, FY + .05 + (i % 3) * .03, 16.35 + Math.cos(i * 2.4) * .3], { s: [.09, .02, .06], r: [0, i, .2] }); } },
     // along the corridor and by the office
     { id: 'bv_read', when: 'DA', on: low, who: [{ c: u('看书的同学', 'f', 3, 'twin'), at: [18.45, -2.15], yaw: 0, act: 'sitread', hold: ['book'], seat: .47, in: 1, y: FY + .14 }, { c: u('一起看书的同学', 'm', 1, 'crop'), at: [19.35, -2.15], yaw: -.35, act: 'sittalk', seat: .47, in: 1, y: FY + .14 }] },

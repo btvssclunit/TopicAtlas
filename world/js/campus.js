@@ -1,9 +1,9 @@
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from './core.js?v=12291957';
-import { groundAt } from './world.js?v=12291957'; import { nameWall } from './schoolsign.js?v=12291957';
-import { circles, boxes, movers as shared } from './props.js?v=12291957';
+import { T, G, Paint, MAT, soft } from './core.js?v=12292028';
+import { groundAt } from './world.js?v=12292028'; import { nameWall, guardPost, pathRail, carGate } from './schoolsign.js?v=12292028';
+import { circles, boxes, movers as shared } from './props.js?v=12292028';
 
 const K = { white: '#f3ecdd', shade: '#cdbfb6', green: '#a39086', mesh: '#98a3a4', pin: '#f4d02e', pin2: '#2f45a5', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
@@ -93,13 +93,17 @@ export function buildCampus(scene) {
     const y = groundAt(x, z); p.o = f.o = [x, y, z]; p.add(G.lathe([[.3, 0], [.21, .4], [.17, h * .5], [.15, h], [0, h]], 9), '#b5ad9b', [0, 0, 0], { grad: [.8, 1.05] }); for (let i = 1; i < 7; i++) p.cyl('#958d7c', 0, i * h / 7.5, 0, .185, .185, .05, {}, 9);
     p.cyl(K.leaf2, 0, h - .1, 0, .17, .11, 1, {}, 9); for (let i = 0; i < 9; i++) { const a = r + i * .698, up = i % 3 ? .12 : .5; for (let k = 0; k < 4; k++) { const d = .45 + k * .62, yy = h + .85 + up * d - d * d * .24; f.add(G.ball(0), i % 2 ? K.leaf : K.leaf2, [cos(a) * d, yy, sin(a) * d], { s: [.5, .055, .4 - k * .07], r: [0, -a, up * .8 - d * .42], grad: [.8, 1.15] }); } }
     p.o = f.o = [0, Y, 0]; post(x, z, .34); };
-  f.o = [0, Y, 0]; [[-21.2, -8.9, 5.2], [-23.4, -9.1, 5], [-9.9, -8.7, 5], [-3.6, -8.6, 5.9], [-31, -2.6, 5.2], [-13.2, 1.4, 5.4], [-30.4, 1.6, 5.9], [-23, 1.4, 5.1], [-6, 1.2, 5.3], [-41.9, -3.9, 4.8]].forEach(([x, z, h], i) => palm(x, z, h, i * .9));
+  f.o = [0, Y, 0]; [[-21.2, -8.9, 5.2], [-23.4, -9.1, 5], [-9.9, -8.7, 5], [-3.6, -8.6, 5.9], [-31, -2.6, 5.2], [-14.6, -4.6, 5.4], [-30.4, 1.6, 5.9], [-23, 1.4, 5.1], [-3.4, 1.2, 5.3], [-41.9, -3.9, 4.8]].forEach(([x, z, h], i) => palm(x, z, h, i * .9));
 
   /* ---------- the front of the school: a low fence, an open gate, a paved way to the porch. The full campus is behind it (js/bvss.js) ---------- */
   p.o = f.o = [0, 0, 0]; const fz = 5.4, ga = -21, gb = -15; drape(fl, K.tile, ga + .4, gb - .4, fz, 9, .06); drape(fl, K.tile, -19.4, -16.6, -9.2, fz, .06); drape(fl, K.tile, -31, -4.6, -9.6, -7.4, .055);
-  for (const [a, b] of [[-41.6, -34], [-30.2, ga], [-7.3, -3]]) { // the gap at -32 is the town footpath
-    const n = Math.round((b - a) / 2.2), w = (b - a) / n; for (let i = 0; i < n; i++) { const x0 = a + i * w, xm = x0 + w / 2, y = groundAt(xm, fz); p.box(K.mesh, x0, y - .3, fz, .14, 2.1, .14, .02); box(p, '#cfc8b8', xm, y - .3, fz, w, .75, .18); for (const h of [.5, 1.05, 1.6]) box(p, K.mesh, xm, y + h, fz, w, .05, .05); for (let k = 0; k < 9; k++) box(p, K.mesh, x0 + (k + .5) * w / 9, y + .45, fz, .03, 1.2, .03); for (const q of [-.55, .55]) f.ball(K.hedge, xm + q, y + .34, fz - .75, [.68, .5, .48], { grad: [.7, 1.2] }, 1); } solid(a, b, fz - .2, fz + .2); }
-  for (const x of [ga, gb]) { const y = groundAt(x, fz); p.box(K.green, x, y - .3, fz, .5, 2.6, .5, .04); post(x, fz, .4); } { const x = -11, y = groundAt(x, fz), w = nameWall(); w.position.set(x, y - .02, fz + .1); group.add(w); solid(-14.7, -7.3, fz - .15, fz + .4); }
+  for (const [a, b] of [[-41.6, -34], [-22.2, ga], [gb, -10.8], [-4.4, -3]]) { // the gap at -32 is the town footpath
+    const n = Math.round((b - a) / 2.2), w = (b - a) / n; for (let i = 0; i < n; i++) { const x0 = a + i * w, xm = x0 + w / 2, y = groundAt(xm, fz); p.box(K.mesh, x0, y - .3, fz, .14, 2.1, .14, .02); box(p, '#cfc8b8', xm, y - .3, fz, w, .75, .18); for (const h of [.5, 1.05, 1.6]) box(p, K.mesh, xm, y + h, fz, w, .05, .05); for (let k = 0; k < 9; k++) box(p, K.mesh, x0 + (k + .5) * w / 9, y + .45, fz, .03, 1.2, .03); if (a !== gb) for (const q of [-.55, .55]) f.ball(K.hedge, xm + q, y + .34, fz - .75, [.68, .5, .48], { grad: [.7, 1.2] }, 1); } solid(a, b, fz - .2, fz + .2); }
+  for (const x of [ga, gb]) { const y = groundAt(x, fz); p.box(K.green, x, y - .3, fz, .5, 2.6, .5, .04); post(x, fz, .4); } { const x = -26, y = groundAt(x, fz), w = nameWall(); w.position.set(x, y - .02, fz + .1); group.add(w); solid(-29.7, -22.3, fz - .15, fz + .4); }
+  /* the way in for cars, right of the way in on foot: grey concrete over the pavement, a closed gate, asphalt with a zebra inside; and the security post between the two */
+  { const y = groundAt(-7.6, fz); drape(fl, '#b9b5ab', -10.4, -4.8, fz, 9.4, .065); for (const x of [-10.45, -4.85]) drape(fl, K.pin, x, x + .1, fz, 9.4, .08); drape(fl, '#6d7074', -10.4, -4.8, -6.6, fz, .07); for (const x of [-10.5, -4.8]) drape(fl, '#eee5ce', x, x + .2, -6.6, fz - .2, .1); for (const x of [-10.1, -5.1]) drape(fl, K.pin, x, x + .1, -6.4, 4.8, .085); for (let i = 0; i < 6; i++) drape(fl, '#fffaf0', -9.8 + i * .82, -9.4 + i * .82, -5.6, -3.4, .09);
+    for (const x of [-10.6, -4.6]) { p.box(K.green, x, y - .3, fz, .5, 2.6, .5, .04); post(x, fz, .4); } carGate(p, -10.35, -4.85, fz - .08, fz + .08, y); solid(-10.6, -4.6, -6.6, fz + .2); /* nobody walks on the asphalt */
+    const gx = -13.2, gz = 2.6, w = guardPost(); w.position.set(gx, groundAt(gx, gz), gz); group.add(w); solid(gx - 1.35, gx + 1.35, gz - 1.15, gz + 1.15); drape(fl, K.tile, -16.6, -11.4, .8, 5.2, .058); for (const x of [-19.6, -16.4]) pathRail(p, x, -5.8, .6, groundAt(x, 0)); }
   p.o = f.o = g.o = [0, Y, 0];
 
   for (const [q, m, sh] of [[p, MAT.solid, true], [g, MAT.glow, false], [f, MAT.leaf, true], [fl, soft({}), false]]) { const o = q.mesh(m, sh); o.userData.campus = 1; group.add(o); }

@@ -1,9 +1,9 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { drawDragon } from './playground_kit.js?v=12291957';
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12291957';
-import { G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12291957';
-import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from './world.js?v=12291957';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12291957';
+import { drawDragon } from './playground_kit.js?v=12292028';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12292028';
+import { boardCount, dropBoards, G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12292028';
+import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from './world.js?v=12292028';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12292028';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -199,14 +199,14 @@ let groundY = 0;
 export function buildLandmarks(scene) {
   reseed(5); const out = {};
   for (const id in SPOT) {
-    if (!L[id]) continue; const [x, z] = SPOT[id], y = Math.max(groundAt(x, z), .6) - .02; groundY = y; const n0 = circles.length, b0 = boxes.length, p = new Paint(), g = new Paint(), f = new Paint(), grp = new T.Group(); grp.position.set(x, y, z);
+    if (!L[id]) continue; const [x, z] = SPOT[id], y = Math.max(groundAt(x, z), .6) - .02; groundY = y; const w0 = boardCount(), n0 = circles.length, b0 = boxes.length, p = new Paint(), g = new Paint(), f = new Paint(), grp = new T.Group(); grp.position.set(x, y, z);
     const A = (q, mat, pos, fn) => { const m = q.mesh(mat); m.position.set(...pos); m.userData = { x: pos[0], y: pos[1], z: pos[2] }; grp.add(m); movers.push({ m, fn, x, z }); };
     Object.assign(TX, { x, y, z, ry: 0 }); L[id](p, g, f, A); Object.assign(TX, { x: 0, y: 0, z: 0 });
     // topic post: a small painted board that every landmark shares
     p.cyl(C.dark, 3.9, 0, 3, .09, .08, 1.5, {}, 8).add(G.rbox(1.15, .8, .14, .08), C.cream, [3.9, 1.65, 3], { r: [-.12, 0, 0] }).add(G.rbox(1.3, .16, .34, .06), C.coral, [3.9, 2.13, 3]); circles.push([3.9, 3, .25]);
     if (p.p.length) grp.add(p.mesh(MAT.solid)); if (g.p.length) grp.add(g.mesh(MAT.glow, false)); if (f.p.length) grp.add(f.mesh(MAT.flag));
     for (let i = n0; i < circles.length; i++) { circles[i][0] += x; circles[i][1] += z; } for (let i = b0; i < boxes.length; i++) { const q = boxes[i]; q[0] += x; q[1] += x; q[2] += z; q[3] += z; }
-    if (/^(s1u1|s3u1|s3u4|s4HCL4)$/.test(id)) { circles.length = n0; boxes.length = b0; for (let i = movers.length; i--;) if (movers[i].m.parent === grp) movers.splice(i, 1); grp.traverse(o => o.geometry?.dispose()); continue; } // the four school topics stand inside the campus (js/bvss.js); drawn and dropped, so that every other place keeps its look
+    if (/^(s1u1|s3u1|s3u4|s4HCL4)$/.test(id)) { dropBoards(w0); circles.length = n0; boxes.length = b0; for (let i = movers.length; i--;) if (movers[i].m.parent === grp) movers.splice(i, 1); grp.traverse(o => o.geometry?.dispose()); continue; } // the four school topics stand inside the campus (js/bvss.js); drawn and dropped, so that every other place keeps its look
     scene.add(grp); out[id] = { group: grp, x, y, z };
   }
   return out;
