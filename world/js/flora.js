@@ -1,7 +1,7 @@
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from './core.js?v=12291720';
-import { G, Paint } from './singapore.js?v=12291720';
+import { T, clamp, smooth, lerp } from './core.js?v=12291727';
+import { G, Paint } from './singapore.js?v=12291727';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');

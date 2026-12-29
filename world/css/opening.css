@@ -12,3 +12,5 @@
 @media(max-width:480px){.op-sets{grid-template-columns:repeat(2,1fr);gap:8px}.op-sets button{grid-template-columns:auto 1fr;column-gap:8px;justify-items:start;padding:6px 12px;align-items:center}.op-sets img{grid-row:span 2;width:44px;height:44px}#op-box{padding:30px 16px 16px}#op-box p{font-size:22px}}
 #intro:not(.back) .pv-open{display:none}
 .op-home #tpx,.op-busy #tpx,.op-home .fb-flag,.op-home #fbflag{display:none!important}
+
+.op-days{display:grid;grid-template-columns:1fr 1fr;gap:14px}.op-days button{display:grid;justify-items:center;gap:4px;padding:0 0 14px;background:#fff;color:#4a3a33;border:3px solid #eadcc0;border-radius:22px;overflow:hidden}.op-days button:focus-visible{border-color:#3f9a98}.op-days img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:4px}.op-days b{font-size:24px}.op-days span{font-size:18px;font-weight:700;color:#6d5a4b}
