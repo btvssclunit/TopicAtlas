@@ -542,6 +542,39 @@
  "con": [
   {
    "d": [
+    "2026年12月30日",
+    "30 Dec 2026"
+   ],
+   "l": [
+    [
+     "kaixin",
+     "试玩游戏的开头，要求改成轻松的星期六早上",
+     "Played the opening, and asked for a calmer Saturday morning"
+    ],
+    [
+     "jiangxin",
+     "新的星期六开头，还有用游戏人物拍的全家福",
+     "The new Saturday opening, and family photos of the game’s own people"
+    ],
+    [
+     "zhiyin",
+     "根据真的录音，重新做四种鸟的叫声",
+     "New calls for four birds, shaped after real recordings"
+    ],
+    [
+     "ziqi",
+     "加入团队，检查每一种鸟叫",
+     "Joined the team, and checked every bird call"
+    ],
+    [
+     "xunyuan",
+     "逐个打开资料库里的链接，确定都能看",
+     "Opened every link in the resource bank"
+    ]
+   ]
+  },
+  {
+   "d": [
     "2026年12月29日",
     "29 Dec 2026"
    ],
@@ -1835,6 +1868,35 @@
    "s": "rest"
   },
   {
+   "id": "ziqi",
+   "zh": "子期",
+   "role": "Sound checker",
+   "ro": "知衡",
+   "own": "Every sound is true to life and fits its place.",
+   "disp": "A quiet partner for 知音. Asks “What does the real one sound like?”",
+   "scope": [
+    "Voices, music, effects and nature",
+    "Comparing our sounds with real recordings",
+    "Speech that is always clear"
+   ],
+   "not": "Making the sounds",
+   "en": "Ziqi",
+   "ai": "codex",
+   "m": [
+    "钟子期，古时候最懂伯牙琴声的人。",
+    "Zhong Ziqi, who understood Boya’s music best.",
+    "《列子》里说，伯牙弹琴，钟子期一听就明白他在想什么。我们的知音制作声音，子期用心去听，两个人一起把声音做好。",
+    "In the Liezi, Zhong Ziqi hears what Boya is thinking when he plays. Here, 知音 makes the sounds and 子期 checks them. They work it out together."
+   ],
+   "st": "rest",
+   "job": [
+    "",
+    ""
+   ],
+   "does": "Checks 知音’s sounds against real ones, by measuring them.",
+   "s": "rest"
+  },
+  {
    "id": "yinlu",
    "zh": "引路",
    "role": "Quest experience designer",
@@ -2244,6 +2306,13 @@
   "Design and wording": "设计和用词",
   "Bugs in big changes, before they go live": "大改动上线以前的错误",
   "Saving, sound, walking and loading": "存档、声音、走路和加载",
+  "Sound checker": "声音检查",
+  "Every sound is true to life and fits its place.": "每个声音都跟真的一样，也适合那个地方。",
+  "A quiet partner for 知音. Asks “What does the real one sound like?”": "知音的好搭档，话不多，常问：“真的声音是怎样的？”",
+  "Making the sounds": "制作声音",
+  "Voices, music, effects and nature": "人声、音乐、音效和大自然的声音",
+  "Comparing our sounds with real recordings": "拿我们的声音跟真的录音比较",
+  "Speech that is always clear": "说话总是听得清楚",
   "Trying to break a story": "找故事的漏洞",
   "Why does he not just say so?": "他为什么不直接说？",
   "He is afraid the others will change the time for him.": "他怕大家为他改时间。",

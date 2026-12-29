@@ -1,13 +1,111 @@
 {
  "when": [
-  "29 Dec 2026, 23:07",
-  "2026年12月29日 23:07"
+  "30 Dec 2026, morning",
+  "2026年12月30日 早上"
  ],
  "crux": [
-  "The bird quest has new pictures, and players now choose how to play each time they come in. Next: the garden quest.",
-  "小鸟任务有了新图；玩家每次进来，都可以先选怎么玩。接下来：花园任务。"
+  "The game now starts on a Saturday morning, with a bird to find by looking and listening. Next: the garden quest.",
+  "游戏现在从星期六早上开始：看一看，听一听，找出是哪种鸟在叫。接下来：花园任务。"
  ],
  "items": [
+  {
+   "id": "koelcall",
+   "room": "lounge",
+   "t": "Making a real bird call",
+   "z": "像真的一样的鸟叫",
+   "who": [
+    "ziqi",
+    "zhiyin"
+   ],
+   "say": [
+    [
+     "ziqi",
+     "Our koel sounded like a row of beeps."
+    ],
+    [
+     "zhiyin",
+     "I measured real recordings. The call slides up, and gets higher each time."
+    ],
+    [
+     "ziqi",
+     "And no two calls are the same. Change each one a little."
+    ],
+    [
+     "zhiyin",
+     "Done. The other three birds have their own calls too."
+    ]
+   ]
+  },
+  {
+   "id": "birdhunt",
+   "room": "meet",
+   "t": "Finding the bird",
+   "z": "找出那只鸟",
+   "who": [
+    "xiaobu",
+    "yinlu",
+    "qisi"
+   ],
+   "say": [
+    [
+     "xiaobu",
+     "I saw the bird and tapped it. Nothing happened."
+    ],
+    [
+     "yinlu",
+     "Now it glows when you see it, and you can tap it and listen."
+    ],
+    [
+     "qisi",
+     "You can tap the wrong birds too. You learn from them."
+    ]
+   ]
+  },
+  {
+   "id": "saturday",
+   "room": "high",
+   "t": "Saturday, seven in the morning",
+   "z": "星期六早上七点",
+   "who": [
+    "mouyuan",
+    "shiyan",
+    "mingxi"
+   ],
+   "say": [
+    [
+     "mouyuan",
+     "On a school day, 云帆 has no time to look for a bird."
+    ],
+    [
+     "shiyan",
+     "So the story starts on a Saturday, in the living room."
+    ],
+    [
+     "mingxi",
+     "And 外婆 has a reason to give the notebook now."
+    ]
+   ]
+  },
+  {
+   "id": "famphoto",
+   "room": "model",
+   "t": "The family photo",
+   "z": "全家福",
+   "who": [
+    "danqing",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "danqing",
+     "The people in the old photo did not look like the family."
+    ],
+    [
+     "jiangxin",
+     "Now the game takes a real photo of them, with the player’s own 云帆."
+    ]
+   ]
+  },
   {
    "id": "birdpics",
    "room": "review",
@@ -366,6 +464,10 @@
   }
  ],
  "T": {
+  "Making a real bird call": "像真的一样的鸟叫",
+  "Finding the bird": "找出那只鸟",
+  "Saturday, seven in the morning": "星期六早上七点",
+  "The family photo": "全家福",
   "Bird quest: new pictures": "小鸟任务：新图片",
   "Look around, or find answers?": "慢慢逛，还是找答案？",
   "Grass and wind": "草地和风",
@@ -380,6 +482,18 @@
   "Who reads a new quest first": "谁先看新任务",
   "The PE shirt": "体育服",
   "Which quests come next": "接着做哪些任务",
+  "Our koel sounded like a row of beeps.": "我们的噪鹃，叫声听起来像一串哔哔声。",
+  "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
+  "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
+  "Done. The other three birds have their own calls too.": "做好了。另外三种鸟，也有自己的叫声了。",
+  "I saw the bird and tapped it. Nothing happened.": "我看见那只鸟，点了一下，可是没有反应。",
+  "Now it glows when you see it, and you can tap it and listen.": "现在，你看见它的时候，它会发亮，还可以点一下，听它叫。",
+  "You can tap the wrong birds too. You learn from them.": "点错了也没关系，一样能学到东西。",
+  "On a school day, 云帆 has no time to look for a bird.": "上学的日子，云帆没有时间去找鸟。",
+  "So the story starts on a Saturday, in the living room.": "所以，故事从星期六早上的客厅开始。",
+  "And 外婆 has a reason to give the notebook now.": "现在，外婆送本子也有理由了。",
+  "The people in the old photo did not look like the family.": "旧照片里的人，跟家人长得不像。",
+  "Now the game takes a real photo of them, with the player’s own 云帆.": "现在，游戏会给他们拍一张真的照片，里面的云帆就是玩家选的样子。",
   "The first two pictures show only the tree. You hear the bird, but you cannot see it.": "前两张图只有树。听得到鸟叫，却看不到鸟。",
   "I compared the bird with real photos: a long tail, and red eyes.": "我拿真的照片比过了：尾巴很长，眼睛是红色的。",
   "And the branch is joined to the tree now.": "树枝现在也连着树干了。",
@@ -425,6 +539,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "The bird quest has new pictures, and players now choose how to play each time they come in. Next: the garden quest.": "小鸟任务有了新图；玩家每次进来，都可以先选怎么玩。接下来：花园任务。"
+  "The game now starts on a Saturday morning, with a bird to find by looking and listening. Next: the garden quest.": "游戏现在从星期六早上开始：看一看，听一听，找出是哪种鸟在叫。接下来：花园任务。"
  }
 }
