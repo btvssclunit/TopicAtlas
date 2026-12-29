@@ -34,6 +34,38 @@
    ]
   },
   {
+   "t": "Office check",
+   "room": "review",
+   "who": [
+    "guanwei",
+    "wenbu",
+    "zhengyou",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "guanwei",
+     "The people on the beanbags have no legs!"
+    ],
+    [
+     "wenbu",
+     "The game’s world is round. Our floor is flat, so people sank into it."
+    ],
+    [
+     "zhengyou",
+     "The laptops look like chopping boards."
+    ],
+    [
+     "wenbu",
+     "I will put the hands on the keys."
+    ],
+    [
+     "jiangxin",
+     "And one thing on each desk that shows the person’s work."
+    ]
+   ]
+  },
+  {
    "t": "Student focus group",
    "room": "play",
    "who": [
@@ -391,7 +423,7 @@
   {
    "id": "kaixin",
    "zh": "凯欣",
-   "role": "Head (the one human here)",
+   "role": "Founder · HOD Mother Tongue Languages",
    "ro": "",
    "own": "The whole game.",
    "scope": [
@@ -401,6 +433,11 @@
    ],
    "en": "Kai Xin",
    "ai": "human",
+   "m": [
+    "凯：胜利的乐曲，也有温和的意思。欣：喜悦。",
+    "Kai: a song of victory, also gentle. Xin: joy."
+   ],
+   "school": "Bukit View Secondary School, Singapore",
    "does": "Sets the direction, plays every quest and gives the final yes or no.",
    "s": "boss"
   },
@@ -419,6 +456,12 @@
    "not": "Checking details",
    "en": "Mouyuan",
    "ai": "claude",
+   "m": [
+    "谋划长远的事。",
+    "To plan far ahead.",
+    "来自成语“深谋远虑”。汉朝的贾谊在《过秦论》里写过：“深谋远虑，行军用兵之道。”",
+    "From the idiom 深谋远虑, deep plans and long thought, in Jia Yi’s essay “The Faults of Qin” (Han dynasty)."
+   ],
    "does": "Plans the story, decides what comes next, and watches the first ten minutes of play.",
    "s": "done"
   },
@@ -437,6 +480,10 @@
    "not": "Approving their own scripts",
    "en": "Shiyan",
    "ai": "claude",
+   "m": [
+    "把人们说的话一句一句拾起来，写成故事。",
+    "To gather up what people say, line by line, and write it into a story."
+   ],
    "does": "Writes the conversations, the clues and the short checks after each clue.",
    "s": "work"
   },
@@ -455,6 +502,10 @@
    "not": "Facts and language",
    "en": "Xiaobu",
    "ai": "claude",
+   "m": [
+    "一小步一小步地走，像第一次玩游戏的人。",
+    "Small steps, like someone playing for the first time."
+   ],
    "does": "Plays as someone who reads little Chinese, and stops wherever they would give up.",
    "s": "done"
   },
@@ -473,6 +524,12 @@
    "not": "Judging whether the work is good",
    "en": "Jiangxin",
    "ai": "claude",
+   "m": [
+    "工匠精巧、细致的心思。",
+    "The careful, clever mind of a craftsman.",
+    "唐朝诗人张祜写过：“精华在笔端，咫尺匠心难。”现在我们常说“匠心独运”。",
+    "The Tang poet Zhang Hu wrote of how hard a craftsman’s care is, even in a small space. Today we say 匠心独运 for original, skilful work."
+   ],
    "does": "Builds the game and releases each update.",
    "s": "work"
   },
@@ -491,6 +548,12 @@
    "not": "Words and learning points",
    "en": "Danqing",
    "ai": "codex",
+   "m": [
+    "丹是红色，青是青绿色。古人用这两种颜料画画，所以“丹青”也指图画。",
+    "Dan is red and qing is blue-green. Painters long ago used these two colours, so 丹青 came to mean painting.",
+    "《晋书》说画家顾恺之“尤善丹青”，意思是他特别会画画。",
+    "The Book of Jin says the painter Gu Kaizhi was “especially good at dan qing”."
+   ],
    "does": "Draws the characters, stickers and title art.",
    "s": "work"
   },
@@ -509,6 +572,10 @@
    "not": "Deciding how to fix it",
    "en": "Shihang",
    "ai": "claude",
+   "m": [
+    "船或飞机正式开航以前，先试着走一次。",
+    "A trial voyage before a ship or plane goes into service."
+   ],
    "does": "Replays the game after each change, on phone and tablet sizes.",
    "s": "work"
   },
@@ -527,6 +594,12 @@
    "not": "Writing or building",
    "en": "Zhiheng",
    "ai": "claude",
+   "m": [
+    "衡就是秤。知道怎样衡量轻重。",
+    "Heng is a weighing scale: to know how to weigh things up.",
+    "《荀子》说：“衡诚县矣，则不可欺以轻重。”意思是秤挂好了，就没有人能在轻重上骗你。（“县”就是“悬”，挂起来。）",
+    "The Xunzi says that once the scale is properly hung, no one can cheat you about weight."
+   ],
    "does": "Collects what the critics find and decides whether the work is ready for 凯欣.",
    "s": "done"
   },
@@ -546,6 +619,12 @@
    "not": "Wording and looks",
    "en": "Qisi",
    "ai": "claude",
+   "m": [
+    "引导别人思考。",
+    "To guide others to think.",
+    "《论语》里，孔子说：“不愤不启，不悱不发。”意思是：学生努力思考，还是想不通时，再开导他；想说却说不清时，再帮助他表达。",
+    "In the Analects, Confucius says he opens the way only after a student has tried hard to think, and helps with the words only when the student is struggling to say it."
+   ],
    "does": "Asks what students will know or say afterwards that they could not before.",
    "s": "done"
   },
@@ -564,6 +643,10 @@
    "not": "Whether a scene looks right",
    "en": "Moyan",
    "ai": "claude",
+   "m": [
+    "用笔墨写下来的语言。",
+    "Words set down in ink."
+   ],
    "does": "Checks each word, line of verse and custom, and the Chinese used in Singapore.",
    "s": "done"
   },
@@ -582,6 +665,10 @@
    "not": "Facts and art",
    "en": "Wenxin",
    "ai": "claude",
+   "m": [
+    "不只听人说的话，也听他的心。",
+    "To hear the heart, not only the words."
+   ],
    "does": "Asks whether a real person would say this, to this person, now.",
    "s": "done"
   },
@@ -600,6 +687,10 @@
    "not": "Story and difficulty",
    "en": "Qiuzhen",
    "ai": "claude",
+   "m": [
+    "寻求真实的答案。",
+    "To look for what is true."
+   ],
    "does": "Checks facts, places and official terms against Singapore sources.",
    "s": "done"
   },
@@ -617,6 +708,10 @@
    "not": "Deciding what is used",
    "en": "Xunyuan",
    "ai": "claude",
+   "m": [
+    "寻找事情的源头。",
+    "To look for the source."
+   ],
    "does": "Finds local Chinese sources before a term is used.",
    "s": "done"
   },
@@ -635,6 +730,12 @@
    "not": "Words and learning",
    "en": "Guanwei",
    "ai": "claude",
+   "m": [
+    "观察细微的迹象。",
+    "To notice small signs.",
+    "和成语“见微知著”意思相近：从细小的迹象，看出事情的发展趋势。《越绝书》里有“圣人见微知著”。",
+    "Close to the idiom 见微知著, to see from a small sign where things are heading, found in the Yuejue Shu."
+   ],
    "does": "Looks at every scene for odd shapes, wrong signs and clumsy movement.",
    "s": "done"
   },
@@ -652,6 +753,12 @@
    "not": "Drawing or building",
    "en": "Caifeng",
    "ai": "claude",
+   "m": [
+    "到民间收集歌谣和生活故事。",
+    "To go among the people and collect songs and stories of daily life.",
+    "古书里说，周朝有官员到民间收集诗歌。后来，人们就把到民间收集歌谣叫做“采风”。",
+    "Old books say that officials of the Zhou dynasty went among the people to collect songs. Collecting folk songs came to be called 采风."
+   ],
    "does": "Finds real Singapore reference photos before anything is built.",
    "s": "done"
   },
@@ -668,6 +775,10 @@
    ],
    "en": "Xiaoya",
    "ai": "claude",
+   "m": [
+    "刚长出来的嫩芽。",
+    "A little sprout."
+   ],
    "s": "rest"
   },
   {
@@ -683,6 +794,10 @@
    ],
    "en": "Ale",
    "ai": "claude",
+   "m": [
+    "快乐。",
+    "Happy."
+   ],
    "s": "rest"
   },
   {
@@ -698,6 +813,10 @@
    ],
    "en": "Xiaotang",
    "ai": "claude",
+   "m": [
+    "棠是棠梨树。",
+    "Tang is a wild pear tree."
+   ],
    "s": "rest"
   },
   {
@@ -713,6 +832,10 @@
    ],
    "en": "Ashu",
    "ai": "claude",
+   "m": [
+    "一棵树，慢慢长高。",
+    "A tree, growing slowly taller."
+   ],
    "s": "rest"
   },
   {
@@ -728,6 +851,10 @@
    ],
    "en": "Ache",
    "ai": "claude",
+   "m": [
+    "水很清。",
+    "Clear water."
+   ],
    "s": "rest"
   },
   {
@@ -743,6 +870,10 @@
    ],
    "en": "Xiaolan",
    "ai": "claude",
+   "m": [
+    "山里的雾气。",
+    "Mist in the mountains."
+   ],
    "s": "rest"
   },
   {
@@ -760,6 +891,10 @@
    "not": "Wording and drawings",
    "en": "Mingxi",
    "ai": "claude",
+   "m": [
+    "明白地分析。",
+    "To analyse clearly."
+   ],
    "does": "Takes each plan apart before it is written.",
    "s": "done"
   },
@@ -778,6 +913,10 @@
    "not": "Plot, clues and facts",
    "en": "Yanchang",
    "ai": "codex",
+   "m": [
+    "话说得自然、顺畅。",
+    "Words that flow easily."
+   ],
    "does": "Makes the spoken lines sound natural, for that person and place.",
    "s": "done"
   },
@@ -796,6 +935,12 @@
    "not": "Rewriting the story",
    "en": "Zhengyou",
    "ai": "codex",
+   "m": [
+    "敢说真话、会劝告你的好朋友。",
+    "A good friend who dares to tell you the truth.",
+    "《孝经》说：“士有争友，则身不离于令名。”意思是身边有敢劝告自己的朋友，就能保持好名声。（“争”在这里和“诤”相同。）",
+    "The Classic of Filial Piety says that a man with a friend who speaks up will keep his good name."
+   ],
    "does": "Reads each new story from outside and tries to break it.",
    "s": "done"
   },
@@ -813,6 +958,10 @@
    "not": "Design and wording",
    "en": "Yanjin",
    "ai": "codex",
+   "m": [
+    "做事认真、仔细，不马虎。",
+    "Careful and exact."
+   ],
    "does": "Looks for bugs in big changes before they go live.",
    "s": "done"
   },
@@ -831,6 +980,10 @@
    "not": "Wording and building",
    "en": "Yinlu",
    "ai": "claude",
+   "m": [
+    "在前面带路。",
+    "To walk ahead and show the way."
+   ],
    "does": "Lays out each quest step by step, so players never get lost.",
    "s": "done"
   },
@@ -849,6 +1002,12 @@
    "not": "Checking their own questions",
    "en": "Wenqu",
    "ai": "claude",
+   "m": [
+    "问一问：池塘里的水为什么这么清？",
+    "To ask why the water in the pond is so clear.",
+    "来自宋朝朱熹的《观书有感》：“问渠那得清如许？为有源头活水来。”“渠”在诗里是“它”的意思，指池塘。水清，是因为源头一直有活水；多读多问，头脑才会清楚。",
+    "From Zhu Xi’s poem on reading (Song dynasty): the pond is clear because fresh water keeps flowing in. Keep reading and asking, and the mind stays clear. In the poem, 渠 means “it”, the pond."
+   ],
    "does": "Sets the big question and the thinking each quest needs.",
    "s": "done"
   },
@@ -867,6 +1026,10 @@
    "not": "Story and lines",
    "en": "Zhangjing",
    "ai": "claude",
+   "m": [
+    "操作摄影机，负责拍摄。",
+    "To work the camera."
+   ],
    "does": "Plans the short films shot by shot.",
    "s": "done"
   },
@@ -885,6 +1048,12 @@
    "not": "What people say",
    "en": "Zhiyin",
    "ai": "claude",
+   "m": [
+    "听得懂音乐的人，也指最了解自己的朋友。",
+    "One who understands the music, and so a friend who truly understands you.",
+    "《列子》里说，伯牙弹琴，心里想着高山和流水，钟子期一听就明白。后来人们就用“知音”来指懂自己的朋友。",
+    "In the Liezi, Boya plays the qin thinking of high mountains and flowing water, and Zhong Ziqi hears exactly that. Such a friend came to be called a zhiyin."
+   ],
    "does": "Plans music, sound effects and voices.",
    "s": "done"
   },
@@ -903,6 +1072,10 @@
    "not": "How things look",
    "en": "Wenbu",
    "ai": "claude",
+   "m": [
+    "一步一步，走得稳。",
+    "Steady steps."
+   ],
    "does": "Looks after walking, the camera and play equipment.",
    "s": "done"
   }
@@ -926,7 +1099,6 @@
   ]
  },
  "T": {
-  "Head (the one human here)": "负责人（唯一的真人）",
   "Strategist": "策划",
   "Writer": "编剧",
   "First-time player critic": "新手试玩审稿人",
@@ -1185,6 +1357,14 @@
   "Planning a scene": "设计一段影片",
   "Start on the hands, then show the face.": "先拍手，再拍脸。",
   "Let us hear the chess piece touch the table.": "让大家听见棋子放在桌上的声音。",
-  "I will make the hand really hold it.": "我会让手真的拿住棋子。"
+  "I will make the hand really hold it.": "我会让手真的拿住棋子。",
+  "Founder · HOD Mother Tongue Languages": "创始人 · 母语部主任",
+  "Bukit View Secondary School, Singapore": "新加坡百德中学",
+  "Office check": "检查一下办公室",
+  "The people on the beanbags have no legs!": "坐在懒人沙发上的人都没有腿！",
+  "The game’s world is round. Our floor is flat, so people sank into it.": "游戏里的世界是圆的，我们的地板是平的，所以人就陷进地板里了。",
+  "The laptops look like chopping boards.": "这些笔记本电脑看起来像砧板。",
+  "I will put the hands on the keys.": "我会把他们的手放在键盘上。",
+  "And one thing on each desk that shows the person’s work.": "每张桌上再放一样能体现主人工作的东西。"
  }
 }
