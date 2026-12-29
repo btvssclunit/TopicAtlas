@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12292028';
+import { T, lerp, clamp } from './core.js?v=12292037';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -24,6 +24,7 @@ const LONG = .30, SHORT = .13, BODY = {
   raglan: (A, c) => { const s = lum(c) > .8 ? '#5a9fd0' : c; A('shirt', '#fff8ec', { pat: 1, c2: s }); A('collar', s); },
   national: (A, c) => { A('shirt', c, { pat: 10, c2: '#fffaf2' }); A('collar', '#fffaf2'); }, sports: (A, c) => { A('shirt', c, { pat: 2, c2: other(c, .55) }); A('collar', other(c, .55)); }, shuttle: (A, c) => { A('shirt', c, { pat: 12, c2: other(c, .7) }); A('pcollar', other(c, .7)); },
   football: (A, c) => { A('shirt', c, { pat: 9, c2: other(c, .75) }); A('collar', other(c, .75)); }, basket: (A, c, a, k) => { A('tank', c, { pat: 36, c2: other(c, .75) }); A('collar', other(c, .75)); k.arm = -.2; },
+  guard: (A) => { const n = '#202b4b'; A('shirt', n, { pat: 48, c2: '#f4f6fb' }); A('pcollar', mix(n, .12)); A('splacket', mix(n, .08)); A('buttons', '#8d97b3', { clip: [.92, 9] }); },
   polo: (A, c) => { A('shirt', c, { pat: 21, c2: mix(c, .22) }); A('pcollar', mix(c, .1)); A('splacket', mix(c, .05)); A('buttons', other(c, .7), { clip: [.92, 9] }); },
   pyjama: A => { const c = '#bcdcec', e = '#7fa9c4'; A('shirt', c, { pat: 9, c2: '#f7fbfd' }); A('pcollar', e); A('splacket', c); A('buttons', '#fffaf0', { clip: [.80, 9] }); }, // only worn over the saved look, on the first morning
   camp: (A, c) => { A('shirt', c); A('pcollar', mix(c, .06)); A('oplacket', mix(c, .06)); A('obuttons', other(c, .6)); A('pockets2', mix(c, .05)); A('flaps', mix(c, .16)); A('epaul', mix(c, .14)); },
@@ -73,12 +74,14 @@ export const PAT_VERT = ['#include <common>', '#include <common>\nattribute vec4
 export const PAT_HEAD = `varying vec4 vCl; varying vec3 vC2;
 float h1_(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
 float n3_(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); float a = 0.; for (int k = 0; k < 8; k++) { vec3 o = vec3(float(k & 1), float((k >> 1) & 1), float(k >> 2)); vec3 w = mix(1. - f, f, o); a += w.x*w.y*w.z * fract(sin(dot(i + o, vec3(12.99,78.23,37.72))) * 43758.55); } return a; }
-uniform float uCrestOn; uniform sampler2D uCrest; // the school crest, only on the uniform; drawn into the cloth itself, so it cannot flicker
+uniform sampler2D uWord; uniform float uCrestOn; uniform sampler2D uCrest; // the school crest, only on the uniform; drawn into the cloth itself, so it cannot flicker
 vec3 crest_(vec3 c, vec2 q, float d, vec2 gx, vec2 gy) { vec2 t = q / d + .5; if (min(t.x, t.y) < 0. || max(t.x, t.y) > 1.) return c; vec4 k = textureGrad(uCrest, t, gx / d, gy / d); return c * (1. - k.a) + k.rgb * uCrestOn; }
 float on_(float d, float w){ return 1. - smoothstep(-w, w, d); }
+float word_(vec2 q, vec2 d, vec2 gx, vec2 gy) { vec2 t = q / d + .5; if (min(t.x, t.y) < 0. || max(t.x, t.y) > 1.) return 0.; return textureGrad(uWord, t, gx / d, gy / d).a; }
 vec3 pattern_(vec3 c) {
   float k = floor(vCl.x + .5), ax = abs(vCl.y), y = vCl.z, z = vCl.w, u = (ax - .17) * .5878 - (y - .975) * .809, o = (ax - .17) * .809 + (y - .975) * .5878, w = clamp(fwidth(vCl.z) + fwidth(vCl.y) + fwidth(vCl.w), .0006, .02) * .8;
   bool arm = u > .045 && ax > .1 && length(vec2(o, z)) < .1; float a = atan(vCl.y, z), fr = step(0., z); vec2 q = arm ? vec2(atan(z, o) / 6.28318 + .5, u) : vec2(a / 6.28318 + .5, y); float m = 0.; vec3 s = vC2; vec2 px_ = dFdx(vCl.yz), py_ = dFdy(vCl.yz); float far = smoothstep(.010, .026, w);
+  if (k > 47.5) return arm ? c : mix(c, s, z < 0. ? word_(vec2(-vCl.y, y - .895), vec2(.226, .052), px_ * vec2(-1., 1.), py_ * vec2(-1., 1.)) : word_(vCl.yz - vec2(.070, .893), vec2(.062, .0145), px_, py_)); // guard: SECURITY across the back, small on the chest
   if (k < 1.5) m = on_(-(dot(vec2(ax - .075, y - 1.06), vec2(.94, .34))), w);                                       // raglan sleeves
   else if (k < 2.5) m = arm ? on_(abs(z + .004) - .011, w) * step(0., o) : on_(abs(abs(a) - 1.571) * .16 - .024, w);                 // side panels
   else if (k < 3.5 || (k > 14.5 && k < 15.5) || (k > 6.5 && k < 7.5)) {                                                          // leaves (3), small flowers (7), blossoms (15)
@@ -152,7 +155,7 @@ export function low(A, a, c, cover) {
   if (l === 'peshorts') { A('sshorts', BV.black); cover.legTop = .39; return l; } if (l === 'slacks') { A('trousers', BV.brown, { pat: 41, c2: mix(BV.brown, .45) }); cover.legTop = .12; cover.legLow = Math.min(cover.legLow, .1); return 'trousers'; }
   if (l === 'long') { A('lskirt', c.low, f === 'baju' ? { pat: 7, c2: other(c.low, .55) } : {}); cover.legTop = .16; } else if (l === 'sarong') { A('sarong', c.low, { pat: 3, c2: other(c.low, .6) }); cover.legTop = .16; }
   else if (l === 'sshorts') { A('sshorts', c.low, { pat: 33, c2: other(c.low, .6) }); cover.legTop = .39; } else if (l === 'skirt') { A('skirt', c.low); cover.legTop = .39; A('shorts', mix(c.low, .4), { thin: .022, coarse: 1 }); } // always shorts under a skirt
-  else { A(l, c.low); if (l === 'trousers') { cover.legTop = .12; cover.legLow = Math.min(cover.legLow, .1); } } return l;
+  else { A(l, f === 'guard' ? '#202b4b' : c.low); if (l === 'trousers') { cover.legTop = .12; cover.legLow = Math.min(cover.legLow, .1); } } return l;
 }
 export function bags(A, a, c) {
   const b = c.bag; if (a.bag === 'pack') { A('pack', b, { ride: 'back' }); A('packstraps', mix(b, .12), { ride: 1 }); }
