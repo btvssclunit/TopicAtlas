@@ -1,13 +1,62 @@
 {
  "when": [
-  "29 Dec 2026, 22:55",
-  "2026年12月29日 22:55"
+  "29 Dec 2026, 23:07",
+  "2026年12月29日 23:07"
  ],
  "crux": [
-  "Wind now rolls over the grass, and some men in town have beards. Next: new clue pictures for the bird quest.",
-  "风吹过草地时，小草会一起弯下来；社区里有些大人也有了胡子。接下来：重画小鸟任务的线索图。"
+  "The bird quest has new pictures, and players now choose how to play each time they come in. Next: the garden quest.",
+  "小鸟任务有了新图；玩家每次进来，都可以先选怎么玩。接下来：花园任务。"
  ],
  "items": [
+  {
+   "id": "birdpics",
+   "room": "review",
+   "t": "Bird quest: new pictures",
+   "z": "小鸟任务：新图片",
+   "who": [
+    "danqing",
+    "caifeng",
+    "guanwei"
+   ],
+   "say": [
+    [
+     "danqing",
+     "The first two pictures show only the tree. You hear the bird, but you cannot see it."
+    ],
+    [
+     "caifeng",
+     "I compared the bird with real photos: a long tail, and red eyes."
+    ],
+    [
+     "guanwei",
+     "And the branch is joined to the tree now."
+    ]
+   ]
+  },
+  {
+   "id": "choose",
+   "room": "meet",
+   "t": "Look around, or find answers?",
+   "z": "慢慢逛，还是找答案？",
+   "who": [
+    "yinlu",
+    "xiaobu"
+   ],
+   "say": [
+    [
+     "yinlu",
+     "Every time players come in, they choose how to play."
+    ],
+    [
+     "xiaobu",
+     "What if I am in the middle of a quest?"
+    ],
+    [
+     "yinlu",
+     "Then we do not ask. You just carry on."
+    ]
+   ]
+  },
   {
    "id": "grass",
    "room": "lounge",
@@ -292,26 +341,6 @@
    ]
   },
   {
-   "id": "bird",
-   "room": "high",
-   "t": "Bird quest: the first picture",
-   "z": "小鸟任务：第一张图",
-   "who": [
-    "qisi",
-    "danqing"
-   ],
-   "say": [
-    [
-     "qisi",
-     "The first picture already shows the bird. That gives the answer away."
-    ],
-    [
-     "danqing",
-     "I will draw it again. Only the leaves this time."
-    ]
-   ]
-  },
-  {
    "id": "order",
    "room": "meet",
    "t": "Which quests come next",
@@ -337,6 +366,8 @@
   }
  ],
  "T": {
+  "Bird quest: new pictures": "小鸟任务：新图片",
+  "Look around, or find answers?": "慢慢逛，还是找答案？",
   "Grass and wind": "草地和风",
   "Beards in the game": "游戏里的胡子",
   "Office: faces and walking": "办公室：五官和走路",
@@ -348,8 +379,13 @@
   "The front of our school": "学校的正门",
   "Who reads a new quest first": "谁先看新任务",
   "The PE shirt": "体育服",
-  "Bird quest: the first picture": "小鸟任务：第一张图",
   "Which quests come next": "接着做哪些任务",
+  "The first two pictures show only the tree. You hear the bird, but you cannot see it.": "前两张图只有树。听得到鸟叫，却看不到鸟。",
+  "I compared the bird with real photos: a long tail, and red eyes.": "我拿真的照片比过了：尾巴很长，眼睛是红色的。",
+  "And the branch is joined to the tree now.": "树枝现在也连着树干了。",
+  "Every time players come in, they choose how to play.": "玩家每次进来，都先选怎么玩。",
+  "What if I am in the middle of a quest?": "要是我的任务还没做完呢？",
+  "Then we do not ask. You just carry on.": "那就不问，直接接着做。",
   "When the wind comes, the trees move, but the grass hardly does.": "风来的时候，树在动，小草却几乎不动。",
   "Now the grass bends in waves. It also lies down where 云帆 walks.": "现在，小草会一波一波地弯下去。云帆走过的地方，草也会倒下来。",
   "It stands up again after about three seconds.": "大约三秒以后，又会站起来。",
@@ -386,11 +422,9 @@
   "The white panel is only on the wearer’s right side.": "白色的那一块，只在穿衣服的人的右边。",
   "There was a white smear on the left.": "左边本来有一片白色。",
   "It is gone. The left side is all blue now.": "已经去掉了。现在左边全是蓝色。",
-  "The first picture already shows the bird. That gives the answer away.": "第一张图就看得到小鸟，答案都说出来了。",
-  "I will draw it again. Only the leaves this time.": "我重画一张，这次只画树叶。",
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "Wind now rolls over the grass, and some men in town have beards. Next: new clue pictures for the bird quest.": "风吹过草地时，小草会一起弯下来；社区里有些大人也有了胡子。接下来：重画小鸟任务的线索图。"
+  "The bird quest has new pictures, and players now choose how to play each time they come in. Next: the garden quest.": "小鸟任务有了新图；玩家每次进来，都可以先选怎么玩。接下来：花园任务。"
  }
 }
