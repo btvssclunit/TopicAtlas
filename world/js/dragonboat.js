@@ -1,9 +1,9 @@
 // 划龙舟: a dragon boat training spot at 加冷河. Built on arrival, thrown away on leaving. All text is in data/dragonboat.json.
 // The story runs as one list of steps (ORDER). Every await belongs to a run number, so closing a window or leaving simply starts a new number and nothing is left hanging.
-import { want } from './heard.js?v=12291313';
-import { readable } from './signread.js?v=12291313'; import { aids } from './skip.js?v=12291313'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12291313';
-import { G, Paint } from './singapore.js?v=12291313';
-import { FLORA } from './flora.js?v=12291313';
+import { want } from './heard.js?v=12291316';
+import { readable } from './signread.js?v=12291316'; import { aids } from './skip.js?v=12291316'; import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12291316';
+import { G, Paint } from './singapore.js?v=12291316';
+import { FLORA } from './flora.js?v=12291316';
 
 const KEY = 'topicatlas3d.dragonboat.v1', OX = 2500, OZ = 640, FY = 1, W = -.4, { PI, sin, cos, hypot, abs, floor, min, max } = Math;
 const K = { cream: '#fff3d9', white: '#fffaf0', coral: '#e2604d', teal: '#3f9a98', gold: '#f4bf4b', ink: '#4a3a33', dark: '#6d5140', grey: '#b9b6ae', deck: '#cfc9bd', deck2: '#c3bdb1', orange: '#f08a3c', navy: '#3c5f8a', wood: '#c99d6d' };
@@ -126,7 +126,7 @@ export function initDragonBoat(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('db-bar', '<button class="go" type="button"></button>'), talk = mk('db-talk'), pad = mk('db-pad'), cue = mk('db-cue'), tapArea = mk('db-touch'), beatBox = mk('db-beat', '<i class="l"></i><i class="r"></i><button type="button"></button><small></small>'), veil = mk('db-veil', '<i></i><i></i><b></b>'), btn = beatBox.querySelector('button'), [barL, barR] = beatBox.querySelectorAll('i'), note = beatBox.querySelector('small');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); flow ? quit() : leave(); };
-  const ready = fetch('data/dragonboat.json?v=12291313').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; btn.textContent = D.ui.row; }).catch(e => { dead = true; console.warn('dragonboat.json', e); });
+  const ready = fetch('data/dragonboat.json?v=12291316').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; btn.textContent = D.ui.row; }).catch(e => { dead = true; console.warn('dragonboat.json', e); });
   const pause = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(name, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await pause(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await pause(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 

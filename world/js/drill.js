@@ -1,6 +1,6 @@
-// 失踪的郑爷爷 (data/quests.json, music): the sound heard from the front and from the back, the speaker 云帆 carries to be mended, and the short film of Saturday morning.
-import { T, Paint, MAT } from './core.js?v=12291313';
-import { makePerson } from './people.js?v=12291313'; import { strike } from './life.js?v=12291313';
+// 郑爷爷去哪儿了？ (data/quests.json, music): the sound heard from the front and from the back, the speaker 云帆 carries to be mended, and the short film of Saturday morning.
+import { T, Paint, MAT } from './core.js?v=12291316';
+import { makePerson } from './people.js?v=12291316'; import { strike } from './life.js?v=12291316';
 const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], RED = '#e2604d', DARK = '#3b3a40';
 export function initDrill({ scene, npcs, pos, W, away, quests, muted, visible, reel, face, calm, morning }) {
   /* ---------- the sound: made here, so nothing has to load. near = beside 王奶奶, far = ten steps behind, good = after the repair ---------- */

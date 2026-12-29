@@ -1,5 +1,5 @@
 // The inside of the 小贩中心: hall, stalls, food, furniture and signs. Pure building; the life and the buying are in hawker.js.
-import { T, G, Paint, MAT, soft } from './core.js?v=12291313';
+import { T, G, Paint, MAT, soft } from './core.js?v=12291316';
 const { PI, sin, cos } = Math;
 export const HALL = { x: 15, z0: -9.2, z1: 9.8, front: -6.1, side: 12.4 }, TOP = .68, SEAT = .38;
 export const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#f4e6c8', coral: '#e2604d', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', wood: '#c08a57', dark: '#7a563a', steel: '#c3ced2', iron: '#59636b', ink: '#4a3a33', green: '#6fb35a', leaf: '#4f9a48', red: '#d8432f', blue: '#5a9fd0', stone: '#d9d2c4' };
