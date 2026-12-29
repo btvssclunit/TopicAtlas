@@ -47,6 +47,14 @@ const LONG = .30, SHORT = .13, BODY = {
   garden: (A, c) => { A('shirt', c, { pat: 21, c2: mix(c, .7, CREAM) }); A('collar', mix(c, .14)); A('bib', '#4f8a58'); A('bibpocket', '#437a4c'); }, nurse: (A, c) => { A('shirt', c, { pat: 29, c2: '#fffaf2' }); A('collar', '#fffaf2'); A('pockets3', mix(c, .09)); A('nametag', '#fffaf2'); },
   engineer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .06)); A('vest', '#f3892f', { pat: 20, c2: '#f4f3dc' }); A('vpockets', '#d9731f'); A('vflaps', '#c4641a'); },
   explorer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .05)); A('vest', '#b08d57', { pat: 30, c2: '#8a6a3c' }); A('vpockets', '#a27f4b'); A('vflaps', '#8f6d3e'); },
+  // work clothes: c is the garment, the shirt under it is cream (30 Dec 2026)
+  smart: (A, c) => { A('shirt', c); A('pcollar', mix(c, .07)); A('oplacket', mix(c, .05), { clip: [.3, .955] }); A('obuttons', other(c, .75), { clip: [.3, .955] }); },
+  oxford: (A, c, a, k) => { A('hoodie', c, { pat: 52, c2: mix(c, .2) }); A('pcollar', mix(c, .07)); k.arm = LONG; },
+  jumper: (A, c, a, k) => { A('hoodie', c, { pat: 53, c2: mix(c, .16) }); A('collar', mix(c, .14)); k.arm = LONG; },
+  cardigan: (A, c, a, k) => { A('hoodie', c, { pat: 49, c2: '#f7ecd6' }); A('pcollar', '#f7ecd6'); k.arm = LONG; },
+  blazer: (A, c, a, k) => { A('hoodie', c, { pat: 50, c2: '#f7ecd6' }); A('pcollar', '#f7ecd6'); k.arm = LONG; },
+  knitvest: (A, c) => { A('shirt', c, { pat: 51, c2: '#f7ecd6' }); A('pcollar', '#f7ecd6'); },
+  overall: (A, c, a) => { const d = a.bibC || '#4c5564'; A('shirt', c); A('pcollar', mix(c, .07)); A('bib', d); A('bibpocket', mix(d, .16)); },
   station: (A, c) => { A('shirt', c, { pat: 31, c2: '#3f4654' }); A('pcollar', '#3f4654'); A('oplacket', mix(c, .06)); A('obuttons', '#fffaf2'); A('lanyard', '#2f3850'); A('card', '#fffaf0'); }
 };
 // 云帆's own festive clothes, made for that body: which file, and what goes on in which colour. Everything else in the town keeps the shapes above
@@ -67,7 +75,7 @@ export const OWNLOW = { baju: 'long', kebaya: 'sarong', melayu: 'trousers', sare
 export const lowOf = a => { const o = OWNLOW[a.outfit]; return o === 'sshorts' ? (a.bottom === 'shorts' ? 'sshorts' : a.bottom) : o || (a.outfit === 'kurta' && a.bottom === 'shorts' ? 'trousers' : a.outfit === 'kurta' && a.bottom === 'skirt' ? 'long' : a.bottom); };
 export const LONGHEM = a => /^(saree|dance|baju|kebaya)$/.test(a.outfit) ? 1 : a.outfit === 'qipao' ? .8 : lowOf(a) === 'long' ? 1 : 0; // shorter steps in a long skirt
 // how far things worn on top of a garment move out from where they sit on a T-shirt, at the waist and at the chest
-export const RIDE = { uniform: [.014, .010], hoodie: [.024, .03], ink: [.024, .03], coat: [.032, .036], raincoat: [.05, .034], kurta: [.012, .008], baju: [.022, .014], melayu: [.012, .008], tang: [.018, .011], chef: [.02, .008], garden: [.016, .012], engineer: [.018, .018], explorer: [.018, .018], saree: [.014, .016], kebaya: [.004, .003], basket: [-.004, -.004] };
+export const RIDE = { oxford: [.024, .03], jumper: [.024, .03], cardigan: [.024, .03], blazer: [.024, .03], overall: [.016, .012], uniform: [.014, .010], hoodie: [.024, .03], ink: [.024, .03], coat: [.032, .036], raincoat: [.05, .034], kurta: [.012, .008], baju: [.022, .014], melayu: [.012, .008], tang: [.018, .011], chef: [.02, .008], garden: [.016, .012], engineer: [.018, .018], explorer: [.018, .018], saree: [.014, .016], kebaya: [.004, .003], basket: [-.004, -.004] };
 
 /* ---------- patterns, drawn on the cloth in the space of the modelling pose, so they move with it ---------- */
 export const PAT_VERT = ['#include <common>', '#include <common>\nattribute vec4 aCloth; attribute vec3 aCol2; varying vec4 vCl; varying vec3 vC2;'], PAT_BEGIN = 'vCl = aCloth; vC2 = aCol2;';
@@ -81,6 +89,15 @@ float word_(vec2 q, vec2 d, vec2 gx, vec2 gy) { vec2 t = q / d + .5; if (min(t.x
 vec3 pattern_(vec3 c) {
   float k = floor(vCl.x + .5), ax = abs(vCl.y), y = vCl.z, z = vCl.w, u = (ax - .17) * .5878 - (y - .975) * .809, o = (ax - .17) * .809 + (y - .975) * .5878, w = clamp(fwidth(vCl.z) + fwidth(vCl.y) + fwidth(vCl.w), .0006, .02) * .8;
   bool arm = u > .045 && ax > .1 && length(vec2(o, z)) < .1; float a = atan(vCl.y, z), fr = step(0., z); vec2 q = arm ? vec2(atan(z, o) / 6.28318 + .5, u) : vec2(a / 6.28318 + .5, y); float m = 0.; vec3 s = vC2; vec2 px_ = dFdx(vCl.yz), py_ = dFdy(vCl.yz); float far = smoothstep(.010, .026, w);
+  if (k > 48.5) { float F_ = step(0., z); vec3 dk = c * .80;
+    if (k > 52.5) { float rb = max(on_(y - .655, w), arm ? on_(.300 - u, w) : 0.); return mix(c, s, rb * (.45 + .55 * step(.5, fract((arm ? a : a) * 14.)))); }          // jumper: ribbed hem and cuffs
+    if (k > 51.5) { if (arm) return mix(c, s, on_(abs(u - .292) - .0022, w)); float pl = on_(abs(ax - .016) - .0016, w) * F_, bt = on_(length(vec2(ax, fract(y * 15.) / 15. - .033)) - .0062, w) * F_ * step(y, .985); return mix(mix(c, s, pl), mix(c, vec3(1., .96, .88), .8), bt); }   // long-sleeved shirt
+    if (k > 50.5) { if (arm) return s; float v = on_(ax - max(0., (y - .845)) * .55, w) * F_, e = on_(abs(ax - max(0., (y - .845)) * .55 - .009) - .008, w) * F_ * step(.830, y), h = on_(y - .650, w); return mix(mix(c, dk, max(e, h)), s, v); }   // knitted vest over a shirt
+    float bz = 1. - step(49.5, k) , ap = bz > .5 ? .800 : .745, sl = bz > .5 ? .50 : .46; if (arm) return mix(c, dk, on_(.300 - u, w) * bz);
+    float half_ = max(0., y - ap) * sl, v = on_(ax - half_, w) * F_, seam = on_(ax - .0022, w) * F_ * step(y, ap);
+    if (bz > .5) { float band = on_(abs(ax - half_ - .011) - .010, w) * F_, bt = on_(length(vec2(vCl.y - .011, fract(y * 13.) / 13. - .038)) - .0075, w) * F_ * step(y, ap - .01), h = on_(y - .648, w); return mix(mix(mix(c, dk, max(max(band * .55, h * .7), seam)), s, v), vec3(.30, .20, .13), bt); }   // cardigan
+    float lap = on_(ax - half_ - .040 * smoothstep(ap - .005, ap + .10, y), w) * F_ * step(ap, y), edge = on_(abs(ax - half_ - .040 * smoothstep(ap - .005, ap + .10, y)) - .0018, w) * F_ * step(ap, y), b2 = on_(length(vec2(vCl.y - .012, y - ap + .016)) - .0085, w) * F_, pk = on_(max(abs(ax - .098) - .034, abs(y - .700) - .0035), w) * F_;
+    return mix(mix(mix(c, c * 1.22 + .015, lap * .8), dk * .7, max(max(edge, seam), pk)), mix(s, vec3(.78, .62, .36), b2 * (1. - v)), max(v, b2)); }   // blazer
   if (k > 47.5) return arm ? c : mix(c, s, z < 0. ? word_(vec2(-vCl.y, y - .895), vec2(.226, .052), px_ * vec2(-1., 1.), py_ * vec2(-1., 1.)) : word_(vCl.yz - vec2(.070, .893), vec2(.062, .0145), px_, py_)); // guard: SECURITY across the back, small on the chest
   if (k < 1.5) m = on_(-(dot(vec2(ax - .075, y - 1.06), vec2(.94, .34))), w);                                       // raglan sleeves
   else if (k < 2.5) m = arm ? on_(abs(z + .004) - .011, w) * step(0., o) : on_(abs(abs(a) - 1.571) * .16 - .024, w);                 // side panels
@@ -134,7 +151,7 @@ vec3 pattern_(vec3 c) {
 
 /* ---------- the rest of the outfit ---------- */
 // arms stand a little further out beside wide clothes
-export const WIDE = { uniform: .06, baju: .15, kurta: .08, raincoat: .2, coat: .17, hoodie: .1, ink: .1, dress: .07, dance: .1, saree: .1, melayu: .05, tang: .08, chef: .05, kebaya: .03, engineer: .05, explorer: .05 };
+export const WIDE = { oxford: .06, jumper: .08, cardigan: .08, blazer: .08, uniform: .06, baju: .15, kurta: .08, raincoat: .2, coat: .17, hoodie: .1, ink: .1, dress: .07, dance: .1, saree: .1, melayu: .05, tang: .08, chef: .05, kebaya: .03, engineer: .05, explorer: .05 };
 // hair: which shape each choice uses (shapes in models/wear/h_*.glb; crop, swept, layer and hipony are in figures.glb), and where the tied part swings from
 export const HAIRS = { crop: 'soft', short: 'short', fade: 'short', twoblock: 'neat', spiky: 'soft', wavyshort: 'soft', curly: 'curls', coily: 'curls', afro: 'curls', rows: 'short', neat: 'neat', swept: 'side', curtain: 'side', bun: 'bun', layer: 'layer', bob: 'bob', long: 'layer', wavy: 'layer', halfup: 'layer', hipony: 'hipony', pony: 'lowpony', twin: 'hipony', braid: 'twin', plait: 'plait' };
 export const NEARHAIR = { soft: 'crop', short: 'crop', neat: 'crop', curls: 'crop', side: 'crop', bun: 'swept', bob: 'swept', lowpony: 'hipony', twin: 'hipony', plait: 'hipony' }; // until the file is here

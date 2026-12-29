@@ -1,13 +1,38 @@
 {
  "when": [
-  "30 Dec 2026, 00:05",
-  "2026年12月30日 00:05"
+  "30 Dec 2026",
+  "2026年12月30日"
  ],
  "crux": [
   "The game now starts on a Saturday morning, with a bird to find by looking and listening. Next: the garden quest.",
   "游戏现在从星期六早上开始：看一看，听一听，找出是哪种鸟在叫。接下来：花园任务。"
  ],
  "items": [
+  {
+   "id": "workwear",
+   "room": "lounge",
+   "t": "New clothes and names on the chairs",
+   "z": "新衣服，还有椅背上的名字",
+   "who": [
+    "nishang",
+    "guanwei",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "nishang",
+     "Too many of us wore polo shirts. Now there are cardigans, vests and aprons."
+    ],
+    [
+     "guanwei",
+     "And everybody looks like their own photo."
+    ],
+    [
+     "jiangxin",
+     "The names are on the chairs now. They do not float all over the room."
+    ]
+   ]
+  },
   {
    "id": "koelcall",
    "room": "lounge",
@@ -464,6 +489,7 @@
   }
  ],
  "T": {
+  "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
   "Finding the bird": "找出那只鸟",
   "Saturday, seven in the morning": "星期六早上七点",
@@ -482,6 +508,9 @@
   "Who reads a new quest first": "谁先看新任务",
   "The PE shirt": "体育服",
   "Which quests come next": "接着做哪些任务",
+  "Too many of us wore polo shirts. Now there are cardigans, vests and aprons.": "我们太多人穿 polo 衫了。现在有针织外套、背心，还有工作围裙。",
+  "And everybody looks like their own photo.": "每个人也更像自己的照片了。",
+  "The names are on the chairs now. They do not float all over the room.": "名字现在写在椅背上，不会满屋子飘了。",
   "Our koel sounded like a row of beeps.": "我们的噪鹃，叫声听起来像一串哔哔声。",
   "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
   "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
