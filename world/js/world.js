@@ -1,5 +1,5 @@
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12292140';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from './core.js?v=12292248';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -343,13 +343,16 @@ export function buildSky(scene) {
 }
 
 // Grass and flowers live in a square that wraps around the player, so a small number of blades covers the whole island.
+// Where somebody has just walked the grass lies down, and stands up again in about three seconds: four places, each x, z and how far it is still down.
+const TRAIL = [0, 1, 2, 3].map(() => new T.Vector3(1e5, 1e5, 0)); let lastT = 0;
+export function treadGrass(dt, pos, walking) { for (const q of TRAIL) q.z = Math.max(0, q.z - dt / 3.2); const l = TRAIL[lastT]; if (walking && Math.hypot(l.x - pos.x, l.y - pos.z) > .85) { lastT = (lastT + 1) % 4; TRAIL[lastT].set(pos.x, pos.z, 1); } }
 export function buildMeadow(scene, blades, flowers) {
   const make = (geom, count, S, vert, frag) => {
     const g = new T.InstancedBufferGeometry(); for (const k in geom.attributes) g.setAttribute(k, geom.attributes[k]); if (geom.index) g.setIndex(geom.index);
     const o = new Float32Array(count * 4); for (let i = 0; i < count; i++) o.set([rnd() * S, rnd() * S, rnd(), rnd()], i * 4);
     g.setAttribute('off', new T.InstancedBufferAttribute(o, 4)); g.instanceCount = count;
     const m = new T.Mesh(g, new T.ShaderMaterial({
-      side: T.DoubleSide, fog: true, uniforms: { ...uni(), ...FOG }, vertexShader: `${GLSL.uni} uniform sampler2D uField, uGround; attribute vec4 off; varying vec3 vWp, vC; varying float vFogDepth;
+      side: T.DoubleSide, fog: true, uniforms: { ...uni(), ...FOG, uTrail: { value: TRAIL } }, vertexShader: `${GLSL.uni} uniform vec3 uTrail[4]; uniform sampler2D uField, uGround; attribute vec4 off; varying vec3 vWp, vC; varying float vFogDepth;
         vec2 wuv(vec2 p){ return (p - vec2(${WORLD.x0}., ${WORLD.z0}.)) / vec2(${WORLD.w}., ${WORLD.d}.); }
         void main(){ const float S = ${S.toFixed(1)}; vec2 c = uFocus.xz; vec2 p = c + mod(off.xy - c, S) - S * .5; vec2 uv = wuv(p); vec4 f = texture2D(uField, uv); if (min(uv.x, uv.y) < 0. || max(uv.x, uv.y) > 1.) f.g = 0.; /* no grass beyond the land: far places have floors and paving of their own */
           float away = length(p - c), fade = (1. - smoothstep(S * .36, S * .5, away)); ${vert}
@@ -367,12 +370,14 @@ export function buildMeadow(scene, blades, flowers) {
   const p = [], ix = []; for (let b = 0; b < 6; b++) { const a = b * 1.31 + .4, r = .095, w = .055, h = .22 + (b % 3) * .065, x = Math.cos(a) * r, z = Math.sin(a) * r, dx = -Math.sin(a) * w, dz = Math.cos(a) * w, l = 1 + r * 2.4, k = p.length / 3;
     p.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x * 1.35 - dx * .45, h * .66, z * 1.35 - dz * .45, x * 1.35 + dx * .45, h * .66, z * 1.35 + dz * .45, x * (l + 1.1), h, z * (l + 1.1)); ix.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k + 2, k + 3, k + 4); }
   const tuft = new T.BufferGeometry(); tuft.setAttribute('position', new T.Float32BufferAttribute(p, 3)); tuft.setIndex(ix);
-  const sway = `float t = position.y * position.y; vec2 push = p - c; float near = (1. - smoothstep(.2, 1.5, length(push))) ; vec2 bendv = normalize(push + .001) * near * 1.5 + uWind * vec2(.32 * sin(uTime * 1.7 + p.x * .35 + p.y * .2) + .14, .16 * cos(uTime * 1.3 + p.y * .4));`;
+  const sway = `float t = position.y * position.y; vec2 push = p - c; float near = (1. - smoothstep(.2, 1.5, length(push))) ; vec2 bendv = normalize(push + .001) * near * 1.5 + uWind * vec2(.32 * sin(uTime * 1.7 + p.x * .35 + p.y * .2) + .14, .16 * cos(uTime * 1.3 + p.y * .4));
+      for (int i = 0; i < 4; i++) { vec2 e_ = p - uTrail[i].xy; float d_ = length(e_), k_ = (1. - smoothstep(.15, .95, d_)) * smoothstep(0., .55, uTrail[i].z); bendv += e_ / max(d_, .05) * k_ * 2.6; near = max(near, k_ * 1.35); } // trodden grass
+      float roll = gustAt(p); bendv += vec2(.93, .37) * roll * (2.3 + .5 * sin(uTime * 4. + off.w * 6.)); // the same gusts that move the trees run over the grass in waves`;
   const grass = make(tuft, blades, 50, `float s = f.g * fade * step(.08, f.g) * (.80 + off.z * .5); float an = off.w * 6.283; mat2 R = mat2(cos(an), sin(an), -sin(an), cos(an)); ${sway}
-      vec3 q = position * s; q.xz = R * q.xz; vec4 wp = vec4(p.x + q.x + bendv.x * t * s, f.r + q.y * (1. - near * .55) - .02, p.y + q.z + bendv.y * t * s, 1.);
+      vec3 q = position * s; q.xz = R * q.xz; vec4 wp = vec4(p.x + q.x + bendv.x * t * s, f.r + q.y * (1. - min(near * .55, .8) - roll * .16) - .02, p.y + q.z + bendv.y * t * s, 1.);
       vec3 gc = texture2D(uGround, uv).rgb;
       // SRGBColorSpace makes this unsigned-byte DataTexture use hardware sRGB decoding in WebGL2.
-      vC = mix(gc * vec3(.70,.79,.77), gc * vec3(1.12,1.08,.92), clamp(position.y * 2.8, 0., 1.)) * (.95 + off.z * .10);`, '');
+      vC = mix(gc * vec3(.70,.79,.77), gc * vec3(1.12,1.08,.92), clamp(position.y * 2.8, 0., 1.)) * (.95 + off.z * .10) * (1. + roll * .42 * clamp(position.y * 4., 0., 1.));`, ''); // bent blades show their paler side
   // a flower: stem plus five round petals
   const fp = [], fc = []; const tri = (a, b, c, k) => { fp.push(...a, ...b, ...c); fc.push(k, k, k); };
   tri([-.012, 0, 0], [.012, 0, 0], [0, .42, 0], 0); for (let i = 0; i < 5; i++) { const a = i * 1.2566, b = a - .5, e = a + .5, P = (x, r, y) => [Math.cos(x) * r, .42 + y, Math.sin(x) * r]; tri([0, .42, 0], P(b, .1, .03), P(a, .17, .05), 1); tri([0, .42, 0], P(a, .17, .05), P(e, .1, .03), 1); }
