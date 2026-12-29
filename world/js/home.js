@@ -1,9 +1,9 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12291655';
-import { ACT, periodOf } from './life.js?v=12291655';
-import { YUNFAN } from './wardrobe.js?v=12291655';
-import { RIG } from './people.js?v=12291655';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12291715';
+import { ACT, periodOf } from './life.js?v=12291715';
+import { YUNFAN } from './wardrobe.js?v=12291715';
+import { RIG, PAL } from './people.js?v=12291715';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -18,10 +18,10 @@ const UNIT = new T.BoxGeometry(1, 1, 1).toNonIndexed();
 
 /* ---------- who is at home, where, and doing what ---------- */
 const TABLE = [-3.82, .7], CHAIR = 1.1, RACK = { y: 2.2, z: 4.75, gap: .42 }, LOOK = {
-  ma: { fem: true, adult: 1, avatar: { ...YUNFAN, hair: 'layer', hairC: 1, outfit: 'tee', topC: '#d98a6a', bottom: 'trousers', lowC: '#5b6b7c', shoes: 'sandal', height: 1, bag: 'none' } },
-  ba: { adult: 1, avatar: { ...YUNFAN, skin: 2, hair: 'swept', hairC: 0, glasses: 'square', outfit: 'polo', topC: '#4f8f95', bottom: 'shorts', lowC: '#8a7a60', shoes: 'sandal', height: 3, bag: 'none' } },
-  po: { fem: true, avatar: { ...YUNFAN, hair: 'swept', hairC: 7, outfit: 'tee', topC: '#8fae8a', bottom: 'trousers', lowC: '#6d6257', shoes: 'sandal', height: 1, bag: 'none' } },
-  di: { avatar: { ...YUNFAN, hair: 'crop', hairC: 0, outfit: 'tee', topC: '#e9b44c', bottom: 'shorts', lowC: '#54708a', shoes: 'sandal', bag: 'none' } }
+  ma: { fem: true, adult: 1, avatar: { ...YUNFAN, hair: 'layer', hairC: 1, outfit: 'tee', topC: '#d98a6a', bottom: 'trousers', lowC: '#5b6b7c', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
+  ba: { adult: 1, avatar: { ...YUNFAN, skin: 2, hair: 'swept', hairC: 0, glasses: 'square', outfit: 'polo', topC: '#4f8f95', bottom: 'shorts', lowC: '#8a7a60', unshod: 1, shoes: 'sandal', height: 3, bag: 'none' } },
+  po: { fem: true, avatar: { ...YUNFAN, hair: 'swept', hairC: 7, outfit: 'tee', topC: '#8fae8a', bottom: 'trousers', lowC: '#6d6257', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
+  di: { avatar: { ...YUNFAN, hair: 'crop', hairC: 0, outfit: 'tee', topC: '#e9b44c', bottom: 'shorts', lowC: '#54708a', unshod: 1, shoes: 'sandal', bag: 'none' } }
 };
 // place: x, z, facing, what the body does, seat height, thing held
 const [TX, TZ] = TABLE, COOK = [2.86, 5.29, PI / 2], WASH = [2.69, 5.03, PI], WHERE = {
@@ -33,15 +33,18 @@ const [TX, TZ] = TABLE, COOK = [2.86, 5.29, PI / 2], WASH = [2.69, 5.03, PI], WH
 };
 const HOST = { dawn: 'ba', day: 'ma', after: 'po', dusk: 'ma', night: 'ba' }, NIGHT = .74, LIT = { dawn: .25, day: 0, after: .05, dusk: .6, night: 1 };
 const two = (x, z, e) => [x, z, e, x, -z, e], SITL = { l: [-1.5, 1.42, -1.5, 1.42, -.1, .1] };
-const MOVE = { ...ACT,
-  stir: t => ({ a: [.1, -.25, -.9, -.85 + sin(t * 3) * .06, .05 + cos(t * 3) * .16, -.75], nod: .28 }), wash: t => ({ a: [-.8, .28 + sin(t * 4) * .1, -.75, -.8, -.28 + sin(t * 4 + 1) * .12, -.75], nod: .34 }),
-  water: t => ({ a: [0, -.1, -.2, -.95 + sin(t * .8) * .06, .1, -.35], nod: .24, turn: sin(t * .5) * .16 }), waterhide: t => ({ a: [.62, .1, -1.15, -.95 + sin(t * .8) * .06, .1, -.35], nod: .12, turn: -.5 + sin(t * .5) * .1 }), search: t => ({ a: [-.35, -.2, -.5, -.75 + sin(t * .7) * .12, .2, -1.2], nod: .2 + sin(t * .9) * .14, turn: sin(t * .6) * .6, bend: .1 }),
+// in ACT the second arm writes and eats, but things are held by the first one: change the arms over
+const swap = f => (t, o) => { const q = f(t, o), a = q.a; return { ...q, a: [a[3], -a[4], a[5], a[0], -a[1], a[2]] }; };
+const MOVE = { ...ACT, eat: swap(ACT.eat), sitwrite: swap(ACT.sitwrite),
+  stir: t => ({ a: [-.85 + sin(t * 3) * .06, -.05 + cos(t * 3) * .16, -.75, .1, .25, -.9], nod: .28 }), wash: t => ({ a: [-.8, .28 + sin(t * 4) * .1, -.75, -.8, -.28 + sin(t * 4 + 1) * .12, -.75], nod: .34 }),
+  water: t => ({ a: [-.8 + sin(t * .8) * .06, -.1, -.45, 0, .1, -.2], nod: .24, turn: sin(t * .5) * .16 }), // the first arm is the one that holds things
+  search: t => ({ a: [-.35, -.2, -.5, -.75 + sin(t * .7) * .12, .2, -1.2], nod: .2 + sin(t * .9) * .14, turn: sin(t * .6) * .6, bend: .1 }),
   foldsit: t => { const k = Math.max(0, sin(t * 1.4)); return { ...SITL, sit: 1, a: two(-.7 - k * .16, .34 - k * .4, -.75), nod: .3 }; }, pick: t => ({ ...SITL, sit: 1, a: [-.8, .3, -.95, -.8 + Math.max(0, sin(t * 2.4)) * .12, -.3, -.95], nod: .34 }),
-  videocall: t => ({ ...SITL, sit: 1, a: [-.6, .1, -.6, -1.05, -.05 + sin(t * .7) * .04, -1.0], nod: .04 + Math.max(0, sin(t * 2.2)) * .06, tilt: sin(t * .6) * .06 })
+  videocall: t => ({ ...SITL, sit: 1, a: [-1.05, .05 + sin(t * .7) * .04, -1.0, -.6, -.1, -.6], nod: .04 + Math.max(0, sin(t * 2.2)) * .06, tilt: sin(t * .6) * .06 })
 };
 const HOLDS = {
   spatula: p => p.add(UNIT, K.dark, [0, 0, .1], { s: [.03, .03, .3], r: [.5, 0, 0] }).add(UNIT, K.steel, [0, -.1, .3], { s: [.09, .02, .13], r: [.5, 0, 0] }),
-  can: p => p.cyl(K.teal, 0, -.12, .1, .085, .075, .18, {}, 12).add(G.cyl(1, 1, 8), K.teal, [0, 0, .28], { s: [.017, .26, .017], r: [1.1, 0, 0] }).add(G.torus(1, .14), K.teal, [0, .1, .08], { s: .07, r: [0, PI / 2, 0] }),
+  can: p => p.add(G.torus(1, .15), K.teal, [0, -.035, .02], { s: [.075, .075, .075], r: [0, PI / 2, 0] }).cyl(K.teal, 0, -.28, .03, .1, .085, .2, {}, 16).cyl('#3b8580', 0, -.088, .03, .088, .088, .012, {}, 16).add(G.cyl(1, 1, 10), K.teal, [0, -.17, .2], { s: [.02, .24, .02], r: [.95, 0, 0] }).add(G.cyl(1, 1, 12), '#3b8580', [0, -.095, .305], { s: [.042, .03, .042], r: [.95, 0, 0] }),
   spoon: p => p.add(UNIT, K.steel, [0, .02, .06], { s: [.02, .02, .18] }).ball(K.steel, 0, .03, .17, [.03, .015, .04], {}, 1), cloth: p => p.add(UNIT, '#8fb9c9', [-.12, .02, .1], { s: [.34, .05, .28] }).add(UNIT, K.white, [-.12, .05, .1], { s: [.2, .03, .27] }),
   pencil: p => p.add(G.cyl(1, 1, 6), K.must, [0, .03, .02], { s: [.011, .19, .011], r: [.4, 0, .3] }), phone: p => p.add(UNIT, K.ink, [0, .06, .05], { s: [.1, .19, .018], r: [-.2, 0, 0] }).add(UNIT, '#bfe3ea', [0, .06, .038], { s: [.085, .16, .006], r: [-.2, 0, 0] }),
   dish: p => p.cyl(K.white, -.08, .02, .1, .1, .15, .03, { r: [.4, 0, 0] }, 16), book: p => { for (const s of [-1, 1]) p.add(UNIT, K.coral, [-.12 + s * .08, .05, .07], { s: [.16, .02, .22], r: [-.4, 0, s * .12] }).add(UNIT, K.white, [-.12 + s * .075, .065, .065], { s: [.14, .02, .2], r: [-.4, 0, s * .12] }); }
@@ -314,7 +317,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12291655').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12291715').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */
@@ -348,7 +351,7 @@ export function initHome(ctx) {
     { const p = new Paint(); for (const s of flat.spots) if (s.y) { const [x, y, z] = s.y; p.ball('#ffd36b', x, y + .1, z, .1, {}, 2).add(G.cyl(1, 0, 12), '#ffc247', [x, y - .06, z], { s: [.085, .17, .085] }); } /* a small pin that points down at the thing */ flat.dots = p.mesh(M().glow, false); flat.g.add(flat.dots); }
     const w = WHERE[period]; for (const id in w) spawn(id, w[id]); { const [a, b] = first || [-10.8, 4.75]; put(OX + a, OZ + b); pos.set(OX + a, FY, OZ + b); } vel.set(0, 0, 0); good[0] = pos.x; good[1] = pos.z; face(PI / 2, 0); bar.hidden = false; bar.querySelector('.re').hidden = true; document.body.classList.add('inn', 'hm'); shot = stand = null; shotK = 0; task = null; for (const k in flat.sets) flat.sets[k].k = -1;
   }
-  function spawn(id, [x, z, yaw, move, seat, hold]) { const d = D.people[id], n = { id, d, x, z, yaw, move, seat, say: 0 }; n.p = makePerson({ name: d.name, g: d.g, ...LOOK[id] }); n.p.root.position.set(x, 0, z); n.p.root.rotation.y = yaw; flat.g.add(n.p.root); const R = n.p.mounts?.gripR; if (hold && R) { const p = new Paint(); if (hold === 'glasses') { for (const e of [-1, 1]) p.add(G.torus(1, .14), '#7a4a3a', [e * .078, 0, 0], { s: [.062, .055, .06] }); p.add(UNIT, '#7a4a3a', [0, .005, 0], { s: [.05, .012, .012] }); const m = n.hold = p.mesh(M().solid, false); m.position.set(0, .29, .2); m.rotation.x = -.7; n.p.head.add(m); } else { HOLDS[hold](p); const m = n.hold = p.mesh(M().solid, false); m.position.set(...R.at); m.rotation.x = 1.45; R.bone.add(m); } } people.push(n); return n; }
+  function spawn(id, [x, z, yaw, move, seat, hold]) { const d = D.people[id], n = { id, d, x, z, yaw, move, seat, say: 0 }; const lk = LOOK[id]; n.p = makePerson({ name: d.name, g: d.g, ...lk, avatar: { ...lk.avatar, socks: 'none', shoeC: PAL.skin[lk.avatar.skin] || 0 } }); n.p.root.position.set(x, 0, z); n.p.root.rotation.y = yaw; flat.g.add(n.p.root); const R = n.p.mounts?.gripR; if (hold && R) { const p = new Paint(); if (hold === 'glasses') { for (const e of [-1, 1]) p.add(G.torus(1, .14), '#7a4a3a', [e * .078, 0, 0], { s: [.062, .055, .06] }); p.add(UNIT, '#7a4a3a', [0, .005, 0], { s: [.05, .012, .012] }); const m = n.hold = p.mesh(M().solid, false); m.position.set(0, .29, .2); m.rotation.x = -.7; n.p.head.add(m); } else { HOLDS[hold](p); const m = n.hold = p.mesh(M().solid, false); m.position.set(...R.at); m.rotation.x = 1.45; R.bone.add(m); } } people.push(n); return n; }
   function clear() { if (!flat) return; scene.remove(flat.g); for (const n of people) { if (n.hold) { n.hold.removeFromParent(); n.hold.geometry.dispose(); } n.p.dispose(); } people.length = 0; const seen = new Set(); flat.g.traverse(m => { if (m.geometry && !m.isSprite) m.geometry.dispose(); const t = m.material; if (t?.map && !seen.has(t)) { seen.add(t); t.map.dispose(); t.dispose(); } }); scene.background?.dispose?.(); flat = wet = tray = fan.m = null; }
   function endAll() { act = dlg = shot = null; talk.hidden = pad.hidden = true; hush(); }
   function restore() { clear(); endAll(); stand = null; shotK = 0; task = null; for (const o of hidden || []) o.visible = true; hidden = null; if (was) { scene.fog.near = was.near; scene.fog.far = was.far; U.bend.value = was.bend; scene.background = was.back; } was = null; bar.hidden = true; document.body.classList.remove('inn', 'hm', 'hm-pad'); }

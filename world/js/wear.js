@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=12291655';
+import { T, lerp, clamp } from './core.js?v=12291715';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -25,6 +25,7 @@ const LONG = .30, SHORT = .13, BODY = {
   national: (A, c) => { A('shirt', c, { pat: 10, c2: '#fffaf2' }); A('collar', '#fffaf2'); }, sports: (A, c) => { A('shirt', c, { pat: 2, c2: other(c, .55) }); A('collar', other(c, .55)); }, shuttle: (A, c) => { A('shirt', c, { pat: 12, c2: other(c, .7) }); A('pcollar', other(c, .7)); },
   football: (A, c) => { A('shirt', c, { pat: 9, c2: other(c, .75) }); A('collar', other(c, .75)); }, basket: (A, c, a, k) => { A('tank', c, { pat: 36, c2: other(c, .75) }); A('collar', other(c, .75)); k.arm = -.2; },
   polo: (A, c) => { A('shirt', c, { pat: 21, c2: mix(c, .22) }); A('pcollar', mix(c, .1)); A('splacket', mix(c, .05)); A('buttons', other(c, .7), { clip: [.92, 9] }); },
+  pyjama: A => { const c = '#bcdcec', e = '#7fa9c4'; A('shirt', c, { pat: 9, c2: '#f7fbfd' }); A('pcollar', e); A('splacket', c); A('buttons', '#fffaf0', { clip: [.80, 9] }); }, // only worn over the saved look, on the first morning
   camp: (A, c) => { A('shirt', c); A('pcollar', mix(c, .06)); A('oplacket', mix(c, .06)); A('obuttons', other(c, .6)); A('pockets2', mix(c, .05)); A('flaps', mix(c, .16)); A('epaul', mix(c, .14)); },
   batik: (A, c) => { const l = other(c, .62); A('shirt', c, { pat: 3, c2: l }); A('pcollar', c, { pat: 3, c2: l }); A('oplacket', c, { pat: 3, c2: l }); A('obuttons', CREAM); },
   hoodie: (A, c, a, k) => { A('hoodie', c, { pat: 13, c2: mix(c, .28) }); A('hood', mix(c, .05)); A('kpocket', mix(c, .07)); A('strings', other(c, .85)); k.arm = LONG; },
