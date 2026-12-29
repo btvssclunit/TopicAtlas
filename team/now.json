@@ -4,10 +4,65 @@
   "2026年12月30日"
  ],
  "crux": [
-  "The game now starts on a Saturday morning, with a bird to find by looking and listening. Next: the garden quest.",
-  "游戏现在从星期六早上开始：看一看，听一听，找出是哪种鸟在叫。接下来：花园任务。"
+  "The garden quest is ready: one rain, two vegetables. Next: the quest about cups.",
+  "花园任务做好了：同一场雨，两种菜。接下来：杯子任务。"
  ],
  "items": [
+  {
+   "id": "garden",
+   "room": "meet",
+   "t": "One rain, two vegetables",
+   "z": "同一场雨，两种菜",
+   "who": [
+    "zhengyou",
+    "mingxi",
+    "wenqu",
+    "moyan"
+   ],
+   "say": [
+    [
+     "zhengyou",
+     "Why not just raise every bed? That also works."
+    ],
+    [
+     "mingxi",
+     "You are right. It is not wrong, it only takes more work and more water."
+    ],
+    [
+     "wenqu",
+     "So the player compares two plans, and explains why one suits this place."
+    ],
+    [
+     "moyan",
+     "That is what 因地制宜 means."
+    ]
+   ]
+  },
+  {
+   "id": "trips",
+   "room": "high",
+   "t": "Changing your mind on the way",
+   "z": "半路改变主意",
+   "who": [
+    "shihang",
+    "wenbu",
+    "yinlu"
+   ],
+   "say": [
+    [
+     "shihang",
+     "I left one trip, chose a new place, and I was there at once. No train!"
+    ],
+    [
+     "wenbu",
+     "The new trip could not find its train. It can now."
+    ],
+    [
+     "yinlu",
+     "And if you open the map on the way, the game asks kindly first."
+    ]
+   ]
+  },
   {
    "id": "workwear",
    "room": "lounge",
@@ -489,6 +544,8 @@
   }
  ],
  "T": {
+  "One rain, two vegetables": "同一场雨，两种菜",
+  "Changing your mind on the way": "半路改变主意",
   "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
   "Finding the bird": "找出那只鸟",
@@ -508,6 +565,13 @@
   "Who reads a new quest first": "谁先看新任务",
   "The PE shirt": "体育服",
   "Which quests come next": "接着做哪些任务",
+  "Why not just raise every bed? That also works.": "为什么不把菜床全部垫高？那样也行啊。",
+  "You are right. It is not wrong, it only takes more work and more water.": "你说得对。那样不算错，只是更费力，也更费水。",
+  "So the player compares two plans, and explains why one suits this place.": "所以，玩家要比较两种做法，说一说为什么这样做更适合这个地方。",
+  "That is what 因地制宜 means.": "这就是“因地制宜”。",
+  "I left one trip, chose a new place, and I was there at once. No train!": "我取消了一次行程，选了新的地方，一下子就到了，没有坐车！",
+  "The new trip could not find its train. It can now.": "新的行程找不到列车。现在找得到了。",
+  "And if you open the map on the way, the game asks kindly first.": "在路上打开地图，游戏也会先客气地问一问。",
   "Too many of us wore polo shirts. Now there are cardigans, vests and aprons.": "我们太多人穿 polo 衫了。现在有针织外套、背心，还有工作围裙。",
   "And everybody looks like their own photo.": "每个人也更像自己的照片了。",
   "The names are on the chairs now. They do not float all over the room.": "名字现在写在椅背上，不会满屋子飘了。",
@@ -568,6 +632,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "The game now starts on a Saturday morning, with a bird to find by looking and listening. Next: the garden quest.": "游戏现在从星期六早上开始：看一看，听一听，找出是哪种鸟在叫。接下来：花园任务。"
+  "The garden quest is ready: one rain, two vegetables. Next: the quest about cups.": "花园任务做好了：同一场雨，两种菜。接下来：杯子任务。"
  }
 }
