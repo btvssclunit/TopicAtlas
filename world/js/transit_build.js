@@ -1,8 +1,8 @@
 // Stations, carriages and their signs for the MRT: everything is drawn here, with no operator's name or badge.
 // Colours, codes, languages and layout follow docs/20261226_公共交通研究.md.
-import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12291556';
-import { G, Paint, C } from './singapore.js?v=12291556';
-import { FLORA } from './flora.js?v=12291556';
+import { T, U, MAT, soft, lerp, clamp, smooth } from './core.js?v=12291617';
+import { G, Paint, C } from './singapore.js?v=12291617';
+import { FLORA } from './flora.js?v=12291617';
 
 const { PI, sin, cos, abs, min, max } = Math, FONT = '"Noto Sans SC","PingFang SC","Noto Sans Tamil","Tamil MN",sans-serif';
 export const TW = 2.35, DOORS = [-7.5, 0, 7.5], HALL = 5, ST = [14, 24]; // half a carriage, its doors, height of the ticket hall, where the stairs start and end
