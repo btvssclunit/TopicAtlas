@@ -376,6 +376,34 @@
      "I will make the hand really hold it."
     ]
    ]
+  },
+  {
+   "t": "Planning a rainy day",
+   "room": "meet",
+   "who": [
+    "shiyu",
+    "yinlu",
+    "nishang",
+    "jiangxin"
+   ],
+   "say": [
+    [
+     "shiyu",
+     "It is raining, but the uncle is still exercising."
+    ],
+    [
+     "yinlu",
+     "He can open an umbrella and walk to the void deck."
+    ],
+    [
+     "nishang",
+     "Then one hand holds the umbrella. Put the bottle away."
+    ],
+    [
+     "jiangxin",
+     "And under the roof, the umbrella closes."
+    ]
+   ]
   }
  ],
  "errands": [
@@ -518,6 +546,21 @@
     "29 Dec 2026"
    ],
    "l": [
+    [
+     "kaixin",
+     "在手机上试玩，发现声音太小、下雨没撑伞、校门换衣服和体育服的问题",
+     "Played on a phone and found the soft voice, the rain, the school gate and the PE shirt"
+    ],
+    [
+     "yinlu",
+     "研究别的游戏怎样开头，设计轻松的第一个早上",
+     "Studied how other games open, for the calm first morning"
+    ],
+    [
+     "jiangxin",
+     "公园的脚踏车、“菜单”按钮，还有下雨时的雨伞",
+     "Bikes in the park, the 菜单 button, and umbrellas in the rain"
+    ],
     [
      "kaixin",
      "提出要有云帆自己的故事：家人、学校和在家的第一个早上",
@@ -1914,6 +1957,50 @@
    ],
    "does": "Looks after walking, the camera and play equipment.",
    "s": "wait"
+  },
+  {
+   "id": "nishang",
+   "zh": "霓裳",
+   "role": "Wardrobe designer",
+   "ro": "匠心",
+   "own": "Clothes look sewn, and nothing shows through them.",
+   "disp": "Turns every shirt inside out before trusting it.",
+   "scope": [
+    "How each garment is put together",
+    "Testing clothes while people move",
+    "What people wear, and where"
+   ],
+   "not": "Faces and hair",
+   "en": "Nishang",
+   "ai": "claude",
+   "st": "next",
+   "job": [
+    "从每一面检查学校的衣服",
+    "Every school outfit, from all sides"
+   ],
+   "s": "wait"
+  },
+  {
+   "id": "shiyu",
+   "zh": "时雨",
+   "role": "World life designer",
+   "ro": "引路",
+   "own": "When it rains, everybody in the picture knows it.",
+   "disp": "Looks out of the window first, then at the people.",
+   "scope": [
+    "What people do in rain, at night and at festivals",
+    "Who is out at each hour",
+    "Where one place ends and another begins"
+   ],
+   "not": "Building",
+   "en": "Shiyu",
+   "ai": "claude",
+   "st": "next",
+   "job": [
+    "每个户外的地方下雨时会怎样",
+    "Rain in every outdoor place"
+   ],
+   "s": "wait"
   }
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
@@ -2221,6 +2308,25 @@
   "The neighbourhood should remember what you did.": "社区应该记得你做过的事。",
   "Then the plant you saved can grow a little.": "那你救活的那盆花，可以长高一点。",
   "Office": "办公室",
+  "Wardrobe designer": "服装设计",
+  "Clothes look sewn, and nothing shows through them.": "衣服像真的缝出来的，也不会穿模。",
+  "Turns every shirt inside out before trusting it.": "每件衣服都要翻过来看一看，才放心。",
+  "Faces and hair": "脸和头发",
+  "How each garment is put together": "每件衣服是怎样做成的",
+  "Testing clothes while people move": "人动起来的时候，衣服对不对",
+  "What people wear, and where": "什么人在什么地方穿什么",
+  "World life designer": "世界生活设计",
+  "When it rains, everybody in the picture knows it.": "下雨的时候，画面里的每个人都知道。",
+  "Looks out of the window first, then at the people.": "先看窗外的天气，再看街上的人。",
+  "Building": "制作",
+  "What people do in rain, at night and at festivals": "下雨、晚上和过节时，大家做什么",
+  "Who is out at each hour": "什么时间，街上有什么人",
+  "Where one place ends and another begins": "一个地方从哪里开始，到哪里结束",
+  "Planning a rainy day": "设计下雨天",
+  "It is raining, but the uncle is still exercising.": "下雨了，那位伯伯还在做运动。",
+  "He can open an umbrella and walk to the void deck.": "他可以撑伞，走到组屋楼下。",
+  "Then one hand holds the umbrella. Put the bottle away.": "那么，一只手要拿伞，先把水瓶收起来。",
+  "And under the roof, the umbrella closes.": "到了楼下，再把伞收起来。",
   "Taking a break": "休息一下",
   "What each helper is on is updated by hand when work changes. It is not live.": "每个人正在做什么，是工作有变动时由人更新的，不是实时的。"
  }
