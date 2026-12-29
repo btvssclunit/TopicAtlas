@@ -1,8 +1,8 @@
 // What stands and who lives around three places of js/city.js: 植物园, 滨海湾花园, 东海岸公园. The words, the task and the sights themselves are in js/city.js.
 // Every builder gets k, a building kit (js/heritage.js) with ground, far town, traffic and crowd (js/streets.js), and R, the place itself (Stage in js/city.js).
-import { T, G, clamp, lerp } from './core.js?v=12291647';
-import { ASPHALT, PAVE, GRASS, BRICK, S, prop, pupil } from './streets.js?v=12291647';
-import { side, towers, trees, lamps, onBench, stall, mat, board, post, mynas, PICNIC, SPORT, BAGS, passing } from './chapter3_town.js?v=12291647';
+import { T, G, clamp, lerp } from './core.js?v=12291655';
+import { ASPHALT, PAVE, GRASS, BRICK, S, prop, pupil } from './streets.js?v=12291655';
+import { side, towers, trees, lamps, onBench, stall, mat, board, post, mynas, PICNIC, SPORT, BAGS, passing } from './chapter3_town.js?v=12291655';
 
 const PI = Math.PI, H2 = PI / 2, { sin, cos, abs, hypot } = Math;
 // a round or oval piece of ground
