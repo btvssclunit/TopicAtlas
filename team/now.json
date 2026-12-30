@@ -4,8 +4,8 @@
   "2026年12月30日"
  ],
  "crux": [
-  "The people web is on the wall: 120 people, and how they know each other.",
-  "人物关系网挂上墙了：120 个人，谁认识谁，一看就知道。"
+  "Making the thinking count: a question that was skipped now comes back before the answer.",
+  "让学生多动脑筋：跳过的问题，说答案以前会再问一次。"
  ],
  "items": [
   {
@@ -113,6 +113,55 @@
     [
      "zhiyin",
      "Done. The other three birds have their own calls too."
+    ]
+   ]
+  },
+  {
+   "id": "friction",
+   "room": "meet",
+   "t": "What should be hard?",
+   "z": "什么应该难？",
+   "who": [
+    "gezhi",
+    "xiaobu",
+    "yinlu"
+   ],
+   "say": [
+    [
+     "gezhi",
+     "The thinking should be hard. Everything else should be easy."
+    ],
+    [
+     "xiaobu",
+     "If I skip a question, nobody asks me again."
+    ],
+    [
+     "yinlu",
+     "Now it comes back before the answer. After three tries, we explain it."
+    ]
+   ]
+  },
+  {
+   "id": "tree",
+   "room": "wall",
+   "t": "A family tree",
+   "z": "一家人怎样排",
+   "who": [
+    "zhiren",
+    "xunyuan"
+   ],
+   "say": [
+    [
+     "zhiren",
+     "Grandmothers on top, then parents, then children."
+    ],
+    [
+     "xunyuan",
+     "Drama posters use a web. For a family, a tree is easier to read."
+    ],
+    [
+     "zhiren",
+     "So we use both."
     ]
    ]
   },
@@ -597,6 +646,8 @@
   "Changing your mind on the way": "半路改变主意",
   "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
+  "What should be hard?": "什么应该难？",
+  "A family tree": "一家人怎样排",
   "Who knows whom": "谁认识谁",
   "What a coin is for": "金币奖励什么",
   "Finding the bird": "找出那只鸟",
@@ -630,6 +681,12 @@
   "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
   "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
   "Done. The other three birds have their own calls too.": "做好了。另外三种鸟，也有自己的叫声了。",
+  "The thinking should be hard. Everything else should be easy.": "动脑筋可以难，其他的都要容易。",
+  "If I skip a question, nobody asks me again.": "我跳过问题，就没有人再问我了。",
+  "Now it comes back before the answer. After three tries, we explain it.": "现在，说答案以前会再问一次。答错三次，就讲解给你听。",
+  "Grandmothers on top, then parents, then children.": "奶奶和外婆在上面，然后是爸爸妈妈，再下来是孩子。",
+  "Drama posters use a web. For a family, a tree is easier to read.": "电视剧的海报用关系图；一家人的话，用家谱图更清楚。",
+  "So we use both.": "那就两种都用。",
   "One script called 欣怡 “big sister”. She and 云帆 are schoolmates.": "有一个剧本叫欣怡“姐姐”，可是她和云帆是同校同学。",
   "I will use her name. What about 郑爷爷?": "那就直接叫名字。郑爷爷呢？",
   "He lives on the same floor as 欣怡. It is all on the wall now.": "他跟欣怡住同一层楼。现在，墙上都看得到。",
@@ -689,6 +746,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "The people web is on the wall: 120 people, and how they know each other.": "人物关系网挂上墙了：120 个人，谁认识谁，一看就知道。"
+  "Making the thinking count: a question that was skipped now comes back before the answer.": "让学生多动脑筋：跳过的问题，说答案以前会再问一次。"
  }
 }
