@@ -1,11 +1,11 @@
 {
  "when": [
-  "30 Dec 2026",
-  "2026年12月30日"
+  "31 Dec 2026",
+  "2026年12月31日"
  ],
  "crux": [
-  "Making the thinking count: a question that was skipped now comes back before the answer.",
-  "让学生多动脑筋：跳过的问题，说答案以前会再问一次。"
+  "Everyone in the game has a profile now. Next: building the new 郑爷爷 story.",
+  "游戏里每个人都有简介了。接下来：制作郑爷爷的新故事。"
  ],
  "items": [
   {
@@ -113,6 +113,30 @@
     [
      "zhiyin",
      "Done. The other three birds have their own calls too."
+    ]
+   ]
+  },
+  {
+   "id": "share",
+   "room": "lounge",
+   "t": "Sharing the work",
+   "z": "分工合作",
+   "who": [
+    "mouyuan",
+    "yanchang"
+   ],
+   "say": [
+    [
+     "mouyuan",
+     "Codex colleagues plan, write and look things up. Claude colleagues build, test and check."
+    ],
+    [
+     "yanchang",
+     "So what we write, you read."
+    ],
+    [
+     "mouyuan",
+     "Yes. And if nobody needs you, take a break."
     ]
    ]
   },
@@ -670,6 +694,7 @@
   "Changing your mind on the way": "半路改变主意",
   "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
+  "Sharing the work": "分工合作",
   "A profile for everyone": "每个人都有简介",
   "What should be hard?": "什么应该难？",
   "A family tree": "一家人怎样排",
@@ -706,6 +731,9 @@
   "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
   "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
   "Done. The other three birds have their own calls too.": "做好了。另外三种鸟，也有自己的叫声了。",
+  "Codex colleagues plan, write and look things up. Claude colleagues build, test and check.": "Codex 的同事负责策划、写稿、找资料；Claude 的同事负责制作、测试、检查。",
+  "So what we write, you read.": "也就是说，我们写的，你们来看。",
+  "Yes. And if nobody needs you, take a break.": "对。没有事的时候，就休息一下。",
   "Everyone now has an age, a job and one thing they love to do.": "现在，每个人都有年龄、职业，还有一件喜欢做的事。",
   "Some parents were too young for their children. We fixed that.": "有的爸爸妈妈年纪太小，跟孩子对不上，我们改过来了。",
   "大伯 and 伯母 joined the family too. He works a crane at the port.": "大伯和伯母也加入了。大伯在码头开起重机。",
@@ -774,6 +802,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "Making the thinking count: a question that was skipped now comes back before the answer.": "让学生多动脑筋：跳过的问题，说答案以前会再问一次。"
+  "Everyone in the game has a profile now. Next: building the new 郑爷爷 story.": "游戏里每个人都有简介了。接下来：制作郑爷爷的新故事。"
  }
 }

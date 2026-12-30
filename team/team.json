@@ -564,6 +564,34 @@
  "con": [
   {
    "d": [
+    "2026年12月31日",
+    "31 Dec 2026"
+   ],
+   "l": [
+    [
+     "kaixin",
+     "提出办公室要有更多房间，也要给游戏里的每个人写简介",
+     "Asked for more rooms, and a profile for everyone in the game"
+    ],
+    [
+     "zhiren",
+     "给 122 位人物写了年龄、职业和爱好；大伯和伯母加入了",
+     "Age, job and habit for 122 characters; 大伯 and 伯母 joined the family"
+    ],
+    [
+     "youyi",
+     "找研究：该不该让玩家选择主角的样子",
+     "Looked for research on choosing how the hero looks"
+    ],
+    [
+     "xunyuan",
+     "找资料：电视剧怎样介绍人物关系",
+     "How dramas show who is who"
+    ]
+   ]
+  },
+  {
+   "d": [
     "2026年12月30日",
     "30 Dec 2026"
    ],
@@ -1311,7 +1339,7 @@
     "来自成语“深谋远虑”。汉朝的贾谊在《过秦论》里写过：“深谋远虑，行军用兵之道。”",
     "From the idiom 深谋远虑, deep plans and long thought, in Jia Yi’s essay “The Faults of Qin” (Han dynasty)."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "安排接下来的任务",
     "The order of the next quests"
@@ -1333,12 +1361,12 @@
    ],
    "not": "Approving their own scripts",
    "en": "Shiyan",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "把人们说的话一句一句拾起来，写成故事。",
     "To gather up what people say, line by line, and write it into a story."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "花园任务：人物的对话",
     "Garden quest: the conversations"
@@ -1360,7 +1388,7 @@
    ],
    "not": "Facts and language",
    "en": "Xiaobu",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "一小步一小步地走，像第一次玩游戏的人。",
     "Small steps, like someone playing for the first time."
@@ -1396,8 +1424,8 @@
    ],
    "st": "next",
    "job": [
-    "改进衣服的袖口和下摆",
-    "Better sleeves and hems on the clothes"
+    "制作郑爷爷的新故事",
+    "Building the new 郑爷爷 story"
    ],
    "does": "Builds the game and releases each update.",
    "s": "wait"
@@ -1423,7 +1451,7 @@
     "《晋书》说画家顾恺之“尤善丹青”，意思是他特别会画画。",
     "The Book of Jin says the painter Gu Kaizhi was “especially good at dan qing”."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "小鸟任务：重画线索图",
     "New clue pictures for the bird quest"
@@ -1452,8 +1480,8 @@
    ],
    "st": "next",
    "job": [
-    "《郑爷爷去哪儿了？》：从头再玩一次",
-    "郑爷爷去哪儿了？: play it again from the start"
+    "在手机上试玩新故事",
+    "Playing the new story on a phone"
    ],
    "does": "Replays the game after each change, on phone and tablet sizes.",
    "s": "wait"
@@ -1479,10 +1507,10 @@
     "《荀子》说：“衡诚县矣，则不可欺以轻重。”意思是秤挂好了，就没有人能在轻重上骗你。（“县”就是“悬”，挂起来。）",
     "The Xunzi says that once the scale is properly hung, no one can cheat you about weight."
    ],
-   "st": "rest",
+   "st": "next",
    "job": [
-    "",
-    ""
+    "最后再看一遍新故事",
+    "The final read of the new story"
    ],
    "does": "Collects what the critics find and decides whether the work is ready for 郑凯欣.",
    "s": "rest"
@@ -1502,7 +1530,7 @@
    ],
    "not": "Wording and looks",
    "en": "Qisi",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "引导别人思考。",
     "To guide others to think.",
@@ -1558,7 +1586,7 @@
    ],
    "not": "Facts and art",
    "en": "Wenxin",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "不只听人说的话，也听他的心。",
     "To hear the heart, not only the words."
@@ -1611,12 +1639,12 @@
    ],
    "not": "Deciding what is used",
    "en": "Xunyuan",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "寻找事情的源头。",
     "To look for the source."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "给新的小任务找本地中文资料",
     "Local Chinese sources for the new short quests"
@@ -1673,7 +1701,7 @@
     "古书里说，周朝有官员到民间收集诗歌。后来，人们就把到民间收集歌谣叫做“采风”。",
     "Old books say that officials of the Zhou dynasty went among the people to collect songs. Collecting folk songs came to be called 采风."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "真实社区园圃的照片",
     "Photos of real community gardens"
@@ -1693,12 +1721,12 @@
     "Trying hints, pinyin and read-aloud"
    ],
    "en": "Xiaoya",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "刚长出来的嫩芽。",
     "A little sprout."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1717,12 +1745,12 @@
     "Finding the dull parts"
    ],
    "en": "Ale",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "快乐。",
     "Happy."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1741,12 +1769,12 @@
     "Story and conversations"
    ],
    "en": "Xiaotang",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "棠是棠梨树。",
     "Tang is a wild pear tree."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1765,12 +1793,12 @@
     "Depth and challenge"
    ],
    "en": "Ashu",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "一棵树，慢慢长高。",
     "A tree, growing slowly taller."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1789,12 +1817,12 @@
     "Voices and sound"
    ],
    "en": "Ache",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "水很清。",
     "Clear water."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1813,12 +1841,12 @@
     "Play without sound"
    ],
    "en": "Xiaolan",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "山里的雾气。",
     "Mist in the mountains."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "第一次学生座谈",
     "The first student focus group"
@@ -1839,15 +1867,15 @@
    ],
    "not": "Wording and drawings",
    "en": "Mingxi",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "明白地分析。",
     "To analyse clearly."
    ],
-   "st": "rest",
+   "st": "next",
    "job": [
-    "",
-    ""
+    "检查郑爷爷的新故事",
+    "Checking the new 郑爷爷 story"
    ],
    "does": "Takes each plan apart before it is written.",
    "s": "rest"
@@ -1977,15 +2005,15 @@
    ],
    "not": "Wording and building",
    "en": "Yinlu",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "在前面带路。",
     "To walk ahead and show the way."
    ],
    "st": "next",
    "job": [
-    "花园任务：每一步怎么走",
-    "Garden quest: the route, step by step"
+    "安排杯子任务的流程",
+    "The flow of the cups quest"
    ],
    "does": "Lays out each quest step by step, so players never get lost.",
    "s": "wait"
@@ -2004,7 +2032,7 @@
    ],
    "not": "Checking their own questions",
    "en": "Wenqu",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "问一问：池塘里的水为什么这么清？",
     "To ask why the water in the pond is so clear.",
@@ -2013,8 +2041,8 @@
    ],
    "st": "next",
    "job": [
-    "花园任务：要探究的大问题",
-    "Garden quest: the big question"
+    "想出杯子任务的大问题",
+    "The big question for the cups quest"
    ],
    "does": "Sets the big question and the thinking each quest needs.",
    "s": "wait"
@@ -2040,8 +2068,8 @@
    ],
    "st": "next",
    "job": [
-    "花园任务：需不需要短片",
-    "Garden quest: does it need a short film?"
+    "郑爷爷故事的短片",
+    "Films for the 郑爷爷 story"
    ],
    "does": "Plans the short films shot by shot.",
    "s": "wait"
@@ -2094,7 +2122,7 @@
     "一步一步，走得稳。",
     "Steady steps."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "《郑爷爷去哪儿了？》：手机上的镜头",
     "郑爷爷去哪儿了？: the camera on phones"
@@ -2117,7 +2145,7 @@
    "not": "Faces and hair",
    "en": "Nishang",
    "ai": "claude",
-   "st": "next",
+   "st": "rest",
    "job": [
     "从每一面检查学校的衣服",
     "Every school outfit, from all sides"
@@ -2139,7 +2167,7 @@
    "not": "Building",
    "en": "Shiyu",
    "ai": "claude",
-   "st": "next",
+   "st": "rest",
    "job": [
     "每个户外的地方下雨时会怎样",
     "Rain in every outdoor place"
@@ -2160,14 +2188,14 @@
    ],
    "not": "Writing the stories",
    "en": "Zhiren",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "知道每个人是谁。",
     "To know people.",
     "《老子》说：“知人者智，自知者明。”了解别人需要智慧。",
     "From the Laozi: to know others is wisdom."
    ],
-   "st": "work",
+   "st": "rest",
    "job": [
     "人物关系网：121 位人物",
     "The people web: 121 characters"
@@ -2189,7 +2217,7 @@
    ],
    "not": "Writing the quests",
    "en": "Gezhi",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "推究事物的道理，得到知识。",
     "To study things closely and so gain knowledge.",
@@ -2198,8 +2226,8 @@
    ],
    "st": "next",
    "job": [
-    "检查郑爷爷的新故事",
-    "Testing the new 郑爷爷 story"
+    "检查杯子任务的计划",
+    "Testing the plan of the cups quest"
    ],
    "does": "Knows the research on inquiry learning, for and against.",
    "s": "rest"
@@ -2218,7 +2246,7 @@
    ],
    "not": "Building the game",
    "en": "Youyi",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "在各种技艺中自在地学习。",
     "To learn at ease through the arts.",
@@ -2247,7 +2275,7 @@
    ],
    "not": "Quest content",
    "en": "Shengyuan",
-   "ai": "claude",
+   "ai": "codex",
    "m": [
     "声音传得很远。",
     "A voice that carries far.",
@@ -2281,7 +2309,7 @@
     "每一方面都照顾到。",
     "To look after every side."
    ],
-   "st": "next",
+   "st": "rest",
    "job": [
     "郑爷爷新故事的短片",
     "Films for the new 郑爷爷 story"
@@ -2341,8 +2369,8 @@
    ],
    "st": "next",
    "job": [
-    "郑爷爷新故事的短片",
-    "Films for the new 郑爷爷 story"
+    "检查新故事的短片",
+    "Checking the new films"
    ],
    "does": "Watches every finished film for mistakes.",
    "s": "rest"
@@ -2694,7 +2722,6 @@
   "Twelve rules that every quest plan is tested on": "用十二条原则检查每个任务计划",
   "How strong each piece of evidence is": "每一项证据有多可靠",
   "What we must not claim": "哪些话我们不能说",
-  "Testing the new 郑爷爷 story": "检查郑爷爷的新故事",
   "Game-based learning adviser": "游戏化学习研究顾问",
   "Rewards and fun serve the learning.": "奖励和乐趣，都是为了学习。",
   "Loves games, and asks what each one is for.": "很爱玩游戏，也常问：“这样玩，是为了学什么？”",
@@ -2735,6 +2762,15 @@
   "What does 欣怡 call 郑爷爷?": "欣怡怎么称呼郑爷爷？",
   "Checking a reward with 引路": "跟引路确认一个奖励",
   "What is this coin for?": "这枚金币是奖励什么的？",
+  "Building the new 郑爷爷 story": "制作郑爷爷的新故事",
+  "Playing the new story on a phone": "在手机上试玩新故事",
+  "The final read of the new story": "最后再看一遍新故事",
+  "Checking the new 郑爷爷 story": "检查郑爷爷的新故事",
+  "The flow of the cups quest": "安排杯子任务的流程",
+  "The big question for the cups quest": "想出杯子任务的大问题",
+  "Films for the 郑爷爷 story": "郑爷爷故事的短片",
+  "Testing the plan of the cups quest": "检查杯子任务的计划",
+  "Checking the new films": "检查新故事的短片",
   "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.": "这里的对话根据真实的工作改写，工作有进展就会更新。页面开着时，也会自动换上新的对话。",
   "The line at the top says what the work is about now. Tap it to read today’s talks.": "最上面的一行字写着现在的工作。点一下，可以看今天的对话。"
  }
