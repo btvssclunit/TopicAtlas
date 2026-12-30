@@ -16,13 +16,13 @@ const introEn = on => { for (const [q, t] of INTRO) { const e = document.querySe
 
 // the first screen: drawn as early as possible, before the world is ready
 export function introHelp() {
-  const go = document.querySelector('#go'); if (!go || document.querySelector('.tp-pick') || stored()) return; const a = document.createElement('div'), s = document.createElement('div'), v = window.__aids = { py: false, en: false, aloud: true }; a.className = 'label'; a.textContent = '需要什么帮助？随时可以改。'; s.className = 'tp-pick'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', a.textContent); s.innerHTML = buttons(v, 'data-h'); (go.closest('.gobar') || go).before(a, s);
+  const go = document.querySelector('#go'); if (!go || document.querySelector('.tp-pick') || stored()) return; const a = document.createElement('div'), s = document.createElement('div'), v = window.__aids = { py: false, en: false, aloud: false }; a.className = 'label'; a.textContent = '需要什么帮助？随时可以改。'; s.className = 'tp-pick'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', a.textContent); s.innerHTML = buttons(v, 'data-h'); (go.closest('.gobar') || go).before(a, s);
   s.addEventListener('click', e => { const b = e.target.closest('button'), k = b?.dataset.h; if (!b) return; v[k] = !v[k]; b.setAttribute('aria-checked', v[k]); if (k === 'aloud' ? v.aloud : v.aloud !== false) window.__helpSaid?.(b.querySelector('b').textContent); });
 }
 
 export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   const first = !stored() && S.help === undefined, was0 = S.help; /* first: has not set off yet, even after a reload */ // was0: the old bundles 0, 1, 2
-  if (typeof S.py !== 'boolean') S.py = was0 > 0; S.en = false; /* no English switch: 看英文 on a word card only */ if (typeof S.easy !== 'boolean') S.easy = was0 === 2; if (typeof S.aloud !== 'boolean') S.aloud = first; delete S.help; if (!S.hints || typeof S.hints !== 'object') S.hints = {};
+  if (typeof S.py !== 'boolean') S.py = was0 > 0; S.en = false; /* no English switch: 看英文 on a word card only */ if (typeof S.easy !== 'boolean') S.easy = was0 === 2; if (S.quietHelp !== 1) { S.aloud = false; S.quietHelp = 1; } /* 30 Dec 2026: help and tips are read only when the speaker is pressed; 自动朗读 in 菜单 turns this on for those who need it */ delete S.help; if (!S.hints || typeof S.hints !== 'object') S.hints = {};
   let said = 0, dict = { ph: {}, ch: {}, en: {} }, listeners = []; const can = () => A.canSpeak() && A.voiceOn() && !A.muted();
   const say = (...a) => { said = performance.now(); return access.say(...a); };
   const aloud = t => { said = performance.now(); A.say(t, 'f'); }; // the words are already on the screen, so no caption
@@ -73,7 +73,7 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
 
   /* ---------- settings ---------- */
   const flip = k => { S[k] = !S[k]; save(); paint(); }, setters = {}, switches = { py: () => flip('py'), aloud: () => flip('aloud'), easy: () => flip('easy') };
-  const html = (pk, sw) => `<p class="gm-note">世界和内容都一样。需要哪一种就开哪一种，随时可以关掉。</p>` + sw('py', '拼音', '重点词语和按钮会出现拼音', S.py) + sw('aloud', '自动朗读', A.canSpeak() ? '出现新的句子，就读出来' : '这台设备没有华文朗读声音', S.aloud) + sw('easy', '多给我一点提示', '提示早一点出现，选项少一点', S.easy);
+  const html = (pk, sw) => `<p class="gm-note">世界和内容都一样。需要哪一种就开哪一种，随时可以关掉。</p>` + sw('py', '拼音', '重点词语和按钮会出现拼音', S.py) + sw('aloud', '自动朗读', A.canSpeak() ? '提示和说明一出现，就读出来' : '这台设备没有华文朗读声音', S.aloud) + sw('easy', '多给我一点提示', '提示早一点出现，选项少一点', S.easy);
   paint();
   return { say, readOut: aloud, html, setters, switches, cross, keepX, mine, pinyin, english, tagBtn, can, get level() { return S.easy ? 2 : 0; }, get py() { return S.py; }, get en() { return S.en; }, get aloud() { return S.aloud; }, get miss() { return miss; }, clearMiss: () => miss = 0, on: f => listeners.push(f), hints: S.hints, learnt: k => { if (!S.hints[k]) { S.hints[k] = 1; save(); } }, ZONES };
 }

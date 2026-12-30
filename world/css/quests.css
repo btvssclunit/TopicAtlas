@@ -79,3 +79,4 @@ body:has(#panel:not([hidden]) .sheet) #ffwd{display:none}
 .qlisten i{width:8px;height:44px;border-radius:5px;background:#2f8a86;transform:scaleY(.25);animation:qlis .9s ease-in-out infinite alternate}
 .qlisten i:nth-child(3n){animation-duration:.62s}.qlisten i:nth-child(3n+1){animation-duration:.78s;animation-delay:-.3s}
 @keyframes qlis{to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.qlisten i{animation:none;transform:scaleY(.6)}}
+body:has(#wtcard:not([hidden])) #ffwd{visibility:hidden}

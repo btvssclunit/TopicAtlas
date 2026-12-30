@@ -89,3 +89,6 @@ body:not(.riding) #jump{display:none!important}
 
 /* walking with one finger on the ground: no arrow pad (设定 → 怎么走路) */
 .no-pad #stick{display:none!important}.no-pad.touch #act,.no-pad .touch #act{bottom:calc(34px + env(safe-area-inset-bottom))!important}
+
+#bmute{position:fixed;z-index:3;right:calc(12px + env(safe-area-inset-right));top:calc(84px + env(safe-area-inset-top));width:52px;height:58px;padding:5px 0 6px;border:0;border-radius:18px;background:var(--cream);box-shadow:0 3px 0 rgba(120,90,60,.22);display:grid;place-items:center;pointer-events:auto;cursor:pointer}#bmute svg{width:32px;height:28px;fill:#2f8f83;stroke:#2f8f83;stroke-width:1.6;stroke-linejoin:round;pointer-events:none}#bmute .w{fill:none;stroke-width:2.2;stroke-linecap:round}#bmute .n{display:none;stroke:#c94f3d;stroke-width:2.8;stroke-linecap:round}#bmute.off svg{fill:#a99c8c;stroke:#a99c8c}#bmute.off .w{display:none}#bmute.off .n{display:block}#bmute span{font:700 13px/1 "Noto Sans SC","PingFang SC",sans-serif;color:var(--ink)}
+#trip-ask .qear,.op-ear,.qh .qear,.dl-h .qear{display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(120,90,60,.22)}.op-ear .sg,#trip-ask .qear .sg,.dl-h .sg{width:26px;height:26px}
