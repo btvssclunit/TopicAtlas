@@ -1,8 +1,8 @@
 // What stands and who lives around the places of 相约狮城 (js/chapter3.js): streets that lead on, blocks, trees, cars that stop at crossings, about fifteen people and the three who talk.
 // Every builder gets k, a building kit of its own (js/heritage.js) with ground, far town, traffic and crowd (js/streets.js), and R, the place itself.
 // R.roads and R.cross are the asphalt and its crossings, for the rule in js/kerb.js. Merlion Park is not here.
-import { T, G, clamp, lerp } from './core.js?v=12310134';
-import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S, SET, prop, pupil, hour } from './streets.js?v=12310134';
+import { T, G, clamp, lerp } from './core.js?v=12310141';
+import { ASPHALT, PAVE, GRASS, BRICK, TILE, PLAIN, S, SET, prop, pupil, hour } from './streets.js?v=12310141';
 
 const PI = Math.PI, H2 = PI / 2, { sin, cos, abs, hypot } = Math, GREEN = '#93c668', STONE = '#ddd0bb', CELL = { glass: S.glass, bands: S.bands, condo: S.condo };
 let DEPTH; // writes depth only, one for all visits: keeps the sea below the pavement
