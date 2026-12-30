@@ -1,9 +1,9 @@
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { drawDragon } from './playground_kit.js?v=12302303';
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12302303';
-import { boardCount, dropBoards, G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12302303';
-import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from './world.js?v=12302303';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12302303';
+import { drawDragon } from './playground_kit.js?v=12310008';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from './core.js?v=12310008';
+import { boardCount, dropBoards, G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from './singapore.js?v=12310008';
+import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from './world.js?v=12310008';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from './flora.js?v=12310008';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;

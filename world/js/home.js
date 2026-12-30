@@ -1,10 +1,10 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { LOOK as FAMILY } from './kin.js?v=12302303';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12302303';
-import { ACT, periodOf } from './life.js?v=12302303';
-import { YUNFAN } from './wardrobe.js?v=12302303';
-import { RIG, PAL } from './people.js?v=12302303';
+import { LOOK as FAMILY } from './kin.js?v=12310008';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12310008';
+import { ACT, periodOf } from './life.js?v=12310008';
+import { YUNFAN } from './wardrobe.js?v=12310008';
+import { RIG, PAL } from './people.js?v=12310008';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -313,7 +313,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12302303').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12310008').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */

@@ -100,3 +100,5 @@ body:has(#dlg:not([hidden])) #incap{display:none} /* the talk box already shows 
 .gm-ring button,.gm-no{background:none;border:0;padding:4px 0;display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;line-height:1.35;color:inherit;font-family:inherit}
 .gm-ring .gm-head{width:72px;height:72px;box-shadow:0 0 0 2px var(--line)}.gm-ring em{font-style:normal;font-size:15px;font-weight:700;color:#a8321f;background:var(--cream);border-radius:8px;padding:0 4px;text-align:center}.gm-ring b{font-size:16px;font-weight:700;background:var(--cream);border-radius:8px;padding:0 4px}
 .gm-no .gm-head{background:#ddd4c6}.gm-no .gm-head i{color:#8d7f70}.gm-no em{color:#75675a!important}
+
+.gm-kin .gm-id{font-weight:700;color:#2f6f6c}
