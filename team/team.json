@@ -575,8 +575,8 @@
     ],
     [
      "zhiren",
-     "加入团队，整理 119 位人物的关系",
-     "Joined the team, and listed how 119 characters know one another"
+     "加入团队，整理 121 位人物的关系",
+     "Joined the team, and listed how 121 characters know one another"
     ],
     [
      "gezhi",
@@ -2169,8 +2169,8 @@
    ],
    "st": "work",
    "job": [
-    "人物关系网：119 位人物",
-    "The people web: 119 characters"
+    "人物关系网：121 位人物",
+    "The people web: 121 characters"
    ],
    "does": "Keeps track of who everyone in the game is, and the people wall.",
    "s": "rest"
@@ -2686,7 +2686,7 @@
   "Who is family, friend, neighbour or classmate": "谁是家人、朋友、邻居或同学",
   "What people call each other": "人物怎样称呼对方",
   "The people wall, here and in the game": "这里和游戏里的人物关系网",
-  "The people web: 119 characters": "人物关系网：119 位人物",
+  "The people web: 121 characters": "人物关系网：121 位人物",
   "Inquiry research adviser": "探究式学习研究顾问",
   "What we say about inquiry learning is backed by research.": "我们谈探究式学习时，说法都有研究根据。",
   "Reads the critics first. Says “we do not know yet” when that is true.": "先看反对的意见。还没有答案时，就老实说“还不知道”。",
