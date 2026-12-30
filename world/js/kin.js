@@ -1,6 +1,6 @@
 // 人物关系: who is who. Data: data/kin.json (待审), built by tools/build_kin.py. One person in the middle, the people they know around.
 // People the player has not met yet stand there in grey without a name, so nothing in a quest is given away.
-import { YUNFAN } from './wardrobe.js?v=12310035';
+import { YUNFAN } from './wardrobe.js?v=12310108';
 const KEY = 'topicatlas3d.kin.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // the family's faces and clothes, the same everywhere: at home, in the photo and here
 export const LOOK = {
@@ -14,7 +14,7 @@ export const LOOK = {
 const HOME = { 妈妈: 'ma', 爸爸: 'ba', 外婆: 'po', 行远: 'di', 大伯: 'bo', 伯母: 'bm' };
 export const lookOf = n => HOME[n] && LOOK[HOME[n]];
 let D = null, seen = []; try { const o = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(o)) seen = o.filter(n => typeof n === 'string').slice(0, 300); } catch { /* this visit only */ }
-export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12310035').then(r => r.json()).then(d => D = d).catch(() => null);
+export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12310108').then(r => r.json()).then(d => D = d).catch(() => null);
 // somebody spoke to the player, in a chat or in a quest
 export function meet(n) { if (!n || seen.includes(n)) return; seen.push(n); try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch { /* this visit only */ } }
 export const genderOf = n => D?.people[n]?.g, isKin = n => !!D?.people[n];
@@ -26,7 +26,7 @@ export function kinPage(who, { met, groups }) {
   if (who && who !== YF && P[who] && know(who)) { const p = P[who], L = tidy(D.links.filter(l => l[0] === who || l[1] === who).map(l => l[0] === who ? [l[1], l[2]] : [l[0], l[3]]));
     return `<div class="gm-kin"><svg aria-hidden="true"></svg><div class="gm-mid" data-mid>${head(who)}<div><b>${esc(who)}</b><p class="gm-as"><span>跟云帆的关系</span><strong>${esc(p.as)}</strong></p>${p.full ? `<p class="gm-full">全名：<b>${esc(p.full)}</b>${p.called ? `　邻居叫她“${esc(p.called)}”。` : ''}</p>` : ''}${p.job ? `<p class="gm-id">${p.age} 岁 · ${esc(p.sex)} · ${esc(p.job)}</p>` : ''}<p>${esc(p.how)}</p></div></div>${ring([[YF, back(p)], ...L])}</div>`; }
   const all = Object.keys(P).filter(know).map(n => [n, P[n].as]), G = groups(all.map(a => a[0]));
-  return `<div class="gm-kin"><div class="gm-mid" data-mid>${head(YF)}<div><b>云帆</b><p class="gm-full">全名：<b>林云帆</b></p><p class="gm-id">14 岁 · 中二学生</p><p>点一个人，看看这个人是谁、认识哪些人。</p><p>跟更多人聊天，这里的人也会越来越多。</p></div></div>${G.map(([t, N]) => N.length ? ring(N.map(n => [n, P[n].as]), t) : '').join('')}</div>`;
+  return `<div class="gm-kin"><div class="gm-mid" data-mid>${head(YF)}<div><b>云帆</b><p class="gm-full">全名：<b>林云帆</b></p><p class="gm-id">13 岁 · 中学生</p><p>点一个人，看看这个人是谁、认识哪些人。</p><p>跟更多人聊天，这里的人也会越来越多。</p></div></div>${G.map(([t, N]) => N.length ? ring(N.map(n => [n, P[n].as]), t) : '').join('')}</div>`;
 }
 // lines from the person in the middle to everyone around
 export function kinLines(box) { const svg = box?.querySelector('svg'), m = box?.querySelector('[data-mid] .gm-head'); if (!svg || !m) return; const B = box.getBoundingClientRect(), z = B.width / box.offsetWidth || 1, c = e => { const r = e.getBoundingClientRect(); return [(r.x + r.width / 2 - B.x) / z, (r.y + r.height / 2 - B.y) / z]; }, a = c(m); svg.setAttribute('viewBox', `0 0 ${box.offsetWidth} ${box.offsetHeight}`);
