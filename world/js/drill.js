@@ -1,6 +1,6 @@
 // 郑爷爷去哪儿了？ (data/quests.json, music): 朵朵 and her pink water bottle, and two short films: that evening at the pavilion, and Tuesday morning at the exercise corner.
-import { T, Paint, MAT } from './core.js?v=12310008';
-import { makePerson } from './people.js?v=12310008'; import { strike } from './life.js?v=12310008';
+import { T, Paint, MAT } from './core.js?v=12310035';
+import { makePerson } from './people.js?v=12310035'; import { strike } from './life.js?v=12310035';
 const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], PINK = '#ee8fae', HOME = [-87.35, 4.55, -.9], KID = { name: '朵朵', g: 'c', fem: true, avatar: { hair: 'pigs', hairC: '#4a3630', outfit: 'tee', topC: '#f4cf7d', bottom: 'shorts', lowC: '#4f86b8', shoes: 'sneaker', shoeC: '#fffaf0', socks: 'ankle', sockC: 0, bag: 'none', glasses: 'none', hold: 'none', watch: 'none', skin: 1 } };
 export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, morning, me, getMode, knock }) {
   const floor = (x, z) => W.groundAt(x, z); // the paving itself, never the roof above it
@@ -54,14 +54,14 @@ export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, mo
     if (F.id === 'eve') { const [x, z] = EVE, y = floor(x, z), at = (dx, h, dz) => [x + dx, y + h, z + dz]; return reel([
       shot(0, 6, [at(.5, 1.75, 5.1), at(.3, 1.6, 4.5), at(0, .95, .1)], { tall: 58, pre: evening }),
       shot(1, 3.5, [at(-.5, 1.45, 2.9), at(-.4, 1.4, 2.7), at(.75, 1.02, 0)], { tall: 56, pre: () => set('秋云阿姨', { act: 'talk' }) }),
-      shot(2, 5, [at(-.75, 1.5, 2.7), at(-.65, 1.45, 2.5), at(-.1, 1.02, -.5)], { tall: 56, pre: () => { set('秋云阿姨', { act: 'idle' }); set('林奶奶', { act: 'talk' }); } }),
-      shot(3, 4, [at(-.7, 1.35, 3.1), at(-.6, 1.3, 2.9), at(.65, .85, .3)], { tall: 56, pre: () => { set('林奶奶', { act: 'idle' }); set('朵朵', { yaw: .9 }); } }),
+      shot(2, 5, [at(-.75, 1.5, 2.7), at(-.65, 1.45, 2.5), at(-.1, 1.02, -.5)], { tall: 56, pre: () => { set('秋云阿姨', { act: 'idle' }); set('奶奶', { act: 'talk' }); } }),
+      shot(3, 4, [at(-.7, 1.35, 3.1), at(-.6, 1.3, 2.9), at(.65, .85, .3)], { tall: 56, pre: () => { set('奶奶', { act: 'idle' }); set('朵朵', { yaw: .9 }); } }),
       shot(4, 5, [at(-.2, 1.05, 3.2), at(-.1, 1, 2.9), at(.2, .72, .6)], { tall: 54, pre: () => set('朵朵', { yaw: -.9, act: 'clasp' }) }),
       shot(5, 6, [at(.1, 1.5, 4.2), at(.2, 1.65, 4.9), at(0, .95, .1)], { tall: 58, pre: () => set('朵朵', { yaw: .1 }) })
     ], F).then(part, part); }
     const y = floor(...LEAD); return reel([
       shot(0, 5, [[-59.7, y + 1.7, 59.2], [-59.4, y + 1.55, 59.5], [-56.6, y + .9, 61]], { tall: 60, pre: tuesday }),
-      shot(1, 5.5, [[-57.4, y + 1.35, 67.2], [-56.9, y + 1.3, 67], [-59.4, y + .85, 63.2], [-57.6, y + .85, 63.2]], { tall: 60, pre: () => { set('林奶奶', { x: -61.2 }); set('朵朵', { x: -60.6 }); setTimeout(() => set('郑爷爷', { act: 'idle', yaw: -.35 }), 500); } }),
+      shot(1, 5.5, [[-57.4, y + 1.35, 67.2], [-56.9, y + 1.3, 67], [-59.4, y + .85, 63.2], [-57.6, y + .85, 63.2]], { tall: 60, pre: () => { set('奶奶', { x: -61.2 }); set('朵朵', { x: -60.6 }); setTimeout(() => set('郑爷爷', { act: 'idle', yaw: -.35 }), 500); } }),
       shot(2, 5, [[-59.5, y + 1.45, 61.1], [-59.3, y + 1.4, 61], [-56.95, y + 1, 59.75]], { tall: 56, pre: () => { for (const c of cast) if (!c.go) c.act = 'idle'; set('美珍阿姨', { x: -55.4, z: 58.6 }); set('王奶奶', { x: -56.95, z: 59.7, yaw: 0 }); set('郑爷爷', { yaw: PI }); } }),
       shot(3, 3.5, [[-59.5, y + 1.45, 59.6], [-59.3, y + 1.4, 59.7], [-57, y + 1, 60.95]], { tall: 56 }),
       shot(4, 5, [[-60.1, y + 1.5, 60.4], [-60.7, y + 1.6, 60.4], [-57, y + .95, 60.35]], { tall: 58 })

@@ -1,7 +1,7 @@
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12310008'; import { aside, force as claimed, raster } from './solid.js?v=12310008'; import { boxes } from './props.js?v=12310008';
-import { makePerson, RIG } from './people.js?v=12310008'; import { dressAs } from './include.js?v=12310008';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from './core.js?v=12310035'; import { aside, force as claimed, raster } from './solid.js?v=12310035'; import { boxes } from './props.js?v=12310035';
+import { makePerson, RIG } from './people.js?v=12310035'; import { dressAs } from './include.js?v=12310035';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -339,7 +339,7 @@ const TRIO = {
   s4HCL2: [['晓阳', 'dribble', -3.4, 4.6, .4, 0, { ball: 1 }], ['语晴', 'carry', .6, 2.4, .1, 'jasmine'], ['苏雅阿姨', 'water', 3.3, 2.2, PI - .3, 'can']],
   s4HCL3: [['振宇', 'lunge', -2.7, 3.6, .3], ['方叔叔', 'tray', .3, 4.6, 0, 'bread'], ['莎拉', 'speech', 2.7, 3.4, 0.35, 'cards']],
   s4HCL5: [['天佑', 'sitwrite', -2.4, 3, .5, ['notes', 'pen']], ['玉兰奶奶', 'tea', .3, 4.4, 0, 'cup', { pals: [{ name: '玉兰奶奶的儿子', g: 'm', av: { skin: 2, topC: 0, outfit: 'oxford', bottom: 'trousers', lowC: 18, shoes: 'school', shoeC: 13, hair: 'short' }, act: 'arrive', hold: ['brief', 'tie'], x: -3.6, z: 2.6, ry: 2.2, far: 1 }] }], ['维杰', 'laze', 2.8, 3.2, -.5, 'neck']],
-  s1u2: [['林奶奶', 'serve', -1.2, 3.1, 2.7, 'soup'], ['文轩', 'carry', 1.2, 3.3, -2.6, 'dishes'], ['秋云阿姨', 'drink', 3.4, 3.6, -.9, 'cup']],
+  s1u2: [['奶奶', 'serve', -1.2, 3.1, 2.7, 'soup'], ['文轩', 'carry', 1.2, 3.3, -2.6, 'dishes'], ['秋云阿姨', 'drink', 3.4, 3.6, -.9, 'cup']],
   s2u1: [['欣怡', 'hold', -2.4, 3.2, .4, 'flowers'], ['郑爷爷', 'hold', 1.9, 1.9, 2.5, 'letter'], ['伊凡', 'sitwrite', .2, 4.6, .3, ['notes', 'pen']]],
   s3u6: [['雪莹', 'sitread', -2.6, 3.6, .4, 'book'], ['何伯', 'water', 1.9, 2.2, PI, 'can'], ['米拉', 'sitwrite', 2.6, 4.6, 2.6, ['notes', 'pen']]],
   s1u1: [['子轩', 'talk', -1.5, 3.4, 1.1], ['美琳', 'read', 2.6, 3.4, -.4, 'book'], ['志豪', 'hold', .4, 2.6, -.8, 'flyer']],
@@ -440,7 +440,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12310008').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=12310035').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 

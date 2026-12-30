@@ -1,10 +1,10 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from './kin.js?v=12310008';
-import { T, U } from './core.js?v=12310008';
-import { makeWith as makePerson } from './include.js?v=12310008';
-import { initPoints } from './points.js?v=12310008';
-import { sign } from './skip.js?v=12310008';
+import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from './kin.js?v=12310035';
+import { T, U } from './core.js?v=12310035';
+import { makeWith as makePerson } from './include.js?v=12310035';
+import { initPoints } from './points.js?v=12310035';
+import { sign } from './skip.js?v=12310035';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -172,7 +172,7 @@ export function initMenu(ctx) {
         build: () => `<div class="gm-topics">${b.list().map(x => x.got ? `<button type="button" class="gm-topic on" data-a="build" data-id="${esc(x.id)}"><b>${esc(x.zh)}</b><small lang="en">${esc(x.en)}</small></button>` : '<div class="gm-topic"><b>？</b><small>还没找到</small></div>').join('')}</div>`,
         scroll: () => S.scrolls.filter(k => index.sayings[k]).map(k => `<section class="gm-scroll"><b>${esc(index.sayings[k].t)}</b><p>${esc(index.sayings[k].m)}</p>${earBtn(index.sayings[k].t, '')}</section>`).join('') + (p.scrolls < p.allScrolls ? card('', tip(`还有 ${p.allScrolls - p.scrolls} 个卷轴，藏在小路旁边的草丛和树林里，会发光。`)) : ''),
         spirit: () => card('墨灵', index.regions.map(r => { const L = (ctx.explore?.spirits || []).filter(x => x.r === r.id), n = L.filter(x => x.got).length; return `<div class="gm-ink" style="--c:${REGC[r.id]}"><b>${esc(r.name)}</b><span aria-hidden="true">${L.map(x => `<i class="${x.got ? 'on' : ''}"></i>`).join('')}</span><em>${n} / ${L.length}</em></div>`; }).join('') + tip('墨灵会躲在树后、桥上和水边。走到它身边，它就会跟你打招呼。'), 'teal'),
-        net() { const F = folk(), of = n => F.find(p => p.name === n)?.group || (genderOf(n) && isKin(n) ? lookOf(n) ? 'family' : 'elder' : /^(林奶奶|文轩|颖思)$/.test(n) ? 'family' : 'stranger'); return kinPage(who, { met: n => F.some(p => p.name === n), groups: L => GROUP.map(([g, t]) => [t, L.filter(n => of(n) === g)]) }) || card('人物关系', tip('正在加载')); },
+        net() { const F = folk(), of = n => F.find(p => p.name === n)?.group || (genderOf(n) && isKin(n) ? lookOf(n) ? 'family' : 'elder' : /^(奶奶|文轩|颖思)$/.test(n) ? 'family' : 'stranger'); return kinPage(who, { met: n => F.some(p => p.name === n), groups: L => GROUP.map(([g, t]) => [t, L.filter(n => of(n) === g)]) }) || card('人物关系', tip('正在加载')); },
         write: () => wr.map(id => card(esc(topic[id].name), `<p class="gm-mine">${esc(S.writing[id])}</p>`)).join('') + card('', tip('这是你以前写的，只保存在这台设备上。')) };
       return `<div class="gm-subs" role="tablist" aria-label="图鉴">${SUB.map(([k, t, n]) => `<button type="button" role="tab" data-sub="${k}" aria-selected="${k === sub}">${t}<small>${n}</small></button>`).join('')}</div>` + BODY[sub](); },
     pass() { const L = places(), st = all.filter(t => S.done[t.id]), R = mods.rides?.list?.(), se = mods.seasons?.list?.() || [], BY = [['walk', '走路就到'], ['mrt', '坐地铁'], ['bus', '坐巴士'], ['boat', '坐船'], ['plane', '坐飞机']]; acts.visit = b => L[+b.dataset.n].run(); acts.rides = () => side(() => mods.rides.book()); acts.tickets = () => side(() => mods.travel.passport()); acts.seasons = () => side(() => mods.seasons.open()); acts.ride = b => { const p = R.places[+b.dataset.n]; close(); ctx.fly(p.x, p.z); };

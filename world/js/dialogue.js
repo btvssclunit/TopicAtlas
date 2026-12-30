@@ -1,6 +1,6 @@
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from './skip.js?v=12310008';
+import { makeReader, sign, signOf, aids } from './skip.js?v=12310035';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -61,7 +61,7 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
   }
   const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
   const turns = L => L.flatMap(t => [...t.p.map(s => ({ say: s })), { pick: mix(t.o) }]), says = L => L.map(s => ({ say: s }));
-  const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '林奶奶';
+  const elderly = (r, name) => /elder|principal|teacher|formteacher|staff/.test(r?.type) || name === '奶奶';
   /* ---- greetings: each person's own hello, chosen by time of day, school day, heat or a long absence; only people who know the student use the name. Data: data/greetings.json (待审) ---- */
   const HI = /^(……)?((乖孩子|小同学|同学|孩子|小棋手|小帮手|小红豆|少辣的|薏米水)[，！])?(你好|嗨|嘿|哈|喂|咦|哟|哎|早|来啦|来，|来得正好|来报仇|你来|你也来|你又来|你真的来|你也喜欢来|回来啦|又见|又来|又是你|是你|欢迎|放学|快来)/, called = s => s.replace(/\{n\}/g, H?.names?.one?.[0] || '云帆');
   const SAME = { ate: /吃/, hungry: /吃|饿/, eat: /吃/, sleep: /睡/, water: /水|渴/, thirsty: /水|渴/, how: /最近|好吗|怎么样/, school: /放学|放假/, read: /书/, busy: /忙/, home: /回家/ };

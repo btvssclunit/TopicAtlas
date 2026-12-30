@@ -102,3 +102,5 @@ body:has(#dlg:not([hidden])) #incap{display:none} /* the talk box already shows 
 .gm-no .gm-head{background:#ddd4c6}.gm-no .gm-head i{color:#8d7f70}.gm-no em{color:#75675a!important}
 
 .gm-kin .gm-id{font-weight:700;color:#2f6f6c}
+
+.gm-kin .gm-full b{display:inline;font-size:inherit;margin:0}

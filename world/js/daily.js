@@ -1,6 +1,6 @@
 // 今日任务: a letter that opens the day. Three questions to choose from, ★ ★★ ★★★ (how many pieces must be joined, not how "good" a student is).
 // ★★ and ★★★ are inquiries of 任务本 (js/quests.js). ★ ones are played here: one or two clues in one place, about three minutes. Words: data/daily.json (待审).
-import { T, G, Paint, MAT } from './core.js?v=12310008'; import { readable } from './signread.js?v=12310008'; import { sign, aids } from './skip.js?v=12310008'; import { birdCall, CALL } from './birdcall.js?v=12310008'; import { coo } from './coo.js?v=12310008'; import { perched, flyer, koelAtRest, GROUND } from './birds.js?v=12310008';
+import { T, G, Paint, MAT } from './core.js?v=12310035'; import { readable } from './signread.js?v=12310035'; import { sign, aids } from './skip.js?v=12310035'; import { birdCall, CALL } from './birdcall.js?v=12310035'; import { coo } from './coo.js?v=12310035'; import { perched, flyer, koelAtRest, GROUND } from './birds.js?v=12310035';
 const KEY = 'topicatlas3d.daily.v1', { hypot, cos, sin, PI } = Math, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const SPOT = { tree: [-104, -9], board: [-101.6, -6.6], drain: [-90, -4.2] };
 export function initDaily(ctx) {
@@ -67,6 +67,6 @@ export function initDaily(ctx) {
     /* every time the student comes in, one question first: look around, or look for answers? Not while a task is under way (its next step is already on the screen), and not for somebody who came by a link to one place */
     if (!asked && play && !ctx.busy() && !document.body.classList.contains('inviting') && !ctx.travelling() && (wait -= dt) < 0) { asked = 1; if (!ctx.linked && !now() && !quests.active) choose(); } }
   let asked = 0, left = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 18e5) { asked = 0; wait = 1.2; } }); /* a phone keeps the page: back after half an hour counts as coming in again */
-  const ready = fetch('data/daily.json?v=12310008').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
+  const ready = fetch('data/daily.json?v=12310035').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
   return { ready, update, step, spot, letter, choose, found, get on() { return D.on; }, begin, koel, tappable, quiet, get hunting() { return !!hunting(); }, stop: () => { D.on = ''; save(); }, done: id => D.done[id] || '', get list() { return Q?.one || []; }, _: { CALL, HUNT, meet, kit: { T, Paint, MAT, GROUND, flyer, koelAtRest }, D, begin, ask, finish, run, three, byId, get root() { return root; }, get bird() { return bird; } } };
 }
