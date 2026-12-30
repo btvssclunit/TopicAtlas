@@ -4,8 +4,10 @@
 // initPoints(ctx) always returns the same object; calling it again only adds to ctx. See docs/points_integration.md.
 const KEY = 'topicatlas3d.points.v1', NAME = '金币', isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 export const WORTH = { // reason: [amount, words shown to the student]
-  heard: [5, '听完三种看法'], word: [1, '收集词语'], cloze: [2, '一次就填对'], clozeTry: [1, '再想一想，填对了'], topic: [5, '得到印章'], l: [8, '听一听'], s: [12, '说一说'], r: [8, '读一读'], w: [12, '写一写'], brief: [4, '试了一试'],
-  again: [2, '隔天再用学过的词语'], redo: [2, '隔天再练一次'], scroll: [2, '读到一句话'], moling: [1, '找到墨灵'], plant: [3, '认识植物'], place: [10, '帮了大家'], quiz: [2, '一次就答对'], placeWord: [1, '收集词语'], early: [3, '以前的选词填空'], goal: [15, '探索成就'], mend: [0, '修好记录'] };
+  heard: [5, '听完三种看法'], word: [1, '收集词语'], cloze: [1, '填对了'], clozeTry: [1, '填对了'], topic: [5, '得到印章'], l: [8, '听一听'], s: [12, '说一说'], r: [8, '读一读'], w: [12, '写一写'], brief: [4, '试了一试'],
+  again: [2, '隔天再用学过的词语'], redo: [2, '隔天再练一次'], scroll: [2, '读到一句话'], moling: [1, '找到墨灵'], plant: [3, '认识植物'], place: [10, '找到答案'], learn: [5, '写下学到的'], quiz: [2, '一次就答对'], placeWord: [1, '收集词语'], early: [3, '以前的选词填空'], goal: [15, '探索成就'], mend: [0, '修好记录'] };
+// 30 Dec 2026: taking part, collecting and first-try luck no longer pay (see the research brief, 20261230). What was paid before stays.
+const OFF = new Set(['heard', 'word', 'l', 's', 'r', 'brief', 'redo', 'scroll', 'moling', 'plant', 'placeWord', 'goal', 'quiz', 'early']);
 const SKILL = ['l', 's', 'r', 'w'], MAX_AGAIN = 3, SPEAK_MS = 15000, GOAL = { G1: 40, G2: 80, G3: 120, HCL: 160 }, ITEM = /^(?!hat:)\w+:[\w-]+$/; // no headgear in this game: anything exchanged for it comes back as points
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, num = (v, hi) => Number.isFinite(v) && v >= 0 && v <= hi, bad = k => k === '__proto__' || k === 'constructor' || k === 'prototype';
 
@@ -26,7 +28,7 @@ function make(ctx) {
   const tell = () => { for (const f of subs) try { f(balance()); } catch { } };
   /* ---------- earning ---------- */
   // puts an amount under a key; a second, larger amount for the same key only adds the difference
-  function put(reason, key, amount, day = today()) { const [n0, label] = WORTH[reason], n = Math.round(amount ?? n0), had = D.paid[key]?.[0] || 0; if (bad(key) || !(n > had)) return 0; D.paid[key] = [n, D.paid[key]?.[1] || day]; const got = n - had, l = D.log.find(e => e.t === label && e.d === day); if (l) l.n += got; else D.log.push({ t: label, n: got, d: day }); if (D.log.length > 60) D.log.shift(); return got; }
+  function put(reason, key, amount, day = today()) { if (OFF.has(reason)) return 0; const [n0, label] = WORTH[reason], n = Math.round(amount ?? n0), had = D.paid[key]?.[0] || 0; if (bad(key) || !(n > had)) return 0; D.paid[key] = [n, D.paid[key]?.[1] || day]; const got = n - had, l = D.log.find(e => e.t === label && e.d === day); if (l) l.n += got; else D.log.push({ t: label, n: got, d: day }); if (D.log.length > 60) D.log.shift(); return got; }
   function add(reason, key, amount) { if (!key || !WORTH[reason] || (amount != null && !num(amount, 100))) return 0; const n = put(reason, String(key), amount); if (n) { keep(); show(n, WORTH[reason][1]); tell(); } return n; }
   const stream = () => ctx.S?.stream || 'G3', times = head => Object.keys(D.paid).filter(k => k.startsWith(head)).length, hanzi = t => [...String(t || '')].filter(c => /[\u4e00-\u9fff]/.test(c));
   // enough different characters for the length asked; typing one character over and over is not writing
@@ -39,7 +41,7 @@ function make(ctx) {
     let n = put(full ? k : 'brief', key, (full ? WORTH[k][0] : WORTH.brief[0]) / half);
     if (!n && full && was && was[1] < day && times(`re:${id}:${k}:`) < MAX_AGAIN) { n = put('redo', `re:${id}:${k}:${day}`); why = WORTH.redo[1]; }
     if (full && k === 'w') { const old = D.last[id] || '', all = [...new Set(Object.values(isObj(S.words) ? S.words : {}).flat().filter(w => typeof w === 'string' && w))], q = reuse(all.filter(w => text.includes(w) && !old.includes(w))); if (q) why = n ? why + '，' + WORTH.again[1] : WORTH.again[1]; n += q; D.last[id] = text.slice(0, 1200); }
-    keep(); if (n) { show(n, why); tell(); } if (!full && D.paid[key][0] < WORTH[k][0] / half) say(k === 'w' ? '再写丰富一点' : '再说长一点', '用上不同的词语，金币会更多。', 4200); return n; }
+    keep(); if (n) { show(n, why); tell(); } if (!full && (D.paid[key]?.[0] || 0) < WORTH[k][0] / half) say(k === 'w' ? '再写丰富一点' : '再说长一点', '用上不同的词语，金币会更多。', 4200); return n; }
   function cloze(word, right) { let n = put(right ? 'cloze' : 'clozeTry', 'cz:' + word); if (right) n += reuse([word]); if (n) { keep(); show(n, WORTH[right ? 'cloze' : 'clozeTry'][1]); tell(); } return n; }
   const plant = id => add('plant', 'fl:' + id);
   // everything the game already remembers: earlier progress, and rooms, cities and islands that save { stamps, words } in topicatlas3d.<name>.v1

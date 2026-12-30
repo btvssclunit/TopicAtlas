@@ -1,7 +1,7 @@
 // Bus 18 with people in it: passengers who sit, stand and hold on, get on at the front and off in the middle, and wait at the three stops.
 // The bus itself, its road and its stops belong to rides.js; this file only adds what is inside. All words are 待审 (data/transit.json).
-import { T, U, MAT, clamp } from './core.js?v=12302047'; import { Paint, C } from './singapore.js?v=12302047';
-import { Crowd, cast, doing, standing, PAPA } from './transit_crowd.js?v=12302047'; import { Signs, text } from './transit_build.js?v=12302047'; import { periodOf } from './life.js?v=12302047'; import { notices } from './transit_fines.js?v=12302047';
+import { T, U, MAT, clamp } from './core.js?v=12302222'; import { Paint, C } from './singapore.js?v=12302222';
+import { Crowd, cast, doing, standing, PAPA } from './transit_crowd.js?v=12302222'; import { Signs, text } from './transit_build.js?v=12302222'; import { periodOf } from './life.js?v=12302222'; import { notices } from './transit_fines.js?v=12302222';
 const { PI, sin, cos, abs, hypot, atan2 } = Math, HOW = { dawn: [8, 4], day: [5, 2], after: [7, 3], dusk: [8, 4], night: [3, 1] }; // people on board (five seats besides the student's), people at each stop
 const SEATS = [[-.82, -3.05], [-.82, -1.95], [-.82, -.85], [-.82, .25, 1], [.82, -3.05]], STAND = [[-.08, -1.72, -.4, -1.4], [.12, .62, -.4, 1.2], [.1, -2.55, .42, -2.18, 1], [-.12, -.42, -.5, -.6, 2]];
 export function initBusFolk({ scene, pos, cam, W, tier, bus, transit, toast }) {

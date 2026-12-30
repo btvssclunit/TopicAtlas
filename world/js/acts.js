@@ -1,6 +1,6 @@
 // 做一做: the student really does what the choice says, with real things in real hands, and the other person joins in.
 // data/acts.json gives every 做一做 choice one action (v), its thing (p) and small settings. See docs/speak_integration.md.
-import { T, G, Paint, MAT, clamp, lerp, smooth } from './core.js?v=12302047';
+import { T, G, Paint, MAT, clamp, lerp, smooth } from './core.js?v=12302222';
 const { PI, sin, cos, abs, hypot, atan2, exp, min, max } = Math, wrap = a => atan2(sin(a), cos(a)), V = () => new T.Vector3();
 
 /* ---------- things: drawn around the middle of the grip. x to the holder's left, y up, z away from the holder. w: half the width between two hands ---------- */
@@ -56,7 +56,7 @@ class Body {
 export function initActs(ctx) {
   const { scene, cam, pos, W, A, npcs, renderer } = ctx, sfx = A.sfx, calm = ctx.calm, me = () => ctx.me(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let D = {}, M = null, N = null, c = null, gen = null, wait = 0, span = null, fast = false, DT = .016, TM = 0, pace = 0, yaw = 0, ky = 0, want = null, off = [0, 0], offT = [0, 0], shot = null, kc = 0, props = [], done = null, saved = null, resting = false, npcMove = null, lens = 0;
-  const ready = fetch('data/acts.json?v=12302047').then(r => r.json()).then(d => { D = d.acts || {}; }).catch(e => console.warn('acts', e));
+  const ready = fetch('data/acts.json?v=12302222').then(r => r.json()).then(d => { D = d.acts || {}; }).catch(e => console.warn('acts', e));
 
   /* ---- small layer over the picture: what is happening, the phone, the photo ---- */
   const cap = document.createElement('div'); cap.id = 'actcap'; cap.hidden = true; const ph = document.createElement('div'); ph.id = 'actphone'; ph.hidden = true; ph.innerHTML = '<i></i><b></b><div class="shot"><canvas></canvas></div><u></u>'; document.body.append(cap, ph);

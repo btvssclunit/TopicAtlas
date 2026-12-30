@@ -1,9 +1,10 @@
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12302047';
-import { ACT, periodOf } from './life.js?v=12302047';
-import { YUNFAN } from './wardrobe.js?v=12302047';
-import { RIG, PAL } from './people.js?v=12302047';
+import { LOOK as FAMILY } from './kin.js?v=12302222';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from './core.js?v=12302222';
+import { ACT, periodOf } from './life.js?v=12302222';
+import { YUNFAN } from './wardrobe.js?v=12302222';
+import { RIG, PAL } from './people.js?v=12302222';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -17,12 +18,7 @@ const rand = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 const UNIT = new T.BoxGeometry(1, 1, 1).toNonIndexed();
 
 /* ---------- who is at home, where, and doing what ---------- */
-const TABLE = [-3.82, .7], CHAIR = 1.1, RACK = { y: 2.2, z: 4.75, gap: .42 }, LOOK = {
-  ma: { fem: true, adult: 1, avatar: { ...YUNFAN, hair: 'layer', hairC: 1, outfit: 'tee', topC: '#d98a6a', bottom: 'trousers', lowC: '#5b6b7c', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
-  ba: { adult: 1, avatar: { ...YUNFAN, skin: 2, hair: 'swept', hairC: 0, glasses: 'square', outfit: 'polo', topC: '#4f8f95', bottom: 'shorts', lowC: '#8a7a60', unshod: 1, shoes: 'sandal', height: 3, bag: 'none' } },
-  po: { fem: true, avatar: { ...YUNFAN, hair: 'swept', hairC: 7, outfit: 'tee', topC: '#8fae8a', bottom: 'trousers', lowC: '#6d6257', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
-  di: { avatar: { ...YUNFAN, hair: 'crop', hairC: 0, outfit: 'tee', topC: '#e9b44c', bottom: 'shorts', lowC: '#54708a', unshod: 1, shoes: 'sandal', bag: 'none' } }
-};
+const TABLE = [-3.82, .7], CHAIR = 1.1, RACK = { y: 2.2, z: 4.75, gap: .42 }, LOOK = FAMILY;
 // place: x, z, facing, what the body does, seat height, thing held
 const [TX, TZ] = TABLE, COOK = [2.86, 5.29, PI / 2], WASH = [2.69, 5.03, PI], WHERE = {
   dawn: { ba: [...COOK, 'stir', 0, 'spatula'], po: [-6.35, -3.74, PI, 'water', 0, 'can'], di: [TX - .66, TZ - CHAIR, 0, 'eat', .46, 'spoon'] },
@@ -317,7 +313,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12302047').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=12302222').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */

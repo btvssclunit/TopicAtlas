@@ -1113,11 +1113,11 @@
 },
 "郑爷爷": {
 "topic": "s2u1",
-"type": "stranger",
-"how": "第一次见面，他拿着信站在邮筒前。",
+"type": "sight",
+"how": "住在附近，你下楼时常看见他做运动。",
 "call": "爷爷",
 "callsYou": "同学",
-"warmth": 0,
+"warmth": 1,
 "knows": [
 {
 "name": "欣怡",
