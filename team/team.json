@@ -537,6 +537,28 @@
      "Would she really say it this way?"
     ]
    ]
+  },
+  {
+   "who": "zhiren",
+   "t": "Asking 墨言 about a name",
+   "go": [
+    [
+     "moyan",
+     1,
+     "What does 欣怡 call 郑爷爷?"
+    ]
+   ]
+  },
+  {
+   "who": "youyi",
+   "t": "Checking a reward with 引路",
+   "go": [
+    [
+     "yinlu",
+     1,
+     "What is this coin for?"
+    ]
+   ]
   }
  ],
  "con": [
@@ -546,6 +568,46 @@
     "30 Dec 2026"
    ],
    "l": [
+    [
+     "kaixin",
+     "提出要有人物关系网，游戏里有，办公室墙上也有",
+     "Asked for a people web, in the game and on our wall"
+    ],
+    [
+     "zhiren",
+     "加入团队，整理 119 位人物的关系",
+     "Joined the team, and listed how 119 characters know one another"
+    ],
+    [
+     "gezhi",
+     "加入团队，根据研究定下任务的十二条原则",
+     "Joined the team, and set twelve rules for our quests from research"
+    ],
+    [
+     "youyi",
+     "加入团队，改了金币的奖励方式",
+     "Joined the team, and changed what coins are for"
+    ],
+    [
+     "shengyuan",
+     "第一部预告片",
+     "The first trailer"
+    ],
+    [
+     "zhouquan",
+     "完成预告片的英文版和中文版",
+     "Got the trailer finished, in English and Chinese"
+    ],
+    [
+     "qingchuan",
+     "预告片的灯光",
+     "The light in the trailer"
+    ],
+    [
+     "mingcha",
+     "逐个镜头检查预告片",
+     "Checked the trailer shot by shot"
+    ],
     [
      "kaixin",
      "试玩游戏的开头，要求改成轻松的星期六早上",
@@ -2083,6 +2145,207 @@
     "Rain in every outdoor place"
    ],
    "s": "wait"
+  },
+  {
+   "id": "zhiren",
+   "zh": "知人",
+   "role": "Character keeper",
+   "ro": "墨言",
+   "own": "Everyone in the game is the same person in every story.",
+   "disp": "Never forgets a face. Knows who lives next door to whom.",
+   "scope": [
+    "Who is family, friend, neighbour or classmate",
+    "What people call each other",
+    "The people wall, here and in the game"
+   ],
+   "not": "Writing the stories",
+   "en": "Zhiren",
+   "ai": "claude",
+   "m": [
+    "知道每个人是谁。",
+    "To know people.",
+    "《老子》说：“知人者智，自知者明。”了解别人需要智慧。",
+    "From the Laozi: to know others is wisdom."
+   ],
+   "st": "work",
+   "job": [
+    "人物关系网：119 位人物",
+    "The people web: 119 characters"
+   ],
+   "does": "Keeps track of who everyone in the game is, and the people wall.",
+   "s": "rest"
+  },
+  {
+   "id": "gezhi",
+   "zh": "格致",
+   "role": "Inquiry research adviser",
+   "ro": "谋远",
+   "own": "What we say about inquiry learning is backed by research.",
+   "disp": "Reads the critics first. Says “we do not know yet” when that is true.",
+   "scope": [
+    "Twelve rules that every quest plan is tested on",
+    "How strong each piece of evidence is",
+    "What we must not claim"
+   ],
+   "not": "Writing the quests",
+   "en": "Gezhi",
+   "ai": "claude",
+   "m": [
+    "推究事物的道理，得到知识。",
+    "To study things closely and so gain knowledge.",
+    "来自《礼记·大学》：“致知在格物。”",
+    "From the Great Learning in the Book of Rites."
+   ],
+   "st": "next",
+   "job": [
+    "检查郑爷爷的新故事",
+    "Testing the new 郑爷爷 story"
+   ],
+   "does": "Knows the research on inquiry learning, for and against.",
+   "s": "rest"
+  },
+  {
+   "id": "youyi",
+   "zh": "游艺",
+   "role": "Game-based learning adviser",
+   "ro": "谋远",
+   "own": "Rewards and fun serve the learning.",
+   "disp": "Loves games, and asks what each one is for.",
+   "scope": [
+    "What coins and rewards should pay for",
+    "Research on games and learning",
+    "How to measure if the game helps"
+   ],
+   "not": "Building the game",
+   "en": "Youyi",
+   "ai": "claude",
+   "m": [
+    "在各种技艺中自在地学习。",
+    "To learn at ease through the arts.",
+    "来自《论语·述而》：“游于艺。”",
+    "From the Analects of Confucius."
+   ],
+   "st": "rest",
+   "job": [
+    "",
+    ""
+   ],
+   "does": "Knows the research on games, rewards and learning.",
+   "s": "rest"
+  },
+  {
+   "id": "shengyuan",
+   "zh": "声远",
+   "role": "Publicity head",
+   "ro": "谋远",
+   "own": "People who have never played it understand why it matters.",
+   "disp": "Warm and quick. Always asks who is watching.",
+   "scope": [
+    "Trailers, posters and demos",
+    "Messages for colleagues and other schools",
+    "Promising only what is true"
+   ],
+   "not": "Quest content",
+   "en": "Shengyuan",
+   "ai": "claude",
+   "m": [
+    "声音传得很远。",
+    "A voice that carries far.",
+    "来自唐代虞世南的《蝉》：“居高声自远，非是藉秋风。”",
+    "From “The Cicada” by the Tang poet Yu Shinan."
+   ],
+   "st": "rest",
+   "job": [
+    "",
+    ""
+   ],
+   "does": "Tells others about the game: trailers, posters and demos.",
+   "s": "rest"
+  },
+  {
+   "id": "zhouquan",
+   "zh": "周全",
+   "role": "Video producer",
+   "ro": "声远",
+   "own": "Every film has all its parts in place before it is sent.",
+   "disp": "Calm, with a list for everything.",
+   "scope": [
+    "Shot lists and who does what",
+    "Voices, music and subtitles in place",
+    "Trailers and every short film in the game"
+   ],
+   "not": "Filming and drawing",
+   "en": "Zhouquan",
+   "ai": "claude",
+   "m": [
+    "每一方面都照顾到。",
+    "To look after every side."
+   ],
+   "st": "next",
+   "job": [
+    "郑爷爷新故事的短片",
+    "Films for the new 郑爷爷 story"
+   ],
+   "does": "Gets every part of a film in place.",
+   "s": "rest"
+  },
+  {
+   "id": "qingchuan",
+   "zh": "晴川",
+   "role": "Lighting designer",
+   "ro": "掌镜",
+   "own": "You feel the moment before anyone speaks.",
+   "disp": "Notices the light in every room.",
+   "scope": [
+    "Light and colour in films",
+    "Morning, evening and rain",
+    "Places that look flat"
+   ],
+   "not": "Where the camera stands",
+   "en": "Qingchuan",
+   "ai": "claude",
+   "m": [
+    "阳光照着的江面。",
+    "A river in clear sunlight.",
+    "来自唐代崔颢的《黄鹤楼》：“晴川历历汉阳树。”",
+    "From “Yellow Crane Tower” by the Tang poet Cui Hao."
+   ],
+   "st": "rest",
+   "job": [
+    "",
+    ""
+   ],
+   "does": "Sets the light and mood of films and places.",
+   "s": "rest"
+  },
+  {
+   "id": "mingcha",
+   "zh": "明察",
+   "role": "Film checker",
+   "ro": "知衡",
+   "own": "No mistake goes out in a finished film.",
+   "disp": "Watches the same ten seconds ten times.",
+   "scope": [
+    "Hands, clothes and props that cut through each other",
+    "Sound, timing and subtitles",
+    "Films in the game, too"
+   ],
+   "not": "Making the films",
+   "en": "Mingcha",
+   "ai": "claude",
+   "m": [
+    "看得很清楚。",
+    "To see clearly.",
+    "来自《孟子》：“明足以察秋毫之末。”连最细的毛也看得见。",
+    "From the Mencius: eyes sharp enough to see the tip of the finest hair."
+   ],
+   "st": "next",
+   "job": [
+    "郑爷爷新故事的短片",
+    "Films for the new 郑爷爷 story"
+   ],
+   "does": "Watches every finished film for mistakes.",
+   "s": "rest"
   }
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
@@ -2416,6 +2679,62 @@
   "Then one hand holds the umbrella. Put the bottle away.": "那么，一只手要拿伞，先把水瓶收起来。",
   "And under the roof, the umbrella closes.": "到了楼下，再把伞收起来。",
   "Taking a break": "休息一下",
+  "Character keeper": "人物设定师",
+  "Everyone in the game is the same person in every story.": "游戏里的每个人，在每个故事里都前后一致。",
+  "Never forgets a face. Knows who lives next door to whom.": "见过的人都记得，谁住在谁隔壁，一问就知道。",
+  "Writing the stories": "写故事",
+  "Who is family, friend, neighbour or classmate": "谁是家人、朋友、邻居或同学",
+  "What people call each other": "人物怎样称呼对方",
+  "The people wall, here and in the game": "这里和游戏里的人物关系网",
+  "The people web: 119 characters": "人物关系网：119 位人物",
+  "Inquiry research adviser": "探究式学习研究顾问",
+  "What we say about inquiry learning is backed by research.": "我们谈探究式学习时，说法都有研究根据。",
+  "Reads the critics first. Says “we do not know yet” when that is true.": "先看反对的意见。还没有答案时，就老实说“还不知道”。",
+  "Writing the quests": "写任务",
+  "Twelve rules that every quest plan is tested on": "用十二条原则检查每个任务计划",
+  "How strong each piece of evidence is": "每一项证据有多可靠",
+  "What we must not claim": "哪些话我们不能说",
+  "Testing the new 郑爷爷 story": "检查郑爷爷的新故事",
+  "Game-based learning adviser": "游戏化学习研究顾问",
+  "Rewards and fun serve the learning.": "奖励和乐趣，都是为了学习。",
+  "Loves games, and asks what each one is for.": "很爱玩游戏，也常问：“这样玩，是为了学什么？”",
+  "Building the game": "制作游戏",
+  "What coins and rewards should pay for": "金币和奖励应该给什么",
+  "Research on games and learning": "游戏与学习的研究",
+  "How to measure if the game helps": "怎样知道游戏有没有帮助",
+  "Publicity head": "宣传主管",
+  "People who have never played it understand why it matters.": "没玩过的人，也能明白这个游戏的意义。",
+  "Warm and quick. Always asks who is watching.": "热情、反应快，总是先问：“谁会看？”",
+  "Quest content": "任务内容",
+  "Trailers, posters and demos": "预告片、海报和示范",
+  "Messages for colleagues and other schools": "写给同事和其他学校的介绍",
+  "Promising only what is true": "只说真实的话",
+  "Video producer": "影片制作统筹",
+  "Every film has all its parts in place before it is sent.": "每部影片送出以前，该有的都齐了。",
+  "Calm, with a list for everything.": "沉着，做什么都有一张清单。",
+  "Filming and drawing": "拍摄和画图",
+  "Shot lists and who does what": "镜头清单和分工",
+  "Voices, music and subtitles in place": "配音、音乐和字幕都到位",
+  "Trailers and every short film in the game": "预告片和游戏里的每段短片",
+  "Films for the new 郑爷爷 story": "郑爷爷新故事的短片",
+  "Lighting designer": "灯光设计师",
+  "You feel the moment before anyone speaks.": "还没有人开口，气氛就出来了。",
+  "Notices the light in every room.": "走进每个地方，都先看光。",
+  "Where the camera stands": "镜头的位置",
+  "Light and colour in films": "影片里的光线和颜色",
+  "Morning, evening and rain": "早晨、傍晚和下雨天",
+  "Places that look flat": "看起来太平淡的地方",
+  "Film checker": "影片检查",
+  "No mistake goes out in a finished film.": "完成的影片里，不留下错误。",
+  "Watches the same ten seconds ten times.": "同样的十秒，可以看上十遍。",
+  "Making the films": "制作影片",
+  "Hands, clothes and props that cut through each other": "手、衣服和道具有没有穿过去",
+  "Sound, timing and subtitles": "声音、时间和字幕",
+  "Films in the game, too": "游戏里的短片也要检查",
+  "Asking 墨言 about a name": "问墨言一个称呼",
+  "What does 欣怡 call 郑爷爷?": "欣怡怎么称呼郑爷爷？",
+  "Checking a reward with 引路": "跟引路确认一个奖励",
+  "What is this coin for?": "这枚金币是奖励什么的？",
   "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.": "这里的对话根据真实的工作改写，工作有进展就会更新。页面开着时，也会自动换上新的对话。",
   "The line at the top says what the work is about now. Tap it to read today’s talks.": "最上面的一行字写着现在的工作。点一下，可以看今天的对话。"
  }

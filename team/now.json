@@ -4,8 +4,8 @@
   "2026年12月30日"
  ],
  "crux": [
-  "The garden quest is ready: one rain, two vegetables. Next: the quest about cups.",
-  "花园任务做好了：同一场雨，两种菜。接下来：杯子任务。"
+  "The people web is on the wall: 120 people, and how they know each other.",
+  "人物关系网挂上墙了：120 个人，谁认识谁，一看就知道。"
  ],
  "items": [
   {
@@ -113,6 +113,55 @@
     [
      "zhiyin",
      "Done. The other three birds have their own calls too."
+    ]
+   ]
+  },
+  {
+   "id": "kinweb",
+   "room": "wall",
+   "t": "Who knows whom",
+   "z": "谁认识谁",
+   "who": [
+    "zhiren",
+    "moyan"
+   ],
+   "say": [
+    [
+     "zhiren",
+     "One script called 欣怡 “big sister”. She and 云帆 are schoolmates."
+    ],
+    [
+     "moyan",
+     "I will use her name. What about 郑爷爷?"
+    ],
+    [
+     "zhiren",
+     "He lives on the same floor as 欣怡. It is all on the wall now."
+    ]
+   ]
+  },
+  {
+   "id": "coins",
+   "room": "lounge",
+   "t": "What a coin is for",
+   "z": "金币奖励什么",
+   "who": [
+    "youyi",
+    "gezhi",
+    "yinlu"
+   ],
+   "say": [
+    [
+     "youyi",
+     "We paid for picking up words. That is only collecting."
+    ],
+    [
+     "gezhi",
+     "Pay when a question is answered, or when a student writes down what they learnt."
+    ],
+    [
+     "yinlu",
+     "Done. And kind acts now get a thank-you, not points."
     ]
    ]
   },
@@ -548,6 +597,8 @@
   "Changing your mind on the way": "半路改变主意",
   "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
+  "Who knows whom": "谁认识谁",
+  "What a coin is for": "金币奖励什么",
   "Finding the bird": "找出那只鸟",
   "Saturday, seven in the morning": "星期六早上七点",
   "The family photo": "全家福",
@@ -579,6 +630,12 @@
   "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
   "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
   "Done. The other three birds have their own calls too.": "做好了。另外三种鸟，也有自己的叫声了。",
+  "One script called 欣怡 “big sister”. She and 云帆 are schoolmates.": "有一个剧本叫欣怡“姐姐”，可是她和云帆是同校同学。",
+  "I will use her name. What about 郑爷爷?": "那就直接叫名字。郑爷爷呢？",
+  "He lives on the same floor as 欣怡. It is all on the wall now.": "他跟欣怡住同一层楼。现在，墙上都看得到。",
+  "We paid for picking up words. That is only collecting.": "以前，捡到词语就给金币，可是那只是收集。",
+  "Pay when a question is answered, or when a student writes down what they learnt.": "找到答案，或者写下学到了什么，才给金币。",
+  "Done. And kind acts now get a thank-you, not points.": "改好了。做了好事，现在得到的是一句谢谢，不是分数。",
   "I saw the bird and tapped it. Nothing happened.": "我看见那只鸟，点了一下，可是没有反应。",
   "Now it glows when you see it, and you can tap it and listen.": "现在，你看见它的时候，它会发亮，还可以点一下，听它叫。",
   "You can tap the wrong birds too. You learn from them.": "点错了也没关系，一样能学到东西。",
@@ -632,6 +689,6 @@
   "After the chess table: the garden, and the cups.": "做完棋桌任务，接着做花园和杯子。",
   "What is the big question for the garden?": "花园任务要探究什么大问题？",
   "That is your first job tomorrow.": "这是你明天的第一件事。",
-  "The garden quest is ready: one rain, two vegetables. Next: the quest about cups.": "花园任务做好了：同一场雨，两种菜。接下来：杯子任务。"
+  "The people web is on the wall: 120 people, and how they know each other.": "人物关系网挂上墙了：120 个人，谁认识谁，一看就知道。"
  }
 }
