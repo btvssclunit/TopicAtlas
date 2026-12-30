@@ -117,6 +117,31 @@
    ]
   },
   {
+   "id": "local",
+   "room": "lib",
+   "t": "How do we say it here?",
+   "z": "我们这里怎么说？",
+   "who": [
+    "xunyuan",
+    "xiangyin",
+    "moyan"
+   ],
+   "say": [
+    [
+     "xunyuan",
+     "I wrote 别族 on the clothes cards."
+    ],
+    [
+     "xiangyin",
+     "We say 其他种族 here, or 友族 among neighbours."
+    ],
+    [
+     "moyan",
+     "Changed. From now on, 乡音 reads every new text first."
+    ]
+   ]
+  },
+  {
    "id": "share",
    "room": "lounge",
    "t": "Sharing the work",
@@ -694,6 +719,7 @@
   "Changing your mind on the way": "半路改变主意",
   "New clothes and names on the chairs": "新衣服，还有椅背上的名字",
   "Making a real bird call": "像真的一样的鸟叫",
+  "How do we say it here?": "我们这里怎么说？",
   "Sharing the work": "分工合作",
   "A profile for everyone": "每个人都有简介",
   "What should be hard?": "什么应该难？",
@@ -731,6 +757,9 @@
   "I measured real recordings. The call slides up, and gets higher each time.": "我量了真的录音。它的叫声往上滑，一声比一声高。",
   "And no two calls are the same. Change each one a little.": "每次叫也不完全一样。每一声都要有点儿变化。",
   "Done. The other three birds have their own calls too.": "做好了。另外三种鸟，也有自己的叫声了。",
+  "I wrote 别族 on the clothes cards.": "我在服饰卡片上写了“别族”。",
+  "We say 其他种族 here, or 友族 among neighbours.": "我们这里说“其他种族”，社区活动里也说“友族”。",
+  "Changed. From now on, 乡音 reads every new text first.": "改好了。以后有新的文字，都先请乡音看一看。",
   "Codex colleagues plan, write and look things up. Claude colleagues build, test and check.": "Codex 的同事负责策划、写稿、找资料；Claude 的同事负责制作、测试、检查。",
   "So what we write, you read.": "也就是说，我们写的，你们来看。",
   "Yes. And if nobody needs you, take a break.": "对。没有事的时候，就休息一下。",

@@ -559,6 +559,17 @@
      "What is this coin for?"
     ]
    ]
+  },
+  {
+   "who": "xiangyin",
+   "t": "Asking 墨言 about a word",
+   "go": [
+    [
+     "moyan",
+     1,
+     "Do we say it this way here?"
+    ]
+   ]
   }
  ],
  "con": [
@@ -587,6 +598,11 @@
      "xunyuan",
      "找资料：电视剧怎样介绍人物关系",
      "How dramas show who is who"
+    ],
+    [
+     "kaixin",
+     "发现一个本地不用的词，提出要请一位本地华语顾问",
+     "Found a word we do not use here, and asked for a local Chinese consultant"
     ]
    ]
   },
@@ -2374,6 +2390,34 @@
    ],
    "does": "Watches every finished film for mistakes.",
    "s": "rest"
+  },
+  {
+   "id": "xiangyin",
+   "zh": "乡音",
+   "role": "Singapore Chinese consultant",
+   "ro": "墨言",
+   "own": "The Chinese in our game sounds like Singapore.",
+   "disp": "Reads the papers every morning. Always asks: “Do we say it this way here?”",
+   "scope": [
+    "Local words, not words from elsewhere",
+    "How we speak of other races and of elders",
+    "Official names of places and schemes"
+   ],
+   "not": "The level of the words",
+   "en": "Xiangyin",
+   "ai": "claude",
+   "m": [
+    "家乡的口音。",
+    "The accent of home.",
+    "来自唐代贺知章的《回乡偶书》：“乡音无改鬓毛衰。”离开家乡很久，头发白了，口音却没有变。",
+    "From a Tang poem by He Zhizhang: the hair has thinned, but the accent of home has not changed."
+   ],
+   "st": "next",
+   "job": [
+    "看一遍游戏里的用词",
+    "Reading every word in the game"
+   ],
+   "s": "rest"
   }
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
@@ -2564,7 +2608,7 @@
   "Showing photos to 丹青": "拿照片给丹青看",
   "This is how the lamp really looks.": "这盏灯其实是这样的。",
   "Mixing colours": "调颜色",
-  "Asking 墨言 about a word": "向墨言请教一个词",
+  "Asking 墨言 about a word": "问墨言一个词",
   "Is this how a neighbour would say it?": "邻居会这样说吗？",
   "The AI helpers who plan, make and check our game. Walk around, or open the org chart.": "这里的人工智能助手一起策划、制作和检查我们的游戏。你可以四处走走，也可以看看团队架构图。",
   "How we work": "我们怎样工作",
@@ -2771,6 +2815,15 @@
   "Films for the 郑爷爷 story": "郑爷爷故事的短片",
   "Testing the plan of the cups quest": "检查杯子任务的计划",
   "Checking the new films": "检查新故事的短片",
+  "Singapore Chinese consultant": "本地华语顾问",
+  "The Chinese in our game sounds like Singapore.": "游戏里的华文，一听就是新加坡的。",
+  "Reads the papers every morning. Always asks: “Do we say it this way here?”": "每天早上都看报。最常问的一句话是：“我们这里是这样说的吗？”",
+  "The level of the words": "词语的深浅",
+  "Reading every word in the game": "看一遍游戏里的用词",
+  "Local words, not words from elsewhere": "用本地的说法",
+  "How we speak of other races and of elders": "怎样称呼其他种族的朋友和长辈",
+  "Official names of places and schemes": "地方和计划的正式名称",
+  "Do we say it this way here?": "我们这里是这样说的吗？",
   "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.": "这里的对话根据真实的工作改写，工作有进展就会更新。页面开着时，也会自动换上新的对话。",
   "The line at the top says what the work is about now. Tap it to read today’s talks.": "最上面的一行字写着现在的工作。点一下，可以看今天的对话。"
  }
