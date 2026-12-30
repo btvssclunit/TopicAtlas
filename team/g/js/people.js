@@ -5,7 +5,8 @@ import * as sculpted from './figure.js';
 import { fixPerson } from './dresscode.js';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
-const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
+/* a face grows out of the name: when somebody is renamed, the face stays */ const FACE = { 奶奶: '林奶奶', f奶奶: 'f林奶奶' };
+const hash = s => { s = FACE[s] || s; let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 
 /* ---------- everything that can be chosen; nothing is tied to gender ---------- */
 // PAL and PAL_ZH: saved by position, so only add at the end. Skin runs evenly from light to deep and has no names on purpose.
