@@ -580,6 +580,31 @@
    ],
    "l": [
     [
+     "xiangyin",
+     "加入团队，把本地不用的说法改过来，例如“地瓜”改成“番薯”",
+     "Joined the team, and changed words we do not use here, such as 地瓜 to 番薯"
+    ],
+    [
+     "youyi",
+     "建议加入传统服装的小卡片；衣柜里现在有九张",
+     "Suggested small cards about cultural clothes; nine are now in the wardrobe"
+    ],
+    [
+     "xunyuan",
+     "为九张服装小卡片找资料",
+     "Found the facts for the nine clothes cards"
+    ],
+    [
+     "wenxin",
+     "想清楚邻居提到云帆的奶奶时，应该怎样称呼",
+     "Worked out how neighbours speak about 云帆’s grandmother"
+    ],
+    [
+     "danqing",
+     "乡音的画像",
+     "A portrait for 乡音"
+    ],
+    [
      "kaixin",
      "提出办公室要有更多房间，也要给游戏里的每个人写简介",
      "Asked for more rooms, and a profile for everyone in the game"
@@ -690,6 +715,11 @@
     "29 Dec 2026"
    ],
    "l": [
+    [
+     "mouyuan",
+     "为《郑爷爷去哪儿了？》写了三条故事线，让大家选择",
+     "Wrote three storylines for 郑爷爷去哪儿了？ to choose from"
+    ],
     [
      "jiangxin",
      "棋桌任务、学校的正门和保安员",
@@ -1331,6 +1361,10 @@
     "Kai: a song of victory, also gentle. Xin: joy."
    ],
    "school": "Bukit View Secondary School, Singapore",
+   "jd": [
+    "带领整个计划：定下方向，试用每个版本，决定哪些可以做。",
+    "Leads the project: sets the direction, tries out each version and decides what goes ahead."
+   ],
    "does": "Sets the direction, plays every quest and gives the final yes or no.",
    "s": "boss"
   },
@@ -1360,6 +1394,10 @@
     "安排接下来的任务",
     "The order of the next quests"
    ],
+   "jd": [
+    "动笔以前先规划：先做哪个故事，哪些不做，每一步是为了什么。",
+    "Plans before anyone writes: which story comes first, what to leave out, and what each step is for."
+   ],
    "does": "Plans the story, decides what comes next, and watches the first ten minutes of play.",
    "s": "wait"
   },
@@ -1387,6 +1425,10 @@
     "花园任务：人物的对话",
     "Garden quest: the conversations"
    ],
+   "jd": [
+    "把计划写成剧本：人物说什么，每条线索告诉我们什么，要问玩家什么。",
+    "Turns a plan into a script: what people say, what each clue tells us, and what the player is asked."
+   ],
    "does": "Writes the conversations, the clues and the short checks after each clue.",
    "s": "wait"
   },
@@ -1413,6 +1455,10 @@
    "job": [
     "",
     ""
+   ],
+   "jd": [
+    "扮演第一次玩、读得比较慢的学生，把看不懂的地方都记下来。",
+    "Plays as a student who is new to the game and reads slowly, and reports every place that is confusing."
    ],
    "does": "Plays as someone who reads little Chinese, and stops wherever they would give up.",
    "s": "rest"
@@ -1443,6 +1489,10 @@
     "制作郑爷爷的新故事",
     "Building the new 郑爷爷 story"
    ],
+   "jd": [
+    "制作游戏里的地方、人物和工具，把所有的东西组合起来，推出每次更新。",
+    "Builds the places, people and tools in the game, puts everything together and sends out each update."
+   ],
    "does": "Builds the game and releases each update.",
    "s": "wait"
   },
@@ -1472,6 +1522,10 @@
     "小鸟任务：重画线索图",
     "New clue pictures for the bird quest"
    ],
+   "jd": [
+    "画人物、贴纸、海报和标题，让画面都是同一种黏土风格。",
+    "Draws the portraits, stickers, posters and titles, all in one clay style."
+   ],
    "does": "Draws the characters, stickers and title art.",
    "s": "wait"
   },
@@ -1498,6 +1552,10 @@
    "job": [
     "在手机上试玩新故事",
     "Playing the new story on a phone"
+   ],
+   "jd": [
+    "用不同大小的画面，把每次更新从头玩到尾，报告哪里坏了。",
+    "Plays every update from start to end on different screen sizes, and reports what is broken."
    ],
    "does": "Replays the game after each change, on phone and tablet sizes.",
    "s": "wait"
@@ -1527,6 +1585,10 @@
    "job": [
     "最后再看一遍新故事",
     "The final read of the new story"
+   ],
+   "jd": [
+    "看完所有审稿人的意见，解决不同的看法，做最后的检查。",
+    "Reads all the critics’ reports, settles where they disagree, and gives the last check."
    ],
    "does": "Collects what the critics find and decides whether the work is ready for 郑凯欣.",
    "s": "rest"
@@ -1558,6 +1620,10 @@
     "",
     ""
    ],
+   "jd": [
+    "检查任务是不是真的让学生学到东西，是在思考，不是在乱猜。",
+    "Checks that a quest really teaches something, and that students think instead of guessing."
+   ],
    "does": "Asks what students will know or say afterwards that they could not before.",
    "s": "rest"
   },
@@ -1584,6 +1650,10 @@
    "job": [
     "",
     ""
+   ],
+   "jd": [
+    "审读游戏里的华文：用词、拼音、深浅、诗句和习俗。",
+    "Reads all the Chinese in the game: words, pinyin, level, poems and customs."
    ],
    "does": "Checks each word, line of verse and custom, and the Chinese used in Singapore.",
    "s": "rest"
@@ -1612,6 +1682,10 @@
     "",
     ""
    ],
+   "jd": [
+    "检查这个人在这个时候，会不会真的对那个人说这句话。",
+    "Checks whether this person would really say this, to that person, at that moment."
+   ],
    "does": "Asks whether a real person would say this, to this person, now.",
    "s": "rest"
   },
@@ -1639,6 +1713,10 @@
     "",
     ""
    ],
+   "jd": [
+    "根据资料查证事实，也留意公平、隐私和版权。",
+    "Checks facts against sources, and looks out for fairness, privacy and permission."
+   ],
    "does": "Checks facts, places and official terms against Singapore sources.",
    "s": "rest"
   },
@@ -1664,6 +1742,10 @@
    "job": [
     "给新的小任务找本地中文资料",
     "Local Chinese sources for the new short quests"
+   ],
+   "jd": [
+    "动笔以前，先找可靠的本地资料，并把它们整理进资料库。",
+    "Finds reliable local sources before anything is written, and keeps the list in the resource bank."
    ],
    "does": "Finds local Chinese sources before a term is used.",
    "s": "wait"
@@ -1694,6 +1776,10 @@
     "",
     ""
    ],
+   "jd": [
+    "把游戏画面和真实的照片、定好的图画相比，列出不对的地方。",
+    "Compares the game with real photos and approved pictures, then lists what looks or moves wrongly."
+   ],
    "does": "Looks at every scene for odd shapes, wrong signs and clumsy movement.",
    "s": "rest"
   },
@@ -1722,6 +1808,10 @@
     "真实社区园圃的照片",
     "Photos of real community gardens"
    ],
+   "jd": [
+    "收集新加坡真实地方的照片和尺寸，让制作的人不用猜。",
+    "Collects photos and sizes of real places in Singapore, so that the builder does not have to guess."
+   ],
    "does": "Finds real Singapore reference photos before anything is built.",
    "s": "wait"
   },
@@ -1747,6 +1837,10 @@
     "第一次学生座谈",
     "The first student focus group"
    ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
+   ],
    "s": "wait"
   },
   {
@@ -1770,6 +1864,10 @@
    "job": [
     "第一次学生座谈",
     "The first student focus group"
+   ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
    ],
    "s": "wait"
   },
@@ -1795,6 +1893,10 @@
     "第一次学生座谈",
     "The first student focus group"
    ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
+   ],
    "s": "wait"
   },
   {
@@ -1818,6 +1920,10 @@
    "job": [
     "第一次学生座谈",
     "The first student focus group"
+   ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
    ],
    "s": "wait"
   },
@@ -1843,6 +1949,10 @@
     "第一次学生座谈",
     "The first student focus group"
    ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
+   ],
    "s": "wait"
   },
   {
@@ -1866,6 +1976,10 @@
    "job": [
     "第一次学生座谈",
     "The first student focus group"
+   ],
+   "jd": [
+    "虚构的学生代表，会对新的想法提意见。最后还是要听真正的学生怎么说。",
+    "An invented student who gives an opinion on new ideas. Real students still have the last say."
    ],
    "s": "wait"
   },
@@ -1893,6 +2007,10 @@
     "检查郑爷爷的新故事",
     "Checking the new 郑爷爷 story"
    ],
+   "jd": [
+    "故事还没制作，就先找出漏洞，再把它补好。",
+    "Tries to break each story before it is built, and closes the holes."
+   ],
    "does": "Takes each plan apart before it is written.",
    "s": "rest"
   },
@@ -1919,6 +2037,10 @@
    "job": [
     "",
     ""
+   ],
+   "jd": [
+    "把生硬的句子改自然，让每个人物都有自己的说话方式。",
+    "Rewrites lines that sound stiff, so that each person speaks in their own way."
    ],
    "does": "Makes the spoken lines sound natural, for that person and place.",
    "s": "rest"
@@ -1949,6 +2071,10 @@
     "",
     ""
    ],
+   "jd": [
+    "不看团队的意见，自己先读故事，再提出反对的理由。",
+    "Reads a story cold, without seeing what the team thinks, and argues against it."
+   ],
    "does": "Reads each new story from outside and tries to break it.",
    "s": "rest"
   },
@@ -1974,6 +2100,10 @@
    "job": [
     "",
     ""
+   ],
+   "jd": [
+    "检查大改动的程序，在玩家碰到以前找出错误。",
+    "Reads the code of big changes and looks for real faults before players meet them."
    ],
    "does": "Looks for bugs in big changes before they go live.",
    "s": "rest"
@@ -2004,6 +2134,10 @@
     "",
     ""
    ],
+   "jd": [
+    "把每种声音和真的录音比较，不像就退回去再改。",
+    "Compares every sound with real recordings, and sends it back until it matches."
+   ],
    "does": "Checks 知音’s sounds against real ones, by measuring them.",
    "s": "rest"
   },
@@ -2030,6 +2164,10 @@
    "job": [
     "安排杯子任务的流程",
     "The flow of the cups quest"
+   ],
+   "jd": [
+    "设计玩家做任务的过程：看到什么，要做什么，接下来去哪里。",
+    "Designs the player’s journey through a quest: what they see, what they do, and what comes next."
    ],
    "does": "Lays out each quest step by step, so players never get lost.",
    "s": "wait"
@@ -2060,6 +2198,10 @@
     "想出杯子任务的大问题",
     "The big question for the cups quest"
    ],
+   "jd": [
+    "为每个任务定下大问题，也想好学生要怎样思考才能回答。",
+    "Sets the big question of each quest, and the thinking students need to answer it."
+   ],
    "does": "Sets the big question and the thinking each quest needs.",
    "s": "wait"
   },
@@ -2086,6 +2228,10 @@
    "job": [
     "郑爷爷故事的短片",
     "Films for the 郑爷爷 story"
+   ],
+   "jd": [
+    "短片制作以前，先设计好每个镜头。",
+    "Plans every short film shot by shot before it is made."
    ],
    "does": "Plans the short films shot by shot.",
    "s": "wait"
@@ -2116,6 +2262,10 @@
     "",
     ""
    ],
+   "jd": [
+    "制作游戏里的音乐、音效和人物的声音。",
+    "Makes the music, sound effects and voices in the game."
+   ],
    "does": "Plans music, sound effects and voices.",
    "s": "rest"
   },
@@ -2143,6 +2293,10 @@
     "《郑爷爷去哪儿了？》：手机上的镜头",
     "郑爷爷去哪儿了？: the camera on phones"
    ],
+   "jd": [
+    "让人物好好地走路、坐下、攀爬和拿东西，也让镜头保持平稳。",
+    "Makes people walk, sit, climb and hold things properly, and keeps the camera steady."
+   ],
    "does": "Looks after walking, the camera and play equipment.",
    "s": "wait"
   },
@@ -2166,6 +2320,10 @@
     "从每一面检查学校的衣服",
     "Every school outfit, from all sides"
    ],
+   "jd": [
+    "设计适合人物和场合的衣服，并在人物活动时检查。",
+    "Designs clothes that suit the person and the place, and tests them while people move."
+   ],
    "s": "wait"
   },
   {
@@ -2187,6 +2345,10 @@
    "job": [
     "每个户外的地方下雨时会怎样",
     "Rain in every outdoor place"
+   ],
+   "jd": [
+    "规划每个地方在下雨、早晚和过节时，会有什么变化。",
+    "Plans how each place changes with rain, time of day and festivals."
    ],
    "s": "wait"
   },
@@ -2215,6 +2377,10 @@
    "job": [
     "人物关系网：121 位人物",
     "The people web: 121 characters"
+   ],
+   "jd": [
+    "管理一份人物资料：家人、年龄、职业，还有大家怎样互相称呼。",
+    "Keeps one list of everyone in the game: family, age, job, and what people call one another."
    ],
    "does": "Keeps track of who everyone in the game is, and the people wall.",
    "s": "rest"
@@ -2245,6 +2411,10 @@
     "检查杯子任务的计划",
     "Testing the plan of the cups quest"
    ],
+   "jd": [
+    "阅读探究式学习的研究，正面和反面的都看，再用来检查我们的任务。",
+    "Reads the research on inquiry learning, for and against, and tests our quests with it."
+   ],
    "does": "Knows the research on inquiry learning, for and against.",
    "s": "rest"
   },
@@ -2273,6 +2443,10 @@
    "job": [
     "",
     ""
+   ],
+   "jd": [
+    "阅读游戏与学习的研究，对金币、奖励和玩家的选择提出建议。",
+    "Reads the research on games in learning, and advises on coins, rewards and choices."
    ],
    "does": "Knows the research on games, rewards and learning.",
    "s": "rest"
@@ -2303,6 +2477,10 @@
     "",
     ""
    ],
+   "jd": [
+    "决定怎样向没看过这个游戏的人介绍它。",
+    "Decides how to introduce the game to people who have never seen it."
+   ],
    "does": "Tells others about the game: trailers, posters and demos.",
    "s": "rest"
   },
@@ -2329,6 +2507,10 @@
    "job": [
     "郑爷爷新故事的短片",
     "Films for the new 郑爷爷 story"
+   ],
+   "jd": [
+    "从最初的想法到完成的影片，每一步都由他安排。",
+    "Runs each video from the first idea to the finished file."
    ],
    "does": "Gets every part of a film in place.",
    "s": "rest"
@@ -2359,6 +2541,10 @@
     "",
     ""
    ],
+   "jd": [
+    "按照气氛，设计每一幕的光线和颜色。",
+    "Sets the light and colour of a scene to fit its mood."
+   ],
    "does": "Sets the light and mood of films and places.",
    "s": "rest"
   },
@@ -2388,6 +2574,10 @@
     "检查新故事的短片",
     "Checking the new films"
    ],
+   "jd": [
+    "影片给别人看以前，先逐个镜头检查。",
+    "Goes through each finished film shot by shot before anyone else sees it."
+   ],
    "does": "Watches every finished film for mistakes.",
    "s": "rest"
   },
@@ -2414,8 +2604,12 @@
    ],
    "st": "next",
    "job": [
-    "看一遍游戏里的用词",
-    "Reading every word in the game"
+    "检查郑爷爷新故事里的用词",
+    "Checking the words in the new 郑爷爷 story"
+   ],
+   "jd": [
+    "阅读每段新的文字，把新加坡人不会用的说法改过来。",
+    "Reads every new text and changes words that people in Singapore would not use."
    ],
    "s": "rest"
   }
@@ -2819,7 +3013,7 @@
   "The Chinese in our game sounds like Singapore.": "游戏里的华文，一听就是新加坡的。",
   "Reads the papers every morning. Always asks: “Do we say it this way here?”": "每天早上都看报。最常问的一句话是：“我们这里是这样说的吗？”",
   "The level of the words": "词语的深浅",
-  "Reading every word in the game": "看一遍游戏里的用词",
+  "Checking the words in the new 郑爷爷 story": "检查郑爷爷新故事里的用词",
   "Local words, not words from elsewhere": "用本地的说法",
   "How we speak of other races and of elders": "怎样称呼其他种族的朋友和长辈",
   "Official names of places and schemes": "地方和计划的正式名称",
