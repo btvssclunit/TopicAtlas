@@ -1,12 +1,12 @@
 // 人物关系: who is who. Data: data/kin.json (待审), built by tools/build_kin.py. One person in the middle, the people they know around.
 // People the player has not met yet stand there in grey without a name, so nothing in a quest is given away.
-import { YUNFAN } from './wardrobe.js?v=12311627';
+import { YUNFAN } from './wardrobe.js?v=12311923';
 const KEY = 'topicatlas3d.kin.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // the family's faces and clothes, the same everywhere: at home, in the photo and here
 export const LOOK = {
   ma: { fem: true, adult: 1, avatar: { ...YUNFAN, hair: 'layer', hairC: 1, outfit: 'tee', topC: '#d98a6a', bottom: 'trousers', lowC: '#5b6b7c', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
   ba: { adult: 1, avatar: { ...YUNFAN, skin: 2, hair: 'swept', hairC: 0, glasses: 'square', outfit: 'polo', topC: '#4f8f95', bottom: 'shorts', lowC: '#8a7a60', unshod: 1, shoes: 'sandal', height: 3, bag: 'none' } },
-  po: { fem: true, avatar: { ...YUNFAN, hair: 'swept', hairC: 7, outfit: 'tee', topC: '#8fae8a', bottom: 'trousers', lowC: '#6d6257', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
+  po: { fem: true, avatar: { ...YUNFAN, hair: 'perm', hairC: 7, outfit: 'tee', topC: '#8fae8a', bottom: 'trousers', lowC: '#6d6257', unshod: 1, shoes: 'sandal', height: 1, bag: 'none' } },
   di: { avatar: { ...YUNFAN, hair: 'crop', hairC: 0, outfit: 'tee', topC: '#e9b44c', bottom: 'shorts', lowC: '#54708a', unshod: 1, shoes: 'sandal', bag: 'none' } },
   bo: { adult: 1, avatar: { ...YUNFAN, skin: 3, eyeStyle: 1, browStyle: 2, hair: 'short', hairC: 0, outfit: 'oxford', topC: '#d9a441', bottom: 'trousers', lowC: '#4f5f78', shoes: 'sneaker', height: 3, bag: 'none' } }, // 大伯 works at the port
   bm: { fem: true, adult: 1, avatar: { ...YUNFAN, skin: 2, eyeStyle: 3, browStyle: 1, hair: 'bob', hairC: 1, outfit: 'tee', topC: '#7f6aa8', bottom: 'trousers', lowC: '#5b5348', shoes: 'sneaker', height: 1, bag: 'none' } }
@@ -14,7 +14,7 @@ export const LOOK = {
 const HOME = { 妈妈: 'ma', 爸爸: 'ba', 外婆: 'po', 行远: 'di', 大伯: 'bo', 伯母: 'bm' };
 export const lookOf = n => HOME[n] && LOOK[HOME[n]];
 let D = null, seen = []; try { const o = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(o)) seen = o.filter(n => typeof n === 'string').slice(0, 300); } catch { /* this visit only */ }
-export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12311627').then(r => r.json()).then(d => D = d).catch(() => null);
+export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12311923').then(r => r.json()).then(d => D = d).catch(() => null);
 // somebody spoke to the player, in a chat or in a quest
 export function meet(n) { if (!n || seen.includes(n)) return; seen.push(n); try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch { /* this visit only */ } }
 export const genderOf = n => D?.people[n]?.g, isKin = n => !!D?.people[n];

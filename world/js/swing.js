@@ -1,6 +1,6 @@
 // ponytails, pigtails and plait loops that swing: two points per tail hang from the hair tie on springs and are followed by two bones.
 // a: the tie, m: the middle, e: the end, all as drawn (blender/hair_pony.py, hair_loops.py); n: away from the head; w: how stiff; cone: the furthest it turns
-import { T, clamp, smooth } from './core.js?v=12311627';
+import { T, clamp, smooth } from './core.js?v=12311923';
 const two = (a, m, e, o) => [-1, 1].map(s => ({ a: [a[0] * s, a[1], a[2]], m: [m[0] * s, m[1], m[2]], e: [e[0] * s, e[1], e[2]], n: [s * .92, 0, -.39], side: s, ...o }));
 export const SWING = {
   yponyhigh: [{ a: [0, 1.590, -.225], m: [.004, 1.465, -.373], e: [-.012, 1.185, -.355], n: [0, 0, -1], w: 10.5, cone: .75 }],
