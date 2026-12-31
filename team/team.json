@@ -570,6 +570,17 @@
      "Do we say it this way here?"
     ]
    ]
+  },
+  {
+   "who": "huisheng",
+   "t": "Asking 乡音 about how people here speak",
+   "go": [
+    [
+     "xiangyin",
+     1,
+     "Do grandmothers here speak this slowly?"
+    ]
+   ]
   }
  ],
  "con": [
@@ -579,6 +590,16 @@
     "31 Dec 2026"
    ],
    "l": [
+    [
+     "huisheng",
+     "加入团队，研究不同年龄的新加坡人怎样说话",
+     "Joined the team, and studied how people in Singapore of different ages speak"
+    ],
+    [
+     "ziqi",
+     "根据研究，为每个年龄层定下声音的目标",
+     "Turned the voice study into targets for each age group"
+    ],
     [
      "xiangyin",
      "加入团队，把本地不用的说法改过来，例如“地瓜”改成“番薯”",
@@ -2612,6 +2633,38 @@
     "Reads every new text and changes words that people in Singapore would not use."
    ],
    "s": "rest"
+  },
+  {
+   "id": "huisheng",
+   "zh": "绘声",
+   "role": "Voice designer",
+   "ro": "匠心",
+   "own": "Every voice fits the person, and sounds like Singapore.",
+   "disp": "Listens first, then speaks. Always asks: “How old is this person, and who are they talking to?”",
+   "scope": [
+    "Voices for children, teenagers, adults and elders",
+    "How a voice changes when someone is happy, worried or surprised",
+    "Studying how people in Singapore speak"
+   ],
+   "not": "Music and sound effects",
+   "en": "Huisheng",
+   "ai": "claude",
+   "m": [
+    "把声音说活。",
+    "To bring a voice to life.",
+    "来自成语“绘声绘色”：说得很生动，让人好像听到声音，看到画面。",
+    "From an idiom for telling something so vividly that people seem to hear and see it."
+   ],
+   "st": "next",
+   "job": [
+    "为外婆找适合的声音",
+    "Finding the right voice for 外婆"
+   ],
+   "jd": [
+    "为每个人物设计声音：几岁，是什么性格，说话快还是慢，心情怎样。",
+    "Designs a voice for each person: their age, their character, how fast they speak and how they feel."
+   ],
+   "s": "rest"
   }
  ],
  "now": "The AI helpers who plan, make and check our game. Walk around, or open the org chart.",
@@ -3018,6 +3071,16 @@
   "How we speak of other races and of elders": "怎样称呼其他种族的朋友和长辈",
   "Official names of places and schemes": "地方和计划的正式名称",
   "Do we say it this way here?": "我们这里是这样说的吗？",
+  "Voice designer": "配音设计师",
+  "Every voice fits the person, and sounds like Singapore.": "每个声音都符合人物，也有新加坡的感觉。",
+  "Listens first, then speaks. Always asks: “How old is this person, and who are they talking to?”": "先听，再说。最常问的一句话是：“这个人几岁？在跟谁说话？”",
+  "Music and sound effects": "音乐和音效",
+  "Finding the right voice for 外婆": "为外婆找适合的声音",
+  "Voices for children, teenagers, adults and elders": "孩子、青少年、成年人和长辈的声音",
+  "How a voice changes when someone is happy, worried or surprised": "高兴、担心、惊讶时，声音怎样变化",
+  "Studying how people in Singapore speak": "研究新加坡人怎样说话",
+  "Asking 乡音 about how people here speak": "问乡音本地人怎样说话",
+  "Do grandmothers here speak this slowly?": "我们这里的外婆，说话是不是这么慢？",
   "The talks retell our real work in a few lines. They change when the work changes, and an open page picks up new talks by itself.": "这里的对话根据真实的工作改写，工作有进展就会更新。页面开着时，也会自动换上新的对话。",
   "The line at the top says what the work is about now. Tap it to read today’s talks.": "最上面的一行字写着现在的工作。点一下，可以看今天的对话。"
  }
