@@ -1,6 +1,6 @@
 // 人物关系: who is who. Data: data/kin.json (待审), built by tools/build_kin.py. One person in the middle, the people they know around.
 // People the player has not met yet stand there in grey without a name, so nothing in a quest is given away.
-import { YUNFAN } from './wardrobe.js?v=12312111';
+import { YUNFAN } from './wardrobe.js?v=12312209';
 const KEY = 'topicatlas3d.kin.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // the family's faces and clothes, the same everywhere: at home, in the photo and here
 export const LOOK = {
@@ -14,7 +14,7 @@ export const LOOK = {
 const HOME = { 妈妈: 'ma', 爸爸: 'ba', 外婆: 'po', 行远: 'di', 大伯: 'bo', 伯母: 'bm' };
 export const lookOf = n => HOME[n] && LOOK[HOME[n]];
 let D = null, seen = []; try { const o = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(o)) seen = o.filter(n => typeof n === 'string').slice(0, 300); } catch { /* this visit only */ }
-export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12312111').then(r => r.json()).then(d => D = d).catch(() => null);
+export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12312209').then(r => r.json()).then(d => D = d).catch(() => null);
 // somebody spoke to the player, in a chat or in a quest
 export function meet(n) { if (!n || seen.includes(n)) return; seen.push(n); try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch { /* this visit only */ } }
 export const genderOf = n => D?.people[n]?.g, isKin = n => !!D?.people[n];

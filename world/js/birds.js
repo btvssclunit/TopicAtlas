@@ -1,6 +1,6 @@
 // Birds seen every day in Singapore housing estates and parks (owner, 28 Dec 2026: "they should be modelled after the ones in SG").
 // Colours and shapes from NParks' Garden Bird Watch guides. Model units: a bird about .6 long, feet at y = 0; `size` makes it true to the student's height.
-import { T, G, Paint, MAT } from './core.js?v=12312111';
+import { T, G, Paint, MAT } from './core.js?v=12312209';
 const eye = (p, x, y, z, ring) => { for (const s of [-1, 1]) { if (ring) p.ball(ring, s * (x - .008), y, z, .024, {}, 1); p.ball('#1f1b1d', s * (x + (ring ? .003 : -.006)), y, z + (ring ? .006 : 0), ring ? .018 : .02, {}, 1); } };
 const beak = (p, c, y, z, l = .1, w = .026) => p.add(G.cyl(0, 1, 7), c, [0, y, z + l / 2], { s: [w, l, w], r: [1.571, 0, 0] });
 const legs = (p, c, h = .1, x = .05) => { for (const s of [-1, 1]) p.cyl(c, s * x, 0, .01, .009, .009, h, {}, 5).box(c, s * x, 0, .035, .045, .012, .075, .005); };
