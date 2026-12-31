@@ -2,11 +2,11 @@
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from './blockview.js?v=12312209';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from './core.js?v=12312209';
-import { ACT, strike } from './life.js?v=12312209';
-import { PAL } from './people.js?v=12312209';
-import { texOf, floorOf } from './home.js?v=12312209';
+import { blockView } from './blockview.js?v=12312235';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from './core.js?v=12312235';
+import { ACT, strike } from './life.js?v=12312235';
+import { PAL } from './people.js?v=12312235';
+import { texOf, floorOf } from './home.js?v=12312235';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-90.6, -24.2]; // under block 108, in front of its lift, the same place as js/home.js
@@ -172,7 +172,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12312209').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=12312235').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');

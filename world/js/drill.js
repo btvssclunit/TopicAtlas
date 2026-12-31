@@ -1,6 +1,6 @@
 // 郑爷爷去哪儿了？ (data/quests.json, music): 朵朵 and her pink water bottle, and two short films: that evening at the pavilion, and Tuesday morning at the exercise corner.
-import { T, Paint, MAT } from './core.js?v=12312209';
-import { makePerson } from './people.js?v=12312209'; import { strike } from './life.js?v=12312209';
+import { T, Paint, MAT } from './core.js?v=12312235';
+import { makePerson } from './people.js?v=12312235'; import { strike } from './life.js?v=12312235';
 const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], PINK = '#ee8fae', HOME = [-87.35, 4.55, -.9], KID = { name: '朵朵', g: 'c', fem: true, avatar: { hair: 'pigs', hairC: '#4a3630', outfit: 'tee', topC: '#f4cf7d', bottom: 'shorts', lowC: '#4f86b8', shoes: 'sneaker', shoeC: '#fffaf0', socks: 'ankle', sockC: 0, bag: 'none', glasses: 'none', hold: 'none', watch: 'none', skin: 1 } };
 export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, morning, me, getMode, knock }) {
   const floor = (x, z) => W.groundAt(x, z); // the paving itself, never the roof above it
