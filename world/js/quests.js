@@ -2,8 +2,8 @@
 // 想一想 (a guess) → 找线索 (go, look, listen, try) → 比一比 (sort and link clues) → 得出结论 (claim, clues, fill in the blanks) → 还想知道什么.
 // 自由探索 / 任务探索 and 只给线索 / 带我去 are the student's choice (设置). A finished question becomes a post in 我的足迹 (js/journal.js).
 // Nothing here asks a student to record, speak or write freely. Kept on this device only; what was finished under an older version stays finished.
-import { meet } from './kin.js?v=12310141';
-import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12310141'; import { sign } from './skip.js?v=12310141'; import { readable, forget } from './signread.js?v=12310141'; import { COURT, hoop } from './props.js?v=12310141'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12310141'; import { draw } from './farstage_feast.js?v=12310141';
+import { meet } from './kin.js?v=12311627';
+import { T, G, Paint, MAT, soft, bendAt } from './core.js?v=12311627'; import { sign } from './skip.js?v=12311627'; import { readable, forget } from './signread.js?v=12311627'; import { COURT, hoop } from './props.js?v=12311627'; import { inside as onStage, addWalls, STAGES } from './farstage.js?v=12311627'; import { draw } from './farstage_feast.js?v=12311627';
 
 const KEY = 'topicatlas3d.quests.v1', IKEY = 'topicatlas3d.inquiry.v1', obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -288,7 +288,7 @@ export function initQuests(ctx) {
   // the topic whose light to follow; '' = nothing in this world to walk to just now
   const goal = () => { const q = now(); if (!q) return lead; const t = goalAt(); if (!t || t.pl) return ''; if (!t.at || there(t.at)) return t.id; const a = area(...t.at), far1 = id => id in STAGES; return a && a !== 'bvss' ? a : onStage(pos.x, pos.z) || far1(t.id) ? '' : t.id; };
   const aim = id => { const t = Q && goalAt(); return t?.at && t.id === id && there(t.at) ? [t.at[0], t.at[1]] : null; };
-  const ready = Promise.all([fetch('data/quests.json?v=12310141').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
+  const ready = Promise.all([fetch('data/quests.json?v=12311627').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
     for (const id of new Set([...Object.keys(D.at), D.on])) if (byId(id) && !D.stamps[id]) { I.q[id] ||= { st: 'new' }; if (id === D.on && !I.on) I.on = id; } if (D.on || Object.keys(D.at).length) { D.on = ''; D.at = {}; save(); } // half-done favours of the older version start from their question
     for (const id in I.q) if (!byId(id)) delete I.q[id]; else { const q = byId(id), s = st(q); for (const k in s.ev) if (!evOf(q, k)) delete s.ev[k]; if (s.st === 'act' && !q.end[s.end]) s.st = 'look'; } if (I.on && (!byId(I.on) || D.stamps[I.on])) I.on = '';
     plan(); for (const q of Q.quests) if (D.stamps[q.id] || D.made[q.id]) build(q); }).catch(e => console.warn('quests', e));

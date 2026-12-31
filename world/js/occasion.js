@@ -1,6 +1,6 @@
 // The right clothes for the place, as in The Sims: the clothes change at the door and change back outside. The student's own choice (S.avatar) is never touched.
 // To add a place: one line in RULE and one in where() of js/main.js.
-import { SCHOOL, bottomsFor } from './dresscode.js?v=12310141';
+import { SCHOOL, bottomsFor } from './dresscode.js?v=12311627';
 const SMART = ['dress', 'qipao', 'cheong', 'tang', 'baju', 'kebaya', 'melayu', 'kurta', 'saree', 'batik'], LONG = ['trousers', 'slacks', 'long'];
 const RULE = {
   school: { ok: a => /^(uniform|pe)$/.test(a.outfit), wear: who => ({ outfit: 'uniform', topC: 0, bottom: SCHOOL[who][0], lowC: 18, shoes: 'school', shoeC: 0, socks: 'ankle', sockC: 0 }), say: ['换上校服', '上学要穿校服。离开学校，就换回刚才的衣服。'], no: ['在学校要穿校服', '离开学校以后，就可以穿这件衣服。'] },

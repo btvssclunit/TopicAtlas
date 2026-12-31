@@ -1,9 +1,9 @@
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12310141';
-import * as P from './people.js?v=12310141';
-import { initPoints } from './points.js?v=12310141'; import { EYE_N, BROW_N } from './face2.js?v=12310141'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12310141'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from './include.js?v=12310141'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12310141';
+import { T, U, Paint, soft, clamp, lerp } from './core.js?v=12311627';
+import * as P from './people.js?v=12311627';
+import { initPoints } from './points.js?v=12311627'; import { EYE_N, BROW_N } from './face2.js?v=12311627'; import { YUNFAN_MODEL, YUNFAN as FACES } from './yunfan.js?v=12311627'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from './include.js?v=12311627'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from './dresscode.js?v=12311627';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -121,7 +121,7 @@ export function initWardrobe(ctx) {
     settle(); if (snap() === b) return bar(); undo.push({ b }); if (undo.length > 40) undo.shift(); if (!tries) save?.(); view.build(react || ['wave', 'happy', 'happy'][cheer++ % 3]); if (cheer % 4 === 1 && !tries) bubble(CHEER[(cheer >> 2) % CHEER.length]); marks(); bar(); }
   function marks() { const a = worn(), G = same(garb(a)); $$('[data-k]').forEach(b => { const on = String(a[b.dataset.k]) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $$('[data-set]').forEach(b => { const w = setFor(b.dataset.set, who()), on = Object.keys(w).every(k => a[k] === w[k]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $$('[data-fit]').forEach(b => { const f = S.outfits[b.dataset.fit], on = !!f && same(garb(f)) === G; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('.wd-undo').disabled = !undo.length; tag(); }
   /* ---------- the shop tag: what is this outfit, who often wears it, when ---------- */
-  let TAGS = null; const loadTags = () => TAGS || fetch('data/weartags.json?v=12310141').then(r => r.json()).then(d => { TAGS = d.tags; if (host) tag(); }).catch(() => { });
+  let TAGS = null; const loadTags = () => TAGS || fetch('data/weartags.json?v=12311627').then(r => r.json()).then(d => { TAGS = d.tags; if (host) tag(); }).catch(() => { });
   function tag() { const o = worn().outfit, c = TAGS?.[o], b = $('.wd-tag'); if (!b) return; b.hidden = !c; if (c) b.querySelector('b').textContent = c.zh.replace(/（.*/, ''); if (!c || b.dataset.o !== o) $('.wd-card')?.remove(); b.dataset.o = o; }
   function readTag() { const c = TAGS?.[worn().outfit]; if (!c || $('.wd-card')) return $('.wd-card')?.remove(); tap(); const d = document.createElement('div'), T = [c.who, c.when, c.fun].filter(Boolean), talk = ctx.say && (!ctx.canSpeak || ctx.canSpeak()); d.className = 'wd-card'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', c.zh);
     d.innerHTML = `<h3>${c.zh}</h3><dl><dt>谁常穿</dt><dd>${c.who}</dd><dt>什么时候穿</dt><dd>${c.when}</dd>${c.fun ? `<dt>你知道吗</dt><dd>${c.fun}</dd>` : ''}</dl><div>${talk ? '<button type="button" class="wd-hear">听一听</button>' : ''}<button type="button" class="wd-ok">知道了</button></div>`; $('.wd-stage').parentNode.append(d);
