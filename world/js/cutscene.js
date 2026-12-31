@@ -1,6 +1,6 @@
 // short directed scenes, for a question that begins with something 云帆 sees. The words are in data/quests.json ("scene" of a quest), the camera is here.
 // Rules: about 20 seconds; only what is really there, or a memory in a cloud; it ends on the question, never on an answer; 跳过 is always there; every line can be tapped forward; it plays once.
-import { T, U, G, Paint, MAT } from './core.js?v=12312307';
+import { T, U, G, Paint, MAT } from './core.js?v=12312334';
 const { hypot, atan2, max, min, floor } = Math, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // small sets for things 云帆 remembers. They are modelled like everything else in the game (never painted pictures), about ten times life size so that small round shapes stay smooth
 const { cos, sin, PI } = Math, ring = (a, b) => new T.TorusGeometry(a, b, 12, 72).toNonIndexed(), SETS = {

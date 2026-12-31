@@ -1,13 +1,13 @@
-import { coo } from './coo.js?v=12312307';
+import { coo } from './coo.js?v=12312334';
 // 云帆's first morning: talk to 外婆, find the bird downstairs, send her its photo by phone, and go on exploring. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from './skip.js?v=12312307'; import { T, G, Paint, MAT } from './core.js?v=12312307'; import { makePerson } from './people.js?v=12312307'; import { strike } from './life.js?v=12312307';
+import { sign } from './skip.js?v=12312334'; import { T, G, Paint, MAT } from './core.js?v=12312334'; import { makePerson } from './people.js?v=12312334'; import { strike } from './life.js?v=12312334';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9 && !O.p, /* p: put aside, the bird waits in 任务本 */ H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
   const ear = t => ctx.canSpeak() ? `<button type="button" class="qear op-ear" data-ear="${esc(t)}" aria-label="听一听"><img class="sg" src="art/st-loud.webp" alt="" draggable="false"></button>` : '', hear = s => s.querySelectorAll('[data-ear]').forEach(b => b.onclick = e => { e.stopPropagation(); tell(b.dataset.ear); });
-  const ready = O.s < 9 || !O.poem ? fetch('data/opening.json?v=12312307').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = O.s < 9 || !O.poem ? fetch('data/opening.json?v=12312334').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };

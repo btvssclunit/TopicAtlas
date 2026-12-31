@@ -1,6 +1,6 @@
 // the long alumni banners round the Parade Square, their close-up, and the school flag (owner's photos and request, 29 Dec 2026).
 // Names and facts are copied from the real banners; the alumni agreed to public publicity (owner, 29 Dec 2026). Clay figures in place of the photos.
-import { T, soft } from './core.js?v=12312307';
+import { T, soft } from './core.js?v=12312334';
 const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, import.meta.url).href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const VAL = { 'ADAPTIVE LEARNER': '灵活应变，学而不懈', 'CARING LEADER': '关怀他人，以身引领', 'ETHICAL CHANGEMAKER': '坚守原则，推动改变' };
 export const ALUMNI = [ // n: Chinese name from 联合早报 or the school's own 40 Stories; e: name on the banner; t: theme; v: the school's value (Chinese in VAL, chosen by the owner, 29 Dec 2026); a: news and official pages that name this person, each one opened and checked
