@@ -1,6 +1,6 @@
 // Rooms feel like rooms: the camera never leaves them, so no wall has to vanish, and a ceiling closes the top.
 // A place says what its room is with room(): { x0, x1, z0, z1, y0, h, own } in world metres (own: it has a ceiling already); null = open air.
-import { T, G, Paint, MAT } from './core.js?v=12312235';
+import { T, G, Paint, MAT } from './core.js?v=12312307';
 const lids = new WeakMap(); // one for each room, inside the room's own group, so it comes and goes with it
 function lid(r) { // seen from below only, so it can never stand between the camera and the student
   const k = r.g; if (lids.has(k)) return lids.get(k); const w = r.x1 - r.x0, d = r.z1 - r.z0, g = new T.Group(), top = new T.Mesh(new T.PlaneGeometry(w + .4, d + .4).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: '#f4ead6' })), p = new Paint(), nx = Math.max(1, Math.round(w / 5)), nz = Math.max(1, Math.round(d / 5));

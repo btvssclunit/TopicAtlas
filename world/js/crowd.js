@@ -1,6 +1,6 @@
 // 环球旅行: the people in the cities of travel.js. Loaded by travel.js only when a city is entered, never at the start.
 // Everybody is drawn in three pooled groups by js/streets.js Folk. All words live in data/travel.json (calls) and are 待审.
-import { G, Paint, MAT } from './core.js?v=12312235'; import { Folk } from './streets.js?v=12312235'; import { Calls } from './abroad_town.js?v=12312235';
+import { G, Paint, MAT } from './core.js?v=12312307'; import { Folk } from './streets.js?v=12312307'; import { Calls } from './abroad_town.js?v=12312307';
 const PI = Math.PI, H2 = PI / 2, sin = Math.sin, abs = Math.abs;
 const tee = (o = {}) => ({ outfit: 'tee', bottom: 'trousers', ...o }), polo = (o = {}) => ({ outfit: 'polo', bottom: 'trousers', ...o }), kid = (o = {}) => ({ outfit: 'tee', bottom: 'shorts', ...o }), pack = { bag: 'pack' };
 // our own group: other students and a teacher, or 云帆's family. They stand near the first task and never in front of it

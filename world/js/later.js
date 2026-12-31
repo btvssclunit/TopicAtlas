@@ -1,10 +1,10 @@
 // Places far from the neighbourhood are fetched after the student is in, in quiet moments, or at once when somebody asks for one.
 // Until then a stand-in answers for each of them: "not active, nothing near". It stays the same object afterwards, so whoever holds it keeps working.
-import { brushReady } from './core.js?v=12312235';
+import { brushReady } from './core.js?v=12312307';
 export function initLater({ loading, say }) {
   const L = [], pause = ms => new Promise(r => setTimeout(r, ms)); let hurry = false, run = null, done = false, last = null, passing = false;
   const idle = { active: false, near: () => null, update() { }, list: () => [], blocked: () => false, crossClear: () => true };
-  // file: the path of a module; load: () => import('./x.js?v=12312235'); init: module => the real place; first: the place it is built upon
+  // file: the path of a module; load: () => import('./x.js?v=12312307'); init: module => the real place; first: the place it is built upon
   function place(file, load, init, first) {
     const q = { file, load, init, first, real: null, mod: null, set: new Map(), tries: 0 }; L.push(q);
     const go = k => (...a) => need(() => q.real?.[k]?.(...a)), ways = { enter: go('enter'), travelBy: go('travelBy'), depart: go('depart') };
