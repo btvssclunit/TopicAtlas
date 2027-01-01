@@ -1,10 +1,10 @@
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from './kin.js?v=12312334';
-import { T, U } from './core.js?v=12312334';
-import { makeWith as makePerson } from './include.js?v=12312334';
-import { initPoints } from './points.js?v=12312334';
-import { sign } from './skip.js?v=12312334';
+import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from './kin.js?v=01010834';
+import { T, U } from './core.js?v=01010834';
+import { makeWith as makePerson } from './include.js?v=01010834';
+import { initPoints } from './points.js?v=01010834';
+import { sign } from './skip.js?v=01010834';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';

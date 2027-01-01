@@ -1,6 +1,6 @@
 // 为什么华人喜欢“圆”？ also looks for clues in two places that were here before: 牛车水 (js/heritage.js) and 云帆的家 (js/home.js).
 // Neither file is changed. This reads where their people and things stand and hands them to js/quests.js in the shape { on, at, who, go }.
-import { T, G, Paint, MAT } from './core.js?v=12312334';
+import { T, G, Paint, MAT } from './core.js?v=01010834';
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', BOARD = [4.62, -1.7]; // in the middle of the front of 饼家, facing the street: 1.2 m stays free on both sides
 export function roundLinks({ heritage, home, chinatown, goHome }) {
   let made = null;

@@ -24,3 +24,9 @@
 
 /* the hand never points at one of two choices, nor lies over a chat */
 body:has(.dl-how) .tp-hand,body:has(.op-chat) .tp-hand{display:none}
+
+/* the reminder to keep progress safe: bottom, out of the way of walking */
+#keepsafe{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(380px,calc(100vw - 150px));box-sizing:border-box;padding:14px 16px;border-radius:18px;background:#fffaf0;color:#2b2621;box-shadow:0 6px 20px rgba(70,50,30,.22);font:700 17px/1.5 "Noto Sans SC",sans-serif}
+#keepsafe[hidden]{display:none}#keepsafe p{margin:0 0 10px}#keepsafe div{display:flex;flex-wrap:wrap;gap:8px}
+#keepsafe button{min-height:44px;padding:0 14px;border:0;border-radius:12px;font:inherit;cursor:pointer}#keepsafe .ks-go{background:#2f7f7d;color:#fff}#keepsafe .ks-no{background:#efe4d0;color:#4a3a2c}
+@media(max-width:600px){#keepsafe{left:12px;transform:none;width:calc(100vw - 112px)}}

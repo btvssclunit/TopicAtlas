@@ -1,15 +1,15 @@
 
-//@@FILE main.js?v=12312334
-import { coo } from '@@J/coo.js?v=12312334'; import { initDrill } from '@@J/drill.js?v=12312334'; import { initDeck, deckLife } from '@@J/deck.js?v=12312334'; import { initQuestScene } from '@@J/questscene.js?v=12312334'; import { initCutscene } from '@@J/cutscene.js?v=12312334'; import { initDaily } from '@@J/daily.js?v=12312334'; import { initOpening } from '@@J/opening.js?v=12312334';
-import { initHeard } from '@@J/heard.js?v=12312334'; import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from '@@J/core.js?v=12312334';
-import * as W0 from '@@J/world.js?v=12312334'; import { initTravel } from '@@J/travel.js?v=12312334';
+//@@FILE main.js?v=01010834
+import { coo } from '@@J/coo.js?v=01010834'; import { initDrill } from '@@J/drill.js?v=01010834'; import { initDeck, deckLife } from '@@J/deck.js?v=01010834'; import { initQuestScene } from '@@J/questscene.js?v=01010834'; import { initCutscene } from '@@J/cutscene.js?v=01010834'; import { initDaily } from '@@J/daily.js?v=01010834'; import { initOpening } from '@@J/opening.js?v=01010834';
+import { initHeard } from '@@J/heard.js?v=01010834'; import { T, U, WORLD, G, Paint, MAT, soft, initMaterials, clamp, smooth, lerp, bendAt, rnd, reseed } from '@@J/core.js?v=01010834';
+import * as W0 from '@@J/world.js?v=01010834'; import { initTravel } from '@@J/travel.js?v=01010834';
 let travel = null; const W = { ...W0, floorAt: (x, z, y) => Far.inside(x, z) ? Far.floorAt(x, z) : Sch.inside(x, z) ? Sch.floorAt(x, z, y) : travel?.active ? travel.floorAt(x, z, y) : W0.floorAt(x, z, y), groundAt: (x, z) => Far.inside(x, z) ? Far.groundAt(x, z) : Sch.inside(x, z) ? Sch.groundAt(x, z) : travel?.active ? travel.groundAt(x, z) : W0.groundAt(x, z), deckAt: (x, z, ...a) => Far.inside(x, z) || Sch.inside(x, z) ? -9 : W0.deckAt(x, z, ...a), pathAt: (x, z, ...a) => Far.inside(x, z) || Sch.inside(x, z) ? 0 : W0.pathAt(x, z, ...a) };
-import * as P from '@@J/props.js?v=12312334'; import * as Sch from '@@J/bvss.js?v=12312334'; import { initSolid, kept as solidKept } from '@@J/solid.js?v=12312334'; import walk, { initWalk, walkOut } from '@@J/walk.js?v=12312334'; import * as Kept from '@@J/kept.js?v=12312334'; import { buildCampus } from '@@J/campus.js?v=12312334';
-import { makePerson, umbrella, whenFigures, loadFigures, SETS as OUTFITS, PAL as TINTS } from '@@J/people.js?v=12312334'; import { initWeather } from '@@J/weather.js?v=12312334'; import { initWardrobe, fixAvatar, whoIs } from '@@J/wardrobe.js?v=12312334'; import { initPoints } from '@@J/points.js?v=12312334';
-import { schoolLife } from '@@J/bvss_life.js?v=12312334'; import { initLife, placeNpcs, dayFromClock } from '@@J/life.js?v=12312334'; import * as A from '@@J/audio.js?v=12312334';
-import { SKY, flyer, fly, skyOf } from '@@J/birds.js?v=12312334'; import { senseWater } from '@@J/music.js?v=12312334'; import { initDialogue, hash } from '@@J/dialogue.js?v=12312334'; import { initInclude, makeWith } from '@@J/include.js?v=12312334';
-import { initTraffic, roadScenes, kerb } from '@@J/traffic.js?v=12312334'; import { initTalkers } from '@@J/talkers.js?v=12312334'; import { initLoading } from '@@J/loading.js?v=12312334'; import { initInvite } from '@@J/invite.js?v=12312334'; import { initOccasion } from '@@J/occasion.js?v=12312334'; import * as Far from '@@J/farstage.js?v=12312334'; import { initFeedback } from '@@J/feedback.js?v=12312334'; import { initExplore } from '@@J/explore.js?v=12312334'; import { initMenu, makeSay, savedView } from '@@J/menu.js?v=12312334';
-import { bannerAt, showAlumnus } from '@@J/schoolbanners.js?v=12312334'; import { initIntro } from '@@J/intro.js?v=12312334'; import { initTap } from '@@J/tap.js?v=12312334'; import { initHelp } from '@@J/tap_help.js?v=12312334'; import { initInteriors } from '@@J/interiors.js?v=12312334'; import { initPlayground, playLife } from '@@J/playground.js?v=12312334'; import { initHome } from '@@J/home.js?v=12312334'; import { initFestInvite } from '@@J/festinvite.js?v=12312334'; import { initReadables } from '@@J/readables.js?v=12312334'; import { initWordTap } from '@@J/wordtap.js?v=12312334'; import { roundLinks, seasonNear } from '@@J/round_links.js?v=12312334'; import { initThoughts } from '@@J/thoughts.js?v=12312334'; import { initJournal } from '@@J/journal.js?v=12312334'; import { initProfile } from '@@J/profile.js?v=12312334'; import { initClear } from '@@J/clearview.js?v=12312334'; import { indoors } from '@@J/indoors.js?v=12312334'; import { initLater } from '@@J/later.js?v=12312334'; import { bayLife } from '@@J/farlife.js?v=12312334'; import { readable, initRead, tapSign, nearSign } from '@@J/signread.js?v=12312334'; import { initSeasons } from '@@J/seasons.js?v=12312334'; import { initRides } from '@@J/rides.js?v=12312334'; import { initSkip } from '@@J/skip.js?v=12312334'; import { initBridgeLift } from '@@J/bridge_lift.js?v=12312334'; import { initTransit } from '@@J/transit.js?v=12312334'; import { initBusFolk } from '@@J/transit_bus.js?v=12312334'; import { setWheels } from '@@J/transit_cityhall.js?v=12312334'; import { initPlantbook } from '@@J/plantbook.js?v=12312334'; import { initQuests } from '@@J/quests.js?v=12312334'; import { buildEstate } from '@@J/estate.js?v=12312334'; import { initAtmosphere } from '@@J/atmosphere.js?v=12312334'; import { initAtlasMap } from '@@J/atlasmap.js?v=12312334'; import { DOORS } from '@@J/singapore.js?v=12312334'; import { OX, AREA } from '@@J/bvss_kit.js?v=12312334'; import { initLights, plantLamps } from '@@J/lights.js?v=12312334';
+import * as P from '@@J/props.js?v=01010834'; import * as Sch from '@@J/bvss.js?v=01010834'; import { initSolid, kept as solidKept } from '@@J/solid.js?v=01010834'; import walk, { initWalk, walkOut } from '@@J/walk.js?v=01010834'; import * as Kept from '@@J/kept.js?v=01010834'; import { buildCampus } from '@@J/campus.js?v=01010834';
+import { makePerson, umbrella, whenFigures, loadFigures, SETS as OUTFITS, PAL as TINTS } from '@@J/people.js?v=01010834'; import { initWeather } from '@@J/weather.js?v=01010834'; import { initWardrobe, fixAvatar, whoIs } from '@@J/wardrobe.js?v=01010834'; import { initPoints } from '@@J/points.js?v=01010834';
+import { schoolLife } from '@@J/bvss_life.js?v=01010834'; import { initLife, placeNpcs, dayFromClock } from '@@J/life.js?v=01010834'; import * as A from '@@J/audio.js?v=01010834';
+import { SKY, flyer, fly, skyOf } from '@@J/birds.js?v=01010834'; import { senseWater } from '@@J/music.js?v=01010834'; import { initDialogue, hash } from '@@J/dialogue.js?v=01010834'; import { initInclude, makeWith } from '@@J/include.js?v=01010834';
+import { initTraffic, roadScenes, kerb } from '@@J/traffic.js?v=01010834'; import { initTalkers } from '@@J/talkers.js?v=01010834'; import { initLoading } from '@@J/loading.js?v=01010834'; import { initInvite } from '@@J/invite.js?v=01010834'; import { initOccasion } from '@@J/occasion.js?v=01010834'; import * as Far from '@@J/farstage.js?v=01010834'; import { initFeedback } from '@@J/feedback.js?v=01010834'; import { initExplore } from '@@J/explore.js?v=01010834'; import { initMenu, makeSay, savedView } from '@@J/menu.js?v=01010834';
+import { bannerAt, showAlumnus } from '@@J/schoolbanners.js?v=01010834'; import { initIntro } from '@@J/intro.js?v=01010834'; import { initTap } from '@@J/tap.js?v=01010834'; import { initHelp } from '@@J/tap_help.js?v=01010834'; import { initInteriors } from '@@J/interiors.js?v=01010834'; import { initPlayground, playLife } from '@@J/playground.js?v=01010834'; import { initHome } from '@@J/home.js?v=01010834'; import { initFestInvite } from '@@J/festinvite.js?v=01010834'; import { initReadables } from '@@J/readables.js?v=01010834'; import { initWordTap } from '@@J/wordtap.js?v=01010834'; import { roundLinks, seasonNear } from '@@J/round_links.js?v=01010834'; import { initKeepSafe } from '@@J/keepsafe.js?v=01010834'; import { initThoughts } from '@@J/thoughts.js?v=01010834'; import { initJournal } from '@@J/journal.js?v=01010834'; import { initProfile } from '@@J/profile.js?v=01010834'; import { initClear } from '@@J/clearview.js?v=01010834'; import { indoors } from '@@J/indoors.js?v=01010834'; import { initLater } from '@@J/later.js?v=01010834'; import { bayLife } from '@@J/farlife.js?v=01010834'; import { readable, initRead, tapSign, nearSign } from '@@J/signread.js?v=01010834'; import { initSeasons } from '@@J/seasons.js?v=01010834'; import { initRides } from '@@J/rides.js?v=01010834'; import { initSkip } from '@@J/skip.js?v=01010834'; import { initBridgeLift } from '@@J/bridge_lift.js?v=01010834'; import { initTransit } from '@@J/transit.js?v=01010834'; import { initBusFolk } from '@@J/transit_bus.js?v=01010834'; import { setWheels } from '@@J/transit_cityhall.js?v=01010834'; import { initPlantbook } from '@@J/plantbook.js?v=01010834'; import { initQuests } from '@@J/quests.js?v=01010834'; import { buildEstate } from '@@J/estate.js?v=01010834'; import { initAtmosphere } from '@@J/atmosphere.js?v=01010834'; import { initAtlasMap } from '@@J/atlasmap.js?v=01010834'; import { DOORS } from '@@J/singapore.js?v=01010834'; import { OX, AREA } from '@@J/bvss_kit.js?v=01010834'; import { initLights, plantLamps } from '@@J/lights.js?v=01010834';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const Q = new URLSearchParams(location.search), view = savedView(), calm = view.calm ?? matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches || Q.has('touch'); if (touch) document.body.classList.add('touch');
 
@@ -22,7 +22,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, obj = v => 
 const BOOT = 'ta3d.boot', boots = (() => { try { const n = +localStorage.getItem(BOOT) || 0; localStorage.setItem(BOOT, n + 1); return n; } catch { return 0; } })(), SAFE = Q.has('safe') || boots >= 2; if (SAFE) S.pos = null; // the last starts never finished: begin at the usual place, with the lighter picture
 S.stream = 'G2'; // one open world for everybody: every topic is open and there is one version of the text
 
-const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=12312334').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
+const kept = {}, load = f => kept[f] ||= fetch('data/' + f + '?v=01010834').then(r => { if (!r.ok) throw Error(f); return r.json(); }); for (const f of ['voices.json', 'dialogue.json', 'relations.json']) load(f).catch(() => { }); // all asked for at once
 const fail = m => { $('#go').textContent = m; $('#go').disabled = true; setTimeout(again, 2500); };
 // the start card works while the world is still being painted: choose a level, change the look, press start; an early press is remembered
 let eager = false, parts = 0, ready = false, stuckT = 0; const PARTS = 74, painted = n => { parts += n; if (!eager || ready) return; $('#go').textContent = `正在加载 ${Math.min(99, Math.round(parts / PARTS * 100))}%`; clearTimeout(stuckT); stuckT = setTimeout(again, 25000); };
@@ -43,7 +43,7 @@ A.wakeUp(); A.whenOff(() => toast('声音关了', '可以在“菜单”里打�
 const TOPIC = {}; for (const t of index.topics) TOPIC[t.id] = { ...t, ...topics.topics.find(x => x.id === t.id) }; const REG = Object.fromEntries(index.regions.map(r => [r.id, r]));
 // level and unit of a topic for this student's course, e.g. 中一 单元四; `units` lists every course
 const doorText = L => { const m = new Map(); for (const [k, a, b] of L) m.set(a + ' ' + b, [...(m.get(a + ' ' + b) || []), k]); return m; }, tagOf = L => { const d = L.find(q => q[0] === S.atlas) || L[0]; return d ? d[1] + ' ' + d[2] : ''; }, unit = t => profile?.tag(t.doors) || '', units = t => { const u = unit(t); return u && '课文：' + u; }; let profile = null;
-let placeUnits = null; fetch('data/units.json?v=12312334').then(r => r.ok ? r.json() : null).then(d => placeUnits = d).catch(() => { }); const placeUnit = id => { if (!placeUnits || !id) return ''; for (const f in placeUnits) if (placeUnits[f]?.[id]) return profile?.tag(placeUnits[f][id]) || ''; return ''; };
+let placeUnits = null; fetch('data/units.json?v=01010834').then(r => r.ok ? r.json() : null).then(d => placeUnits = d).catch(() => { }); const placeUnit = id => { if (!placeUnits || !id) return ''; for (const f in placeUnits) if (placeUnits[f]?.[id]) return profile?.tag(placeUnits[f][id]) || ''; return ''; };
 S.atlas = '全部'; // one world and one map for everyone: no course buttons
 const mine = t => S.atlas === '全部' || t.doors.some(d => d[0] === S.atlas), bank = id => { const b = words[id] || {}; return b[S.stream]?.length >= 3 ? b[S.stream] : (S.stream === 'HCL' ? b.G3 || b.G2 : b.G2 || b.G3 || b.G1) || Object.values(b).find(x => x.length >= 3) || []; };
 
@@ -234,7 +234,7 @@ function light() { let i = 0; while (i < KEYS.length - 2 && day > KEYS[i + 1][0]
 
 const zctx = { steady: (...a) => steady(...a), load, note: say, scene, cam, renderer, pos, vel, W, P, S, save, npcs, makePerson, toast, open, close, sfx: A.sfx, say: A.say, hush: A.hush, puff, burst, tier, calm, touch, put, setMode: m => mode = m, getMode: () => mode, face: (a, b) => { yaw = a; camYaw = b; } };
 folk = initLife({ ...zctx, reach, rk, blocked, inside: (x, y, z) => { for (let h = 2.2; h < 5; h += .4) if (solid.inside(x, y + h, z)) return true; return false; }, canSpeak: A.canSpeak, away: () => !!zone() && zone() !== bvss && zone() !== farZ || !!travel?.active, need: id => id === 'chess' && !!deck?.need(), extra: h => [...deckLife(h), ...schoolLife(h, () => bvss?.level() ?? 0), ...roadScenes(h), ...bayLife(h), ...playLife(h, tier)], roads: () => roads }); const access = initInclude({ ...zctx, A, U, trip: id => { if (!farZ.needs(id)) return false; atlas.toTopic(id); return true; }, reach, rk, blocked, me: () => me, aim: id => aim(id), goal: () => goal(), orbs: () => orbs, near: () => near, act: () => act(), talking: () => mode === 'talk', inside: () => !!zone() || !!travel?.active || rides.kind === 'bus', riding: () => rides.active || brolly.visible, roads: () => roads }); zctx.access = access; const helper = initHelp({ S, save, A, access, touch, calm, getMode: () => mode, setMode: m => mode = m, toast }); zctx.say = helper.say; zctx.me = () => me; zctx.riding = () => rides.active;
-estate.attach(zctx); initRead({ scene, clear: (o, r, d) => { if (zone() || travel.active) return true; for (let t = 3; t < d - .8; t += .25) if (solid.inside(o.x + r.x * t, o.y + r.y * t, o.z + r.z * t, .05)) return false; return true; }, open, say: (...a) => zctx.say(...a), canSpeak: A.canSpeak, sfx: A.sfx, full: (...a) => readables.take(...a) }); const plantbook = initPlantbook(zctx), interiors = initInteriors(zctx), later = initLater({ loading: (...a) => loading(...a), say }), city = later.place('./city.js', () => import('@@J/city.js?v=12312334'), m => m.initCity(zctx)), chapter3 = later.place('./chapter3.js', () => import('@@J/chapter3.js?v=12312334'), m => m.initChapter3({ ...zctx, far: () => farZ })), heritage = later.place('./heritage.js', () => import('@@J/heritage.js?v=12312334'), m => m.initHeritage(zctx)), ubin = later.place('./ubin.js', () => import('@@J/ubin.js?v=12312334'), m => m.initUbin(zctx)), abroad = later.place('./abroad.js', () => import('@@J/abroad.js?v=12312334'), m => m.initAbroad(zctx)), bvss = Sch.initBvss({ ...zctx, canSpeak: A.canSpeak, land, me: () => me, folkBodies: r => folk.bodies(r) }), farZ = Far.initFar({ ...zctx, street: id => { mode = 'play'; chapter3.enter(id); }, questDone: id => { try { return !!quests.stamped(id); } catch { return false; } }, guest: () => chapter3, hemi, sun, land, LM, loading: () => loading, chat: n => chat(n), arrived: id => { hint = id; invite.topic(id); }, go: id => atlas.go(id), readables: () => { try { return readables; } catch { return null; } } }), ZONES = [interiors, city, chapter3, heritage, ubin, abroad, farZ, bvss], zone = () => ZONES.find(z => z.active) || null;
+estate.attach(zctx); initRead({ scene, clear: (o, r, d) => { if (zone() || travel.active) return true; for (let t = 3; t < d - .8; t += .25) if (solid.inside(o.x + r.x * t, o.y + r.y * t, o.z + r.z * t, .05)) return false; return true; }, open, say: (...a) => zctx.say(...a), canSpeak: A.canSpeak, sfx: A.sfx, full: (...a) => readables.take(...a) }); const plantbook = initPlantbook(zctx), interiors = initInteriors(zctx), later = initLater({ loading: (...a) => loading(...a), say }), city = later.place('./city.js', () => import('@@J/city.js?v=01010834'), m => m.initCity(zctx)), chapter3 = later.place('./chapter3.js', () => import('@@J/chapter3.js?v=01010834'), m => m.initChapter3({ ...zctx, far: () => farZ })), heritage = later.place('./heritage.js', () => import('@@J/heritage.js?v=01010834'), m => m.initHeritage(zctx)), ubin = later.place('./ubin.js', () => import('@@J/ubin.js?v=01010834'), m => m.initUbin(zctx)), abroad = later.place('./abroad.js', () => import('@@J/abroad.js?v=01010834'), m => m.initAbroad(zctx)), bvss = Sch.initBvss({ ...zctx, canSpeak: A.canSpeak, land, me: () => me, folkBodies: r => folk.bodies(r) }), farZ = Far.initFar({ ...zctx, street: id => { mode = 'play'; chapter3.enter(id); }, questDone: id => { try { return !!quests.stamped(id); } catch { return false; } }, guest: () => chapter3, hemi, sun, land, LM, loading: () => loading, chat: n => chat(n), arrived: id => { hint = id; invite.topic(id); }, go: id => atlas.go(id), readables: () => { try { return readables; } catch { return null; } } }), ZONES = [interiors, city, chapter3, heritage, ubin, abroad, farZ, bvss], zone = () => ZONES.find(z => z.active) || null;
 const bridge = initBridgeLift({ ...zctx, me: () => me, rides: () => rides, away: () => !!zone() || !!travel?.active || rides.kind === 'bus', still: () => { walkTo = null; } });
 const rides = initRides({ ...zctx, roads: () => roads, bridge, me: () => me, fast: () => !!keys.ShiftLeft, indoors: () => !!zone(), held: () => playground.active, free: (x, z) => bridge.around(x, z) || !walk.stops(x, z, W.floorAt(x, z, pos.y), .42) });
 const playground = initPlayground({ ...zctx, voice: A.say, me: () => me, rides: () => rides, turn: a => yaw = a, view: (y, p, k) => { if (time - lastDrag > 1) { camYaw += Math.atan2(Math.sin(y - camYaw), Math.cos(y - camYaw)) * k; camPitch += (p - camPitch) * k; } }, away: () => !!zone() || travel.active });
@@ -243,8 +243,8 @@ const seasons = initSeasons({ ...zctx, sky, sun, hemi, reach, rk, blocked: (x, z
 const explore = initExplore({ scene, cam, pos, vel, W, reach, rk, blocked, npcs, aim: id => aim(id), goal: () => goal(), mode: () => mode, toast, sfx: A.sfx, puff, burst, tier, calm });
 const atmosphere = initAtmosphere({ scene, cam, renderer, W, U, tier, calm }), lights = initLights({ scene, cam, tier, calm, sky, sun, hemi });
 travel = initTravel({ scene, cam, renderer, pos, vel, W, P, S, npcs, makePerson, toast, open, close, sfx: A.sfx, say: access.say, hush: A.hush, canSpeak: A.canSpeak, puff, burst, tier, calm, touch, put, me: () => me, face: y => { camYaw = y; yaw = y + Math.PI; }, setMode: m => mode = m, getMode: () => mode });
-const journeys = later.place('./journeys.js', () => import('@@J/journeys.js?v=12312334'), m => m.initJourneys({ canRide: (n, id) => transit.canRide(n, id), ...zctx, pickFrom: id => atlas.port(id), canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), travel, abroad, ride: () => rides.kind, turn: a => yaw = a, zoom: () => camDist / 9.5, mods: () => ({ city, chapter3, heritage, ubin, far: farZ, interiors, hawker, transit, home, dragonboat, zoo }) }), () => later.part('./abroad.js')); ZONES.unshift(journeys); const hawker = later.place('./hawker.js', () => import('@@J/hawker.js?v=12312334'), m => m.initHawker({ ...zctx, A, me: () => me, ride: () => rides.kind, radius: () => rides.radius, day: () => day, hawkerDoor: [24, 45.6], outside: () => !zone() && !travel.active })); ZONES.unshift(hawker); const dragonboat = later.place('./dragonboat.js', () => import('@@J/dragonboat.js?v=12312334'), m => m.initDragonBoat({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(dragonboat);
-const zoo = later.place('./zoo.js', () => import('@@J/zoo.js?v=12312334'), m => m.initZoo({ ...zctx, found: k => daily?.found(k), me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(zoo); const cablecar = later.place('./cablecar.js', () => import('@@J/cablecar.js?v=12312334'), m => m.initCableCar({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap(), chapter3: () => chapter3 })); ZONES.unshift(cablecar); const transit = initTransit({ ...zctx, me: () => me, wheels: () => rides.kind, say: A.say }); ZONES.unshift(transit); city.rideTo = transit.rideTo; setWheels(() => /^chair$/.test(rides.kind || '')); const busFolk = initBusFolk({ ...zctx, bus: rides.test.bus, transit }); // the MRT ride and the people on bus 18
+const journeys = later.place('./journeys.js', () => import('@@J/journeys.js?v=01010834'), m => m.initJourneys({ canRide: (n, id) => transit.canRide(n, id), ...zctx, pickFrom: id => atlas.port(id), canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), travel, abroad, ride: () => rides.kind, turn: a => yaw = a, zoom: () => camDist / 9.5, mods: () => ({ city, chapter3, heritage, ubin, far: farZ, interiors, hawker, transit, home, dragonboat, zoo }) }), () => later.part('./abroad.js')); ZONES.unshift(journeys); const hawker = later.place('./hawker.js', () => import('@@J/hawker.js?v=01010834'), m => m.initHawker({ ...zctx, A, me: () => me, ride: () => rides.kind, radius: () => rides.radius, day: () => day, hawkerDoor: [24, 45.6], outside: () => !zone() && !travel.active })); ZONES.unshift(hawker); const dragonboat = later.place('./dragonboat.js', () => import('@@J/dragonboat.js?v=01010834'), m => m.initDragonBoat({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(dragonboat);
+const zoo = later.place('./zoo.js', () => import('@@J/zoo.js?v=01010834'), m => m.initZoo({ ...zctx, found: k => daily?.found(k), me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap() })); ZONES.unshift(zoo); const cablecar = later.place('./cablecar.js', () => import('@@J/cablecar.js?v=01010834'), m => m.initCableCar({ ...zctx, me: () => me, ride: () => rides.kind, journal: () => journal, snap: () => snap(), chapter3: () => chapter3 })); ZONES.unshift(cablecar); const transit = initTransit({ ...zctx, me: () => me, wheels: () => rides.kind, say: A.say }); ZONES.unshift(transit); city.rideTo = transit.rideTo; setWheels(() => /^chair$/.test(rides.kind || '')); const busFolk = initBusFolk({ ...zctx, bus: rides.test.bus, transit }); // the MRT ride and the people on bus 18
 let opening = null; const home = initHome({ ...zctx, me: () => wardrobe?.avatar || S.avatar || {}, opening: () => opening, offer: id => thoughts.offer(id), say: A.say, day: () => day, season: () => seasons.current(), did: () => ({ topic: Object.keys(S.done).map(k => TOPIC[k]?.name), quest: (quests._?.Q?.quests || []).filter(q => quests._.D?.stamps?.[q.id]).map(q => q.zh), trip: (travel.places || []).filter(p => travel.stamps().includes(p.id)).map(p => p.city) }) }); ZONES.unshift(home); const festinvite = initFestInvite({ ...zctx, me: () => me, rides: () => rides, bare, seasons: () => seasons, home: () => home, invite: () => invite, journal: () => journal, snap: (...a) => snap(...a), goHome: () => goHome(), away: () => !!zone() || !!travel.active }); ZONES.unshift(festinvite); seasons.link(festinvite); // neighbours who ask the student over for a festival
 const talkers = initTalkers({ scene, cam, pos, calm, people: () => tapper?.people() || [] });
 initWordTap({ load, canSpeak: () => A.canSpeak() && A.voiceOn() && !A.muted(), speak: w => zctx.say(w), aids: () => { try { return JSON.parse(localStorage.getItem('topicatlas3d.aids.v1')) || {}; } catch { return {}; } } }); // tap a word in a mission: word card, never whole sentences
@@ -263,6 +263,7 @@ let lift = 0, liftTo = 0, liftT = 0, propT = 1, propKey = ''; const Z0 = () => z
 const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 62 : 48; cam.updateProjectionMatrix(); pts.material.uniforms.h.value = h * renderer.getPixelRatio() * 1.1; }; addEventListener('resize', size); size();
 const aim = id => quests.aim(id) || (farZ.needs(id) ? Far.STATION : bvss.aim(id) || W.SPOT[id]); // the school's topics are reached through its gate
 let easy = 0; const EASY = 'topicatlas3d.easy.v1'; try { const v = localStorage.getItem(EASY); easy = v !== null ? Math.max(0, Math.min(240, +v || 0)) : S.pos || Object.keys(S.heard).length ? 0 : 240; } catch { /* as before */ } const settle = n => { if (easy <= 0 || opening?.on) return; const was = easy; easy = Math.max(0, easy - n); if (Math.floor(was / 5) !== Math.floor(easy / 5) || !easy) try { localStorage.setItem(EASY, easy.toFixed(0)); } catch { /* this visit only */ } };
+const keepsafe = initKeepSafe({ quests, S, menu: () => menu, sfx: A.sfx, getMode: () => mode, busy: () => !!(opening?.on || quests.active || daily?.on || rides.active || transit.active || travel.active || zone() || walkTo || menu?.isOpen || !$('#toast').hidden && $('#toast').classList.contains('on') || document.querySelector('#panel:not([hidden]),#learn:not([hidden]),#intro,#cover:not([hidden]),#think:not([hidden])')) });
 const thoughts = initThoughts({ ...zctx, say: A.say, sounding: () => A.sounding(), key: t => `me-${whoIs(S.avatar)}-${hash(t)}`, quests, busy: () => easy > 0 || playground.active || !$('#toast').hidden && $('#toast').classList.contains('on') || !!near && near.kind === 'cloze' });
 const goal = () => { const qg = quests.goal(); if (qg || qg === '') return qg; /* '' = a question whose next clue is not in this world */ if (hint && !S.done[hint]) return hint; let b = null, d = 1e9; for (const id in W.SPOT) if (!S.done[id] && mine(TOPIC[id])) { const q = aim(id), e = Math.hypot(q[0] - pos.x, q[1] - pos.z) + (q === W.SPOT[id] ? 0 : 25); if (e < d) { d = e; b = id; } } return b; };
 let unitWas = null; const showUnit = () => { const u = ''; if (u !== unitWas) $('#punit').textContent = unitWas = u; };
@@ -304,7 +305,7 @@ function step(dt) {
   lift += (liftTo - lift) * (1 - Math.exp(-dt * 5)); if (lift > 1) cam.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight); else if (cam.view?.enabled) cam.clearViewOffset();
   me.root.visible = !(eyes && !tk); if (eyes && !tk) { cam.position.set(pos.x, pos.y + 1.75, pos.z); const cp = Math.cos(camPitch); cam.lookAt(pos.x - Math.sin(camYaw) * cp, pos.y + 1.75 - Math.sin(camPitch), pos.z - Math.cos(camYaw) * cp); }
   W.treadGrass(dt, pos, !calm); U.focus.value.copy(pos); U.eye.value.copy(cam.position); sky.mesh.position.copy(cam.position); sun.position.copy(pos).addScaledVector(sunDir, 53); sun.target.position.copy(pos);
-  if (easy > 0 && mode === 'play' && S.intro && !document.querySelector('#learn:not([hidden])')) settle(quests.active || daily?.on ? 240 : dt); life(dt, tk); folk.update(dt, time); drill?.update(dt); deck?.update(dt); opening?.update(dt); if (!!home.active !== !!atHome) { atHome = home.active; dress(); } weather?.update(dt); if (!zone() && !travel.active) explore.update(dt, time); interiors.update(dt, time); city.update(dt, time); chapter3.update(dt, time); heritage.update(dt, time); ubin.update(dt, time); abroad.update(dt, time); bvss.update(dt, time); farZ.update(dt, time); if (!zone()) { plantbook.update(dt, time); estate.update(dt, time, pos); } U.day.value = day; { const out = !zone() && !travel.active; seasons.root.visible = out; seasons.update(dt, time); atmosphere.root.visible = lights.root.visible = out; lights.update(dt, out); if (out) atmosphere.update(dt, time, pos); } travel.update(dt, time); occasion?.update(dt); if (sleepy === 3 && (occasion?.at || zone())) { sleepy = 0; dress(); } /* already in uniform on the way to school */ roads.update(dt, time); if (!zone()) questScene.update(dt); rides.update(dt, time); if (!Z0() || hawker.active) hawker.update(dt, time); playground.update(dt, time); bridge.late(); journeys.update(dt, time); dragonboat.update(dt, time); zoo.update(dt, time); cablecar.update(dt, time); transit.update(dt, time); home.update(dt, time); festinvite.update(dt, time); quests.update(dt, time); readables.update(dt, time); thoughts.update(dt, time); tapper?.update(dt, time); talkers.update(dt, time, mode === 'play' && !eyes, !!tapper?.guiding); access.update(dt, time); acts?.update(dt, time); skipper?.update(dt); { const tv = travel.near(); if (tv) { $('#act').textContent = tv.label; $('#act').classList.add('on'); } else if (travel.active) $('#act').classList.remove('on'); } cutscene?.update(dt); daily?.update(dt, time);
+  if (easy > 0 && mode === 'play' && S.intro && !document.querySelector('#learn:not([hidden])')) settle(quests.active || daily?.on ? 240 : dt); life(dt, tk); folk.update(dt, time); keepsafe.update(dt); drill?.update(dt); deck?.update(dt); opening?.update(dt); if (!!home.active !== !!atHome) { atHome = home.active; dress(); } weather?.update(dt); if (!zone() && !travel.active) explore.update(dt, time); interiors.update(dt, time); city.update(dt, time); chapter3.update(dt, time); heritage.update(dt, time); ubin.update(dt, time); abroad.update(dt, time); bvss.update(dt, time); farZ.update(dt, time); if (!zone()) { plantbook.update(dt, time); estate.update(dt, time, pos); } U.day.value = day; { const out = !zone() && !travel.active; seasons.root.visible = out; seasons.update(dt, time); atmosphere.root.visible = lights.root.visible = out; lights.update(dt, out); if (out) atmosphere.update(dt, time, pos); } travel.update(dt, time); occasion?.update(dt); if (sleepy === 3 && (occasion?.at || zone())) { sleepy = 0; dress(); } /* already in uniform on the way to school */ roads.update(dt, time); if (!zone()) questScene.update(dt); rides.update(dt, time); if (!Z0() || hawker.active) hawker.update(dt, time); playground.update(dt, time); bridge.late(); journeys.update(dt, time); dragonboat.update(dt, time); zoo.update(dt, time); cablecar.update(dt, time); transit.update(dt, time); home.update(dt, time); festinvite.update(dt, time); quests.update(dt, time); readables.update(dt, time); thoughts.update(dt, time); tapper?.update(dt, time); talkers.update(dt, time, mode === 'play' && !eyes, !!tapper?.guiding); access.update(dt, time); acts?.update(dt, time); skipper?.update(dt); { const tv = travel.near(); if (tv) { $('#act').textContent = tv.label; $('#act').classList.add('on'); } else if (travel.active) $('#act').classList.remove('on'); } cutscene?.update(dt); daily?.update(dt, time);
 }
 const look = new T.Vector3();
 function life(dt, tk) {
@@ -378,7 +379,7 @@ const seg = (id, get, set) => { const L = [...$(id).children]; const f = () => L
 if (!past?.ground) { let p = await painting; if (!p || !W.sameHeights(p)) { await W.buildTextures(rest); p = W.landOut(); } W.picturesIn(p); colour(); if (keeping) { Object.assign(keeping, p); setTimeout(() => Kept.keep(KEEP, keeping).then(ok => window.__kept = ok), 9000); } }
 try { await Promise.race([renderer.compileAsync(scene, cam), new Promise(r => setTimeout(r, 1500))]); } catch { } // colours are mixed in the background, so the first picture does not freeze the card
 renderer.setAnimationLoop(loop); await new Promise(r => setTimeout(r, 30)); if (document.activeElement === document.body) $('#go').focus({ preventScroll: true }); window.__parts = parts; ready = true; clearTimeout(stuckT); $('#go').textContent = S.pos || Object.keys(S.heard).length ? '接着玩' : '出发'; try { localStorage.removeItem(BOOT); } catch { } $('#go').disabled = false; const enter = $('#go').onclick = () => { if (eager) setTimeout(A.start, 1200); /* the first touch starts it sooner; here the picture comes first */ else A.start(); A.sfx.get(); window.__look?.dispose(); $('#intro').remove(); $('#hud').hidden = false; mode = 'play'; { const f = W.floorAt(pos.x, pos.z, 99); if (!zone() && f > pos.y + .2 && f < pos.y + 3) put(pos.x, pos.z); } /* saved on steps or a platform that was built after the spot was found again */ save(); navigator.storage?.persist?.().catch(() => { }); if (opening.on) opening.begin(); else if (!S.tipTalk) { S.tipTalk = 1; setTimeout(() => say('step', '头上有对话泡泡的人，可以聊天', '走近一点，再按“聊天”。'), 5200); } if (Q.has('zone')) later.need(() => feedback.arrive()); else feedback.arrive(); }; if (eager) enter();
-const actsIn = import('@@J/acts.js?v=12312334').catch(() => new Promise(r => setTimeout(r, 1500)).then(() => import('@@J/acts.js?v=12312334'))).catch(e => { console.warn('acts', e); return null; }), clipsIn = load('voices.json').then(d => A.setClips(d.clips, d.story)).catch(() => { });
+const actsIn = import('@@J/acts.js?v=01010834').catch(() => new Promise(r => setTimeout(r, 1500)).then(() => import('@@J/acts.js?v=01010834'))).catch(e => { console.warn('acts', e); return null; }), clipsIn = load('voices.json').then(d => A.setClips(d.clips, d.story)).catch(() => { });
 const lineKey = t => `me-${whoIs(S.avatar)}-${hash(t)}`; A.setFind(t => { const h = hash(t); return A.inStory(h) && (A.hasClip('po-' + h) ? 'po-' + h : lineKey(t)); }); /* only the recorded story lines; everybody else keeps their own voice */ acts = (await actsIn)?.initActs({ scene, cam, pos, W, A, npcs, renderer, folk, rides, solid, arm: (l, y, p, D) => bvss.active ? bvss.arm(l, y, p, D, 1, true) : zone() || travel.active ? [D, p] : solid.arm(l, y, p, D, 1, true), blocked, reach, rk, puff, tier, calm, makePerson, me: () => me, key: lineKey, saying: () => dialogue?.mine || skipper?.speaking }); skipper = initSkip({ A, dialogue: () => dialogue, acts: () => acts, me: () => me, calm, key: lineKey });
 { const [dd, rr, cc, gg, ss] = await Promise.all([...['dialogue.json', 'relations.json', 'care.json', 'greetings.json', 'smalltalk.json'].map(f => load(f).catch(() => null)), clipsIn]), FEST = /^(pongal|chuxi|cny|yuanxiao|hariraya|haji|duanwu|national|zhongqiu|deepavali|dongzhi|christmas)$/; if (dd && rr) dialogue = initDialogue({ unitOf: () => '', data: dd, relations: rr, care: cc, greetings: gg, me: () => 'one', world: () => { // what people may notice and mention; everything here is already on this device
     const night = U.night.value > .5, h = new Date().getHours(), sn = seasons.current(), rain = !!weather?.raining, Q0 = quests._?.Q?.quests || [], done = quests._?.D?.stamps || {}, q = Q0.find(x => x.id === quests.active), av = S.avatar || {}; let tv = {}; try { tv = JSON.parse(localStorage.getItem('topicatlas3d.travel.v1') || '{}').stamps || {}; } catch { }
@@ -394,13 +395,13 @@ function unjam() { jam.t = jam.d = 0; const x = pos.x, z = pos.z, y = pos.y, Q0 
 function freeMe() { const x = pos.x, z = pos.z, y = pos.y, why = sealed(x, z, y) ? 'wall' : pocket(x, z, y) ? 'pocket' : ''; if (!why) return false; const Q0 = zone(), q = walk.nearest(x, z, (X, Z) => { const f = stepTo(X, Z, y); return f !== null && f !== undefined && (Q0 || reach.has(rk(Math.round(X * 2) / 2, Math.round(Z * 2) / 2))) && !pocket(X, Z, f); }, 14); if (!q) return false; freed.push([why, +x.toFixed(1), +z.toFixed(1), +q[0].toFixed(1), +q[1].toFixed(1)]); pos.x = q[0]; pos.z = q[1]; vel.set(0, 0, 0); walkTo = null; return true; }
 window.__atlas = { get weather() { return weather; }, get occasion() { return occasion; }, schoolDay: () => { occasion.quiet(); sleepy = 3; dress(); }, get daily() { return daily; }, get drill() { return drill; }, festinvite, intro, hawker, dragonboat, cablecar, zoo, playground, get tapper() { return tapper; }, later, roads, folkIn: access.folk, pocket, freeMe, freed, far: farZ, transit, acts, skipper, A, invite, loading, atlasmap: atlas, walk, wayTo, stepTo, byHand, trim, tapGo, get walking() { return walkTo; }, zone, home, journeys, bvss, reachBvss: Sch, estate, quests, get dialogue() { return dialogue; }, access, feedback, solid, menu, say, lights, folk, abroad, chapter3, heritage, ubin, seasons, rides, bridge, city, points, plantbook, travel, interiors, wardrobe, get me() { return me; }, get opening() { return opening; }, get atlas() { return atlas; }, atmosphere, explore, progress, S, pos, put, npcs, orbs: () => orbs, step, render: () => renderer.render(scene, cam), info: renderer.info, camObj: cam, bloom, chat, chatNext, cloze, readables, thoughts, journal, album, map, blocked, reach, rk, act, W, P, TOPIC, scrolls, cam: (y, p, d) => { camYaw = y; camPitch = p ?? camPitch; camDist = d ?? camDist; camPos.set(0, 0, 0); }, day: d => day = d, get mode() { return mode; }, get near() { return near; }, spotNear, size, renderer, scene, U };
 
-//@@FILE wardrobe.js?v=12312334
+//@@FILE wardrobe.js?v=01010834
 // 衣柜: choose an appearance on a live figure. mountPreview() is the small stage on the start card, initWardrobe() the full screen.
 // Needs only core.js and people.js, so the start card can show it before the world is drawn. One extra WebGL context, freed when nothing shows it.
 // Saved with the game: S.avatar, three outfits in S.outfits, found items in S.unlocked. Exchanged items and 墨宝 are in points.js.
-import { T, U, Paint, soft, clamp, lerp } from '@@J/core.js?v=12312334';
-import * as P from '@@J/people.js?v=12312334';
-import { initPoints } from '@@J/points.js?v=12312334'; import { EYE_N, BROW_N } from '@@J/face2.js?v=12312334'; import { YUNFAN_MODEL, YUNFAN as FACES } from '@@J/yunfan.js?v=12312334'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from '@@J/include.js?v=12312334'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from '@@J/dresscode.js?v=12312334';
+import { T, U, Paint, soft, clamp, lerp } from '@@J/core.js?v=01010834';
+import * as P from '@@J/people.js?v=01010834';
+import { initPoints } from '@@J/points.js?v=01010834'; import { EYE_N, BROW_N } from '@@J/face2.js?v=01010834'; import { YUNFAN_MODEL, YUNFAN as FACES } from '@@J/yunfan.js?v=01010834'; import { AID_OPT, AID_COLOURS, myAids, makeWith as person } from '@@J/include.js?v=01010834'; import { itemOk, bottomsFor, bottomFor, allowed, casual, whole, dyed, fix, HAIR_OK, schoolHair, HIDDEN, hidden, nearest } from '@@J/dresscode.js?v=01010834';
 const { OPT: OPT0, PAL: PAL0 } = P, PAL = { ...PAL0, aid: AID_COLOURS.map(c => c[1]) }, isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /* ---------- what can be worn: ids come from OPT, names and prices from the item list in people.js ---------- */
@@ -518,7 +519,7 @@ export function initWardrobe(ctx) {
     settle(); if (snap() === b) return bar(); undo.push({ b }); if (undo.length > 40) undo.shift(); if (!tries) save?.(); view.build(react || ['wave', 'happy', 'happy'][cheer++ % 3]); if (cheer % 4 === 1 && !tries) bubble(CHEER[(cheer >> 2) % CHEER.length]); marks(); bar(); }
   function marks() { const a = worn(), G = same(garb(a)); $$('[data-k]').forEach(b => { const on = String(a[b.dataset.k]) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $$('[data-set]').forEach(b => { const w = setFor(b.dataset.set, who()), on = Object.keys(w).every(k => a[k] === w[k]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $$('[data-fit]').forEach(b => { const f = S.outfits[b.dataset.fit], on = !!f && same(garb(f)) === G; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('.wd-undo').disabled = !undo.length; tag(); }
   /* ---------- the shop tag: what is this outfit, who often wears it, when ---------- */
-  let TAGS = null; const loadTags = () => TAGS || fetch('data/weartags.json?v=12312334').then(r => r.json()).then(d => { TAGS = d.tags; if (host) tag(); }).catch(() => { });
+  let TAGS = null; const loadTags = () => TAGS || fetch('data/weartags.json?v=01010834').then(r => r.json()).then(d => { TAGS = d.tags; if (host) tag(); }).catch(() => { });
   function tag() { const o = worn().outfit, c = TAGS?.[o], b = $('.wd-tag'); if (!b) return; b.hidden = !c; if (c) b.querySelector('b').textContent = c.zh.replace(/（.*/, ''); if (!c || b.dataset.o !== o) $('.wd-card')?.remove(); b.dataset.o = o; }
   function readTag() { const c = TAGS?.[worn().outfit]; if (!c || $('.wd-card')) return $('.wd-card')?.remove(); tap(); const d = document.createElement('div'), T = [c.who, c.when, c.fun].filter(Boolean), talk = ctx.say && (!ctx.canSpeak || ctx.canSpeak()); d.className = 'wd-card'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', c.zh);
     d.innerHTML = `<h3>${c.zh}</h3><dl><dt>谁常穿</dt><dd>${c.who}</dd><dt>什么时候穿</dt><dd>${c.when}</dd>${c.fun ? `<dt>你知道吗</dt><dd>${c.fun}</dd>` : ''}</dl><div>${talk ? '<button type="button" class="wd-hear">听一听</button>' : ''}<button type="button" class="wd-ok">知道了</button></div>`; $('.wd-stage').parentNode.append(d);
@@ -607,9 +608,9 @@ export function mountPreview(el, ctx = {}) {
   return { wardrobe, dispose, refresh: () => { if (!gone && cur === view) view.build(); }, attach(c) { sounds = c.sfx || sounds; wardrobe.bind(c); return wardrobe; } };
 }
 
-//@@FILE carry.js?v=12312334
+//@@FILE carry.js?v=01010834
 // Opening a personal link (…/world/#go=CODE) puts that progress on this device before the game starts. The code after # never leaves the browser.
-import { openSave, join } from '@@J/menu.js?v=12312334';
+import { openSave, join } from '@@J/menu.js?v=01010834';
 const MAIN = 'topicatlas3d.v2', read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 export function carry(hash = location.hash) {
   const m = /^#go=(.+)$/.exec(hash); if (!m) return ''; let code = m[1]; try { code = decodeURIComponent(code); } catch { } const got = openSave(code); let ok = 'bad';
@@ -618,17 +619,17 @@ export function carry(hash = location.hash) {
 }
 window.__carried = carry(); addEventListener('hashchange', () => { if (/^#go=/.test(location.hash) && carry() === 'ok') { Storage.prototype.setItem = () => { }; location.reload(); } });
 
-//@@FILE coo.js?v=12312334
+//@@FILE coo.js?v=01010834
 // The koel's call as it sounds: 呜呜呜, first middle-sized, then big, then small. Only what is shown changes; the text itself stays the same for reading aloud.
 export function coo(el) {
   if (!el || !el.textContent.includes('呜呜呜')) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (w.currentNode.data.includes('呜呜呜') && !w.currentNode.parentElement.closest('.coo')) L.push(w.currentNode);
   for (const n of L) { const f = document.createDocumentFragment(); n.data.split('呜呜呜').forEach((t, i) => { if (i) { const s = document.createElement('span'); s.className = 'coo'; s.innerHTML = '<i>呜</i><i>呜</i><i>呜</i>'; f.append(s); } f.append(t); }); n.replaceWith(f); }
 }
 
-//@@FILE drill.js?v=12312334
+//@@FILE drill.js?v=01010834
 // 郑爷爷去哪儿了？ (data/quests.json, music): 朵朵 and her pink water bottle, and two short films: that evening at the pavilion, and Tuesday morning at the exercise corner.
-import { T, Paint, MAT } from '@@J/core.js?v=12312334';
-import { makePerson } from '@@J/people.js?v=12312334'; import { strike } from '@@J/life.js?v=12312334';
+import { T, Paint, MAT } from '@@J/core.js?v=01010834';
+import { makePerson } from '@@J/people.js?v=01010834'; import { strike } from '@@J/life.js?v=01010834';
 const { sin, cos, PI, min } = Math, LEAD = [-55.9, 57.1], PINK = '#ee8fae', HOME = [-87.35, 4.55, -.9], KID = { name: '朵朵', g: 'c', fem: true, avatar: { hair: 'pigs', hairC: '#4a3630', outfit: 'tee', topC: '#f4cf7d', bottom: 'shorts', lowC: '#4f86b8', shoes: 'sneaker', shoeC: '#fffaf0', socks: 'ankle', sockC: 0, bag: 'none', glasses: 'none', hold: 'none', watch: 'none', skin: 1 } };
 export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, morning, me, getMode, knock }) {
   const floor = (x, z) => W.groundAt(x, z); // the paving itself, never the roof above it
@@ -704,10 +705,10 @@ export function initDrill({ scene, npcs, pos, W, away, quests, visible, reel, mo
   return { update, hear, quiet, film, folk, get on() { return cast.length > 0; } };
 }
 
-//@@FILE deck.js?v=12312334
+//@@FILE deck.js?v=01010834
 // Under block 108: a long table and a round table for 为什么喜欢“圆”？ (data/quests.json, round). The bay right of the lift is free at every hour.
 // It also tells js/quests.js where the people of that question stand, in the shape { on, at, who, go } of js/round_links.js.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, G, Paint, MAT } from '@@J/core.js?v=01010834';
 export const LONG = [-86.3, -28], ROUND = [-83.2, -28], CHESS = [-96.8, -27.6], MID = [-84.7, -28];
 const TOP = .74, lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), SEAT = '#e2604d';
 const WHO = { aunt: ['林阿姨', -84.75, -29.55, .25], rav: ['拉维叔叔', -84.15, -26.6, 1.57], wei: ['伟强叔叔', -82.25, -26.6, -1.57] };
@@ -745,9 +746,9 @@ export function initDeck({ scene, pos, W, away, walkTo, home, back, folk, quests
   return { update, link, scene: s => { forced = s; if (s === 'carry') k = 0; }, place: n => { put[n] = 1; }, get phase() { return phase; }, need: () => { const s = quests?.()?.begun('round') && quests().state('round'); return !!s && s.on === 'round' && !!s.ev.a && !s.ev.c; }, at };
 }
 
-//@@FILE questscene.js?v=12312334
+//@@FILE questscene.js?v=01010834
 // what a quest asks the student to look at must really be there. Shown one way while the quest is open, another way after it: chess pieces (lost), the chilli bed (garden)
-import { T, Paint, G, MAT } from '@@J/core.js?v=12312334'; import { SPOT, groundAt } from '@@J/world.js?v=12312334';
+import { T, Paint, G, MAT } from '@@J/core.js?v=01010834'; import { SPOT, groundAt } from '@@J/world.js?v=01010834';
 const { cos, sin } = Math;
 export function initQuestScene({ scene, done }) {
   const L = [], add = (topic, id, build) => { const [x, z] = SPOT[topic], g = new T.Group(), v = [new T.Group(), new T.Group()]; g.position.set(x, groundAt(x, z) - .02, z); v.forEach((w, i) => { const p = new Paint(), f = new Paint(); build(p, f, !!i); if (p.p.length) w.add(p.mesh(MAT.solid, true)); if (f.p.length) w.add(f.mesh(MAT.leaf, true)); g.add(w); }); scene.add(g); L.push({ id, v }); };
@@ -760,10 +761,10 @@ export function initQuestScene({ scene, done }) {
   let t = 9; const api = { update(dt) { if ((t += dt) < .7) return; t = 0; for (const q of L) { const ok = !!done(q.id); q.v[0].visible = !ok; q.v[1].visible = ok; } }, refresh() { t = 9; } }; api.update(1); return api;
 }
 
-//@@FILE cutscene.js?v=12312334
+//@@FILE cutscene.js?v=01010834
 // short directed scenes, for a question that begins with something 云帆 sees. The words are in data/quests.json ("scene" of a quest), the camera is here.
 // Rules: about 20 seconds; only what is really there, or a memory in a cloud; it ends on the question, never on an answer; 跳过 is always there; every line can be tapped forward; it plays once.
-import { T, U, G, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, U, G, Paint, MAT } from '@@J/core.js?v=01010834';
 const { hypot, atan2, max, min, floor } = Math, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 // small sets for things 云帆 remembers. They are modelled like everything else in the game (never painted pictures), about ten times life size so that small round shapes stay smooth
 const { cos, sin, PI } = Math, ring = (a, b) => new T.TorusGeometry(a, b, 12, 72).toNonIndexed(), SETS = {
@@ -822,10 +823,10 @@ export function initCutscene({ scene, cam, sky, pos, W, me, turn, still, setMode
   return { update, play, reel, get on() { return !!(S || R); }, ready: q => { const st = STAGE[q.scene?.stage]; return !!st && st.on(env); }, test: { STAGE, show, get i() { return i; } } };
 }
 
-//@@FILE daily.js?v=12312334
+//@@FILE daily.js?v=01010834
 // 今日任务: a letter that opens the day. Three questions to choose from, ★ ★★ ★★★ (how many pieces must be joined, not how "good" a student is).
 // ★★ and ★★★ are inquiries of 任务本 (js/quests.js). ★ ones are played here: one or two clues in one place, about three minutes. Words: data/daily.json (待审).
-import { T, G, Paint, MAT } from '@@J/core.js?v=12312334'; import { readable } from '@@J/signread.js?v=12312334'; import { sign, aids } from '@@J/skip.js?v=12312334'; import { birdCall, CALL } from '@@J/birdcall.js?v=12312334'; import { coo } from '@@J/coo.js?v=12312334'; import { perched, flyer, koelAtRest, GROUND } from '@@J/birds.js?v=12312334';
+import { T, G, Paint, MAT } from '@@J/core.js?v=01010834'; import { readable } from '@@J/signread.js?v=01010834'; import { sign, aids } from '@@J/skip.js?v=01010834'; import { birdCall, CALL } from '@@J/birdcall.js?v=01010834'; import { coo } from '@@J/coo.js?v=01010834'; import { perched, flyer, koelAtRest, GROUND } from '@@J/birds.js?v=01010834';
 const KEY = 'topicatlas3d.daily.v1', { hypot, cos, sin, PI } = Math, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const SPOT = { tree: [-104, -9], board: [-101.6, -6.6], drain: [-90, -4.2] };
 export function initDaily(ctx) {
@@ -893,21 +894,21 @@ export function initDaily(ctx) {
     /* every time the student comes in, one question first: look around, or look for answers? Not while a task is under way (its next step is already on the screen), and not for somebody who came by a link to one place */
     if (!asked && play && !ctx.busy() && !document.body.classList.contains('inviting') && !ctx.travelling() && (wait -= dt) < 0) { asked = 1; if (!ctx.linked && !now() && !quests.active) choose(); } }
   let asked = 0, left = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 18e5) { asked = 0; wait = 1.2; } }); /* a phone keeps the page: back after half an hour counts as coming in again */
-  const ready = fetch('data/daily.json?v=12312334').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
+  const ready = fetch('data/daily.json?v=01010834').then(r => r.json()).then(d => { Q = d; if (D.on && !byId(D.on)) D.on = ''; build(); }).catch(e => console.warn('daily', e));
   return { ready, update, step, spot, letter, choose, found, get on() { return D.on; }, begin, koel, tappable, quiet, get hunting() { return !!hunting(); }, stop: () => { D.on = ''; save(); }, done: id => D.done[id] || '', get list() { return Q?.one || []; }, _: { CALL, HUNT, meet, kit: { T, Paint, MAT, GROUND, flyer, koelAtRest }, D, begin, ask, finish, run, three, byId, get root() { return root; }, get bird() { return bird; } } };
 }
 
-//@@FILE opening.js?v=12312334
-import { coo } from '@@J/coo.js?v=12312334';
+//@@FILE opening.js?v=01010834
+import { coo } from '@@J/coo.js?v=01010834';
 // 云帆's first morning: talk to 外婆, find the bird downstairs, send her its photo by phone, and go on exploring. Words: data/opening.json (待审).
 // For a new player only. One thing on the screen at a time; 直接下楼 is always there; after it nothing is locked.
-import { sign } from '@@J/skip.js?v=12312334'; import { T, G, Paint, MAT } from '@@J/core.js?v=12312334'; import { makePerson } from '@@J/people.js?v=12312334'; import { strike } from '@@J/life.js?v=12312334';
+import { sign } from '@@J/skip.js?v=01010834'; import { T, G, Paint, MAT } from '@@J/core.js?v=01010834'; import { makePerson } from '@@J/people.js?v=01010834'; import { strike } from '@@J/life.js?v=01010834';
 const KEY = 'topicatlas3d.opening.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), { hypot } = Math;
 export function initOpening(ctx) { // home, daily, intro, open, close, say, hush, sfx, toast, key, canSpeak, getMode, setMode, pos, stroll, walkTo, zone, me, wear, face, door, fresh, morning, done
   let D = null, O = null, busy = 0, came = 0, wait = 0, view = null; try { O = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* this visit only */ } if (!O || typeof O.s !== 'number') O = { s: ctx.fresh ? 0 : 9 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* this visit only */ } }, on = () => O.s < 9 && !O.p, /* p: put aside, the bird waits in 任务本 */ H = ctx.home, B = document.body.classList, tell = (t, g = 'c') => ctx.canSpeak() && ctx.say(t, g, g === 'c' ? ctx.key(t) : undefined, 1);
   const ear = t => ctx.canSpeak() ? `<button type="button" class="qear op-ear" data-ear="${esc(t)}" aria-label="听一听"><img class="sg" src="art/st-loud.webp" alt="" draggable="false"></button>` : '', hear = s => s.querySelectorAll('[data-ear]').forEach(b => b.onclick = e => { e.stopPropagation(); tell(b.dataset.ear); });
-  const ready = O.s < 9 || !O.poem ? fetch('data/opening.json?v=12312334').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
+  const ready = O.s < 9 || !O.poem ? fetch('data/opening.json?v=01010834').then(r => r.json()).then(j => { D = j; skip.textContent = D.ui.skip; }).catch(e => { O.s = 9; console.warn('opening', e); }) : Promise.resolve();
   const box = document.createElement('div'); box.id = 'op-box'; box.hidden = true; document.body.append(box); const skip = document.createElement('button'); skip.id = 'op-skip'; skip.type = 'button'; skip.hidden = true; document.body.append(skip);
   const css = () => { for (const [k, v] of [['op', on() && O.s < 3], ['op-nobook', on() && O.s < 2], ['op-home', on() && O.s < 2], ['op-busy', on() && !!busy]]) B.toggle(k, v); skip.hidden = !(on() && O.s < 2 && came && !busy); };
   const to = s => { O.s = s; save(); css(); };
@@ -967,7 +968,7 @@ export function initOpening(ctx) { // home, daily, intro, open, close, say, hush
   css(); return { begin, step, only, po, update, get on() { return on(); }, get early() { return on() && O.s < 3; }, get at() { return O.s; }, dawn: () => on() && (O.s < 2 || O.s === 3), start: () => D?.at.start, once: id => on() && id === D?.star, _: { O, to, down, dress, book, told, verse } };
 }
 
-//@@FILE heard.js?v=12312334
+//@@FILE heard.js?v=01010834
 // Words are learnt from people, not picked up from the air: a word of a place counts once the student has seen it in a talk, a sign or a notice there.
 // want(w, valid, take, done): w = { w, py, zh }; valid() is false after leaving; take() saves it; done() true = the place's task is finished, so the words nobody happened to say are shown too.
 let L = [], fresh = [], tell = null, mode = null, wait = 0;
@@ -982,7 +983,7 @@ export function initHeard({ toast, getMode }) {
   setInterval(() => { if (L.length) { L = L.filter(o => o.valid()); for (const o of [...L]) if (o.done?.()) got(o); } if (!fresh.length || mode() !== 'play' || (wait -= .3) > 0) return; const F = fresh.splice(0, 3); tell('学到新词：' + F.map(w => w.w).join('、'), F.length === 1 ? [F[0].py, F[0].zh].filter(Boolean).join('　') : F.map(w => w.zh ? `${w.w}：${w.zh}` : '').filter(Boolean).join('　'), 5600); wait = 4; }, 300);
 }
 
-//@@FILE core.js?v=12312334
+//@@FILE core.js?v=01010834
 // Shared look: soft toon light, gently curved world, wind, ink-to-colour, and a builder for rounded painted shapes.
 import * as T from '@@J/three.module.min.js';
 export { T };
@@ -1171,9 +1172,9 @@ export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return 
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const bendAt = (x, z) => { const f = U.focus.value; return ((x - f.x) ** 2 + (z - f.z) ** 2) * U.bend.value; };
 
-//@@FILE world.js?v=12312334
+//@@FILE world.js?v=01010834
 // Land, river, sea, sky, grass and flowers. Layout follows the watercolour Topic Atlas map.
-import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from '@@J/core.js?v=12312334';
+import { T, U, WORLD, GLSL, clamp, smooth, lerp, rnd, patch } from '@@J/core.js?v=01010834';
 
 // topic id -> [x, z]
 export const SPOT = {
@@ -1565,11 +1566,11 @@ export function buildMeadow(scene, blades, flowers) {
   return { grass, flower };
 }
 
-//@@FILE travel.js?v=12312334
+//@@FILE travel.js?v=01010834
 // 环球旅行: an airport with unlimited tickets, a short flight above the clouds, and small walkable versions of real places.
 // Each place is built only when visited and thrown away on leaving. Text lives in data/travel.json. See docs/travel_integration.md.
-import { want } from '@@J/heard.js?v=12312334';
-import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
+import { want } from '@@J/heard.js?v=01010834';
+import { T, U, WORLD, G, Paint, MAT, soft, GLSL, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
 const OX = 900, OZ = 0, OY = 1, KEY = 'topicatlas3d.travel.v1', PI = Math.PI, sin = Math.sin, cos = Math.cos, V = (x, y, z) => new T.Vector3(x, y, z);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const C = { cream: '#fff3d9', wall: '#f8e6c4', red: '#e2604d', coral: '#ef8468', teal: '#4fb0b0', blue: '#5a9fd0', navy: '#3f5f8a', gold: '#f4bf4b', wood: '#c08a57', dark: '#8a5f3e', stone: '#cfc8ba', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', white: '#fffaf0', grey: '#8d8a88', ink: '#4a3a33' };
@@ -1745,7 +1746,7 @@ export function initTravel(ctx) {
     { const [x, z] = k.fact, p = new Paint(), y = k.floor(x, z, 99); p.cyl(C.wood, 0, 0, 0, .09, .08, 1.5, {}, 8).box(C.cream, 0, 1.2, 0, 1.5, 1.05, .16, .09).box(C.teal, 0, 1.12, -.01, 1.66, 1.2, .1, .08); const m = p.mesh(MAT.body); m.position.set(x, y, z); k.g.add(m); const s = sign('？', 1.2, .8, '#fff8ea', '#c8452f'); s.position.set(x, y + 1.73, z + .09); k.g.add(s); k.hits.push([x, z, .3]); k.spots.push({ x, z, r: 2.4, label: txt().fact, run: fact }); }
     { const [x, z] = k.photo, y = k.floor(x, z, 99); k.ring(x, z, '#9fe0d6'); const l = label(txt().photo, '#4fb0b0', .7); l.position.set(x, y + 2.7, z); k.g.add(l); k.photoTag = l; k.spots.push({ x, z, r: 1.6, label: txt().photo, run: photo }); }
     { const [x, z] = k.expAt, y = k.floor(x, z, 99); k.ring(x, z); const l = label(d.exp, '#f4bf4b', .8); k.g.add(l); k.expTag = l; l.position.set(x, y + 3, z); k.anim.push(t => l.position.y = y + 3 + sin(t * 2) * .12); k.spots.push({ x, z, r: 2.2, label: d.exp, run: exp }); }
-    if (k.planeAt) { const p = makePlane(), [x, z, a] = k.planeAt; p.position.set(x, k.floor(x, z, 99), z); p.rotation.y = a || 0; p.scale.setScalar(.8); k.g.add(p); k.hits.push([x, z, 2]); k.spots.push({ x, z, r: 4.2, label: txt().plane, run: () => (api.goHome || leave)() }); } scene.add(k.g); k.folk = import('@@J/crowd.js?v=12312334').then(m => { if (cur === k) k.crowd = new m.City(k, d, { makePerson: ctx.makePerson, tier, calm }); }).catch(e => console.warn('nobody in ' + d.id, e)); }
+    if (k.planeAt) { const p = makePlane(), [x, z, a] = k.planeAt; p.position.set(x, k.floor(x, z, 99), z); p.rotation.y = a || 0; p.scale.setScalar(.8); k.g.add(p); k.hits.push([x, z, 2]); k.spots.push({ x, z, r: 4.2, label: txt().plane, run: () => (api.goHome || leave)() }); } scene.add(k.g); k.folk = import('@@J/crowd.js?v=01010834').then(m => { if (cur === k) k.crowd = new m.City(k, d, { makePerson: ctx.makePerson, tier, calm }); }).catch(e => console.warn('nobody in ' + d.id, e)); }
   const place = (x, z, yaw = 0) => { ctx.put(x + OX, z + OZ); ctx.face?.(yaw); };
   async function arrive(d) { landing = true; try { await Promise.race([cur?.folk, new Promise(r => setTimeout(r, 5000))]); } finally { landing = false; } if (!cur) throw CUT; noteOff(); if (clouds) { dispose(clouds.g); clouds = null; } cur.g.visible = true; ctx.me().root.visible = true; camOff(); mix = 0; place(...cur.spawn); U.bend.value = cur.bend; chips(); await new Promise(r => setTimeout(r, 60)); if (!api.active) throw CUT; hide('.tvskip'); onEsc = null; busy = false; bsy(false); ctx.setMode('play'); document.activeElement?.blur?.(); const t = q('.tvtitle'); t.innerHTML = `<small>${esc(txt().arrive)}</small><b>${esc(d.city)}</b><span>${esc(d.py)} · ${esc(d.site)}</span>`; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(t0); t0 = setTimeout(() => { t.hidden = true; if (api.active && cur?.d === d && !busy) toast(d.city, d.hello, 5200); }, calm ? 1800 : 2600); ctx.me().wave = 1.4; sfx.get(); await fade(false); }
   function leave(quiet) { if (!api.active) return; clearTimeout(t0); stopAll(); ctx.hush?.(); if (cur?.pose != null) ctx.me().wave = ctx.me().happy = 0; const f = q('.tvfade'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 420); if (clouds) { dispose(clouds.g); clouds = null; } if (cur) { cur.reset?.(); cur.crowd?.dispose(); dispose(cur.g); cur = null; } showWorld(); sky.visible = false; api.active = false; busy = false; camOff(); mix = 0; U.bend.value = bend0; U.night.value = 0; [scene.fog.near, scene.fog.far] = light0; water.uniforms.dark.value = 0; document.body.classList.remove('travelling'); bsy(false); ctx.me().root.visible = true; ctx.put(home[0], home[1]); ctx.face?.(0); ctx.setMode('play'); if (quiet !== true) toast(txt().homeok, txt().homesub); }
@@ -1789,7 +1790,7 @@ export function initTravel(ctx) {
   const greet = async () => { if (busy) return; busy = true; ctx.setMode('travel'); bsy(true); const st = D.airport.staff; port.staff.wave = 1; onEsc = stopAll; let ok = false; try { for (let i = 0; i < st.lines.length; i++) await ask(st.lines[i], [i < st.lines.length - 1 ? txt().next : txt().choose], { who: st.name, job: st.who, n: { v: st } }); ok = true; } catch { } busy = false; onEsc = null; bsy(false); ctx.setMode('play'); if (ok) board(); };
   Object.assign(api, { stamps: () => Object.keys(store.stamps), words: () => store.words, leave, go, board, passport, OX, info: () => ({ x: port.x, z: port.z, y: port.y, spread: port.spread, ok: port.ok }) }); Object.defineProperties(api, { cur: { get: () => cur }, busy: { get: () => busy }, port: { get: () => port } });
   q('.tvhome').onclick = () => leave(); q('.tvpass').onclick = () => { if (!busy) { sfx.tap(); passport(); } };
-  api.loaded = fetch('data/travel.json?v=12312334').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
+  api.loaded = fetch('data/travel.json?v=01010834').then(r => { if (!r.ok) throw Error('travel.json'); return r.json(); }).then(j => { D = j; api.places = j.places.filter(d => BUILD[d.id]); api.ready = buildAirport(); }).catch(e => console.warn('travel is off:', e));
   return api;
 }
 
@@ -2027,13 +2028,13 @@ BUILD.kyoto = k => {
 };
 
 
-//@@FILE props.js?v=12312334
+//@@FILE props.js?v=01010834
 // Trees, bridges, houses and one landmark for each of the 37 topics. Everything is built from rounded shapes in code.
-import { drawDragon } from '@@J/playground_kit.js?v=12312334';
-import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from '@@J/core.js?v=12312334';
-import { boardCount, dropBoards, G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from '@@J/singapore.js?v=12312334';
-import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from '@@J/world.js?v=12312334';
-import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from '@@J/flora.js?v=12312334';
+import { drawDragon } from '@@J/playground_kit.js?v=01010834';
+import { T, U, MAT, soft, rnd, reseed, clamp, smooth, lerp, WORLD } from '@@J/core.js?v=01010834';
+import { boardCount, dropBoards, G, Paint, C, TX, board, hdb, stoneTable, letterbox, bloomBox, buildSingapore } from '@@J/singapore.js?v=01010834';
+import { SPOT, REGION, DECKS, FLAT, groundAt, homeAt, pathAt, canalAt, roadAt, noise, WALKS } from '@@J/world.js?v=01010834';
+import { FLORA, KEEP_CLEAR, SHRUBS, TRUNK, FEATURE, streetKind, bedKind, groveKind, underKind, planted } from '@@J/flora.js?v=01010834';
 
 export const circles = [], boxes = [], movers = [], drums = [];
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -2282,13 +2283,13 @@ export function buildScenery(scene) {
 }
 export const lamps = [];
 
-//@@FILE bvss.js?v=12312334
+//@@FILE bvss.js?v=01010834
 // 校园: Bukit View Secondary School at walking size, a place of its own behind the school gate.
 // Plan: seen from the road (+z) to the back (-z), left is -x. Long distances are shortened; storeys and people are true size.
 // 1 unit = 1 metre. What was seen in public photos and what was guessed is listed in docs/campus_integration.md.
-import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from '@@J/core.js?v=12312334';
-import { FLORA, PARTS } from '@@J/flora.js?v=12312334'; import { nameWall, guardPost } from '@@J/schoolsign.js?v=12312334'; import { hangBanners, schoolFlag, showAlumnus } from '@@J/schoolbanners.js?v=12312334'; let gateWall = null;
-import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from '@@J/bvss_kit.js?v=12312334';
+import { T, U, G, Paint, MAT, soft, clamp, lerp, smooth } from '@@J/core.js?v=01010834';
+import { FLORA, PARTS } from '@@J/flora.js?v=01010834'; import { nameWall, guardPost } from '@@J/schoolsign.js?v=01010834'; import { hangBanners, schoolFlag, showAlumnus } from '@@J/schoolbanners.js?v=01010834'; let gateWall = null;
+import { OX, FY, AREA, Place, Ground, Planting, groundMaterial, shadePicture, solid, deck, post, seat, solids, floors, posts, seats, deep, floorY, clear, slip, columns, words, WORDS, sheetInfo, refreshSheet, GRASS, SLAB, TILE, COURT, ROAD, GREEN, STONE, BOARD, TURF } from '@@J/bvss_kit.js?v=01010834';
 
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 const K = { white: '#f6f1e6', wall: '#eee7da', shade: '#cdbfb6', ledge: '#f7f3e9', speck: '#dedfda', green: '#a39086', green2: '#2f7a61', glass: '#5f8591', glass2: '#7fa5b0', dark: '#3b4a50', steel: '#a9b1b3', steel2: '#7f898c', roof: '#a4abad', roof2: '#8d9598', blue: '#5b7fc4', court: '#2f9b57', red: '#b04338', line: '#f4f1e6', tile: '#d9cbb4', tileR: '#b9705d', slab: '#bdb6ad', kerb: '#e6dfd0', band: '#c4664f', road: '#8b8d90', grass: '#8cba55', grass2: '#7fb04e', yellow: '#eebc30', tgreen: '#2c8260', black: '#35383a', orange: '#ee8f3c', wood: '#a87848', wood2: '#c39763', clay: '#c06a4b', corr: '#86b39c', cream: '#fbf4e2', louvre: '#b9c0c1', lit: '#fff2cc' };
@@ -2691,7 +2692,7 @@ export function buildBvss({ scene, tier }) {
   { const c = document.createElement('canvas'); c.width = 256; c.height = 171; FLAGSG(c.getContext('2d'), 256, 171); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; flagM = [[R.flag, t, 'bvssflag'], [R.flag2, schoolFlag(), 'bvssflag2']].map(([f, map, key]) => { const g = new T.PlaneGeometry(2.1, 1.4, 12, 1), m = new T.Mesh(g, soft({ [key]: 1 }, { vertexColors: false, map, side: T.DoubleSide })); m.position.set(f[0] + 1.1, f[1] - .85, f[2]); m.userData.base = g.attributes.position.array.slice(); root.add(m); return m; }); }
   hangBanners(root, HUNG);
   { const P = new Place('bowl'); P.b('#d98a4a', 0, 0, 0, .46, .025, .34).cyl('#fbf6ea', 0, .025, 0, .09, .13, .09).cyl('#e8b45a', 0, .1, 0, .115, .115, .015).cyl('#7fae52', .03, .11, .02, .05, .05, .012, { n: 7 }); bowl = P.L.s.mesh(MAT.solid); bowl.visible = false; root.add(bowl); }
-  new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/bvss.js?v=12312334').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.7), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.name = 'crest'; m.position.set(-15, 10.2, 2.66); root.add(m); m.updateMatrixWorld(true); });
+  new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/bvss.js?v=01010834').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.7), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.name = 'crest'; m.position.set(-15, 10.2, 2.66); root.add(m); m.updateMatrixWorld(true); });
   if (gateWall) { const w = nameWall(); w.position.set(gateWall[0], 0, gateWall[1]); root.add(w); const k = guardPost(); k.position.set(3.95, 0, 45.2); root.add(k); }
   scene.add(root); root.updateMatrixWorld(true); fansTurn(0); root.visible = false; return { root };
 }
@@ -2771,14 +2772,14 @@ export function initBvss(ctx) {
 }
 export const wordsUsed = () => [...WORDS];
 
-//@@FILE solid.js?v=12312334
+//@@FILE solid.js?v=01010834
 // One record of what is solid, made from the real shapes in the scene, shared by the walker, the camera and everything placed later.
 // The world is cut into .25 m columns; each column holds 32 bits, one for every .3 m above the ground (0 to 9.6 m).
 // The ideas of one merged collider, a swept camera arm and capsule-sized checks come from studying three-player-controller
 // (github.com/hh-hang/three-player-controller, MIT). None of its code is used here, and no library is needed.
-import { T, WORLD, MAT, clamp, lerp } from '@@J/core.js?v=12312334';
-import * as LAND from '@@J/world.js?v=12312334'; const { groundAt, floorAt, roadAt } = LAND;
-import { circles, boxes, movers } from '@@J/props.js?v=12312334'; import { planted } from '@@J/flora.js?v=12312334'; import { thin, fatten } from '@@J/kept.js?v=12312334';
+import { T, WORLD, MAT, clamp, lerp } from '@@J/core.js?v=01010834';
+import * as LAND from '@@J/world.js?v=01010834'; const { groundAt, floorAt, roadAt } = LAND;
+import { circles, boxes, movers } from '@@J/props.js?v=01010834'; import { planted } from '@@J/flora.js?v=01010834'; import { thin, fatten } from '@@J/kept.js?v=01010834';
 
 const CS = 4, NX = WORLD.w * CS, NZ = WORLD.d * CS, SL = .3, TOP = SL * 32;
 let bits = null, base = null, pads = null, flat = false;
@@ -2893,17 +2894,17 @@ export function aside(x, z) {
   if (f > 0) B.busy = 20; const k = clamp((6 - far) / 4.5), t = o >= 0 ? 1 : -1; let best = null; for (const s of [t, -t]) { const m = (s * need - o) * k, X = x + B.c * m, Z = z - B.s * m; if (!hit(X, Z, .2, .4, 1.5) && groundAt(X, Z) > .4) { best = [X, Z]; break; } } return best || [x + B.c * (t * need - o) * k, z - B.s * (t * need - o) * k];
 }
 
-//@@FILE walk.js?v=12312334
+//@@FILE walk.js?v=01010834
 // What a walking body meets. The real shapes that js/solid.js reads are kept here once more on a finer grid (12.5 cm columns, 20 cm slices
 // up to 6.4 m), so that anything drawn in the world stops the student by itself, with nothing to write by hand.
 // Low things (under about 40 cm) are stepped over, things above the head are walked under, stairs and ramps are climbed.
 // This file answers: is there room to stand here (stops), which way does a blocked step slide (slide), where is the nearest free
 // place (nearest) and what is the way round (path). See docs/solid_integration.md.
-import { T, WORLD, MAT, clamp } from '@@J/core.js?v=12312334';
-import * as LAND from '@@J/world.js?v=12312334';
-import { also, raster, baseAt } from '@@J/solid.js?v=12312334'; import { thin, fatten } from '@@J/kept.js?v=12312334';
-import { movers, circles } from '@@J/props.js?v=12312334';
-import { planted, SHRUBS } from '@@J/flora.js?v=12312334';
+import { T, WORLD, MAT, clamp } from '@@J/core.js?v=01010834';
+import * as LAND from '@@J/world.js?v=01010834';
+import { also, raster, baseAt } from '@@J/solid.js?v=01010834'; import { thin, fatten } from '@@J/kept.js?v=01010834';
+import { movers, circles } from '@@J/props.js?v=01010834';
+import { planted, SHRUBS } from '@@J/flora.js?v=01010834';
 
 const FS = 8, SL = .2, NX = WORLD.w * FS, NZ = WORLD.d * FS; // finer than the .25 m of solid.js: a doorway needs it
 const STEP = .36, HEAD = 1.45; // what the feet pass over, and how high the body reaches above the floor
@@ -2997,11 +2998,11 @@ export const layers = { still, feast, get props() { return props; }, get room() 
 const api = { info, under, stops, solidAt, slide, nearest, path, visit, setFeast, setProps, eye, inRoom, layers, BODY };
 export default api;
 
-//@@FILE kept.js?v=12312334
+//@@FILE kept.js?v=01010834
 // What this device worked out about the land last time: heights, the painted ground, what is solid, where one can walk.
 // It is only a shortcut. Another version of the game, another picture quality, a private window or a full device: everything is simply worked out again.
 const BOX = 'ta3d-ready', TYPES = [Float32Array, Uint16Array, Uint8Array, Uint32Array, Int32Array, Float64Array];
-export const version = new URL('@@J/kept.js?v=12312334').searchParams.get('v') || '';
+export const version = new URL('@@J/kept.js?v=01010834').searchParams.get('v') || '';
 const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
 // mostly empty lists are kept as runs: how many empty, how many full, then the full ones
 export function thin(a) { const runs = [], n = a.length; let full = 0; for (let i = 0; i < n;) { let s = i; while (i < n && !a[i]) i++; runs.push(i - s); s = i; while (i < n && a[i]) i++; runs.push(i - s); full += i - s; } const v = new a.constructor(full); for (let i = 0, k = 0, r = 0; r < runs.length; r += 2) { i += runs[r]; v.set(a.subarray(i, i + runs[r + 1]), k); i += runs[r + 1]; k += runs[r + 1]; } return { runs: Uint32Array.from(runs), v }; }
@@ -3019,15 +3020,15 @@ export async function keep(key, data) {
 }
 export const forget = async () => { try { await caches.delete(BOX); } catch { } };
 // the ground pictures, painted by a helper beside the game (world_paint.js); null when this device cannot do that
-export function paintAside(tables) { /* tables: the lists in world.js that other files add to while they load */ return new Promise(ok => { let w, t; const end = v => { clearTimeout(t); try { w?.terminate(); } catch { } ok(v); }; try { const here = new URL('@@J/kept.js?v=12312334'); w = new Worker(new URL('./world_paint.js' + here.search, here), { type: 'module' }); } catch { return end(null); } t = setTimeout(end, 45000, null); w.onerror = () => end(null); w.onmessage = e => end(e.data); w.postMessage(tables); }); }
+export function paintAside(tables) { /* tables: the lists in world.js that other files add to while they load */ return new Promise(ok => { let w, t; const end = v => { clearTimeout(t); try { w?.terminate(); } catch { } ok(v); }; try { const here = new URL('@@J/kept.js?v=01010834'); w = new Worker(new URL('./world_paint.js' + here.search, here), { type: 'module' }); } catch { return end(null); } t = setTimeout(end, 45000, null); w.onerror = () => end(null); w.onmessage = e => end(e.data); w.postMessage(tables); }); }
 
-//@@FILE campus.js?v=12312334
+//@@FILE campus.js?v=01010834
 // The front of the school as the town sees it. Walking through its gate leads to the full campus in js/bvss.js.
 // White four-storey block with dark green columns, big white sign block on columns over the porch, hall with a sloping grey louvred roof
 // above an open canteen, green hard court with a blue edge, palms, flagpoles, covered walkways and a small eco garden.
-import { T, G, Paint, MAT, soft } from '@@J/core.js?v=12312334';
-import { groundAt } from '@@J/world.js?v=12312334'; import { nameWall, guardPost, pathRail, carGate } from '@@J/schoolsign.js?v=12312334';
-import { circles, boxes, movers as shared } from '@@J/props.js?v=12312334';
+import { T, G, Paint, MAT, soft } from '@@J/core.js?v=01010834';
+import { groundAt } from '@@J/world.js?v=01010834'; import { nameWall, guardPost, pathRail, carGate } from '@@J/schoolsign.js?v=01010834';
+import { circles, boxes, movers as shared } from '@@J/props.js?v=01010834';
 
 const K = { white: '#f3ecdd', shade: '#cdbfb6', green: '#a39086', mesh: '#98a3a4', pin: '#f4d02e', pin2: '#2f45a5', leaf: '#5b9c55', leaf2: '#7ab963', court: '#5cb3d3', blue: '#4c9a72', red: '#c9605a', grey: '#a3a9ab', grey2: '#868d91', glass: '#8fa9b5', glass2: '#7fc0de', tile: '#e4c9a2', yellow: '#f0bf2e', dark: '#33383a', orange: '#f0913f', log: '#a87a50', log2: '#c79a68', hedge: '#4f8f4c', clay: '#c8664a' };
 const { sin, cos, PI } = Math;
@@ -3047,7 +3048,7 @@ function ring(p, c, x, z, r, w, lift, a0 = 0, a1 = PI * 2) {
 function signTexture() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), t = new T.CanvasTexture(c); g.fillStyle = '#f7f3e9'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#2f5648'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   const line = (s, y, big, wide) => { const parts = s.split(' ').flatMap(w => [[w[0], big], [w.slice(1), big * .78], [' ', big * .8]]).slice(0, -1), f = q => `700 ${q}px Georgia, "Times New Roman", serif`; let L = 0; for (const [a, q] of parts) { g.font = f(q); L += g.measureText(a).width; } const k = Math.min(1, wide / L); let x = (1024 - L * k) / 2; for (const [a, q] of parts) { g.font = f(q * k); g.fillText(a, x, y); x += g.measureText(a).width; } }; line('BUKIT VIEW', 385, 110, 640); line('SECONDARY SCHOOL', 488, 110, 960);
-  const m = new Image(); m.onload = () => { g.drawImage(m, 512 - 135, 12, 270, 270); t.needsUpdate = true; }; m.src = new URL('../art/bvss-crest.webp', '@@J/campus.js?v=12312334').href;
+  const m = new Image(); m.onload = () => { g.drawImage(m, 512 - 135, 12, 270, 270); t.needsUpdate = true; }; m.src = new URL('../art/bvss-crest.webp', '@@J/campus.js?v=01010834').href;
   t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
@@ -3135,12 +3136,12 @@ export function buildCampus(scene) {
 }
 const FLAG = soft({ wind: 'position.x * .13' });
 
-//@@FILE people.js?v=12312334
+//@@FILE people.js?v=01010834
 // Characters: one soft skinned mesh, one painted face and one contact shadow each (3 draws). Movement is done in code.
 // makePerson({ name, g }) picks a look from the name; makePerson({ avatar: {...} }) sets any part of it by hand (see OPT and PAL).
-import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from '@@J/core.js?v=12312334';
-import * as sculpted from '@@J/figure.js?v=12312334';
-import { fixPerson } from '@@J/dresscode.js?v=12312334';
+import { T, G, Paint, MAT, soft, patch as patchMat, lerp, clamp, smooth, rnd, reseed } from '@@J/core.js?v=01010834';
+import * as sculpted from '@@J/figure.js?v=01010834';
+import { fixPerson } from '@@J/dresscode.js?v=01010834';
 export const loadFigures = sculpted.loadFigures, whenFigures = sculpted.whenReady, needWear = a => sculpted.needWear(a), missingWear = a => sculpted.missingFor(a); // needWear: fetches the clothes of an avatar; missingWear: files not here yet
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // the shared random numbers also lay out the world, so put them back after use
 /* a face grows out of the name: when somebody is renamed, the face stays */ const FACE = { 奶奶: '林奶奶', f奶奶: 'f林奶奶' };
@@ -3653,10 +3654,10 @@ export function umbrella() { // 油纸伞
   const g = new T.Group(), p = new Paint(), pts = [[0, .34], [.3, .29], [.7, .14], [1.02, -.06], [.98, -.09], [0, .28]]; p.add(G.lathe(pts, 16), '#e2604d', [0, .74, 0], { grad: [.85, 1.12] }).add(G.torus(1, .03), '#fff3d9', [0, .82, 0], { s: [.74, .74, .74], r: [Math.PI / 2, 0, 0] }).cyl('#8a5f3e', 0, -.31, 0, .025, .025, 1.45, {}, 6).ball('#f4bf4b', 0, 1.15, 0, .05, {}, 1); g.add(p.mesh(MAT.body)); return g;
 }
 
-//@@FILE weather.js?v=12312334
+//@@FILE weather.js?v=01010834
 // 下雨: a short shower now and then, as in Singapore. In town the player opens an umbrella; among trees and by the sea the player puts on a raincoat.
 // Under a roof the umbrella closes. People of the town come under shelter (js/life.js), and those who stand in the open hold an umbrella too.
-import { T, G, Paint, MAT, U } from '@@J/core.js?v=12312334';
+import { T, G, Paint, MAT, U } from '@@J/core.js?v=01010834';
 const NATURE = { city: ['botanic', 'eastcoast', 'gardens'], ubin: ['ubin', 'chekjawa'], far: ['macritchie'] };
 const COL = ['#3f8f8d', '#e2604d', '#f4bf4b', '#5a7fb5', '#b56a8f', '#6d9a3c'];
 export function initWeather(c) {
@@ -3696,7 +3697,7 @@ export function initWeather(c) {
     } };
 }
 
-//@@FILE points.js?v=12312334
+//@@FILE points.js?v=01010834
 // 金币: points earned by learning, kept on this device only. Nothing here depends on luck, waiting, streaks or other students.
 // Every amount is stored under a key that names the task, so the same task can never pay twice. The balance is always
 // worked out again (all earned minus all exchanged), so a damaged number cannot take anything away.
@@ -3772,11 +3773,11 @@ function make(ctx) {
     get fresh() { return !D.seen; }, unsee(k) { D.seen = (D.seen || []).filter(q => q !== k); keep(); }, isNew: k => Array.isArray(D.seen) && !D.seen.includes(k), saw(keys) { D.seen ||= []; const n = keys.filter(k => !D.seen.includes(k)); if (n.length) { D.seen.push(...n); keep(); } } };
 }
 
-//@@FILE bvss_life.js?v=12312334
+//@@FILE bvss_life.js?v=01010834
 // School life on the campus: small scenes of students doing ordinary things. Places are [x, z] on the campus plan, turned into world places at the end.
 // The look of a figure is one line (stu = uniform, pe = royal blue top); change those two and every scene follows.
-import { G, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
-import { OX, FY } from '@@J/bvss_kit.js?v=12312334'; import { HUB, HEX } from '@@J/bvss.js?v=12312334';
+import { G, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
+import { OX, FY } from '@@J/bvss_kit.js?v=01010834'; import { HUB, HEX } from '@@J/bvss.js?v=01010834';
 const { PI, sin, abs } = Math, HB = PI / 2;
 
 export function schoolLife({ stu, cast, SET, rod }, level) {
@@ -3813,11 +3814,11 @@ export function schoolLife({ stu, cast, SET, rod }, level) {
   for (const d of L) { if (d.way) d.way = d.way.map(([x, z]) => [x + OX, z]); for (const w of d.who) if (w.at) w.at = [w.at[0] + OX, w.at[1]]; } return L;
 }
 
-//@@FILE life.js?v=12312334
+//@@FILE life.js?v=01010834
 // People living their day: what the 111 topic characters are busy with, and small neighbourhood scenes that follow the time of day.
 // A whole scene (people, things in their hands, furniture) is one skinned mesh plus one mesh of faces, so a crowd costs two or three draws.
-import { T, U, G, Paint, MAT, clamp, smooth, lerp } from '@@J/core.js?v=12312334'; import { aside, force as claimed, raster } from '@@J/solid.js?v=12312334'; import { boxes } from '@@J/props.js?v=12312334';
-import { makePerson, RIG } from '@@J/people.js?v=12312334'; import { dressAs } from '@@J/include.js?v=12312334';
+import { T, U, G, Paint, MAT, clamp, smooth, lerp } from '@@J/core.js?v=01010834'; import { aside, force as claimed, raster } from '@@J/solid.js?v=01010834'; import { boxes } from '@@J/props.js?v=01010834';
+import { makePerson, RIG } from '@@J/people.js?v=01010834'; import { dressAs } from '@@J/include.js?v=01010834';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hyp = Math.hypot, wrap = a => Math.atan2(sin(a), cos(a));
 
 /* ---------- time of day ---------- */
@@ -4256,7 +4257,7 @@ export function initLife(ctx) {
   const { scene, cam, pos, W, P, reach, rk, blocked, npcs, tier = 'high', calm, touch } = ctx, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   ctxTier = tier; const LIM = { high: [14, 9, 46], mid: [12, 5, 38], low: [7, 2, 28] }[tier] || [12, 5, 38], [FULL, STILL, SEE] = LIM, world = new T.Group(); scene.add(world);
   const level = (x, z) => { const f = W.floorAt(x, z), g = W.groundAt(x, z); return f < 2.4 ? f : W.floorAt(x, z, g + .3); }, dry = (x, z) => level(x, z) > .92 && !ctx.roads?.()?.kerb.no(x, z), ground = (x, z, y) => y === undefined ? level(x, z) : W.floorAt(x, z, y); let D = null, period = 'day', last = -1, raining = false, looking = null, force = null, frame = 0, fast = 0, landed = 1; const was = [1e4, 1e4];
-  fetch('data/life.json?v=12312334').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
+  fetch('data/life.json?v=01010834').then(r => r.ok ? r.json() : null).then(d => { D = d; }).catch(() => { });
   const KEEP = 'topicatlas3d.life.v1'; let seen = {}; try { const o = JSON.parse(localStorage.getItem(KEEP) || '{}'); if (o && typeof o.seen === 'object' && o.seen) seen = o.seen; } catch { }
   const alive = () => !(ctx.away?.());
 
@@ -4375,9 +4376,9 @@ export function give(p, hold, act = 'hold') { const own = [], grips = []; let ha
 
 export { Troupe, pose as strike, HOLD, RIDE, SET }; // the crowd on trains, platforms and buses (transit_crowd.js) is made of the same people
 
-//@@FILE audio.js?v=12312334
+//@@FILE audio.js?v=01010834
 // Original music and effects, generated live. Nothing is downloaded and nothing is recorded here.
-import { initMusic } from '@@J/music.js?v=12312334';
+import { initMusic } from '@@J/music.js?v=01010834';
 let ac, master, music, rev, on = true, score; export const tune = (dt, s) => score?.update(dt, s), tuneInfo = () => score?.info; const PENT = [0, 2, 4, 7, 9], f = n => 220 * 2 ** ((PENT[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
 // Phones only let sound begin when a finger is lifted or a key is pressed, not when it touches down, and they stop it after a call or another app.
 // So every lift of the finger checks that the sound is really running.
@@ -4449,10 +4450,10 @@ let thenT; export function sayThen(t, g, key, f) { clearInterval(thenT); key = k
 export const sounding = () => !!clip || loading === turn && Date.now() - asked < 4000 || (Date.now() - asked < 260 || Date.now() - asked < 40000 && !!(window.speechSynthesis?.speaking || window.speechSynthesis?.pending)) && !!asked;
 export const hush = () => { turn++; loading = asked = 0; clearTimeout(sayT); if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); };
 
-//@@FILE birds.js?v=12312334
+//@@FILE birds.js?v=01010834
 // Birds seen every day in Singapore housing estates and parks (owner, 28 Dec 2026: "they should be modelled after the ones in SG").
 // Colours and shapes from NParks' Garden Bird Watch guides. Model units: a bird about .6 long, feet at y = 0; `size` makes it true to the student's height.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, G, Paint, MAT } from '@@J/core.js?v=01010834';
 const eye = (p, x, y, z, ring) => { for (const s of [-1, 1]) { if (ring) p.ball(ring, s * (x - .008), y, z, .024, {}, 1); p.ball('#1f1b1d', s * (x + (ring ? .003 : -.006)), y, z + (ring ? .006 : 0), ring ? .018 : .02, {}, 1); } };
 const beak = (p, c, y, z, l = .1, w = .026) => p.add(G.cyl(0, 1, 7), c, [0, y, z + l / 2], { s: [w, l, w], r: [1.571, 0, 0] });
 const legs = (p, c, h = .1, x = .05) => { for (const s of [-1, 1]) p.cyl(c, s * x, 0, .01, .009, .009, h, {}, 5).box(c, s * x, 0, .035, .045, .012, .075, .005); };
@@ -4507,7 +4508,7 @@ export function fly(b, i, t, pos) { const k = b.kind; let x, y, z, a, w;
 // one of the ground birds standing still, facing +z, its feet at y 0
 export function perched(k) { const g = new T.Group(), p = new Paint(); for (const [n, f] of GROUND[k].parts) if (n !== 2) f(p); const m = p.mesh(MAT.body, true); m.position.y = -.02; g.add(m); g.scale.setScalar(GROUND[k].size * 1.25); return g; }
 
-//@@FILE music.js?v=12312334
+//@@FILE music.js?v=01010834
 // Original score for 彩墨世界. Every theme, chord and sound below was written for this game and is generated live:
 // no recordings, no downloads, no licences. Melodies are in numbered notation (简谱): 1 to 7, ' = octave up, , = octave down, 0 = rest, /n = beats.
 // Shared leitmotif ("horizon"): 2 5 6 3' | 2' 1' 6 5. It opens the second part of every region in that region's own rhythm.
@@ -4721,10 +4722,10 @@ export function initMusic(ac, out, opt = {}) {
   return api;
 }
 
-//@@FILE dialogue.js?v=12312334
+//@@FILE dialogue.js?v=01010834
 // 对话: short back-and-forth talks with the three people of each topic. Data: data/dialogue.json and data/relations.json (待审).
 // Warmth, memories and tapped words stay on this device only. A wrong or unsuitable reply never lowers warmth.
-import { makeReader, sign, signOf, aids } from '@@J/skip.js?v=12312334';
+import { makeReader, sign, signOf, aids } from '@@J/skip.js?v=01010834';
 const KEY = 'topicatlas3d.dialogue.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), isO = o => !!o && typeof o === 'object' && !Array.isArray(o);
 export const hash = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
 const NEED = [0, 2, 5, 9, 14]; // points that lift warmth by 0, 1, 2, 3, 4 stages
@@ -4899,12 +4900,12 @@ export function initDialogue({ data, relations: R, care: C = null, greetings: H 
     get marks() { return mem.marks; }, setMarks(v) { mem.marks = !!v; save(); if (S) { S.seg = split(S.text, S.id); show(); if (S.pick) choose(S.pick); } }, ff, get canFf() { return !!S && (!S.pick || !!S.lone); }, get mine() { return spoken; }, stop() { if (S) { rd.stop(); acts?.release(); spoken = false; A.hush(); unCard(); S = null; box.hidden = true; } }, get active() { return !!S; }, get now() { return S; }, split, forget() { mem = { v: 1, p: {}, words: {}, marks: mem.marks, w: null, ev: [], g: [] }; save(); } };
 }
 
-//@@FILE include.js?v=12312334
+//@@FILE include.js?v=01010834
 // 共融: assistive devices people wear or use, walking that suits them, and the ways to play that every student can set.
 // Devices are part of a person's own look: always free, never bought, never a prize, never explained by the game.
 // Every device is fitted to the figure it is put on: the head and limbs are measured, so a new figure or hairstyle needs no change here.
 // Sides are the wearer's own. Figures face +z, so the wearer's LEFT is +x (bones aR, fR, lR, sR) and RIGHT is -x (aL, fL, lL, sL).
-import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from '@@J/core.js?v=12312334'; import { makePerson } from '@@J/people.js?v=12312334';
+import { T, G, Paint, soft, lerp, clamp, smooth, rnd, reseed, patch } from '@@J/core.js?v=01010834'; import { makePerson } from '@@J/people.js?v=01010834';
 const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), FLAT = { grad: [.95, 1.05], j: 0 }, SELF = { grad: [1, 1], j: 0 };
 const RM = 2147483647n, seedNow = () => { const n = Number(BigInt(Math.round(rnd() * 2147483647)) * 1407677000n % RM); reseed(n); return n; }; // leave the shared random numbers as they were
 let mat; const skinMat = () => mat ||= soft({ plain: 1 });
@@ -5171,15 +5172,15 @@ export function initInclude(ctx) {
     setters: Object.fromEntries(ACCESS.filter(a => a[3]).map(a => ['in_' + a[0], v => set(a[0], v)])), switches: Object.fromEntries(ACCESS.filter(a => !a[3]).map(a => ['in_' + a[0], () => set(a[0])])) };
 }
 
-//@@FILE traffic.js?v=12312334
+//@@FILE traffic.js?v=01010834
 // The town road: a crossing with lights and a push button, a zebra with beacons, cars that obey both, and how the student and everyone else cross.
 // js/kerb.js says where nobody may stand; js/road.js draws posts and paint; js/rides.js drives the bus and asks limit() here how fast it may go;
 // js/life.js asks hold() before a walker leaves the kerb; js/main.js asks may(), steer(), hurry(), guard() and near(). Nobody is ever hit: a car stops, or the walker waits.
-import { T, Paint, G, MAT, patch, clamp, lerp } from '@@J/core.js?v=12312334';
-import * as W from '@@J/world.js?v=12312334';
-import { makeKerb, streetKerb, EDGE } from '@@J/kerb.js?v=12312334';
-import { townRoadAt } from '@@J/townplan.js?v=12312334';
-import { shell, vanShell, driverIn, paneMat, TOWN } from '@@J/carkit.js?v=12312334';
+import { T, Paint, G, MAT, patch, clamp, lerp } from '@@J/core.js?v=01010834';
+import * as W from '@@J/world.js?v=01010834';
+import { makeKerb, streetKerb, EDGE } from '@@J/kerb.js?v=01010834';
+import { townRoadAt } from '@@J/townplan.js?v=01010834';
+import { shell, vanShell, driverIn, paneMat, TOWN } from '@@J/carkit.js?v=01010834';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, sign, PI } = Math;
 // outside the walking area the roads of js/townplan.js count too: no crossing there, so nobody on foot, ever
@@ -5332,13 +5333,13 @@ export function initTraffic(ctx) {
     get on() { return onX; }, get light() { return L; }, test: { L, LINES, LEN, all, busy, want, folk, safe, open, over, limit, hint, nearestWay, get block() { return block; }, get waitAt() { return waitAt; }, walkLeft, SIG } };
 }
 
-//@@FILE talkers.js?v=12312334
+//@@FILE talkers.js?v=01010834
 // Who can I talk to? ONE rule for every place: everybody who answers has the same speech bubble over the head, and nobody else has one.
 //   coral, three dots  = has something new to say          gold, ! = has a task to give, or is waiting for the player
 //   small and pale     = talked before (small talk)
 // No place draws its own bubble. A place only offers its people in near(all) (see js/tap.js, collect): whoever can be tapped to talk is on that list, so nobody can be forgotten.
 // Bubbles fade out between 11 and 14 m, stay behind walls, and move up when two would cover each other. All of them together are one draw call.
-import { T, bendAt } from '@@J/core.js?v=12312334';
+import { T, bendAt } from '@@J/core.js?v=01010834';
 const FAR = 14, FADE = 11, MOST = 24, KEY = 'topicatlas3d.met.v1', FRAME = { fresh: 0, task: 1, old: 2 }, SIZE = { fresh: .6, task: .7, old: .42 };
 const v = new T.Vector3(), q = new T.Vector3();
 /** the place of the crown of a figure (js/people.js) in world numbers; works for people who sit, stand, ride or are children */
@@ -5365,7 +5366,7 @@ export function initTalkers({ scene, cam, pos, W, calm, people, outside = () => 
   return { update, ring, mesh, meet, met: k => met.has(k), get list() { return list; }, get near() { return list[0] || null; } };
 }
 
-//@@FILE loading.js?v=12312334
+//@@FILE loading.js?v=01010834
 // 正在加载: shown whenever the picture has to wait, so that nobody thinks the game is broken.
 // It also looks after a phone that takes the drawing memory away: wait, then draw again, or reopen the page where the student was.
 export function initLoading({ canvas, save }) {
@@ -5382,7 +5383,7 @@ export function initLoading({ canvas, save }) {
   Object.defineProperty(loading, 'lost', { get: () => lost }); return loading;
 }
 
-//@@FILE invite.js?v=12312334
+//@@FILE invite.js?v=01010834
 // An invitation the student can follow: who is calling, what they say, and 带我去, which walks there and starts the talk.
 // Rule for every message that asks the student to come, look or help: name the person or place, and give a way to get there.
 const BY = { s1u4: '黄伯伯', s2u4: '嘉欣', s3u2: '拉维', s3u5: '福来爷爷', xwzj: '秀英阿姨', s4G11: '可欣', s4G12: '俊杰', s4G15: '国强叔叔', s4G21: '阿旺伯', s4G22: '梅姨', s4HCL1: '静怡', s4HCL2: '苏雅阿姨', s4HCL3: '振宇', s4HCL5: '玉兰奶奶', s1u2: '奶奶', s2u1: '郑爷爷', s3u6: '何伯', s1u1: '子轩', s3u1: '心怡', s3u4: '俊豪', s4HCL4: '雅文', s1u6: '彩凤阿姨', s2u2: '小雨', s3u3: '莉莉阿姨', s4G25: '小杰', s4G31: '蒂娜阿姨', s1u3: '佩珊', s2u5: '志远', s4G13: '许爷爷', s4G14: '西蒂', s4G23: '添福伯', s1u5: '博文', s2u3: '芷晴', s2u6: '迪帕克叔叔', s4G32: '沛琪', s4G33: '石师傅', s4G34: '子谦' };
@@ -5396,10 +5397,10 @@ export function initInvite({ npcs, TOPIC, pos, getMode, walkTo, chat, say, sfx, 
   return { topic, show, off, by: id => BY[id] };
 }
 
-//@@FILE occasion.js?v=12312334
+//@@FILE occasion.js?v=01010834
 // The right clothes for the place, as in The Sims: the clothes change at the door and change back outside. The student's own choice (S.avatar) is never touched.
 // To add a place: one line in RULE and one in where() of js/main.js.
-import { SCHOOL, bottomsFor } from '@@J/dresscode.js?v=12312334';
+import { SCHOOL, bottomsFor } from '@@J/dresscode.js?v=01010834';
 const SMART = ['dress', 'qipao', 'cheong', 'tang', 'baju', 'kebaya', 'melayu', 'kurta', 'saree', 'batik'], LONG = ['trousers', 'slacks', 'long'];
 const RULE = {
   school: { ok: a => /^(uniform|pe)$/.test(a.outfit), wear: who => ({ outfit: 'uniform', topC: 0, bottom: SCHOOL[who][0], lowC: 18, shoes: 'school', shoeC: 0, socks: 'ankle', sockC: 0 }), say: ['换上校服', '上学要穿校服。离开学校，就换回刚才的衣服。'], no: ['在学校要穿校服', '离开学校以后，就可以穿这件衣服。'] },
@@ -5418,13 +5419,13 @@ export function initOccasion({ where, who, avatar, dress, toast, busy }) {
   };
 }
 
-//@@FILE farstage.js?v=12312334
+//@@FILE farstage.js?v=01010834
 // Topics on small stages of their own, far beyond the main land, because they need the sea or the city: 与世界相连 (s2u6) at the container port of 巴西班让 is drawn here, four more in js/farbay.js.
 // The topic keeps its id, so its three people, words, quests, seal and saved progress are the same as before; only the ground under them is new.
 // Floors and walls are plain numbers, known from the start (main.js asks for them before anything is drawn). The shapes are made on the first visit.
 // Words are in data/farstage.json. See docs/farstage_integration.md.
-import { T, U, G, Paint, MAT, lerp, clamp, smooth } from '@@J/core.js?v=12312334';
-import { FLORA } from '@@J/flora.js?v=12312334'; import { readable } from '@@J/signread.js?v=12312334'; import { bayStages } from '@@J/farbay.js?v=12312334'; import * as Water from '@@J/farstage_feast.js?v=12312334'; // 滨海堤坝, 麦里芝蓄水池 and the wedding dinner: places without a topic
+import { T, U, G, Paint, MAT, lerp, clamp, smooth } from '@@J/core.js?v=01010834';
+import { FLORA } from '@@J/flora.js?v=01010834'; import { readable } from '@@J/signread.js?v=01010834'; import { bayStages } from '@@J/farbay.js?v=01010834'; import * as Water from '@@J/farstage_feast.js?v=01010834'; // 滨海堤坝, 麦里芝蓄水池 and the wedding dinner: places without a topic
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, hypot = Math.hypot, FY = 1, HALF = 180;
 
 /* ---------- where things are: [x0, x1, z0, z1] in stage places; the topic stands at [0, 0] and the sea is towards -z ---------- */
@@ -5554,7 +5555,7 @@ let VEST; const vest = () => { if (!VEST) { // a plain safety vest with bright b
 /* ---------- while playing ---------- */
 export function initFar(ctx) {
   const { cam, hemi, sun, scene, pos, vel, put, face, toast, sfx, setMode, getMode, calm, tier, makePerson, land, LM, loading, touch } = ctx, built = {}, home = [-74, 61]; let D = null, here = '', R = null, hidden = [], was = null, busy = false, bend = .0013;
-  const ready = fetch('data/farstage.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
+  const ready = fetch('data/farstage.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { D = d; bar.firstChild.textContent = d.ui.leave; if (!touch) bar.firstChild.title = d.ui.leaveKey; }).catch(e => console.warn('farstage.json', e));
   const bar = document.createElement('div'); bar.id = 'far-bar'; bar.hidden = true; bar.innerHTML = '<button type="button"></button>'; document.body.append(bar); bar.firstChild.onclick = () => { sfx.tap?.(); leave(); };
   const veil = document.createElement('div'); veil.id = 'far-veil'; veil.hidden = true; veil.innerHTML = '<div><b></b><span></span></div>'; document.body.append(veil); const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(a, b, mid) { busy = true; veil.hidden = false; veil.querySelector('b').textContent = a; veil.querySelector('span').textContent = b; veil.firstChild.hidden = !a; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 60 : 420); loading?.()?.(true, 'far'); await later(40); try { mid(); } catch (e) { console.error('farstage', e); } await later(calm ? 60 : 450); loading?.()?.(false, 'far'); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -5580,10 +5581,10 @@ export function initFar(ctx) {
   return { room, get active() { return inside(pos.x, pos.z); }, get here() { return stageAt(pos.x, pos.z) || ''; }, name: '远处', has, near, blocked, floorAt, peek: floorAt, update, enter, leave, list: () => IDS.map(id => ({ id, zh: D?.places[id].zh || id, en: D?.places[id].en || '', station: STAGES[id].place ? D?.places[id].station : undefined, got: !!seen.been[id] })), get short() { const p = D?.places[stageAt(pos.x, pos.z)]; return p?.short || p?.zh || ''; }, depart: (id, go) => id && has(id) && !here && hypot(pos.x - STATION[0], pos.z - STATION[1]) < 6 ? { label: `坐地铁 · ${D?.places[id].zh || ''}`, run: () => go(id) } : null, look, mission: id => { const M0 = Water.MISSION[id]; if (!M0) return null; const at = {}, who = {}, ox = STAGES[id].ox, S0 = Water.SPOTS[id]; for (const k in M0) { if (S0[M0[k]]) { const [x, z, r] = S0[M0[k]]; at[k] = [ox + x, z, r]; } else { const n = built[id]?.people.find(q => q.v.name === M0[k]); if (n) { at[k] = [ox + n.x, n.z, n.reach]; who[k] = { p: n.p }; } } } return { on: here === id, at, who, go: () => ctx.go?.(id) }; }, seen: () => JSON.parse(JSON.stringify(seen)), spots: id => spotsOf(id).map(s => ({ id: s, ...text(id, s), got: !!seen.spots[`${id}.${s}`] })), needs: id => has(id) && stageAt(pos.x, pos.z) !== id, test: { get here() { return stageAt(pos.x, pos.z) || ''; }, get R() { return R; }, get busy() { return busy; }, vel } };
 }
 
-//@@FILE feedback.js?v=12312334
+//@@FILE feedback.js?v=01010834
 // 意见反馈: a short form a student can open at any moment. See docs/feedback_integration.md.
 // Nothing leaves the device while CONFIG.live is false. No name, no account, no device id is ever part of an item.
-const VERSION = new URL('@@J/feedback.js?v=12312334').searchParams.get('v') || 'dev';
+const VERSION = new URL('@@J/feedback.js?v=01010834').searchParams.get('v') || 'dev';
 export const CONFIG = {
   live: true,           // turned on by the owner on 27 Dec 2026; nobody else changes this
   adapter: 'inbox',     // which sender in ADAPTERS is used when live is true
@@ -5734,11 +5735,11 @@ export function initFeedback(ctx) {
   tell(); return { open, flush, arrive, gather, count: waiting, tell, row: () => `<button type="button" class="gm-btn" data-a="feedback">意见反馈<i class="fb-n" data-fb-count ${waiting() ? '' : 'hidden'}>${waiting() || ''}</i></button>` };
 }
 
-//@@FILE explore.js?v=12312334
+//@@FILE explore.js?v=01010834
 // Things to find and watch: 24 ink spirits, butterflies, birds, fish, falling petals, a floating ribbon of light to the next topic, and six viewpoints.
 // Eight instanced meshes at most, nothing casts a shadow, and update() makes no new objects. See docs/explore_integration.md.
-import { GROUND, ORDER } from '@@J/birds.js?v=12312334';
-import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
+import { GROUND, ORDER } from '@@J/birds.js?v=01010834';
+import { T, U, GLSL, G, Paint, soft, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
 
 const KEY = 'topicatlas3d.moling.v1';
 // [x, z, region]: checked against the walkable ground, then nudged at start if scenery has moved
@@ -5967,14 +5968,14 @@ export function initExplore(ctx) {
   return { update, dispose, root, spirits: list, views: vs, hint: () => { const g = goal(); if (g) { show = 0; seek(g); } } };
 }
 
-//@@FILE menu.js?v=12312334
+//@@FILE menu.js?v=01010834
 // 菜单: one full-screen screen for progress, tasks, collections, passport, clothes, settings and help.
 // makeSay: the one place where the game speaks to the player while playing. See docs/menu_integration.md.
-import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from '@@J/kin.js?v=12312334';
-import { T, U } from '@@J/core.js?v=12312334';
-import { makeWith as makePerson } from '@@J/include.js?v=12312334';
-import { initPoints } from '@@J/points.js?v=12312334';
-import { sign } from '@@J/skip.js?v=12312334';
+import { kinPage, kinLines, loadKin, genderOf, isKin, lookOf } from '@@J/kin.js?v=01010834';
+import { T, U } from '@@J/core.js?v=01010834';
+import { makeWith as makePerson } from '@@J/include.js?v=01010834';
+import { initPoints } from '@@J/points.js?v=01010834';
+import { sign } from '@@J/skip.js?v=01010834';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const FAMILY = 'topicatlas3d.', MAIN = FAMILY + 'v2', OWN = FAMILY + 'menu.v1', FLAG = FAMILY + 'say', TONE = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ';
@@ -6165,7 +6166,7 @@ export function initMenu(ctx) {
         + card('我的进度', tip('进度保存在这个浏览器里，游戏更新也不会丢。要换手机、平板或浏览器，就用专属链接。') + row(btn('link', '我的专属链接', 'main'), btn('out', '导出进度'), btn('in', '导入进度'), btn('zero', '重新开始', 'plain')), 'coral')
         + card('更多资源', `<div class="gm-row"><a class="gm-btn" href="https://btvssclunit.github.io/VocabSummit/" target="_blank" rel="noopener">词山学海</a><a class="gm-btn" href="https://btvssclunit.github.io/TopicAtlas/topics.html" target="_blank" rel="noopener">话题资源</a></div>${tip('原型，内容待审。')}`); },
     help() { // short looping films of the real game (art/how, made with tools/check/film)
-      const T = ctx.touch, clip = (k, t) => `<figure class="gm-clip"><video src="${new URL(`../art/how/${k}.mp4`, '@@J/menu.js?v=12312334').href}" poster="${new URL(`../art/how/${k}.jpg`, '@@J/menu.js?v=12312334').href}" muted loop playsinline preload="none" aria-label="${t}"></video><figcaption><span>${t}</span><button type="button" class="gm-hear" data-hear="${t}" aria-label="朗读：${t}">${sign('loud')}</button></figcaption></figure>`, set = L => `<div class="gm-clips">${L.map(x => clip(...x)).join('')}</div>`;
+      const T = ctx.touch, clip = (k, t) => `<figure class="gm-clip"><video src="${new URL(`../art/how/${k}.mp4`, '@@J/menu.js?v=01010834').href}" poster="${new URL(`../art/how/${k}.jpg`, '@@J/menu.js?v=01010834').href}" muted loop playsinline preload="none" aria-label="${t}"></video><figcaption><span>${t}</span><button type="button" class="gm-hear" data-hear="${t}" aria-label="朗读：${t}">${sign('loud')}</button></figcaption></figure>`, set = L => `<div class="gm-clips">${L.map(x => clip(...x)).join('')}</div>`;
       requestAnimationFrame(films);
       return card('走路和看四周', set(T ? [['walk', '用一根手指按住地面，云帆就跟着走。放开手指，云帆就停下来。'], ['look', '用两根手指一起滑动，看看四周。'], ['zoom', '两根手指张开，看近一点。合起来，看远一点。']] : [['keys', '按上、下、左、右键走路。'], ['mlook', '按住鼠标拖一拖，看看四周。'], ['mzoom', '滚动滑轮，看近一点，看远一点。']]) + row(btn('intro', '自己试一试', 'main', off())), 'teal')
         + card('和人聊天', set([['talk', '头上有泡泡的人，可以聊天。点红色按钮。'], ['reply', '选一句话回答。点喇叭，可以先听一听。'], ['word', '点有颜色的词语，看看意思。']]), 'coral')
@@ -6225,11 +6226,11 @@ export function initMenu(ctx) {
   return { open, close, news, get isOpen() { return !!host; }, places, view, test: { next, aim, placeWords, acts, show, mods } };
 }
 
-//@@FILE schoolbanners.js?v=12312334
+//@@FILE schoolbanners.js?v=01010834
 // the long alumni banners round the Parade Square, their close-up, and the school flag (owner's photos and request, 29 Dec 2026).
 // Names and facts are copied from the real banners; the alumni agreed to public publicity (owner, 29 Dec 2026). Clay figures in place of the photos.
-import { T, soft } from '@@J/core.js?v=12312334';
-const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, '@@J/schoolbanners.js?v=12312334').href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+import { T, soft } from '@@J/core.js?v=01010834';
+const W = 256, H = 470, NAVY = '#1c2350', GOLD = '#e2a02c', GREEN = '#1d5a38', SHELL = '#fffaf0', url = f => new URL(`../art/${f}`, '@@J/schoolbanners.js?v=01010834').href, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const VAL = { 'ADAPTIVE LEARNER': '灵活应变，学而不懈', 'CARING LEADER': '关怀他人，以身引领', 'ETHICAL CHANGEMAKER': '坚守原则，推动改变' };
 export const ALUMNI = [ // n: Chinese name from 联合早报 or the school's own 40 Stories; e: name on the banner; t: theme; v: the school's value (Chinese in VAL, chosen by the owner, 29 Dec 2026); a: news and official pages that name this person, each one opened and checked
   { n: '黄宝云', a: [["突破困局进军新业务 精密工程公司疫情下仍展望良好", "联合早报 2020年12月17日", "https://www.zaobao.com.sg/sme/sme-interview/story20201217-1109419"], ["Women in STEM: Ellis Eng on leadership, growth, and breaking stereotypes", "NTUC", "https://www.ntuc.org.sg/pme/news/Women-in-STEM-Ellis-Eng-on-leadership-growth-and-breaking-stereotypes/"]], e: 'Ellis Eng', t: ['STEM 领域的', '女性领袖'], v: 'ADAPTIVE LEARNER', p: ['从职员做起，后来成为 Certact Engineering 的老板和董事经理', '李显龙总理在2022年五一劳动节群众大会上提到这家公司', '通过自动化和提升员工技能，公司的营业额增加到原来的两倍'], zh: '从职员做起，后来成了工程公司的老板。' },
@@ -6274,7 +6275,7 @@ export function showAlumnus(i, ctx) { const n = ALUMNI.length, o = ALUMNI[i = (i
 /* the school flag: yellow with the school's own crest */
 export function schoolFlag() { const c = document.createElement('canvas'); c.width = 256; c.height = 171; const g = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; g.fillStyle = '#f2df4e'; g.fillRect(0, 0, 256, 171); load('bvss-crest.webp').then(i => { if (i) { g.drawImage(i, 68, 25, 120, 120); t.needsUpdate = true; } }); return t; }
 
-//@@FILE intro.js?v=12312334
+//@@FILE intro.js?v=01010834
 // first visit: a moving picture lesson in the real world. A drawn hand shows each move while 云帆 or the view follows it, then the player tries.
 // One finger walks; two fingers turn and zoom. With a mouse: keys, dragging, the wheel. Any real touch ends the showing and starts the trying.
 export function initIntro(c) { // c: touch, calm, S, save, sfx, voice, getMode, walk(x,y)|walk(null), turn(d), zoom(k), state() -> [x,z,yaw,dist], pad(), onEnd
@@ -6319,13 +6320,13 @@ export function initIntro(c) { // c: touch, calm, S, save, sfx, voice, getMode, 
   return { start, finish, get active() { return on; }, get at() { return [at, phase]; } };
 }
 
-//@@FILE tap.js?v=12312334
+//@@FILE tap.js?v=01010834
 // 点一点就能玩: whatever you want to use, tap it. 云帆 walks there, round walls and people, and then does it.
 // Everything usable comes from one list. A place adds to it through near(all): all.push([x, z, reach, { label, run, kind }, y]).
 // Anything else can use tapper.add(...). This file also draws the small marks, the next-step hand and the glow ring.
-import { T, bendAt } from '@@J/core.js?v=12312334';
-import { makeMarker } from '@@J/beacon.js?v=12312334'; import { crown } from '@@J/talkers.js?v=12312334';
-import { initDoors } from '@@J/doors.js?v=12312334'; import { STAGES, STATION } from '@@J/farstage.js?v=12312334';
+import { T, bendAt } from '@@J/core.js?v=01010834';
+import { makeMarker } from '@@J/beacon.js?v=01010834'; import { crown } from '@@J/talkers.js?v=01010834';
+import { initDoors } from '@@J/doors.js?v=01010834'; import { STAGES, STATION } from '@@J/farstage.js?v=01010834';
 
 /* ---------- one small picture for each kind of thing ---------- */
 const I = {
@@ -6509,7 +6510,7 @@ export function initTap(ctx) {
   };
 }
 
-//@@FILE tap_help.js?v=12312334
+//@@FILE tap_help.js?v=01010834
 // 帮助: how much help a student wants with reading. The world and its Chinese stay the same; only the help around the words changes.
 // Four switches, each by itself: 拼音 (S.py), 英文 (S.en), 朗读 (S.aloud), 多给我一点提示 (S.easy: hints come sooner, fewer choices).
 // This file also draws the one red cross that always means "leave" and puts 📣 beside instructions.
@@ -6541,7 +6542,7 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   window.__helpSaid = t => { if (can()) aloud(t); };
   const pick = () => { const v = window.__aids; if (!v) return; S.py = v.py; S.aloud = v.aloud; window.__aids = undefined; };
   if (first) { introHelp(); const go = document.querySelector('#go'); const w = setInterval(() => { if (getMode() === 'intro') return; clearInterval(w); pick(); save(); paint(); }, 300); void go; }
-  fetch(new URL('../data/tap.json', '@@J/tap_help.js?v=12312334')).then(r => r.json()).then(j => { dict = j; dict.max = Math.max(...Object.keys(j.ph).map(k => k.length)); paint(); }).catch(e => console.warn('tap.json', e));
+  fetch(new URL('../data/tap.json', '@@J/tap_help.js?v=01010834')).then(r => r.json()).then(j => { dict = j; dict.max = Math.max(...Object.keys(j.ph).map(k => k.length)); paint(); }).catch(e => console.warn('tap.json', e));
 
   /* ---------- pinyin and English for the words around the game ---------- */
   const HAN = /[\u4e00-\u9fff]/;
@@ -6590,10 +6591,10 @@ export function initHelp({ S, save, A, access, touch, calm, getMode, toast }) {
   return { say, readOut: aloud, html, setters, switches, cross, keepX, mine, pinyin, english, tagBtn, can, get level() { return S.easy ? 2 : 0; }, get py() { return S.py; }, get en() { return S.en; }, get aloud() { return S.aloud; }, get miss() { return miss; }, clearMiss: () => miss = 0, on: f => listeners.push(f), hints: S.hints, learnt: k => { if (!S.hints[k]) { S.hints[k] = 1; save(); } }, ZONES };
 }
 
-//@@FILE interiors.js?v=12312334
+//@@FILE interiors.js?v=01010834
 // Walk-in places: 总统府, 民众俱乐部, 健身房. Each room is built when entered and thrown away on leaving. All text is in data/interiors.json.
-import { want } from '@@J/heard.js?v=12312334';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12312334';
+import { want } from '@@J/heard.js?v=01010834';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=01010834';
 
 const KEY = 'topicatlas3d.interiors.v1', OX = 0, OZ = 640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 const K = { white: '#fffaf0', cream: '#fff3d9', wall: '#fbecd0', coral: '#e2604d', soft: '#ef8468', teal: '#4fb0b0', deep: '#3a918f', gold: '#f4bf4b', brass: '#dda63c', wood: '#c08a57', dark: '#8a5f3e', navy: '#3f5f8a', blue: '#5a9fd0', green: '#7dbb63', green2: '#5fa35d', pink: '#f6a6b4', lilac: '#b59be0', slate: '#74879a', stone: '#e6ddcb', ink: '#4a3a33' };
@@ -6775,7 +6776,7 @@ export function initInteriors(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('inn-bar', '<button class="go"></button><button class="li"></button>'), talk = mk('inn-talk'), card = mk('inn-card'), pad = mk('inn-pad'), veil = mk('inn-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.li').onclick = () => { if (getMode() === 'play' && !busy) list(); };
-  const ready = fetch('data/interiors.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
+  const ready = fetch('data/interiors.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; for (const q of places) { q.name = D.places[q.id].name; q.region = D.places[q.id].region; } const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.leave : D.ui.leaveKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.li').textContent = D.ui.list; }).catch(e => { dead = true; for (const id of ids) scene.remove(sites[id].ring); console.warn('interiors.json', e); });
   const later = ms => new Promise(r => setTimeout(r, ms));
   async function curtain(col, name, mid) { busy = true; veil.hidden = false; veil.style.setProperty('--c', col); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; veil.classList.add('on'); await later(calm ? 180 : 420); try { mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 380); veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
 
@@ -6887,11 +6888,11 @@ export function initInteriors(ctx) {
   const api = { room: inRoom, get active() { return !!here; }, enter, update, floorAt, blocked, near, places, stamps, leave, quit: shut }; Object.defineProperty(api, 'test', { enumerable: false, value: { get data() { return D; }, get here() { return here; }, enter, sites, ready, place, hit, list, store, people, orbs, get room() { return room; }, get zone() { return zone; }, get act() { return act; }, get dlg() { return dlg; }, get busy() { return busy; } } }); return api;
 }
 
-//@@FILE playground.js?v=12312334
+//@@FILE playground.js?v=01010834
 // 游乐场 and 健身角落 that can really be played with: climbing, sliding, swinging, machines, and the children and elders who share them.
 // initPlayground(ctx) moves the student while something is in use; playLife(h) gives js/life.js the people. Shapes and positions: js/playground_kit.js. Text: data/playground.json (待审).
-import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12312334'; import { RIG } from '@@J/people.js?v=12312334'; import { ACT, periodOf } from '@@J/life.js?v=12312334';
-import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from '@@J/playground_kit.js?v=12312334';
+import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=01010834'; import { RIG } from '@@J/people.js?v=01010834'; import { ACT, periodOf } from '@@J/life.js?v=01010834';
+import { PLAY, FIT, DRAGON, TOWERS, PARTS, F, rigOf, onSlide } from '@@J/playground_kit.js?v=01010834';
 const PI = Math.PI, { sin, cos, abs, hypot, min, max } = Math, wrap = a => Math.atan2(sin(a), cos(a)), two = (x, z, e) => [x, z, e, x, -z, e], pick = l => l[Math.random() * l.length | 0], bump = u => sin(PI * clamp(u)) ** 2;
 const copyMat = m => { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; };
 
@@ -6966,7 +6967,7 @@ export function playLife({ cast }, tier) { const low = tier === 'low', K = (n, s
 export function initPlayground(ctx) {
   const { scene, cam, pos, vel, W, P: props, S, sfx, calm, tier } = ctx, me = () => ctx.me(), KEY = 'topicatlas3d.playground.v1', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); X.calm = calm;
   const store = { v: 1, m: {} }; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && o.m && typeof o.m === 'object') for (const k in o.m) if (FIT[k] && o.m[k]) store.m[k] = 1; } catch { } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
-  let D = null; fetch('data/playground.json?v=12312334').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
+  let D = null; fetch('data/playground.json?v=01010834').then(r => r.ok ? r.json() : null).then(d => { D = X.D = d; }).catch(() => { }); const PLACES = [X.play, X.fit, X.dragon, ...X.towers]; for (const p of PLACES) p.y = W.groundAt(p.D.x, p.D.z) - .02;
   const mat = copyMat(MAT.solid), rigs = { play: rigOf(PARTS.play(), mat), fit: rigOf(PARTS.fit(), mat) }; for (const k in rigs) { const r = rigs[k], D0 = X[k].D; r.root.position.set(D0.x, X[k].y, D0.z); r.mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 1.2, 0), k === 'play' ? 7.6 : 5.4); r.mesh.castShadow = tier === 'high'; scene.add(r.root); }
   const B0 = { ...rigs.play.at, ...rigs.fit.at };
 
@@ -7096,14 +7097,14 @@ export function initPlayground(ctx) {
   return { get active() { return A.on; }, hold, aim, tower, near: offer, update, roots: Object.values(rigs).map(r => r.root), rain: v => { X.wet = !!v; }, leave: () => leave(true), board, test: { A, B, X, M, body, start, climb, slideAct, upWall, upNet, swingAct, sawAct, springAct, roundAct, bellAct, machine, pushAct, countAct, queueUp, PLACES, leave, store, bub, get D() { return D; } } };
 }
 
-//@@FILE home.js?v=12312334
+//@@FILE home.js?v=01010834
 // 云帆的家: the flat on the ninth floor of block 108. Built when entered, thrown away on leaving. All text: data/home.json (待审).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/interiors.js.
-import { LOOK as FAMILY } from '@@J/kin.js?v=12312334';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=12312334';
-import { ACT, periodOf } from '@@J/life.js?v=12312334';
-import { YUNFAN } from '@@J/wardrobe.js?v=12312334';
-import { RIG, PAL } from '@@J/people.js?v=12312334';
+import { LOOK as FAMILY } from '@@J/kin.js?v=01010834';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, BRUSH } from '@@J/core.js?v=01010834';
+import { ACT, periodOf } from '@@J/life.js?v=01010834';
+import { YUNFAN } from '@@J/wardrobe.js?v=01010834';
+import { RIG, PAL } from '@@J/people.js?v=01010834';
 
 const KEY = 'topicatlas3d.home.v1', OX = 0, OZ = -640, FY = 1, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 export const DOOR = [-90.6, -24.2]; // under block 108, in front of its lift, out of the rain
@@ -7412,7 +7413,7 @@ export function initHome(ctx) {
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('hm-bar', '<button class="go"></button><button class="re" hidden></button>'), talk = mk('hm-talk'), pad = mk('hm-pad'), veil = mk('hm-veil', '<i></i><i></i><b></b>');
   bar.querySelector('.go').onclick = () => { sfx.tap?.(); leave(); }; bar.querySelector('.re').onclick = () => { if (getMode() === 'play' && !busy) read('note'); };
-  const ready = fetch('data/home.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
+  const ready = fetch('data/home.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; words = Object.keys(D.gloss).sort((a, b) => b.length - a.length); const g = bar.querySelector('.go'); g.textContent = touch ? D.ui.down : D.ui.downKey; g.setAttribute('aria-label', D.ui.leave); bar.querySelector('.re').textContent = D.acts.note.reread; }).catch(e => { dead = true; scene.remove(ring); console.warn('home.json', e); });
   const day = () => ctx.day?.() ?? U.day.value, fest = () => { try { return ctx.season?.()?.id || ''; } catch { return ''; } };
 
   /* ---------- words anyone may tap ---------- */
@@ -7577,16 +7578,16 @@ export function initHome(ctx) {
   Object.defineProperty(api, 'test', { enumerable: false, value: { ready, store, people, chat, enter, read, get here() { return flat ? 'home' : null; }, get flat() { return flat; }, get D() { return D; }, get dlg() { return dlg; }, get act() { return act; }, get task() { return task; }, get period() { return period; }, get busy() { return busy; }, OX, OZ, school, today } }); return api;
 }
 
-//@@FILE festinvite.js?v=12312334
+//@@FILE festinvite.js?v=01010834
 // 邻居请客: a neighbour asks 云帆 over for a festival. One shell with four dressings (three homes and the space under the block),
 // built on arrival and thrown away on leaving. All words, people and the order of a visit: data/festinvite.json (待审).
 // A visit is one list of steps, played from top to bottom by play(): a line, a choice, a walk (free) or something done together (do).
 // near(), floorAt(), blocked(), update() and active follow the same shape as js/home.js. Tests: docs/festinvite_integration.md
-import { blockView } from '@@J/blockview.js?v=12312334';
-import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from '@@J/core.js?v=12312334';
-import { ACT, strike } from '@@J/life.js?v=12312334';
-import { PAL } from '@@J/people.js?v=12312334';
-import { texOf, floorOf } from '@@J/home.js?v=12312334';
+import { blockView } from '@@J/blockview.js?v=01010834';
+import { T, U, G, Paint, MAT, soft, lerp, clamp, smooth, BRUSH } from '@@J/core.js?v=01010834';
+import { ACT, strike } from '@@J/life.js?v=01010834';
+import { PAL } from '@@J/people.js?v=01010834';
+import { texOf, floorOf } from '@@J/home.js?v=01010834';
 
 const KEY = 'topicatlas3d.festinvite.v1', OX = -1700, OZ = -640, FY = 1, { PI, sin, cos, hypot, atan2, min, max } = Math;
 const LIFT = [-90.6, -24.2]; // under block 108, in front of its lift, the same place as js/home.js
@@ -7752,7 +7753,7 @@ export function initFestInvite(ctx) {
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } };
   const mk = (i, h = '') => { const e = document.createElement('div'); e.id = i; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; };
   const bar = mk('fv-bar', '<button class="go" type="button"></button><b role="status"></b>'), talk = mk('fv-talk'), pad = mk('fv-pad'), card = mk('fv-card'), veil = mk('fv-veil', '<b></b>');
-  const ready = fetch('data/festinvite.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
+  const ready = fetch('data/festinvite.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; bar.querySelector('.go').textContent = D.ui.leave; }).catch(e => console.warn('festinvite.json', e)); bar.querySelector('.go').onclick = () => { sfx.tap?.(); quit(); };
   const live = n => n === run && !!room, never = new Promise(() => { }), wait = async (s, n) => { await later(s * (calm ? .5 : 1) * 1000); return live(n) ? 0 : never; };
   const desk = async n => { while (!card.hidden) await later(80); return live(n) ? 0 : never; }; // nothing new comes up while the student is asked about going home
   const fill = t => t.replace('{gift}', V?.gifts?.[gift] || Object.values(V?.gifts || {})[0] || '小礼物');
@@ -7948,10 +7949,10 @@ export function initFestInvite(ctx) {
   return api;
 }
 
-//@@FILE readables.js?v=12312334
+//@@FILE readables.js?v=01010834
 // 读一读: the full words of signs, noticeboards, screens, menus and labels. All words are in data/readables.json. Same page, button and 朗读 as js/signread.js.
 // Most of them already stand in the world. Eight plain boards are added where one would really stand; they share one mesh and one picture.
-import { T, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12312334'; import { addWalls, STAGES } from '@@J/farstage.js?v=12312334'; import { reads } from '@@J/signread.js?v=12312334';
+import { T, Paint, MAT, soft, bendAt } from '@@J/core.js?v=01010834'; import { addWalls, STAGES } from '@@J/farstage.js?v=01010834'; import { reads } from '@@J/signread.js?v=01010834';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // [x, z, heading, line, colour]; every board faces +z. Three stand in far places (js/farstage.js)
@@ -8001,7 +8002,7 @@ export function initReadables(ctx) {
     s.querySelector('[data-note]')?.addEventListener('click', () => { const t = L.find(q => fits(q, want.key)); if (!t) { sfx.tap?.(); s.querySelector('.rn').textContent = '这一张和你的问题有什么关系？再看看其他的。'; return; } shut(); want.done(t); }); s.scrollTop = 0; }
   function show(id) { const r = D.list.find(o => o.id === id); if (!r) return; cur = r; r.got = 1; if (r.post) { sfx.tap?.(); return wall(r); } const want = api.want?.(id), can = ctx.canSpeak?.(); sfx.tap?.();
     const s = open(`<div class="top"><div><h2>${esc(r.t)}</h2><p class="sub">${esc(D.kinds[r.k])}</p></div><button class="x" aria-label="关闭">×</button></div><div class="signread long k-${r.k}">${r.pic ? `<img class="rpic" src="${r.pic}" alt="" onerror="this.remove()">` : ''}${r.rows ? `<table>${r.rows.map(a => `<tr>${a.map((c, i) => i ? `<td>${paint(c)}</td>` : `<th scope="row">${paint(c)}</th>`).join('')}</tr>`).join('')}</table>` : ''}${r.p.map(t => `<p>${paint(t)}</p>`).join('')}${r.f ? `<p class="rf">${paint(r.f)}</p>` : ''}${r.play ? '<button class="rplay">看水怎样变干净</button>' : ''}${can ? '<button class="say">朗读</button>' : ''}</div><div class="row">${want ? '<button data-note>记进任务本</button>' : '<button data-ok>看完了</button>'}</div>`);
-    s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('.rplay')?.addEventListener('click', async () => { hush?.(); const { waterShow } = await import('@@J/watershow.js?v=12312334'); if (cur !== r) return; api.film = waterShow({ open, close, say, hush, canSpeak: can, sfx, back: () => show(r.id) }); }); s.querySelector('[data-ok]')?.addEventListener('click', shut); s.querySelector('.say')?.addEventListener('click', () => say?.([r.t, ...parts(r)].join('。').replace(/　/g, '，').replace(/([。！？])。/g, '$1'), 'f')); s.querySelector('[data-note]')?.addEventListener('click', () => note(r, want)); s.querySelector('.x').focus({ preventScroll: true }); s.scrollTop = 0; }
+    s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('.rplay')?.addEventListener('click', async () => { hush?.(); const { waterShow } = await import('@@J/watershow.js?v=01010834'); if (cur !== r) return; api.film = waterShow({ open, close, say, hush, canSpeak: can, sfx, back: () => show(r.id) }); }); s.querySelector('[data-ok]')?.addEventListener('click', shut); s.querySelector('.say')?.addEventListener('click', () => say?.([r.t, ...parts(r)].join('。').replace(/　/g, '，').replace(/([。！？])。/g, '$1'), 'f')); s.querySelector('[data-note]')?.addEventListener('click', () => note(r, want)); s.querySelector('.x').focus({ preventScroll: true }); s.scrollTop = 0; }
   // the student decides which line helps with the question; nothing is wrong, but a line that does not help gets a gentle nudge
   const fits = (t, key) => String(key).split('|').some(k => t.includes(k)); /* 'a|b': either line answers the question */
   function note(r, want) { hush?.(); const L = parts(r), s = open(`<div class="top"><div><h2>哪一句最有用？</h2><p class="sub">${esc(want.ask)}</p></div><button class="x" aria-label="关闭">×</button></div><div class="rpick">${L.map(t => `<button>${esc(t)}</button>`).join('')}</div><p class="rn" role="status"></p><div class="row"><button class="alt" data-b>再看一次</button></div>`); s.classList.add('rsheet'); s.querySelector('.x').onclick = shut; s.querySelector('[data-b]').onclick = () => show(r.id);
@@ -8019,7 +8020,7 @@ export function initReadables(ctx) {
   return api;
 }
 
-//@@FILE wordtap.js?v=12312334
+//@@FILE wordtap.js?v=01010834
 // Tap a word in a mission card or the notebook to open a small word card: Chinese meaning first, English for that one word only.
 // Whole sentences are never translated. Words: data/wordhelp.json (first) and the vocab of data/dialogue.json.
 const SKIP = 'ol,.qsteps,.qstep,button,a,input,select,rt,rp,svg,small,.tp-say,.wt,#wtcard,.who,.qbank,.watershow .sub,.ws-s', NOISE = /\p{Script=Han}/u;
@@ -8035,15 +8036,15 @@ export function initWordTap({ load, canSpeak, speak, aids, onAsk } = {}) {
     for (let n of L) for (let guard = 0; guard < 6; guard++) { let at = 1e9, k = ''; for (const w of keys) { if (seen.has(w)) continue; const i = n.data.indexOf(w); if (i >= 0 && (i < at || (i === at && w.length > k.length))) { at = i; k = w; } } if (!k) break; seen.add(k); const m = n.splitText(at), r = m.splitText(k.length), e = document.createElement('span'); e.className = 'wt'; e.dataset.w = k; e.dataset.rt = V[k][0]; e.tabIndex = 0; e.setAttribute('role', 'button'); m.replaceWith(e); e.append(m); n = r; } }
   addEventListener('click', e => { const w = e.target.closest?.('.wt'); if (w) { e.preventDefault(); e.stopPropagation(); open(w.dataset.w, w); } else if (!card.hidden && !card.contains(e.target)) { e.stopPropagation(); e.preventDefault(); shut(); } }, true);
   addEventListener('keydown', e => { if (!card.hidden && e.code === 'Escape') { e.stopPropagation(); shut(); } else if (/^(Enter|Space)$/.test(e.code) && e.target.classList?.contains('wt')) { e.preventDefault(); e.stopPropagation(); open(e.target.dataset.w, e.target); } }, true);
-  const ready = Promise.all([fetch('data/wordhelp.json?v=12312334').then(r => r.json()), load ? load('dialogue.json') : fetch('data/dialogue.json?v=12312334').then(r => r.json())]).then(([h, d]) => { V = { ...d.vocab, ...h.words }; keys = Object.keys(V).filter(k => k.length > 1);
+  const ready = Promise.all([fetch('data/wordhelp.json?v=01010834').then(r => r.json()), load ? load('dialogue.json') : fetch('data/dialogue.json?v=01010834').then(r => r.json())]).then(([h, d]) => { V = { ...d.vocab, ...h.words }; keys = Object.keys(V).filter(k => k.length > 1);
     for (const q of ['#qtalk', '#panel']) { const box = document.querySelector(q); if (!box) continue; let t = 0; const go = () => { t = 0; if (box.hidden) return shut(); if (q === '#panel' && !box.querySelector('.qpage,.qask,.qclue,.qh,.ws-t')) return; try { dress(box); } catch (e) { console.warn('wordtap', e); } }; new MutationObserver(() => { if (!t) t = setTimeout(go, 70); }).observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); go(); } }).catch(e => console.warn('wordtap', e));
   return { open, shut, ready };
 }
 
-//@@FILE round_links.js?v=12312334
+//@@FILE round_links.js?v=01010834
 // 为什么华人喜欢“圆”？ also looks for clues in two places that were here before: 牛车水 (js/heritage.js) and 云帆的家 (js/home.js).
 // Neither file is changed. This reads where their people and things stand and hands them to js/quests.js in the shape { on, at, who, go }.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, G, Paint, MAT } from '@@J/core.js?v=01010834';
 const FONT = '"Noto Sans SC","PingFang SC",sans-serif', BOARD = [4.62, -1.7]; // in the middle of the front of 饼家, facing the street: 1.2 m stays free on both sides
 export function roundLinks({ heritage, home, chinatown, goHome }) {
   let made = null;
@@ -8063,12 +8064,23 @@ export function seasonNear(list, a, days, b, now = new URLSearchParams(location.
   const D = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }, n = new Date(), t = /^\d{4}-\d\d-\d\d$/.test(now || '') ? D(now) : Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5, of = id => (list.find(s => s.id === id)?.dates || []).map(d => D(Array.isArray(d) ? d[0] : d));
   return of(a).some(x => t >= x - days && t <= Math.min(...of(b).filter(y => y >= x))); }
 
-//@@FILE thoughts.js?v=12312334
+//@@FILE keepsafe.js?v=01010834
+// A small reminder to keep one's progress safe: after 3 answers, then after every 5 more. It never covers the middle of the screen, never blocks walking, and goes away by itself.
+export function initKeepSafe({ quests, S, menu, getMode, busy, sfx = {} }) {
+  const KEY = 'ta3d.kept', read = () => { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } }, mark = n => { try { localStorage.setItem(KEY, n); } catch { /* this visit only */ } last = n; };
+  let last = read(), t = 0, left = 0; const have = () => Object.keys(quests._?.D?.stamps || {}).length + Object.keys(S.done || {}).length, due = n => n >= 3 && (!last || n - last >= 5);
+  const el = document.createElement('div'); el.id = 'keepsafe'; el.hidden = true; el.setAttribute('role', 'status'); document.body.append(el); el.addEventListener('pointerdown', e => e.stopPropagation());
+  const hide = () => { el.hidden = true; left = 0; };
+  function show(n) { mark(n); left = 25; el.innerHTML = `<p>你已经找到 ${n} 个答案了。想把进度存好吗？</p><div><button type="button" class="ks-go">我的专属链接</button><button type="button" class="ks-no">以后再说</button></div>`; el.hidden = false; el.querySelector('.ks-no').onclick = () => { sfx.tap?.(); hide(); }; el.querySelector('.ks-go').onclick = () => { sfx.tap?.(); hide(); menu().open('set'); let i = 0; const go = setInterval(() => { const b = document.querySelector('[data-a="link"]'); if (b || ++i > 20) clearInterval(go); b?.click(); }, 120); }; }
+  return { update(dt) { if (left) { left -= dt; if (left <= 0 || getMode() !== 'play') hide(); return; } if ((t += dt) < 3) return; t = 0; const n = have(); if (due(n) && getMode() === 'play' && !busy()) show(n); } };
+}
+
+//@@FILE thoughts.js?v=01010834
 // 云帆 sometimes thinks aloud in a soft cloud above the head: a thing noticed, a question, two clues that belong together.
 // Never during a talk, at most one a minute, short and skippable; a tap opens 任务本. The words come from data/quests.json (js/quests.js: thought()).
 // 任务探索: the thought is a question with three choices: 我想知道 / 等一下 / 换一个问题. It comes once, only right beside its place, never blocks walking, and goes away by itself.
 // One other person nearby may show a small picture thought, without words.
-import { T, bendAt } from '@@J/core.js?v=12312334';
+import { T, bendAt } from '@@J/core.js?v=01010834';
 export function initThoughts({ scene, cam, pos, npcs, W, say, hush, sounding, key, quests, getMode, busy = () => false, calm }) {
   const el = document.createElement('div'); el.id = 'think'; el.hidden = true; el.innerHTML = '<button type="button" class="tb" aria-label="打开任务本"><span></span></button><div class="tm" hidden><button type="button" data-m="go">我想知道</button><button type="button" data-m="wait">等一下</button><button type="button" data-m="other">换一个问题</button></div><button type="button" class="tx" aria-label="关闭">×</button><i></i><i></i>'; document.body.append(el); el.addEventListener('pointerdown', e => e.stopPropagation());
   const v = new T.Vector3(); let cur = null, left = 0, rest = 12, look = 0, spoke = 0, ask = 25; const GAP = 60, LATER = 240, tm = el.querySelector('.tm');
@@ -8090,11 +8102,11 @@ export function initThoughts({ scene, cam, pos, npcs, W, say, hush, sounding, ke
   return { update, offer, get on() { return cur; }, shut, _: { sp, now: () => { rest = look = -1; }, ask: () => { ask = -1; } } };
 }
 
-//@@FILE journal.js?v=12312334
+//@@FILE journal.js?v=01010834
 // 我的足迹: every finished question becomes a post that looks like a photo feed. Private: kept on this device, nobody else sees it, no likes, no comments.
 // Date, place, picture, question, clues and conclusion fill themselves in. The student only chooses: 我学到了 (one of three sentences and one blank), 我的感受, 我还想知道.
 // No free typing. `own` is kept empty in every post for a text box that a teacher may switch on later: draw it at the line marked OWN.
-import { sign } from '@@J/skip.js?v=12312334';
+import { sign } from '@@J/skip.js?v=01010834';
 const KEY = 'topicatlas3d.journal.v1', PICS = 'topicatlas3d.photos.v1', MAX = 18, obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FEEL = ['很好奇', '吓了一跳', '很开心', '很佩服', '有点难', '很感动', '想再去一次', '要再想一想'];
@@ -8150,7 +8162,7 @@ export function initJournal({ open, close, say, sfx = {}, canSpeak, quests, toas
   return { add, shot, write, open: feed, due, recall, get count() { return Object.keys(J.posts).length; }, _: { get J() { return J; }, get P() { return P; }, keep, today } };
 }
 
-//@@FILE profile.js?v=12312334
+//@@FILE profile.js?v=01010834
 // 我的档案: the student's year and course. They only decide which syllabus tag is shown; every place and question stays open to all.
 const YEAR = ['中一', '中二', '中三', '中四'], COURSE = ['G1', 'G2', 'G3', 'HCL'];
 export function initProfile({ S, save, open, close, esc, sfx = {}, stats = () => [], dress }) {
@@ -8165,9 +8177,9 @@ export function initProfile({ S, save, open, close, esc, sfx = {}, stats = () =>
   return { tag, own, badge, chip, page, line };
 }
 
-//@@FILE clearview.js?v=12312334
+//@@FILE clearview.js?v=01010834
 // When the camera backs into a small set (a pavilion, a stall), that set steps out of the picture, so its roof never fills the screen.
-import { T } from '@@J/core.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
 export function initClear({ scene, cam, pos }) {
   let L = null, t = 0; const IN = (b, p, m, up) => p.x > b.min.x - m && p.x < b.max.x + m && p.z > b.min.z - m && p.z < b.max.z + m && p.y < b.max.y + up;
   const box = m => { m.geometry.boundingBox || m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); }, plain = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && !!m.geometry.attributes.position;
@@ -8179,10 +8191,10 @@ export function initClear({ scene, cam, pos }) {
   return (dt, play = true) => { if ((t -= dt) > 0) return; t = .1; if (!L || !L.length) { find(); if (!L.length) { t = 2; return; } } const c = cam.position; const film = document.body.classList.contains('cutting'); for (const q of L) { const R = above(q), near = !film && !IN(q.b, pos, -.6, 9) && IN(q.b, c, q.off || q.up ? 1.6 : 1, q.off || q.up ? 5 : 4.2), off = !R.size && !film && (play ? near : q.off), up = !film && R.size > 0 && (near || [...R].some(m => between(m.userData.bx ||= box(m), c, q.up ? .1 : -.15))); if (off === q.off && up === !!q.up) continue; q.off = off; q.up = up; for (const m of q.parts) { m.userData.lay ??= m.layers.mask; m.layers.mask = off || up && R.has(m) ? 0 : m.userData.lay; } } };
 }
 
-//@@FILE indoors.js?v=12312334
+//@@FILE indoors.js?v=01010834
 // Rooms feel like rooms: the camera never leaves them, so no wall has to vanish, and a ceiling closes the top.
 // A place says what its room is with room(): { x0, x1, z0, z1, y0, h, own } in world metres (own: it has a ceiling already); null = open air.
-import { T, G, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, G, Paint, MAT } from '@@J/core.js?v=01010834';
 const lids = new WeakMap(); // one for each room, inside the room's own group, so it comes and goes with it
 function lid(r) { // seen from below only, so it can never stand between the camera and the student
   const k = r.g; if (lids.has(k)) return lids.get(k); const w = r.x1 - r.x0, d = r.z1 - r.z0, g = new T.Group(), top = new T.Mesh(new T.PlaneGeometry(w + .4, d + .4).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: '#f4ead6' })), p = new Paint(), nx = Math.max(1, Math.round(w / 5)), nz = Math.max(1, Math.round(d / 5));
@@ -8200,14 +8212,14 @@ export function indoors(r, p, look, tall) { // p: the camera's place, moved into
   p.x = x; p.z = z; if (now < Math.min(was - .3, 2.6)) p.y = Math.max(p.y, look.y + (tall ? 1.2 : 1) * (1 - now / 2.6)); /* back against a wall: look down over the head */ p.y = Math.min(p.y, hi);
 }
 
-//@@FILE later.js?v=12312334
+//@@FILE later.js?v=01010834
 // Places far from the neighbourhood are fetched after the student is in, in quiet moments, or at once when somebody asks for one.
 // Until then a stand-in answers for each of them: "not active, nothing near". It stays the same object afterwards, so whoever holds it keeps working.
-import { brushReady } from '@@J/core.js?v=12312334';
+import { brushReady } from '@@J/core.js?v=01010834';
 export function initLater({ loading, say }) {
   const L = [], pause = ms => new Promise(r => setTimeout(r, ms)); let hurry = false, run = null, done = false, last = null, passing = false;
   const idle = { active: false, near: () => null, update() { }, list: () => [], blocked: () => false, crossClear: () => true };
-  // file: the path of a module; load: () => import('@@J/x.js?v=12312334'); init: module => the real place; first: the place it is built upon
+  // file: the path of a module; load: () => import('@@J/x.js?v=01010834'); init: module => the real place; first: the place it is built upon
   function place(file, load, init, first) {
     const q = { file, load, init, first, real: null, mod: null, set: new Map(), tries: 0 }; L.push(q);
     const go = k => (...a) => need(() => q.real?.[k]?.(...a)), ways = { enter: go('enter'), travelBy: go('travelBy'), depart: go('depart') };
@@ -8215,7 +8227,7 @@ export function initLater({ loading, say }) {
       set: (_, k, v) => { if (q.real) return Reflect.set(q.real, k, v); q.set.set(k, v); return true; }, has: (_, k) => q.real ? k in q.real : k in idle || k in ways });
   }
   const fetchIt = q => q.mod ||= (async () => q.tries++ ? import(again(q)) : q.load())().catch(e => { q.mod = null; throw e; });
-  const again = q => { const u = new URL(q.file, '@@J/later.js?v=12312334'); u.search = new URL('@@J/later.js?v=12312334').search; u.searchParams.set('r', q.tries); return u.href; }; // a file that did not arrive is asked for under a new address
+  const again = q => { const u = new URL(q.file, '@@J/later.js?v=01010834'); u.search = new URL('@@J/later.js?v=01010834').search; u.searchParams.set('r', q.tries); return u.href; }; // a file that did not arrive is asked for under a new address
   const rest = async () => { for (let t = 0; !hurry && t < 160; t += 40) await pause(40); }; // a few pictures between two places, none when somebody is waiting
   async function one(q) {
     if (q.real) return; if (q.first && !q.first().real) { q.broken = q.first().broken; throw Error('waits for ' + q.first().file); }
@@ -8234,10 +8246,10 @@ export function initLater({ loading, say }) {
   return { place, need, wait, start: () => { if (!done) start(); }, get done() { return done; }, get waiting() { return !!last; }, part: q => L.find(p => p.file === q), list: L };
 }
 
-//@@FILE farlife.js?v=12312334
+//@@FILE farlife.js?v=01010834
 // The people who happen to be at the places by the bay (js/farstage.js). They are scenes of js/life.js, so they sit, talk, take photos and leave with the hour and the rain like the people of the town.
 // They stand in the picture only: nothing here is a conversation, a word or a task.
-import { T } from '@@J/core.js?v=12312334'; import { STAGES } from '@@J/farstage.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834'; import { STAGES } from '@@J/farstage.js?v=01010834';
 const PI = Math.PI, FY = 1;
 export const bayLife = ({ stu, cast }) => {
   const old = (n, g, o) => cast(n, g === 'm' ? 'om' : 'of', o), kid = (n, skin, hair, topC, o) => cast(n, 'c', { skin, hair, topC, outfit: 'tee', bottom: 'shorts', bag: 'none', ...o }), tee = (n, g, skin, hair, topC, o) => cast(n, g, { skin, hair, topC, outfit: 'tee', bottom: 'shorts', shoes: 'sneaker', ...o });
@@ -8286,9 +8298,9 @@ export const bayLife = ({ stu, cast }) => {
   ];
 };
 
-//@@FILE signread.js?v=12312334
+//@@FILE signread.js?v=01010834
 // 读一读: boards that can be read large. A tap on a board opens its words, and so does the button when the student stands beside a board with a text on it.
-import { T } from '@@J/core.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
 const LIST = new Map(), P = new T.Vector3(), M4 = new T.Matrix4(), A = new T.Vector3(), B = new T.Vector3(), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let ctx = null;
 const worth = rows => /[\u4e00-\u9fff].*[\u4e00-\u9fff]/.test(rows.join('')); // a flat number or one letter needs no page of its own
 // one flat board that is a mesh. rows: the lines as written; o.title: a name for a board that has only a text; o.near: also offer the button
@@ -8303,12 +8315,12 @@ export function tapSign(ray) { if (!ctx) return false; let b = null, d = 26; con
   if (!b || ctx.clear && !ctx.clear(o, r, d)) return false; /* something solid stands in front of it */ if (!ctx.full?.(b.rows, o.x + r.x * d, o.z + r.z * d)) showSign(b); return true; }
 export function nearSign(pos) { let b = null, d = 2.4; for (const [m, q] of LIST) { if (!q.near || !shown(m)) continue; P.setFromMatrixPosition(m.matrixWorld); const e = Math.hypot(P.x - pos.x, P.z - pos.z); if (e < d) { d = e; b = q; } } return b && ctx ? { label: '读一读 · ' + (b.title || b.rows[0]), run: () => showSign(b) } : null; }
 
-//@@FILE seasons.js?v=12312334
+//@@FILE seasons.js?v=01010834
 // 岁时: the island dresses for the time of year. One festival is in memory at a time; everything it made is removed when the season changes.
 // initSeasons(ctx) returns { update(dt, time), current(), set(id), list(), near(), open(), dispose(), root, ready }. Text and dates are in data/seasons.json.
-import { reads } from '@@J/signread.js?v=12312334'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from '@@J/core.js?v=12312334'; import { give } from '@@J/life.js?v=12312334';
-import { Paint, G, C } from '@@J/singapore.js?v=12312334';
-import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from '@@J/world.js?v=12312334';
+import { reads } from '@@J/signread.js?v=01010834'; import { T, U, G as G0, MAT, soft, patch, lerp, clamp, bendAt } from '@@J/core.js?v=01010834'; import { give } from '@@J/life.js?v=01010834';
+import { Paint, G, C } from '@@J/singapore.js?v=01010834';
+import { PATHS, REGION, SPOT, FLAT, groundAt, floorAt, pathAt, deckAt } from '@@J/world.js?v=01010834';
 
 const PI = Math.PI, { sin, cos, hypot } = Math, KEY = 'topicatlas3d.seasons.v1';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -8553,13 +8565,13 @@ export function initSeasons(ctx) {
     if ((tick += dt) > 600) { tick = 0; if (S.pick === 'auto' && ctx.getMode?.() === 'play') { const a = auto(); if (a !== id) set('auto'); } } }
   const near = all => { const H = live?.host; if (!H || !root.visible) return null; all?.push([H.x, H.z, 3, { label: byId(id).act, kind: 'talk', run: play, who: H }]); return hypot(H.x - pos.x, H.z - pos.z) < 3 && Math.abs(pos.y - H.y) < 2 ? { label: byId(id).act, run: play } : null; };
   const list = () => (D?.seasons || []).map(s => ({ id: s.id, zh: s.zh, en: s.en, dates: s.dates || [], got: !!S.stamps[s.id], current: s.id === id }));
-  const ready = fetch('data/seasons.json?v=12312334').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
+  const ready = fetch('data/seasons.json?v=01010834').then(r => { if (!r.ok) throw Error('seasons'); return r.json(); }).then(d => { D = d; D.seasons = D.seasons.filter(s => LOOK[s.id]); set(S.pick, true); chip(); }).catch(e => { bt.remove(); console.warn('seasons', e); });
   return { link: g => guest = g, stamp: k => { if (byId(k) && !S.stamps[k]) { S.stamps[k] = 1; save(); } }, update, set, list, near, open, play, go, root, ready, auto: t => D && auto(t), current: () => ({ id, zh: byId(id)?.zh || D?.ui.plain, auto: S.pick === 'auto', mood: (LOOK[id] || LOOK.none).mood }), dispose: () => { strip(); scene.remove(root); bt.remove(); signMat.dispose(); LAMP.dispose(); }, get host() { return live?.host; } };
 }
 
-//@@FILE rides.js?v=12312334
+//@@FILE rides.js?v=01010834
 // Ways to get around: bicycle, wheelchair, kick scooter and a public bus. Everything is original and built in code.
-import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from '@@J/core.js?v=12312334'; import { onRoad, force, busAt, hit } from '@@J/solid.js?v=12312334';
+import { T, U, G, Paint, MAT, patch, clamp, lerp, smooth, rnd, reseed } from '@@J/core.js?v=01010834'; import { onRoad, force, busAt, hit } from '@@J/solid.js?v=01010834';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, wrap = a => Math.atan2(sin(a), cos(a)), $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1, 0), q1 = new T.Quaternion(), e1 = new T.Euler(), v1 = V(), v2 = V(), v3 = V();
 const C = { cream: '#fff3d9', red: '#e2604d', teal: '#3a9f9b', gold: '#f4bf4b', navy: '#3f5f8a', tyre: '#3b3a40', steel: '#c9ced0', dark: '#5a5552', seat: '#5b4338', white: '#fffaf0', blue: '#4f8fc4' };
@@ -8759,7 +8771,7 @@ export function initRides(z) {
 
   addEventListener('keydown', e => { if (e.repeat || !cur || !playing() || cur === 'bus') return; if (e.code === 'KeyR' && cur !== store.own) { e.preventDefault(); cur === 'bike' ? giveBack() : stop(); } if (e.code === 'KeyB') horn(); });
   document.addEventListener('click', e => { const b = e.target.closest?.('.ridechair'); if (b) { sfx.tap?.(); setOwn(b.dataset.own); if (store.own) toast(D.ui.saved, D.ui.chairSaved); } if (e.target.closest?.('.ridebook')) book(); }); addEventListener('pagehide', keep);
-  const ready = fetch(new URL('../data/rides.json', '@@J/rides.js?v=12312334')).then(r => r.json()).then(d => { D = d; sign(); store.own = ''; /* the start card no longer asks how you get around: everybody starts on foot */ startBus?.(); }).catch(e => console.warn('rides', e));
+  const ready = fetch(new URL('../data/rides.json', '@@J/rides.js?v=01010834')).then(r => r.json()).then(d => { D = d; sign(); store.own = ''; /* the start card no longer asks how you get around: everybody starts on foot */ startBus?.(); }).catch(e => console.warn('rides', e));
   let startBus = null;
   /* ---------- the public bus ---------- */
   startBus = () => {
@@ -8826,7 +8838,7 @@ export function initRides(z) {
     test: { rails, mount, inst, stands, store, ready, bus, hits, KIND, BODY, depth, solid, look, get seen() { return seen; }, get looking() { return !!todo; }, meshes: () => [...Object.values(fleet), bus.group].filter(Boolean), get spd() { return spd; }, get D() { return D; } } };
 }
 
-//@@FILE skip.js?v=12312334
+//@@FILE skip.js?v=01010834
 // 听得见，跳得过: one ⏩ button in one place for every talk in the game, lines that speak by themselves, and choices that are read aloud.
 // Boxes only have to say what they are showing: box.dataset.t (the whole line) and box.dataset.g (whose voice). See docs/speak_integration.md.
 export const sign = k => `<img class="sg" src="art/st-${k}.webp" alt="" draggable="false">`;
@@ -8877,13 +8889,13 @@ export function initSkip({ A, dialogue, acts, me, calm, key }) {
   return { update, step, run, get speaking() { return !!mouth; }, get reader() { return rd; }, get turbo() { return turbo; }, stop: () => { turbo = 0; } };
 }
 
-//@@FILE bridge_lift.js?v=12312334
+//@@FILE bridge_lift.js?v=01010834
 // The two lifts of the road bridge (行人天桥): glass shafts, sliding doors, a car that the student walks into, and the ride.
 // Everything about them is here. Other files only call: buildBridgeLifts (singapore.js), and initBridgeLift().step / view / near (main.js, rides.js).
 // One mesh holds all steel, one all glass, one all signs and lamps; cars and doors are moved in the shader, so both lifts cost 3 draws and 1 shadow draw.
-import { T, G, Paint, U, soft, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
-import { WALKS, groundAt } from '@@J/world.js?v=12312334';
-import { circles, movers } from '@@J/props.js?v=12312334';
+import { T, G, Paint, U, soft, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
+import { WALKS, groundAt } from '@@J/world.js?v=01010834';
+import { circles, movers } from '@@J/props.js?v=01010834';
 
 const PI = Math.PI, hypot = Math.hypot, abs = Math.abs, max = Math.max, min = Math.min;
 const DECK = 5.98, X0 = 39.8, X1 = 42, XD = 43.15, HZ = 1.25, HD = .66, SLIDE = .59, LW = 1, SPOT = 40.86; // back and front of the shaft, edge of the bridge deck, half widths of shaft, door leaf pair and landing, where a rider stands
@@ -9026,13 +9038,13 @@ export function initBridgeLift(ctx) {
   return { step, view, late, near, around, get riding() { return !!cab; }, test: { LIFTS, walls, shape, inCar, pick, reopen, push, meshes: () => draw.meshes, dims: { X0, X1, XD, HZ, HD, LW, DECK } } };
 }
 
-//@@FILE transit.js?v=12312334
+//@@FILE transit.js?v=01010834
 // A real ride on the MRT: find the platform, wait for the train, travel two or three stations with other passengers, listen for the stop, take the right exit.
 // It is one more zone of the game (same interface as city.js). Pictures and shapes: transit_build.js. People: transit_crowd.js. Words: data/transit.json (all 待审).
-import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=12312334';
-import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from '@@J/transit_build.js?v=12312334';
-import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from '@@J/transit_crowd.js?v=12312334';
-import { strike } from '@@J/life.js?v=12312334'; import { notices, initFines } from '@@J/transit_fines.js?v=12312334';
+import { T, U, MAT, clamp, lerp, smooth } from '@@J/core.js?v=01010834';
+import { station, carriage, outside, setLines, shared, TW, DOORS, HALL } from '@@J/transit_build.js?v=01010834';
+import { Crowd, cast, crowdOf, doing, standing, ELDER, ASKER, STAFF } from '@@J/transit_crowd.js?v=01010834';
+import { strike } from '@@J/life.js?v=01010834'; import { notices, initFines } from '@@J/transit_fines.js?v=01010834';
 const OX = 1300, OZ = 1040, FY = 1, { PI, sin, cos, abs, hypot, atan2, min, max } = Math, later = ms => new Promise(r => setTimeout(r, ms)), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export let WORDS = {}; let SEG = [];
 const cut = t => { const out = []; let i = 0, buf = ''; while (i < t.length) { const w = SEG.find(k => t.startsWith(k, i)); if (w) { if (buf) out.push([buf]); buf = ''; out.push([w, 1]); i += w.length; } else buf += t[i++]; } if (buf) out.push([buf]); return out; };
@@ -9050,7 +9062,7 @@ export function initTransit(ctx) {
   const { scene, cam, pos, vel, toast, sfx, say, hush, burst, calm, touch, put, getMode } = ctx, setMode = m => ctx.setMode(m), wheels = () => /^chair$/.test(ctx.wheels?.() || '');
   let rest = 'play', D = null, room = null, here = null, busy = false, was = null, back = null, hidden = null, sit = null, talk = null, tick = 0, plan = null, best_ = null; const good = [0, 0, 0], log = [];
   const mk = (id, h = '') => { const e = document.createElement('div'); e.id = id; e.hidden = true; e.innerHTML = h; document.body.append(e); return e; }, bar = mk('tr-bar'), goal = mk('tr-goal'), hop = mk('tr-hop'), dlg = mk('tr-talk'), pad = mk('tr-map'), veil = mk('tr-veil', '<i></i><i></i><b></b>'), cap = initCaption({ say: (t, g) => { log.push(t); if (dlg.hidden) say(t, g); /* while someone is talking to the player an announcement is only written */ }, hush: () => { if (dlg.hidden) hush(); }, sfx });
-  const loaded = fetch('data/transit.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
+  const loaded = fetch('data/transit.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { D = j; WORDS = j.words; SEG = Object.keys(WORDS).sort((a, b) => b.length - a.length); setLines(j.lines); }).catch(e => console.warn('transit.json', e));
   const f = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''), ST = c => D.stations[c], ann = (key, o = {}) => ({ zh: f(D.say[key][0], o), en: f(D.say[key][1], o), title: room?.aboard ? D.ui.anntrain : D.ui.ann });
   const tone = up => { sfx.blip?.(up ? 660 : 880); setTimeout(() => sfx.blip?.(up ? 880 : 660), 170); };
   async function curtain(name, mid) { const my = ++tick; busy = true; veil.hidden = false; veil.style.setProperty('--c', plan ? D.lines[plan.line][2] : '#3a8f8d'); veil.querySelector('b').textContent = name || ''; void veil.offsetWidth; const shut = veil.classList.contains('on'); veil.classList.add('on'); if (!shut) await later(calm ? 180 : 420); try { await mid(); } catch (e) { console.error(e); } await later(calm ? 120 : 360); if (my !== tick) return; veil.classList.remove('on'); busy = false; setTimeout(() => { if (!busy) veil.hidden = true; }, 420); }
@@ -9202,11 +9214,11 @@ export function initTransit(ctx) {
   const api = { fine, notes: more_, quit, get active() { return !!here; }, get trip() { return here && plan && !plan.free && !busy ? { to: plan.place } : null; }, near, blocked, floorAt, update, rideTo, leave: cancel, list: () => [], loaded, canRide: (n, id) => !D || !!route(n, id), caption: cap, get data() { return D; }, cap: dt => { if (!here) cap.update(dt); }, ask: (o, mode) => { rest = mode; open_({ ...o, pick: i => { const L = o.lines[i]; speak(L, () => { rest = 'play'; o.then?.(i); }); } }); } }; Object.defineProperty(api, 'test', { value: { get room() { return room; }, get plan() { return plan; }, get sit() { return sit; }, get busy() { return busy; }, get talk() { return talk; }, log, place, left, OX, OZ, FY, near, finish, turnBack } }); return api;
 }
 
-//@@FILE transit_bus.js?v=12312334
+//@@FILE transit_bus.js?v=01010834
 // Bus 18 with people in it: passengers who sit, stand and hold on, get on at the front and off in the middle, and wait at the three stops.
 // The bus itself, its road and its stops belong to rides.js; this file only adds what is inside. All words are 待审 (data/transit.json).
-import { T, U, MAT, clamp } from '@@J/core.js?v=12312334'; import { Paint, C } from '@@J/singapore.js?v=12312334';
-import { Crowd, cast, doing, standing, PAPA } from '@@J/transit_crowd.js?v=12312334'; import { Signs, text } from '@@J/transit_build.js?v=12312334'; import { periodOf } from '@@J/life.js?v=12312334'; import { notices } from '@@J/transit_fines.js?v=12312334';
+import { T, U, MAT, clamp } from '@@J/core.js?v=01010834'; import { Paint, C } from '@@J/singapore.js?v=01010834';
+import { Crowd, cast, doing, standing, PAPA } from '@@J/transit_crowd.js?v=01010834'; import { Signs, text } from '@@J/transit_build.js?v=01010834'; import { periodOf } from '@@J/life.js?v=01010834'; import { notices } from '@@J/transit_fines.js?v=01010834';
 const { PI, sin, cos, abs, hypot, atan2 } = Math, HOW = { dawn: [8, 4], day: [5, 2], after: [7, 3], dusk: [8, 4], night: [3, 1] }; // people on board (five seats besides the student's), people at each stop
 const SEATS = [[-.82, -3.05], [-.82, -1.95], [-.82, -.85], [-.82, .25, 1], [.82, -3.05]], STAND = [[-.08, -1.72, -.4, -1.4], [.12, .62, -.4, 1.2], [.1, -2.55, .42, -2.18, 1], [-.12, -.42, -.5, -.6, 2]];
 export function initBusFolk({ scene, pos, cam, W, tier, bus, transit, toast }) {
@@ -9241,10 +9253,10 @@ export function initBusFolk({ scene, pos, cam, W, tier, bus, transit, toast }) {
   bus.hook = hook; return { get people() { return L.filter(a => !a.hid); }, get crowd() { return crowd; } };
 }
 
-//@@FILE transit_cityhall.js?v=12312334
+//@@FILE transit_cityhall.js?v=01010834
 // The MRT station one can visit (地铁站): 政府大厦, built from the same parts as the stations of the ride, with other passengers. city.js runs the words and the task.
-import { U, Paint } from '@@J/core.js?v=12312334'; import { station, setLines, HALL, LANES } from '@@J/transit_build.js?v=12312334'; import { Crowd, cast, crowdOf, standing } from '@@J/transit_crowd.js?v=12312334';
-let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=12312334').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
+import { U, Paint } from '@@J/core.js?v=01010834'; import { station, setLines, HALL, LANES } from '@@J/transit_build.js?v=01010834'; import { Crowd, cast, crowdOf, standing } from '@@J/transit_crowd.js?v=01010834';
+let D = null, wheels = () => false; export const setWheels = f => { wheels = f; }; fetch('data/transit.json?v=01010834').then(r => r.json()).then(j => { D = j; setLines(j.lines); }).catch(() => { });
 export function cityHall(Stage, d, tier) {
   if (!D) return null; const R = new Stage(null, { under: '#e6e6e0', hemi: ['#ffffff', 2.15], sun: ['#fffaf0', 1.2], fog: ['#cfd6d4', 80, 220] }), st = station(D, { near: 1 }), S = c => D.stations[c], PI = Math.PI; R.g.add(st.g); R.tilt = [0, 0]; R.hide = 1.1;
   st.set(S('NS25'), [{ k: 'C', to: ['NS28', '滨海南码头', 'Marina South Pier'] }, { k: 'D', to: ['EW1', '巴西立', 'Pasir Ris'] }], { C: [S('NS25'), S('NS26'), { ...S('TE20'), codes: ['NS27', 'CC33', 'TE20'] }, { codes: ['NS28'], zh: '滨海南码头', en: 'Marina South Pier', ta: '' }], D: ['EW13', 'EW12', 'EW11', 'EW10'].map(S) }, D.exits.mrt.slice().reverse(), 0, 1);
@@ -9259,10 +9271,10 @@ export function cityHall(Stage, d, tier) {
   R.crowd = () => crowd; R.end = () => { crowd?.dispose(); st.gone(); }; return R;
 }
 
-//@@FILE plantbook.js?v=12312334
+//@@FILE plantbook.js?v=01010834
 // 植物图鉴: stand beside a plant, look closely, answer one question, collect the page. Pictures are drawn from the same shapes as the plants in the world.
-import { T } from '@@J/core.js?v=12312334';
-import { FLORA, SHRUBS, planted } from '@@J/flora.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
+import { FLORA, SHRUBS, planted } from '@@J/flora.js?v=01010834';
 
 const KEY = 'topicatlas3d.plants.v1', PALM = new Set(['royal', 'macarthur', 'coco']);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9272,7 +9284,7 @@ export function initPlantbook(ctx) {
   const { renderer, pos, open, sfx = {}, say, puff, calm, getMode } = ctx, found = {}, book = new Map(), pics = {}; let spots = null, wait = 1, order = [];
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') for (const k in o) if (o[k] === 1 || o[k] === 2) found[k] = o[k]; } catch { /* private mode: finds last for this visit */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch { /* as above */ } };
-  const ready = fetch('data/flora.json?v=12312334').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
+  const ready = fetch('data/flora.json?v=01010834').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const p of d.plants) if (FLORA[p.id]) book.set(p.id, p); order = [...book.keys()]; }).catch(e => console.warn('plantbook', e));
   const all = () => { if (!spots && book.size) { spots = []; for (const id of order) for (const [x, z, s] of planted[id] || []) spots.push({ id, x, z, r: SHRUBS.has(id) ? 1.7 : 2 + .45 * s }); } return spots || []; };
   const closest = (reach, ok = () => true) => { let best = null, k = 1; for (const s of all()) { const d = Math.hypot(s.x - pos.x, s.z - pos.z) / (reach || s.r); if (d < k && ok(s)) { k = d; best = s; } } return best; };
   const count = () => order.filter(id => found[id]).length, nearby = r => all().filter(s => Math.hypot(s.x - pos.x, s.z - pos.z) < r);
@@ -9320,13 +9332,13 @@ export function initPlantbook(ctx) {
   };
 }
 
-//@@FILE quests.js?v=12312334
+//@@FILE quests.js?v=01010834
 // 任务本: small inquiries, one picture card and one question each. All words are in data/quests.json, signs that can be read are in data/readables.json.
 // 想一想 (a guess) → 找线索 (go, look, listen, try) → 比一比 (sort and link clues) → 得出结论 (claim, clues, fill in the blanks) → 还想知道什么.
 // 自由探索 / 任务探索 and 只给线索 / 带我去 are the student's choice (设置). A finished question becomes a post in 我的足迹 (js/journal.js).
 // Nothing here asks a student to record, speak or write freely. Kept on this device only; what was finished under an older version stays finished.
-import { meet } from '@@J/kin.js?v=12312334';
-import { T, G, Paint, MAT, soft, bendAt } from '@@J/core.js?v=12312334'; import { sign } from '@@J/skip.js?v=12312334'; import { readable, forget } from '@@J/signread.js?v=12312334'; import { COURT, hoop } from '@@J/props.js?v=12312334'; import { inside as onStage, addWalls, STAGES } from '@@J/farstage.js?v=12312334'; import { draw } from '@@J/farstage_feast.js?v=12312334';
+import { meet } from '@@J/kin.js?v=01010834';
+import { T, G, Paint, MAT, soft, bendAt } from '@@J/core.js?v=01010834'; import { sign } from '@@J/skip.js?v=01010834'; import { readable, forget } from '@@J/signread.js?v=01010834'; import { COURT, hoop } from '@@J/props.js?v=01010834'; import { inside as onStage, addWalls, STAGES } from '@@J/farstage.js?v=01010834'; import { draw } from '@@J/farstage_feast.js?v=01010834';
 
 const KEY = 'topicatlas3d.quests.v1', IKEY = 'topicatlas3d.inquiry.v1', obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9611,21 +9623,21 @@ export function initQuests(ctx) {
   // the topic whose light to follow; '' = nothing in this world to walk to just now
   const goal = () => { const q = now(); if (!q) return lead; const t = goalAt(); if (!t || t.pl) return ''; if (!t.at || there(t.at)) return t.id; const a = area(...t.at), far1 = id => id in STAGES; return a && a !== 'bvss' ? a : onStage(pos.x, pos.z) || far1(t.id) ? '' : t.id; };
   const aim = id => { const t = Q && goalAt(); return t?.at && t.id === id && there(t.at) ? [t.at[0], t.at[1]] : null; };
-  const ready = Promise.all([fetch('data/quests.json?v=12312334').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
+  const ready = Promise.all([fetch('data/quests.json?v=01010834').then(r => { if (!r.ok) throw r.status; return r.json(); }), R?.ready]).then(([d]) => { Q = d;
     for (const id of new Set([...Object.keys(D.at), D.on])) if (byId(id) && !D.stamps[id]) { I.q[id] ||= { st: 'new' }; if (id === D.on && !I.on) I.on = id; } if (D.on || Object.keys(D.at).length) { D.on = ''; D.at = {}; save(); } // half-done favours of the older version start from their question
     for (const id in I.q) if (!byId(id)) delete I.q[id]; else { const q = byId(id), s = st(q); for (const k in s.ev) if (!evOf(q, k)) delete s.ev[k]; if (s.st === 'act' && !q.end[s.end]) s.st = 'look'; } if (I.on && (!byId(I.on) || D.stamps[I.on])) I.on = '';
     plan(); for (const q of Q.quests) if (D.stamps[q.id] || D.made[q.id]) build(q); }).catch(e => console.warn('quests', e));
   return { isOpen: id => isOpen(byId(id)), placeOf: id => placeOf(byId(id)), startFrom: id => { const q = byId(id); if (q) { if (I.q[id]?.st === 'look' || I.q[id]?.st === 'act') { begin(q); step()?.go(); } else seek(q, 1); } }, goOn: () => step()?.go(), sceneFor, scened, tagFor, stamped: id => !!D.stamps[id], begun: id => !!I.q[id] || !!D.stamps[id], state: id => { const q = byId(id); return q ? { on: I.on, ...st(q), guide, step: step()?.t || '' } : null; }, begin: id => { const q = byId(id); if (q) { begin(q); talk(q); } }, finished: () => done().length, ready, update, near, spot, aim, thought, marked: n => marks.some(m => m.visible && m.on === n), open: page, page: topic => { const q = Q?.quests.find(q => !q.self && q.by[0] === topic && isOpen(q)); return q ? (I.q[q.id] || D.stamps[q.id] ? notes(q) : one(q), true) : false; }, stageOf: topic => { const q = Q?.quests.find(q => q.by[0] === topic); return q ? stage(q) : -1; }, notes: () => { const q = now(); q ? notes(q) : page(); }, dream: n => Q?.dream[n], get count() { return count(); }, get total() { return Q ? Q.quests.filter(q => !(q.needs && !far(q.needs))).length : 0; }, mission, wild, tabs, wireTabs, done, notesOf: id => notes(byId(id), 1), prints: () => book?.open(), byId, get mode() { return I.mode; }, set mode(v) { I.mode = v === 'free' ? 'free' : 'mission'; save(); }, get help() { return I.help; }, set help(v) { I.help = v === 'guide' ? 'guide' : 'clue'; if (I.help === 'clue') guide = ''; else if (now()) lead1(now()); save(); }, get active() { return now()?.id || null; }, goal, line, hooks, _: { D, get I() { return I; }, get Q() { return Q; }, place, built, npc: man, target, save, where, picOf } };
 }
 
-//@@FILE estate.js?v=12312334
+//@@FILE estate.js?v=01010834
 // 新加坡建筑: homes and public buildings of many decades, at true size beside a person (1 unit = 1 metre).
 // Each building has a full version for close by and a plain one for far away; every plain one shares a single draw call.
-import { reads } from '@@J/signread.js?v=12312334'; import { T, G, MAT, Paint, clamp } from '@@J/core.js?v=12312334';
-import { groundAt, FLAT, PATHS } from '@@J/world.js?v=12312334';
-import { circles, boxes, movers } from '@@J/props.js?v=12312334';
-import { initLod, plain } from '@@J/lod.js?v=12312334';
-import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from '@@J/flats.js?v=12312334'; // every HDB front, back and end wall
+import { reads } from '@@J/signread.js?v=01010834'; import { T, G, MAT, Paint, clamp } from '@@J/core.js?v=01010834';
+import { groundAt, FLAT, PATHS } from '@@J/world.js?v=01010834';
+import { circles, boxes, movers } from '@@J/props.js?v=01010834';
+import { initLod, plain } from '@@J/lod.js?v=01010834';
+import { install, material, sheet, setSheet, uvOf, PLAIN, NIGHT } from '@@J/flats.js?v=01010834'; // every HDB front, back and end wall
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin, FH = 2.7, VD = 3.5; // floor to floor, and the open ground floor
 const K0 = { wall: '#f4efe2', white: '#fbf8f0', grey: '#c9c8c1', grey2: '#a9aaa5', slab: '#e2ddd0', glass: '#8fb0b8', glass2: '#6f929d', dark: '#4d5a60', lit: '#ffe6a6', steel: '#c3cbcd', door: '#8a5a3c', roof: '#b9573f', roof2: '#a34a37', green: '#69ad54', green2: '#86c267', brick: '#b5654a', black: '#3a3734', red: '#d8513f', gold: '#f0b93a', blue: '#3f7fb5', teal: '#3f9f98' };
@@ -9959,11 +9971,11 @@ export function buildEstate({ scene, tier = 'high' }) {
 }
 export { CARDS, Kit, TYPES, K0, FH, VD, run, core, window_ };
 
-//@@FILE atmosphere.js?v=12312334
+//@@FILE atmosphere.js?v=01010834
 // Living air: sun shafts, dust, gusts, wind streaks, carried leaves, cloud shadows, water glitter, dawn mist, golden hour and lamp halos.
 // Everything is anchored in the world or wraps around the player, moves on the GPU, and costs at most five small draw calls.
-import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
-import * as P from '@@J/props.js?v=12312334';
+import { T, U, GLSL, MAT, WORLD, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
+import * as P from '@@J/props.js?v=01010834';
 
 const DIR = [.93, .37], SUN = new T.Vector3(22, 42, 24).normalize(); // the same direction as the shadow light in main.js
 let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // own seed, so the rest of the world stays as it was
@@ -10083,11 +10095,11 @@ export function initAtmosphere({ scene, cam, renderer, W, U: u0 = U, tier = 'hig
   return { update, root, get gust() { return gust; }, burst() { want = 1.15; end = (next = U.time.value + 5) ; next += 6; } };
 }
 
-//@@FILE atlasmap.js?v=12312334
+//@@FILE atlasmap.js?v=01010834
 // 地图: a world map behind the airport and the other ports, small city maps, and first of all an MRT map of 新加坡 laid over the true shape of the island, with smaller maps inside it (武吉巴督, 滨海湾, 世界话题, 校园).
 // The network is our own drawing from data/atlasmap.json; the neighbourhood maps are drawn from the real land, so they stay right when the land changes.
 // This file draws, handles the fingers, and starts the journeys that already exist. See docs/map_integration.md and docs/map_gestures.md.
-import * as Ports from '@@J/ports.js?v=12312334';
+import * as Ports from '@@J/ports.js?v=01010834';
 const NS = 'http://www.w3.org/2000/svg', { min, max, abs, hypot, round, sin, cos, atan2, PI } = Math, lim = (v, a, b) => min(b, max(a, v)), RAD = PI / 180;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const turnIn = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
@@ -10106,10 +10118,10 @@ const TINT = { geren: '#f6c9a8', jiating: '#f5b9b0', xiaoyuan: '#b9dcd6', shequ:
 const RING = [[0, 0]]; for (const r of [30, 46, 64, 84, 106, 132]) for (let i = 0; i < 12; i++) RING.push([r * Math.cos(i * PI / 6), r * Math.sin(i * PI / 6)]);
 const FARLOD = .4, NEARLOD = .95, SG = { x0: 60, x1: 4500, y0: 60, y1: 3060 }, PHONE = { x0: 190, x1: 4110, y0: 60, y1: 3060 };
 
-let INTRO = {}; fetch('data/place_intro.json?v=12312334').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
+let INTRO = {}; fetch('data/place_intro.json?v=01010834').then(r => r.ok ? r.json() : {}).then(d => INTRO = d).catch(() => { }); // what a place is known for
 export function initAtlasMap(ctx) {
   const { S, save, ATLAS = [], mine, TOPIC, index, REG, W, P, Sch, WORLD, pos, sfx, calm } = ctx; let D = null, sheet = null, api = null;
-  const ready = fetch('data/atlasmap.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
+  const ready = fetch('data/atlasmap.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => D = j); ready.catch(e => console.warn('atlasmap.json', e));
   const early = () => { if (early.on || !D) return; early.on = 1; for (const id of D.stickers || []) new Image().src = `art/pl-${id}.webp`; }; // fetched once, when the map is first opened
   const M = () => ctx.mods(), reg = r => index.topics.filter(t => t.region === r), all = () => S.atlas === '全部';
   const units = (m, id) => ctx.placeUnits()?.[m]?.[id] || [], linked = q => all() || !!q.also && mine(TOPIC[q.also]) || (q.info || q.m === 'topic' ? q.tp ? TOPIC[q.tp] && mine(TOPIC[q.tp]) : false : units(q.m, q.id).some(d => d[0] === S.atlas));
@@ -10333,12 +10345,12 @@ export function initAtlasMap(ctx) {
   return api = { open, ready, whereAmI, go, travelTo, toTopic, port: id => { fromPort = id; return open(); } }; // port: the map of what can be reached from one port
 }
 
-//@@FILE singapore.js?v=12312334
+//@@FILE singapore.js?v=01010834
 // Singapore: estate, hawker centre, viaduct, bay, and everything beyond the playable edge. All shapes are original and built in code.
-import { PLAY, FIT, TOWERS, drawPlay, drawFit, drawTower } from '@@J/playground_kit.js?v=12312334';
-import { reads } from '@@J/signread.js?v=12312334'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from '@@J/core.js?v=12312334';
-import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from '@@J/world.js?v=12312334';
-import { circles, boxes, movers } from '@@J/props.js?v=12312334'; import { onRoad } from '@@J/solid.js?v=12312334'; import { buildRoad } from '@@J/road.js?v=12312334'; import { buildBridgeLifts } from '@@J/bridge_lift.js?v=12312334'; import { buildTownland } from '@@J/townland.js?v=12312334'; import { buildCanal, buildGreens } from '@@J/canal.js?v=12312334';
+import { PLAY, FIT, TOWERS, drawPlay, drawFit, drawTower } from '@@J/playground_kit.js?v=01010834';
+import { reads } from '@@J/signread.js?v=01010834'; import { T, U, G as G0, Paint as Paint0, MAT, soft, rnd, reseed, clamp, bendAt } from '@@J/core.js?v=01010834';
+import { groundAt, pathAt, deckAt, PATHS, SPOT, FLAT, WALKS } from '@@J/world.js?v=01010834';
+import { circles, boxes, movers } from '@@J/props.js?v=01010834'; import { onRoad } from '@@J/solid.js?v=01010834'; import { buildRoad } from '@@J/road.js?v=01010834'; import { buildBridgeLifts } from '@@J/bridge_lift.js?v=01010834'; import { buildTownland } from '@@J/townland.js?v=01010834'; import { buildCanal, buildGreens } from '@@J/canal.js?v=01010834';
 
 export const C = { cream: '#fff3d9', wall: '#fbe9c8', red: '#e2604d', coral: '#f0846a', teal: '#3fb3ac', blue: '#5aa6dc', navy: '#3f5f8a', gold: '#f7c04a', wood: '#c08a57', dark: '#8a5f3e', stone: '#d9d0bf', stone2: '#b9b1a2', green: '#7ccb5c', green2: '#55ab55', pink: '#f7a3b6', lilac: '#b79fe6', white: '#fffaf0', tile: '#4f8f8a', brick: '#d98262', shade: '#8fa9a8', mag: '#e0559a', ink: '#4a3a33' };
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
@@ -10578,10 +10590,10 @@ function parkCorners(scene) {
   for (const [x, z] of [[58, -47], [106, -45]]) place(scene, x, z, p => { p.q('#d8cdb8', 0, -.4, 0, 5, .46, 4); for (const a of [-1, 1]) for (const b of [-1, 1]) { p.q(C.wood, a * 2, 0, b * 1.5, .2, 2.7, .2); circles.push([a * 2, b * 1.5, .2]); } for (const s of [-1, 1]) p.add(rbox(5.6, .16, 2.7, .05), s > 0 ? C.teal : '#4aa79f', [0, 3.05, s * 1.15], { r: [s * .38, 0, 0] }); for (const s of [-.9, .9]) { p.q('#a8693f', s, .42, -.9, 1.6, .09, .5); for (const e of [-.6, .6]) p.q('#8d877b', s + e, .06, -.9, .12, .38, .42); } boxes.push([-1.8, 1.8, -1.2, -.6]); });
 }
 
-//@@FILE bvss_kit.js?v=12312334
+//@@FILE bvss_kit.js?v=01010834
 // Tools for building the school campus (js/bvss.js): boxes and shapes gathered by place, one sheet of painted signs,
 // a ground that knows grass from tiles, and exact solid boxes for walking, sitting and the camera.
-import { T, U, G, Paint, MAT, soft, clamp } from '@@J/core.js?v=12312334';
+import { T, U, G, Paint, MAT, soft, clamp } from '@@J/core.js?v=01010834';
 
 export const OX = -1100, FY = 1; // where the campus stands, far beyond the main land; and the height of its ground
 const { sin, cos, PI, abs, min, max, floor, ceil, hypot } = Math;
@@ -10733,18 +10745,18 @@ export function shadePicture(trees, walls, touch = []) {
   const t = new T.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; return t;
 }
 
-//@@FILE lights.js?v=12312334
+//@@FILE lights.js?v=01010834
 // Singapore after dark. Real lamp posts for each kind of way, light that falls on ground, walls, trees and people,
 // HDB corridors and void decks, homes that light up and go dark at their own times, far towns, and light on water.
 // How it works: every fixed light is painted once into one map of the island ("the field": warm, cool, order of switching on, height).
 // All existing materials read that map, so lit ground, faces and walls cost no draw call and no point light is used at all.
 // Heights, brackets, siting and 3,000 K / 4,000 K follow LTA's Public Street Lighting System Guidelines (June 2025); see docs/20261226_新加坡灯光_研究.md
-import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
-import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from '@@J/world.js?v=12312334'; 
-import { circles, boxes, drums, lamps as lanterns } from '@@J/props.js?v=12312334';
-import { DOORS } from '@@J/singapore.js?v=12312334';
-import { SITES, FH, VD } from '@@J/estate.js?v=12312334';
-import { NIGHT } from '@@J/flats.js?v=12312334'; // every window, corridor and stair landing of the flats, written down while they are built
+import { T, U, GLSL, MAT, WORLD, Paint, G, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
+import { PATHS, SPOT, FLAT, WALKS, SPAWN, groundAt, homeAt, pathAt, deckAt, canalAt, STOPS, ZEBRA, laneAt, roadAt } from '@@J/world.js?v=01010834'; 
+import { circles, boxes, drums, lamps as lanterns } from '@@J/props.js?v=01010834';
+import { DOORS } from '@@J/singapore.js?v=01010834';
+import { SITES, FH, VD } from '@@J/estate.js?v=01010834';
+import { NIGHT } from '@@J/flats.js?v=01010834'; // every window, corridor and stair landing of the flats, written down while they are built
 
 const { sin, cos, PI, hypot, atan2, abs, max, min, round, floor } = Math;
 const hash = (a, b = 0) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
@@ -10973,10 +10985,10 @@ export function initLights({ scene, cam, tier = 'high', calm = false, sky, sun, 
   return api;
 }
 
-//@@FILE face2.js?v=12312334
+//@@FILE face2.js?v=01010834
 // The player's painted face. Six eye styles and four eyebrow styles, open to everyone; nose and mouth are fixed for now.
 // Every style sits on the same measured place, so any mix keeps the proportions of the drawing. One picture (atlas) for all of them; one small mesh per face.
-import { T, lerp, clamp, smooth } from '@@J/core.js?v=12312334';
+import { T, lerp, clamp, smooth } from '@@J/core.js?v=01010834';
 const COLS = 8, ROWS = 11, Q = 192, INK = '#2b1b17', IRIS = '#543c32', RIM = '#32211b', BROW = 8, LIPS = 9, PLAIN = 6; let tex = null;
 export const EYE_N = 6, BROW_N = 4;
 // Style 0 is the approved drawing's own eye: dark, slightly oval, one light, no white. The others have a round iris under a lash line, with white only at the two sides, never below.
@@ -11047,7 +11059,7 @@ export class Face2 {
   }
 }
 
-//@@FILE yunfan.js?v=12312334
+//@@FILE yunfan.js?v=01010834
 // 云帆, the player: a boy or a girl on one shared body (models/yunfan.glb), with a face of their own (face2.js).
 export const TOWN_LIKE_YUNFAN = true; // everybody in the town has 云帆's body and face for now (owner, 27 Dec 2026); false: the town's own figures again
 export const YUNFAN_MODEL = true; // false: the player is an ordinary figure again, as before. The same happens by itself if the file cannot be loaded
@@ -11060,7 +11072,7 @@ export const YHAIR = { crop: 'ycrop', bob: 'ybob' }, YHAIR2 = { bun: 'ytopbun', 
 export const YHAIRC = '#6b4c40'; // warm dark brown as it looks in the drawing, after the game's light
 export const YHEAD = 1.105; // size of the head: with it the head is about a third of the whole height, as in the concept art
 
-//@@FILE dresscode.js?v=12312334
+//@@FILE dresscode.js?v=01010834
 // Who may wear what. One table for the wardrobe, its pictures, 随机, 撤销, saved outfits, old saves, the start card and every townsperson.
 // who: 'b' or 'g'. Nothing that is not allowed is ever listed. Change a rule here and it changes everywhere.
 const GIRL = ['qipao', 'saree', 'kebaya', 'baju', 'cheong', 'dress', 'dance'], BOY = ['melayu', 'kurta', 'tang']; // clothes cut for women, clothes cut for men; every other top is for both
@@ -11107,7 +11119,7 @@ export function fixPerson(a, fem, h = 0) {
 // with a tudong only the face and the hands are seen (owner, 27 Dec 2026): long sleeves (inner sleeves under a short-sleeved uniform, see figure.js), skirt or trousers to the ankle, socks and closed shoes
 export function modest(a) { if (a.hat !== 'scarf') return a; if (/^(dress|qipao|saree|dance|basket|cheong|kurta|uniform|pe)$/.test(a.outfit)) a.outfit = 'baju'; if (a.outfit === 'baju' || a.outfit === 'kebaya') a.bottom = 'long'; else if (a.bottom !== 'long') a.bottom = 'trousers'; if (!a.unshod) { a.shoes = 'sneaker'; a.socks = 'ankle'; a.sockC = a.lowC; } return a; }
 
-//@@FILE birdcall.js?v=12312334
+//@@FILE birdcall.js?v=01010834
 // Bird calls made in the browser. The koel follows recordings from Singapore on xeno-canto.org (XC1089796, XC1067862, XC735667, XC578352: measured only, nothing copied):
 // one call is one slur of about .6 s. It starts middle-loud with a small dip, swells up to a high loud note, then falls small and low. Each call is a little higher than the last, about 1.5 s apart.
 let A = null; const ctx = () => { A ||= new (window.AudioContext || window.webkitAudioContext)(); if (A.state !== 'running') A.resume?.(); return A; };
@@ -11128,11 +11140,11 @@ export const CALL = {
 /* returns how long it lasts, in seconds */
 export function birdCall(kind, { vol = .2, pan = 0, n } = {}) { try { const c = ctx(); return CALL[kind](c, out(c, vol, pan), c.currentTime + .06, n); } catch { return 0; } }
 
-//@@FILE playground_kit.js?v=12312334
+//@@FILE playground_kit.js?v=01010834
 // What stands in the playgrounds and the fitness corner: positions, still shapes, and the parts that move.
 // Heights and positions are measured from the middle of each ground. js/singapore.js and js/props.js draw the still shapes with their own places,
 // so they join the scenery they stand in; js/playground.js moves the rest. Looks studied from HDB and NParks playgrounds, nothing copied.
-import { T, G, Paint, clamp, lerp } from '@@J/core.js?v=12312334';
+import { T, G, Paint, clamp, lerp } from '@@J/core.js?v=01010834';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const F = .08; // top of the rubber floor
 const Y = '#f7c04a', R = '#e2604d', B = '#3c7ec0', GR = '#7ccb5c', T1 = '#3fb3ac', OR = '#f0836a', ST = '#c9d2d4', DK = '#4d5a58', WH = '#fffaf0', FB = '#2f7fb0';
@@ -11258,11 +11270,11 @@ export const PARTS = {
 export function rigOf(parts, mat) { const names = Object.keys(parts), P = [], N = [], C = [], SI = [], SW = [], bones = [], root = new T.Group(), at = {}; names.forEach((n, i) => { const p = new Paint(); parts[n].draw(p); for (const v of p.p) P.push(v); for (const v of p.n) N.push(v); for (const v of p.c) C.push(v); for (let k = p.p.length / 3; k--;) { SI.push(i, 0, 0, 0); SW.push(1, 0, 0, 0); } const b = new T.Bone(); b.position.set(...parts[n].at); b.userData.at = parts[n].at; root.add(b); bones.push(b); at[n] = b; });
   const g = new T.BufferGeometry(), f = (a, n) => new T.Float32BufferAttribute(a, n); g.setAttribute('position', f(P, 3)); g.setAttribute('normal', f(N, 3)); g.setAttribute('color', f(C, 3)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(SI, 4)); g.setAttribute('skinWeight', f(SW, 4)); const m = new T.SkinnedMesh(g, mat); m.bind(new T.Skeleton(bones, bones.map(() => new T.Matrix4())), new T.Matrix4()); m.castShadow = m.receiveShadow = true; root.add(m); return { root, mesh: m, at }; }
 
-//@@FILE flora.js?v=12312334
+//@@FILE flora.js?v=01010834
 // Plants a student in Singapore really walks past. Shapes follow the NParks Flora & Fauna Web descriptions; all geometry is original and built in code.
 // A crown is one soft mass: every leaf puff takes its light from the dome that encloses the whole crown, cool and dark below, warm and light on top.
-import { T, clamp, smooth, lerp } from '@@J/core.js?v=12312334';
-import { G, Paint } from '@@J/singapore.js?v=12312334';
+import { T, clamp, smooth, lerp } from '@@J/core.js?v=01010834';
+import { G, Paint } from '@@J/singapore.js?v=01010834';
 
 const { sin, cos, PI, hypot, floor } = Math, GA = 2.39996;
 const kept = {}, OCT = () => kept.o ||= new T.OctahedronGeometry(1), DOT = () => kept.t ||= new T.TetrahedronGeometry(1), COL = new T.Color(), WARM = new T.Color('#fff0a0');
@@ -11400,12 +11412,12 @@ export const KEEP_CLEAR = [[63, 69, -11, 15]];
 export const planted = {}; // kind -> [[x, z, size]], filled by plantTrees; use it to find the nearest real specimen
 export const nearestPlant = (id, x, z) => (planted[id] || []).reduce((b, t) => { const d = hypot(t[0] - x, t[1] - z); return !b || d < b.d ? { x: t[0], z: t[1], s: t[2], d } : b; }, null);
 
-//@@FILE schoolsign.js?v=12312334
+//@@FILE schoolsign.js?v=01010834
 // the school's name wall at the gate, after the owner's own video (28 Dec 2026): taupe wall, cream panel,
 // four white strips with the name in Malay, Chinese, Tamil and English, and the round crest at the end.
 // The lettering is a picture (art/gate-sign.webp), so the Tamil looks the same on every device. The crest is the school's own file, unaltered.
-import { T, Paint, MAT } from '@@J/core.js?v=12312334';
-const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, '@@J/schoolsign.js?v=12312334').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
+import { T, Paint, MAT } from '@@J/core.js?v=01010834';
+const hang = (g, url, w, h, x, y, z) => new T.TextureLoader().load(new URL(url, '@@J/schoolsign.js?v=01010834').href, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .2 })); m.position.set(x, y, z); g.add(m); m.updateMatrixWorld(true); });
 export function nameWall({ w = 7.2, h = 2.5, k = 1 } = {}) { // stands on y 0, faces +z
   const g = new T.Group(), p = new Paint(), pw = 5.3 * k, ph = 2.02 * k, px = w / 2 - pw / 2 - .22 * k, py = .22 + ph / 2; g.name = 'nameWall';
   p.box('#a8958b', 0, -.4, 0, w, h + .4, .34, .03); p.box('#e6dfcc', px, py - ph / 2 - .06, .2, pw + .12, ph + .12, .1, .02); p.box('#b9ab9f', 0, h, 0, w + .06, .07, .4, .02);
@@ -11430,10 +11442,10 @@ export function pathRail(p, x, z0, z1, y) { const n = Math.max(1, Math.round((z1
 // a sliding vehicle gate, closed: from z0 to z1 at x, facing along x; or turned to run along x
 export function carGate(p, x0, x1, z0, z1, y) { const along = x1 - x0 > z1 - z0, L = along ? x1 - x0 : z1 - z0, X = (x0 + x1) / 2, Z = (z0 + z1) / 2, B = (o, h, l, t) => along ? p.box('#a08f86', X + o, y + h, Z, l, t, .09, .02) : p.box('#a08f86', X, y + h, Z + o, .09, t, l, .02); for (const h of [.16, .5, .84, 1.6]) B(0, h, L, .1); const n = Math.round(L / .42); for (let i = 0; i <= n; i++) B(-L / 2 + L * i / n, .16, .07, 1.5); }
 
-//@@FILE figure.js?v=12312334
+//@@FILE figure.js?v=01010834
 // The sculpted people. Shapes come from models/figures.glb (made with Blender, see blender/); this file dresses, colours and moves them.
 // It keeps the same outward parts as the code-built figure in people.js, so the rest of the game does not need to know which one it has.
-import { T, Paint, MAT, patch, lerp, clamp, smooth } from '@@J/core.js?v=12312334'; import * as WR from '@@J/wear.js?v=12312334'; import { Face2, paint, SPOT } from '@@J/face2.js?v=12312334'; import { tudong, sculpted, styleOf } from '@@J/tudong.js?v=12312334'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from '@@J/yunfan.js?v=12312334'; import { makeFit } from '@@J/fit.js?v=12312334'; import { makeSwing, weigh } from '@@J/swing.js?v=12312334'; import { beards } from '@@J/beard.js?v=12312334';
+import { T, Paint, MAT, patch, lerp, clamp, smooth } from '@@J/core.js?v=01010834'; import * as WR from '@@J/wear.js?v=01010834'; import { Face2, paint, SPOT } from '@@J/face2.js?v=01010834'; import { tudong, sculpted, styleOf } from '@@J/tudong.js?v=01010834'; import { TOWN_LIKE_YUNFAN, YUNFAN_MODEL, YUNFAN, YHAIR, YHAIR2, YNEAR, YHEAD, YHAIRC, pinkSkin } from '@@J/yunfan.js?v=01010834'; import { makeFit } from '@@J/fit.js?v=01010834'; import { makeSwing, weigh } from '@@J/swing.js?v=01010834'; import { beards } from '@@J/beard.js?v=01010834';
 
 /* ---------- reading the model file: our own small, standard glTF binary ---------- */
 let LIB = null, wait = null; const subs = [];
@@ -11450,13 +11462,13 @@ const readGlb = async url => { url = new URL(url, location.href); { const m = MO
   return { parts, X };
 };
 // figures.glb: heads, bodies and everyday clothes. wear/town.glb: the simpler shapes of what the townspeople wear. Everything else comes when somebody puts it on
-export const loadFigures = (url = new URL('../models/figures.glb', '@@J/figure.js?v=12312334')) => wait ||= (async () => {
-  const [{ parts, X }, town, yf] = await Promise.all([readGlb(url), readGlb(new URL('../models/wear/town.glb', '@@J/figure.js?v=12312334')).catch(() => null), YUNFAN_MODEL ? readGlb(new URL('../models/yunfan.glb', '@@J/figure.js?v=12312334')).catch(e => { console.warn('yunfan', e.message); return null; }) : null]); if (town) for (const n in town.parts) parts[n] ||= town.parts[n];
+export const loadFigures = (url = new URL('../models/figures.glb', '@@J/figure.js?v=01010834')) => wait ||= (async () => {
+  const [{ parts, X }, town, yf] = await Promise.all([readGlb(url), readGlb(new URL('../models/wear/town.glb', '@@J/figure.js?v=01010834')).catch(() => null), YUNFAN_MODEL ? readGlb(new URL('../models/yunfan.glb', '@@J/figure.js?v=01010834')).catch(e => { console.warn('yunfan', e.message); return null; }) : null]); if (town) for (const n in town.parts) parts[n] ||= town.parts[n];
   LIB = { parts, X, BONES: X.bones }; if (yf) try { yf.X.skin = (x, y) => skinZ(x, y, yf.X); LIB.Y = { ...yf, fit: makeFit(yf.X, X, skinZ) }; Object.assign(LIB.Y.parts, beards(X.bones, yf.X.rig.head)); } catch (e) { console.warn('yunfan', e); } /* Y: the player's own body and uniform; without it the player is an ordinary figure as before */
   for (const f of subs.splice(0)) try { f(); } catch (e) { console.warn('figures', e); } return LIB;
 })();
 export const has = name => !!LIB?.parts[name];
-const files = new Map(), wearFile = f => { const own = f.startsWith('yunfan_'); if (!files.has(f)) files.set(f, readGlb(new URL(own ? `../models/${f}.glb` : `../models/wear/${f}.glb`, '@@J/figure.js?v=12312334')).then(q => { Object.assign(own ? LIB.Y.parts : LIB.parts, q.parts); return true; }, e => { files.delete(f); console.warn('wear', f, e.message); return false; })); return files.get(f); };
+const files = new Map(), wearFile = f => { const own = f.startsWith('yunfan_'); if (!files.has(f)) files.set(f, readGlb(new URL(own ? `../models/${f}.glb` : `../models/wear/${f}.glb`, '@@J/figure.js?v=01010834')).then(q => { Object.assign(own ? LIB.Y.parts : LIB.parts, q.parts); return true; }, e => { files.delete(f); console.warn('wear', f, e.message); return false; })); return files.get(f); };
 // which files are still missing for this avatar; and a promise that they are here
 export const missingFor = a => { if (!LIB) return []; const need = new Set(); dress({ ...a }, { skin: '#fff', hair: '#000', top: '#fff', low: '#fff', shoe: '#fff', sock: '#fff', bag: '#fff' }, need, true, a.who ? LIB.Y : null); return [...need]; }, needWear = a => Promise.all(missingFor(a).map(wearFile));
 
@@ -11471,7 +11483,7 @@ const GLOW = `
     vec3 day_ = a_ * lit_ + a_ * vec3(.42,.28,.2) * e_ * e_ * e_ + vec3(.032) * sh_ * pow(max(dot(reflect(-l_, n_), v_), 0.), 12.); if (vS.x > .02) day_ += (a_ * 1.5 + .05) * vec3(1.,.86,.74) * (.85 + .4 * st_) * sh_ * pow(clamp(1. - abs(dot(n_, normalize(l_ + v_)) - .93) * 5., 0., 1.), 2.) * .55;
     outgoingLight = mix(day_, outgoingLight, uNight * .85); outgoingLight = cloudy(outgoingLight, vWp.xz); }
   #endif`;
-const WORD = { value: null }, word = () => { if (WORD.value) return WORD; const c = document.createElement('canvas'); c.width = 1024; c.height = 232; const g = c.getContext('2d'); g.font = '900 230px "Arial Narrow",Impact,Roboto,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; const w = g.measureText('SECURITY').width; g.translate(512, 202); g.scale(1000 / w, 1.06); g.fillText('SECURITY', 0, 0); const t = new T.CanvasTexture(c); t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; WORD.value = t; return WORD; }, CREST = { value: null }, CREST_ON = { value: 0 }; export const crest = () => { if (CREST.value.image.width > 1 || crest.asked) return; crest.asked = 1; new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/figure.js?v=12312334').href, t => { t.colorSpace = T.SRGBColorSpace; t.premultiplyAlpha = true; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; CREST.value = t; CREST_ON.value = 1; }, undefined, () => { crest.asked = 0; }); }; { const t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; CREST.value = t; } // the school crest is fetched when somebody first wears the uniform
+const WORD = { value: null }, word = () => { if (WORD.value) return WORD; const c = document.createElement('canvas'); c.width = 1024; c.height = 232; const g = c.getContext('2d'); g.font = '900 230px "Arial Narrow",Impact,Roboto,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; const w = g.measureText('SECURITY').width; g.translate(512, 202); g.scale(1000 / w, 1.06); g.fillText('SECURITY', 0, 0); const t = new T.CanvasTexture(c); t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; WORD.value = t; return WORD; }, CREST = { value: null }, CREST_ON = { value: 0 }; export const crest = () => { if (CREST.value.image.width > 1 || crest.asked) return; crest.asked = 1; new T.TextureLoader().load(new URL('../art/bvss-crest.webp', '@@J/figure.js?v=01010834').href, t => { t.colorSpace = T.SRGBColorSpace; t.premultiplyAlpha = true; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; CREST.value = t; CREST_ON.value = 1; }, undefined, () => { crest.asked = 0; }); }; { const t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; CREST.value = t; } // the school crest is fetched when somebody first wears the uniform
 const vinyl = (key, base) => { const m = patch(new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0, ...base }), { face: 1, fig: key }), f = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { f(s, r); if (key === 1) { s.uniforms.uWord = word(); s.uniforms.uCrest = CREST; s.uniforms.uCrestOn = CREST_ON; } s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aStrand; varying vec2 vS;' + (key === 1 ? '\nattribute vec4 aCloth; attribute vec3 aCol2; varying vec4 vCl; varying vec3 vC2;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = aStrand;' + (key === 1 ? WR.PAT_BEGIN : '')); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vS;' + (key === 1 ? WR.PAT_HEAD : '')).replace('#include <color_fragment>', '#include <color_fragment>' + (key === 1 ? '\nif (vCl.x > .5) diffuseColor.rgb = pattern_(diffuseColor.rgb);' : '')).replace('outgoingLight = lookTone(outgoingLight);', GLOW + '\noutgoingLight = lookTone(outgoingLight);'); }; return m; };
 
 /* ---------- the painted face ---------- */
@@ -11721,7 +11733,7 @@ function move(me, { o, a, h, packed, tail, bag, tailK, girth, stoop, held, foot,
   };
 }
 
-//@@FILE kerb.js?v=12312334
+//@@FILE kerb.js?v=01010834
 // The kerb rule, for any street in the game: nobody stands on the road except on a crossing.
 // makeKerb({ road, cross, ground }) is pure arithmetic: no scene, no pictures, nothing kept. js/traffic.js uses it for the town road;
 // a street that is built on arrival (js/heritage.js, js/chapter3.js, js/journeys.js) can make its own. See docs/roads_integration.md.
@@ -11753,11 +11765,11 @@ export function streetKerb(roads, crossings) {
   return makeKerb({ road, cross });
 }
 
-//@@FILE townplan.js?v=12312334
+//@@FILE townplan.js?v=01010834
 // The plan of the town around the walking area: where the roads, the MRT line and the hill are. Pure arithmetic: no scene, nothing drawn.
 // js/townland.js draws it; js/traffic.js gives these roads to the one kerb rule, so nobody can ever stand on them.
-import { T, WORLD } from '@@J/core.js?v=12312334';
-import { noise } from '@@J/world.js?v=12312334';
+import { T, WORLD } from '@@J/core.js?v=01010834';
+import { noise } from '@@J/world.js?v=01010834';
 const { hypot, min, max } = Math; export const Y0 = 1.3, REACH = 330;
 export const curve = (L, shut) => { const c = new T.CatmullRomCurve3(L.map(a => new T.Vector3(a[0], a[2] ?? 0, a[1])), shut, 'centripetal'); c.arcLengthDivisions = 600; return c; };
 
@@ -11778,10 +11790,10 @@ export const railAt = (x, z) => nearPts(LP, x, z);
 export const farY = (x, z) => { const a = (x + 48) / 92, b = (z + 190) / 56, r = Math.sqrt(a * a + b * b); if (r >= 1) return Y0; const k = 1 - r * r; return Y0 + k * k * (3 - 2 * k) * (36 + 9 * (noise(x * .035, z * .035) - .5)); };
 export const inWorld = (x, z) => x > WORLD.x0 && x < WORLD.x0 + WORLD.w && z > WORLD.z0 && z < WORLD.z0 + WORLD.d;
 
-//@@FILE carkit.js?v=12312334
+//@@FILE carkit.js?v=01010834
 // Cars with real, see-through windows: an open shell (bonnet, sides, roof on thin pillars), seats inside, and the panes as a mesh of their own.
 // The front is +z, the left side is +x. Used by js/traffic.js (the town) and js/journeys.js (the ride in a private-hire car).
-import { T, G, Paint, soft } from '@@J/core.js?v=12312334';
+import { T, G, Paint, soft } from '@@J/core.js?v=01010834';
 const { PI } = Math;
 let pane; export const paneMat = () => pane ||= soft({ plain: 1 }, { transparent: true, opacity: .24, depthWrite: false, side: T.DoubleSide });
 export const TOWN = { w: 1.72, l: 3.9, sill: .82, roof: 1.36, a0: .95, a1: .4, b: -.32, c1: -1.0, c0: -1.35, floor: .3 }, RIDE = { w: 2.12, l: 4.9, sill: 1.02, roof: 2.02, a0: 1.2, a1: .62, b: -.42, c1: -1.42, c0: -1.78, floor: .34 };
@@ -11820,13 +11832,13 @@ export function vanShell(p, g, c, i = 0) {
   box(p, c, 0, 1.84, .76, 1.64, .09, .72, .04); quad(g, [-.84, 1.05, 1.58], [.84, 1.05, 1.58], [.77, 1.8, 1.04], [-.77, 1.8, 1.04]); box(p, '#4d6068', 0, 1.44, -2.19, 1.3, .44, .04, .01);
   p.add(G.torus(1, .14), '#3a3638', [-.42, 1.05, 1.24], { s: [.16, .16, .16], r: [-.6, 0, 0], j: 0 }); driverIn(p, { floor: .5 }, { q: .42, zs: .82 }, i); }
 
-//@@FILE farbay.js?v=12312334
+//@@FILE farbay.js?v=01010834
 // Four topics that need the sea or the city, on stages of their own (js/farstage.js walks them): 相约狮城, 心系家园, 情牵小红点, 创新与改变.
 // The topic things in the middle come from js/props.js (LANDMARK); everything round them is drawn here, on the first visit.
-import { T, MAT } from '@@J/core.js?v=12312334';
-import { LANDMARK, circles, boxes } from '@@J/props.js?v=12312334';
-import { G, Paint, C, supertree, durian } from '@@J/singapore.js?v=12312334';
-import { FLORA } from '@@J/flora.js?v=12312334';
+import { T, MAT } from '@@J/core.js?v=01010834';
+import { LANDMARK, circles, boxes } from '@@J/props.js?v=01010834';
+import { G, Paint, C, supertree, durian } from '@@J/singapore.js?v=01010834';
+import { FLORA } from '@@J/flora.js?v=01010834';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs;
 
 export function bayStages({ bx, many, seaMat, cargo, board }) {
@@ -11862,7 +11874,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       /* the platform of the lion, out over the water */
       p.box('#d9ccb4', L[0] + .9, -3.2, L[2], 7.6, 3.6, 5.6, .12).box('#efe6d4', L[0] + .9, .36, L[2], 7.2, .08, 5.2, .03); for (let i = 0; i < 4; i++) p.cyl('#a99c86', L[0] + 1.6 + i % 2 * 2.4, -5, L[2] + (i > 1 ? 1.9 : -1.9), .34, .34, 2.4, {}, 10);
       { const cub = [-7.4, .3, -5.4]; p.cyl('#e9dfca', cub[0], 0, cub[2], 1.36, 1.3, .36, {}, 26).cyl('#5fb6cf', cub[0], .3, cub[2], 1.18, 1.18, .07, {}, 26); for (let i = 0; i < 9; i++) { const a = -1.1 + i * .275; p.ball(i % 3 ? '#5fa35d' : '#7dbb63', cub[0] + cos(a) * 1.5, .24, cub[2] + sin(a) * 1.5, [.34, .32, .34], { grad: [.7, 1.2] }, 1); }
-        import('@@J/merlion.js?v=12312334').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
+        import('@@J/merlion.js?v=01010834').then(M => { const [mx, my] = M.MOUTH, big = M.merlion({ s: S0, x: L[0], y: L[1], z: L[2], mat: MAT.solid }), small = M.merlion({ s: .26, x: cub[0], y: cub[1], z: cub[2], ry: PI, mat: MAT.solid }), j = M.waterJet({ s: S0, reach: 7.6, drop: my + (L[1] + 2.2) / S0, mat: MAT.glow }), k = M.waterJet({ s: .26, reach: 1.6, drop: my - .4, mat: MAT.glow }); j.mesh.position.set(L[0] + mx * S0, L[1] + my * S0, L[2]); k.mesh.position.set(cub[0] - mx * .26, cub[1] + my * .26, cub[2]); k.mesh.rotation.y = PI; for (const m of [big, small, j.mesh, k.mesh]) R.add(m); if (R.tier === 'low') big.geometry = M.merlionGeometry(1); const q = new Paint(); M.photoSpot(q, 13.6, .04, 7.9, -.85); R.g.add(q.mesh(MAT.mark, false)); R.jets = t => { j.tick(R.calm ? t * .35 : t); k.tick(R.calm ? t * .35 : t); }; }).catch(e => console.error('merlion', e)); }
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* the viewing pier */
       bx(p, '#c99a68', 11, -.3, 8, 16, .33, 5, { grad: [.96, 1] }); for (let i = 0; i < 26; i++) bx(p, '#a97c4f', 3.3 + i * .62, .031, 8, .05, .004, 5, { grad: [1, 1] }); bx(p, '#a57a50', 11, -.62, 8, 16, .34, 4.6); for (const x of [5, 9.6, 14.2, 18.4]) for (const z of [6, 10]) p.cyl('#b7a68d', x, -5, z, .26, .26, 4.5, {}, 9);
@@ -11919,7 +11931,7 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
       land(b, 0, 74, 460, 94, '#cfc6b2'); bx(b, '#7e8283', 0, 0, 36, 420, .03, 10, { grad: [1, 1] }); for (let i = -20; i < 21; i++) bx(b, '#f3ecd6', i * 9, .03, 36, 3, .01, .16, { grad: [1, 1] }); bx(b, '#a9c784', 0, 0, 46, 300, .05, 8, { grad: [1, 1] }); plants(R, 'rain', Array.from({ length: 10 }, (_, i) => [-66 + i * 14.6, 45.5, 1.05])); city(R, -120, 130, 98, 17, 34, 120, 9);
       /* left: the business towers along the bay, then the lion at the river mouth */
       land(b, -122, 0, 150, 150, '#cfc6b2'); city(R, -160, -72, 24, 6, 60, 130, 5); city(R, -170, -74, -22, 7, 50, 120, 19); plants(R, 'rain', [[-52, 12, 1.2], [-52, -4, 1.2], [-52, -20, 1.2], [-52, -36, 1.2], [-52, -52, 1.2]]); land(b, -112, -106, 92, 64, '#d8ccb6'); bx(b, '#8fb9c8', -98, .2, -104, 7, 6, 46); bx(b, '#d8cfbe', -97, 6.2, -104, 9, .6, 48); city(R, -156, -112, -88, 5, 40, 104, 31);
-      import('@@J/merlion.js?v=12312334').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
+      import('@@J/merlion.js?v=01010834').then(M => { bx(b, '#fff', 0, -99, 0, .01, .01, .01); const m = M.merlion({ far: 1, s: 1.5, x: -66, y: .6, z: -98, ry: -.35, mat: MAT.solid }), j = M.waterJet({ s: 1.5, reach: 7.6, drop: M.MOUTH[1] + 1.8, mat: MAT.glow }), w = M.MOUTH[0] * 1.5; m.castShadow = false; j.mesh.position.set(-66 + cos(.35) * w, .6 + M.MOUTH[1] * 1.5, -98 + sin(.35) * w); j.mesh.rotation.y = -.35; R.far.add(m, j.mesh); R.jets = t => j.tick(R.calm ? t * .35 : t); }).catch(e => console.error('merlion', e));
       { const mv = R.move; R.move = t => { mv(t); R.jets?.(t); }; }
       /* across the water: the two spiny domes, a long green bank, the wheel */
       land(b, 10, -200, 300, 90); bx(b, '#a9c784', 10, 0, -159, 260, .05, 8, { grad: [1, 1] }); domes(R, -22, -166, 2.7, .1); plants(R, 'rain', Array.from({ length: 12 }, (_, i) => [2 + i * 9.4, -160 - i % 2 * 3, 1.4])); wheel(R, 78, 3, -168, 3, -.25); city(R, -110, 140, -206, 15, 24, 80, 77);
@@ -12016,11 +12028,11 @@ export function bayStages({ bx, many, seaMat, cargo, board }) {
   };
 }
 
-//@@FILE farstage_feast.js?v=12312334
+//@@FILE farstage_feast.js?v=01010834
 // 为什么华人喜欢“圆”？: a wedding dinner in 如意酒店 (a hotel ballroom on 乌节路), one indoor stage of js/farstage.js (place: 1, no topic). Words: data/farstage.json (places.feast), data/quests.json (round).
 // The stages of js/farstage_water.js are joined here, so farstage.js and quests.js ask one module for every place without a topic.
-import { T, G, Paint, MAT, smooth } from '@@J/core.js?v=12312334';
-import * as Water from '@@J/farstage_water.js?v=12312334'; import { Crowd } from '@@J/transit_crowd.js?v=12312334';
+import { T, G, Paint, MAT, smooth } from '@@J/core.js?v=01010834';
+import * as Water from '@@J/farstage_water.js?v=01010834'; import { Crowd } from '@@J/transit_crowd.js?v=01010834';
 const { PI, sin, cos, hypot, min } = Math, flat = { grad: [1, 1] }, RED = '#b8352c', DEEP = '#8f2a24', GOLD = '#e9b949', CREAM = '#fff6e4', WOOD = '#8a5a3c', INK = '#4a3a33';
 const TABLES = [[-9.3, -7.2], [-4.3, -7.2], [4.3, -7.2], [9.3, -7.2], [-9.3, -2.2], [-4.3, -2.2], [4.3, -2.2], [9.3, -2.2], [-4.3, 2.8], [4.3, 2.8]], CHAIRS = 8, SEAT = 1.42, HIGH = 4.9;
 // a round table with its chairs is three flat boxes, close to an eight-sided shape: no corner to be stuck in
@@ -12107,10 +12119,10 @@ export const BUILD = { ...Water.BUILD,
   }
 };
 
-//@@FILE kin.js?v=12312334
+//@@FILE kin.js?v=01010834
 // 人物关系: who is who. Data: data/kin.json (待审), built by tools/build_kin.py. One person in the middle, the people they know around.
 // People the player has not met yet stand there in grey without a name, so nothing in a quest is given away.
-import { YUNFAN } from '@@J/wardrobe.js?v=12312334';
+import { YUNFAN } from '@@J/wardrobe.js?v=01010834';
 const KEY = 'topicatlas3d.kin.v1', esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // the family's faces and clothes, the same everywhere: at home, in the photo and here
 export const LOOK = {
@@ -12124,7 +12136,7 @@ export const LOOK = {
 const HOME = { 妈妈: 'ma', 爸爸: 'ba', 外婆: 'po', 行远: 'di', 大伯: 'bo', 伯母: 'bm' };
 export const lookOf = n => HOME[n] && LOOK[HOME[n]];
 let D = null, seen = []; try { const o = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(o)) seen = o.filter(n => typeof n === 'string').slice(0, 300); } catch { /* this visit only */ }
-export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=12312334').then(r => r.json()).then(d => D = d).catch(() => null);
+export const loadKin = () => D ? Promise.resolve(D) : fetch('data/kin.json?v=01010834').then(r => r.json()).then(d => D = d).catch(() => null);
 // somebody spoke to the player, in a chat or in a quest
 export function meet(n) { if (!n || seen.includes(n)) return; seen.push(n); try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch { /* this visit only */ } }
 export const genderOf = n => D?.people[n]?.g, isKin = n => !!D?.people[n];
@@ -12142,15 +12154,15 @@ export function kinPage(who, { met, groups }) {
 export function kinLines(box) { const svg = box?.querySelector('svg'), m = box?.querySelector('[data-mid] .gm-head'); if (!svg || !m) return; const B = box.getBoundingClientRect(), z = B.width / box.offsetWidth || 1, c = e => { const r = e.getBoundingClientRect(); return [(r.x + r.width / 2 - B.x) / z, (r.y + r.height / 2 - B.y) / z]; }, a = c(m); svg.setAttribute('viewBox', `0 0 ${box.offsetWidth} ${box.offsetHeight}`);
   svg.innerHTML = [...box.querySelectorAll('.gm-ring .gm-head')].map(e => { const b = c(e), y = (a[1] + b[1]) / 2; return `<path class="${e.parentNode.dataset.who === YF ? 'me' : e.parentNode.dataset.who ? '' : 'no'}" d="M${a} C${a[0]} ${y} ${b[0]} ${y} ${b}"/>`; }).join(''); }
 
-//@@FILE beacon.js?v=12312334
+//@@FILE beacon.js?v=01010834
 // The one look for "come here": a bright ring that pulses, a soft column of light, a bouncing arrow, and arrows on the floor that lead there.
 // Any module can use it:
-//   import { makeMarker } from '@@J/beacon.js?v=12312334';
+//   import { makeMarker } from '@@J/beacon.js?v=01010834';
 //   const m = makeMarker(); scene.add(m.g);
 //   m.set(x, y, z, { r: 1.2, path: [[x, z, y], ...] });   world places; without a path nothing is drawn on the floor; m.hide() takes it away
 //   m.update(dt, { x: pos.x, z: pos.z, strong: idle > 10, calm });   every frame
 // Two draw calls while it shows (one when there is no path). calm keeps a steady glow with nothing moving. drop(x, z) may lower it on a curved world.
-import { T } from '@@J/core.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
 
 const COL = `uniform float t, strong, still, up; uniform vec3 c1, c2;`;
 export function makeMarker({ color = '#ffc53d', hot = '#ff7a3d', arrow = true, max = 12, gap = 1.25, drop = () => 0 } = {}) {
@@ -12178,14 +12190,14 @@ export function makeMarker({ color = '#ffc53d', hot = '#ff7a3d', arrow = true, m
     update(dt, { x = 0, z = 0, strong = false, calm = false } = {}) { if (!g.visible) return 0; u.t.value += dt; u.still.value = calm ? 1 : 0; u.strong.value += ((strong ? 1 : 0) - u.strong.value) * Math.min(1, dt * 4); main.position.y = at[1] + .08 - drop(at[0], at[2]); if (!path) return 0; let b = 0, m = 1e9; for (let i = 1; i < path.length; i++) { const a = path[i - 1], c = path[i], X = c[0] - a[0], Z = c[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * X + (z - a[1]) * Z) / (X * X + Z * Z || 1))), d = Math.hypot(x - a[0] - X * k, z - a[1] - Z * k); if (d < m) { m = d; b = cum[i - 1] + (cum[i] - cum[i - 1]) * k; } } u.from.value = b; if (Math.abs(b - done) > gap * .5) { done = b; lay(b); } return m; } }; // the answer is how far the student has strayed from the path
 }
 
-//@@FILE doors.js?v=12312334
+//@@FILE doors.js?v=01010834
 // 可以进去的地方: one look for every place that can be entered, so that nobody has to guess which buildings are only scenery.
 // A lit doorway, two leaves that stand open and move a little, a mat, and a round picture sign over it. Scenery never has any of these.
 // One table for the main island. Places inside other places are found by themselves: every near(all) entry with kind 'door' and a `to`, or with enter: 1.
 // To add a door: one line in DOORS, { id, at: [x, z] where the student stands, area: [x0, x1, z0, z1] of the building, pic, label?, sign: [side, up] to move the sign clear of a name board, out: how far the doorway stands before the wall }.
 // pic is the picture of what is inside. If art/st-<pic>.webp exists it is used, otherwise the drawing below.
 // One draw call for all doors together.
-import { T, U } from '@@J/core.js?v=12312334';
+import { T, U } from '@@J/core.js?v=01010834';
 
 export const DOORS = [
   { id: 'cc', at: [54, 28.8], area: [47.5, 65, 14, 28.2], pic: 'dance', sign: [0, 1.75] },
@@ -12208,7 +12220,7 @@ DRAW.house = g => { g.fillStyle = '#e2604d'; g.beginPath(); g.moveTo(24, 7); g.l
 export function initDoors({ scene, W, pos, zone, travel, calm }) {
   const CELL = 192, ROW = 4, cv = document.createElement('canvas'); cv.width = CELL * ROW; cv.height = CELL * ROW; const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4; const slot = new Map();
   function face(pic) { if (slot.has(pic)) return slot.get(pic); const i = slot.size % (ROW * ROW), x = i % ROW * CELL, y = Math.floor(i / ROW) * CELL; slot.set(pic, i); const disc = f => { cx.save(); cx.clearRect(x, y, CELL, CELL); cx.translate(x + CELL / 2, y + CELL / 2); cx.fillStyle = '#e2604d'; cx.beginPath(); cx.arc(0, 0, 94, 0, 7); cx.fill(); cx.fillStyle = '#fffaf0'; cx.beginPath(); cx.arc(0, 0, 81, 0, 7); cx.fill(); f(); cx.restore(); tex.needsUpdate = true; }; disc(() => { cx.scale(2.7, 2.7); cx.translate(-24, -24); (DRAW[pic] || DRAW.door)(cx); });
-    if (!DRAW[pic] || pic === 'house' || pic === 'school' || pic === 'food') { const im = new Image(); im.onload = () => disc(() => { cx.beginPath(); cx.arc(0, 0, 80, 0, 7); cx.clip(); const k = 128 / Math.max(im.width, im.height); cx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); }); im.src = new URL(`../art/st-${pic}.webp`, '@@J/doors.js?v=12312334'); } return i; }
+    if (!DRAW[pic] || pic === 'house' || pic === 'school' || pic === 'food') { const im = new Image(); im.onload = () => disc(() => { cx.beginPath(); cx.arc(0, 0, 80, 0, 7); cx.clip(); const k = 128 / Math.max(im.width, im.height); cx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); }); im.src = new URL(`../art/st-${pic}.webp`, '@@J/doors.js?v=01010834'); } return i; }
   const near = { value: -1 }, still = { value: calm ? 1 : 0 }, mat = new T.ShaderMaterial({ side: T.DoubleSide, fog: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: { value: tex }, near, still, t: U.time, bend: U.bend, foc: U.focus, night: U.night },
     vertexShader: `attribute vec3 col, base; attribute vec4 how; varying vec3 vc; varying vec2 vu; varying float vk; uniform float t, bend, near, still; uniform vec3 foc;
       #include <fog_pars_vertex>
@@ -12245,10 +12257,10 @@ export function initDoors({ scene, W, pos, zone, travel, calm }) {
   return { update, hit, DOORS, get list() { return L; }, get mesh() { return isle; } };
 }
 
-//@@FILE blockview.js?v=12312334
+//@@FILE blockview.js?v=01010834
 // The rest of an HDB block around one flat (owner, 27 Dec 2026: a home must not float in the sky).
 // Neighbours' doors and windows along the corridor, the floors below, the ground far down, other blocks and trees. One mesh per part.
-import { T } from '@@J/core.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
 // o: x0,x1 = our own piece of corridor; zf = front wall; zc = parapet; zb = back wall; h = wall height; trim; night
 export function blockView(Paint, mat, o) {
   const g = new T.Group(), { x0, x1, zf, zc, zb, h, trim } = o, wall = o.wall || '#efe6d2', dark = o.night ? '#e9c46a' : '#7d9aa8', L = 27, D = zc - zb, zm = (zc + zb) / 2, F = 2.9, N = 8;
@@ -12269,12 +12281,12 @@ export function blockView(Paint, mat, o) {
   return g;
 }
 
-//@@FILE transit_build.js?v=12312334
+//@@FILE transit_build.js?v=01010834
 // Stations, carriages and their signs for the MRT: everything is drawn here, with no operator's name or badge.
 // Colours, codes, languages and layout follow docs/20261226_公共交通研究.md.
-import { T, U, MAT, soft, lerp, clamp, smooth } from '@@J/core.js?v=12312334';
-import { G, Paint, C } from '@@J/singapore.js?v=12312334';
-import { FLORA } from '@@J/flora.js?v=12312334';
+import { T, U, MAT, soft, lerp, clamp, smooth } from '@@J/core.js?v=01010834';
+import { G, Paint, C } from '@@J/singapore.js?v=01010834';
+import { FLORA } from '@@J/flora.js?v=01010834';
 
 const { PI, sin, cos, abs, min, max } = Math, FONT = '"Noto Sans SC","PingFang SC","Noto Sans Tamil","Tamil MN",sans-serif';
 export const TW = 2.35, DOORS = [-7.5, 0, 7.5], HALL = 5, ST = [14, 24]; // half a carriage, its doors, height of the ticket hall, where the stairs start and end
@@ -12457,10 +12469,10 @@ export function outside() {
     update(s, a, b, stop) { lid.visible = !stop; for (const [h, per, k] of strips) h.position.x = -((s * k) % per); const x0 = a - s, x1 = b - s; if (x1 < -140 || x0 > 140) { tun.visible = false; } else { tun.visible = true; tun.position.x = x0 > -122 ? x0 + TL / 2 : x1 < 122 ? x1 - TL / 2 : -(s % 8); } sky.visible = !(x0 < -100 && x1 > 100); return { dark: x0 < 0 && x1 > 0 }; } };
 }
 
-//@@FILE transit_crowd.js?v=12312334
+//@@FILE transit_crowd.js?v=01010834
 // People on trains, platforms and buses. They share the body, poses and hand-held things of life.js; a group of eight is three draws.
-import { T, clamp, lerp } from '@@J/core.js?v=12312334'; import { G } from '@@J/singapore.js?v=12312334';
-import { makePerson } from '@@J/people.js?v=12312334'; import { Troupe, strike, ACT, HOLD, periodOf } from '@@J/life.js?v=12312334';
+import { T, clamp, lerp } from '@@J/core.js?v=01010834'; import { G } from '@@J/singapore.js?v=01010834';
+import { makePerson } from '@@J/people.js?v=01010834'; import { Troupe, strike, ACT, HOLD, periodOf } from '@@J/life.js?v=01010834';
 const { PI, sin, cos, abs, hypot, max, min, atan2 } = Math, two = (x, z, e) => [x, z, e, x, -z, e], wrap = a => atan2(sin(a), cos(a));
 const L = [-1.5, 1.42, -1.5, 1.42, -.1, .1], sy = (a, o = {}) => ({ ...ACT.sit(0, a), ...o });
 Object.assign(ACT, { // quiet things people do on a train
@@ -12533,14 +12545,14 @@ export const cast = (n, extra = [], k) => k === 'night' ? [...extra, ...LATE.sli
 export const doing = a => a.sleepy ? 't_doze' : ({ stu: a.hold.includes('phone') ? 't_phone' : a.hold.includes('book') ? 't_read' : 't_music', adult: a.hold.includes('phone') ? 't_phone' : a.hold.includes('book') ? 't_read' : a.seed > 5 ? 't_look' : 't_sit', old: a.hold.includes('paper') ? 'paper' : 't_sit', music: 't_music', parent: 't_chat', kid: 't_chat', chat: 't_chat', doze: 't_doze', chair: 'handrest' })[a.kind] || 't_sit';
 export const standing = a => a.kind === 'chat' ? 't_standchat' : a.hold.includes('phone') ? 't_standphone' : a.hold.includes('book') ? 't_standread' : a.hold.includes('paper') ? 't_carry' : a.seed > 5 ? 't_out' : 't_stand';
 
-//@@FILE transit_fines.js?v=12312334
+//@@FILE transit_fines.js?v=01010834
 // The "fine" notices of trains, stations and buses: drawn by us after the well-known sign (four pictures, the amount in a red band).
 // Tap a notice, or press the button beside it, to read it large. Words and amounts: data/transit.json, `fines` (all 待审).
-import { T } from '@@J/core.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
 // false: pictures, the English of the real sign and the plain words 罚款 Fine. true: also our Chinese wording and the amounts ($1000, $500, $5000).
 // Turn it on only after comparing both with a sign in a station today: we found no current official page for either.
 export const FINES = false;
-import { Signs, text } from '@@J/transit_build.js?v=12312334';
+import { Signs, text } from '@@J/transit_build.js?v=01010834';
 const { PI, sin, cos } = Math, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PIC = { // each inside a circle of radius 1
   smoke(g) { g.fillRect(-.62, .12, .86, .2); g.fillRect(.3, .12, .09, .2); g.fillRect(.45, .12, .09, .2); g.lineWidth = .09; g.beginPath(); g.moveTo(.36, .02); g.bezierCurveTo(.36, -.3, .02, -.12, .06, -.42); g.moveTo(.52, .02); g.bezierCurveTo(.54, -.46, .2, -.24, .22, -.6); g.stroke(); },
@@ -12563,11 +12575,11 @@ export function initFines({ cam, say, sfx, getMode, setMode, title, close, liste
   return { show, hide, get open() { return !el.hidden; }, close_() { el.hidden = true; } };
 }
 
-//@@FILE lod.js?v=12312334
+//@@FILE lod.js?v=01010834
 // Near things in full, far things simple. js/estate.js starts this; no other file has to know about it.
 // It finds what stands still (landmarks, places, campus, trees), makes a plain copy of each in small steps,
 // and joins the plain copies into a few big meshes, so a far street costs a handful of draws.
-import { T, MAT } from '@@J/core.js?v=12312334';
+import { T, MAT } from '@@J/core.js?v=01010834';
 const hash32 = (x, y, z) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >>> 0, chance = i => { const q = Math.sin(i * 12.9898 + 4.1) * 43758.5; return q - Math.floor(q); };
 
 /* A plain copy: every separate piece (a box, a ball, a leaf) is pulled together onto a few points of its own.
@@ -12667,11 +12679,11 @@ export function initLod({ scene, tier = 'high', movers = [] }) {
   return { items, cells, kinds, root, swaps, queue, work, get ready() { return ready; }, update(dt, pos) { age += dt; idle = 0; if (!planted) plant(); if (queue.length || !ready) work(5); if ((blink -= dt) < 0) { blink = .35; if (ready) hide(pos.x, pos.z); } if ((look -= dt) < 0) { look = 3; find(); if (ready) swap(pos.x, pos.z); } if ((wait -= dt) > 0 || Math.hypot(pos.x - px, pos.z - pz) < 1.5) return; wait = .2; const all = px > 1e8; px = pos.x; pz = pos.z; settle(px, pz, all); } };
 }
 
-//@@FILE flats.js?v=12312334
+//@@FILE flats.js?v=01010834
 // 组屋: fronts, backs and end walls of every HDB block. See docs/20261226_组屋外观研究.md for the study behind it.
 // One drawn picture (the sheet) holds every window, gate, bicycle, plant and shirt, so a whole window costs two triangles near or far.
 // Nothing here blocks a walker: posts and walls (k.post, k.solid) stay exactly where they were in js/estate.js.
-import { T, G, MAT, soft } from '@@J/core.js?v=12312334';
+import { T, G, MAT, soft } from '@@J/core.js?v=01010834';
 
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, round = Math.round;
 const H = (a, b = 0, c = 0) => { const s = sin(a * 12.9898 + b * 78.233 + c * 37.719 + 4.7) * 43758.5453; return s - Math.floor(s); };
@@ -12923,12 +12935,12 @@ export function install(Kit, TYPES, { K0, FH, VD }) {
   return { run, core, rack, cond, pipe, roofing, poles, NEW, C, H, pick, BED, KIT, out };
 }
 
-//@@FILE ports.js?v=12312334
+//@@FILE ports.js?v=01010834
 // The four places where one leaves Singapore, open for a visit: 樟宜机场, 兀兰关卡, 丹那美拉渡轮码头 (the halls of js/journeys.js) and the jetty at 樟宜尾.
 // No destination yet: the student walks about, talks to people, reads the board, and chooses at the glowing spot.
-import { T, Paint, MAT } from '@@J/core.js?v=12312334';
+import { T, Paint, MAT } from '@@J/core.js?v=01010834';
 const { PI, sin, hypot } = Math; export let P = null;
-export const ready = fetch('data/ports.json?v=12312334').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
+export const ready = fetch('data/ports.json?v=01010834').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => P = d).catch(e => console.warn('ports.json', e));
 const pad = (p, c, x, y, z, w, h, d, o) => p.box(c, x, y, z, w, h, d, .06, o);
 
 // the board: only places that can really be reached from here, and no invented times
@@ -12972,12 +12984,12 @@ function jetty(k) {
   board(R, k, -6.6, 5.4, k.names); choosing(R, k, -2, 9.4); return R;
 }
 
-//@@FILE road.js?v=12312334
+//@@FILE road.js?v=01010834
 // Everything that stands on or beside the road in js/world.js: kerbs, painted lines, zebra crossings, turning islands and bus stops.
 // The asphalt itself is painted into the ground (js/world.js), so it can never float, sink or let grass through.
-import { T } from '@@J/core.js?v=12312334';
-import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from '@@J/world.js?v=12312334';
-import { circles } from '@@J/props.js?v=12312334';
+import { T } from '@@J/core.js?v=01010834';
+import { LANEC, LANEP, ZEBRA, STOPS, ZEBRA_HALF, laneAt, roadAt, groundAt } from '@@J/world.js?v=01010834';
+import { circles } from '@@J/props.js?v=01010834';
 
 const TOPQ = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).toNonIndexed(), { atan2, hypot, min, max, abs, sin, cos, PI } = Math;
 const zebra = (x, z) => { let m = 99; for (const q of ZEBRA) { const a = x - q.x, b = z - q.z; if (abs(-a * q.u[1] + b * q.u[0]) < 6) m = min(m, abs(a * q.u[0] + b * q.u[1])); } return m; }; // distance along the road from the middle of a crossing
@@ -13019,14 +13031,14 @@ export function buildRoad(scene, { place, board, tactile, C }) {
   for (const q of STOPS) place(scene, q.x, q.z, (p, g) => { busStop(p, g, board, C, q); tactile(p, 1.9, .01, 1.02, .9, .5); }, { ry: q.ry });
 }
 
-//@@FILE townland.js?v=12312334
+//@@FILE townland.js?v=01010834
 // The town around the walking area: land to the horizon, roads, HDB precincts on their own ground, the wooded hill, the MRT line and the hedge.
 // Every builder is a function of its own and can run by itself, in any order. Nothing here can be walked on.
-import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from '@@J/core.js?v=12312334';
-import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from '@@J/world.js?v=12312334';
-import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from '@@J/townplan.js?v=12312334';
-import { circles, boxes, movers } from '@@J/props.js?v=12312334';
-import { G, Paint, C } from '@@J/singapore.js?v=12312334';
+import { T, WORLD, MAT, smooth, lerp, rnd, reseed } from '@@J/core.js?v=01010834';
+import { groundAt, homeAt, pathAt, deckAt, roadAt, canalAt, noise, SPOT } from '@@J/world.js?v=01010834';
+import { ROADS, townRoadAt, nearPts, LINE, railAt, farY, inWorld, Y0, REACH } from '@@J/townplan.js?v=01010834';
+import { circles, boxes, movers } from '@@J/props.js?v=01010834';
+import { G, Paint, C } from '@@J/singapore.js?v=01010834';
 const { PI, sin, cos, abs, hypot, floor, round, min, max } = Math;
 
 const landY = (x, z) => inWorld(x, z) ? groundAt(x, z) : farY(x, z);
@@ -13145,13 +13157,13 @@ export function landEdge(scene) {
 }
 export function buildTownland(scene) { landGround(scene); landRoads(scene); landRail(scene); landBlocks(scene); landGreen(scene); landEdge(scene); }
 
-//@@FILE canal.js?v=12312334
+//@@FILE canal.js?v=01010834
 // The storm canal of the town, drawn: concrete floor, walls and edges, rails, the two culvert mouths, and what stands beside it.
 // Its line and widths are in js/world.js (CANAL, CANAL_W, canalAt). buildGreens fills the ground that used to be under water.
-import { T, MAT } from '@@J/core.js?v=12312334';
-import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from '@@J/world.js?v=12312334';
-import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from '@@J/singapore.js?v=12312334';
-import { circles, boxes } from '@@J/props.js?v=12312334';
+import { T, MAT } from '@@J/core.js?v=01010834';
+import { CANAL, CANAL_W, groundAt, deckAt, canalAt } from '@@J/world.js?v=01010834';
+import { Paint, C, place, board, linkway, armBench, stoneTable, bloomBox, G } from '@@J/singapore.js?v=01010834';
+import { circles, boxes } from '@@J/props.js?v=01010834';
 const { hypot, atan2, PI, cos, sin } = Math;
 
 // points every 2 units along the line, each with its direction [x, z, ux, uz]
@@ -13192,10 +13204,10 @@ export function buildGreens(scene) {
   place(scene, 88.8, 18.6, (p, g, f) => { bloomBox(p, f, 0, 0, 0, 6); circles.push([-2.4, 0, .5], [-1.2, 0, .5], [0, 0, .5], [1.2, 0, .5], [2.4, 0, .5]); });
 }
 
-//@@FILE wear.js?v=12312334
+//@@FILE wear.js?v=01010834
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from '@@J/core.js?v=12312334';
+import { T, lerp, clamp } from '@@J/core.js?v=01010834';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -13381,9 +13393,9 @@ export function small(A, a) {
 // everything a figure needs, as file names; for loading before it is shown
 export const NEEDFOR = parts => [...new Set(parts.map(fileOf).filter(Boolean))];
 
-//@@FILE tudong.js?v=12312334
+//@@FILE tudong.js?v=01010834
 // The tudong of the town's Malay ladies, shaped on 云帆's head: smooth over the head, close round the face, falling over neck, shoulders and chest.
-import { lerp, clamp, smooth } from '@@J/core.js?v=12312334';
+import { lerp, clamp, smooth } from '@@J/core.js?v=01010834';
 const { PI, sin, cos, hypot, atan2, acos, min, max } = Math;
 // The sculpted one (28 Dec 2026, after Google pictures, Codex's drawing and one Tripo run) comes with models/yunfan_hair.glb: folds across the chest, one end over the shoulder. Until that file is here, the simple one below is shown.
 export const sculpted = Y => !!(Y.parts.tudung0 && Y.parts.tudung1 && Y.parts.tudung2);
@@ -13422,11 +13434,11 @@ export function tudong(Y, names, st = '') {
   return [make(48, 22, 14), make(24, 14, 7, .014), make(14, 8, 4, .03)];
 }
 
-//@@FILE fit.js?v=12312334
+//@@FILE fit.js?v=01010834
 // Carries every piece of clothing, hair, glasses and bag from the body it was made on (the town's figure, models/figures.glb) to 云帆's own body (models/yunfan.glb).
 // The numbers were measured on both bodies and travel inside yunfan.glb: [height or distance before, now, sizes before, sizes now]. What lay on the skin lies on the skin again; thickness of cloth stays the same.
 // The same rules in Python: blender/fit.py
-import { lerp, clamp, smooth } from '@@J/core.js?v=12312334';
+import { lerp, clamp, smooth } from '@@J/core.js?v=01010834';
 const at = (T, i, v) => { let k = 1; while (k < T.length - 1 && T[k][i] < v) k++; return [T[k - 1], T[k], clamp((v - T[k - 1][i]) / (T[k][i] - T[k - 1][i]))]; }, mixT = ([a, b, t], c) => a[c] + (b[c] - a[c]) * t;
 export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { rig, armAngle } of the town's figure
   const R = X.rig, O = OLD.rig, H0 = O.head, H1 = R.head, Ao = OLD.armAngle, An = X.armAngle, SO = [O.shoulderX, O.shoulderY], SN = [R.shoulderX, R.shoulderY], { trunk: TR, arm: AR, shoe: SH, skull: SK } = X;
@@ -13456,10 +13468,10 @@ export function makeFit(X, OLD, skinOld) { // X: extras of yunfan.glb; OLD: { ri
   };
 }
 
-//@@FILE swing.js?v=12312334
+//@@FILE swing.js?v=01010834
 // ponytails, pigtails and plait loops that swing: two points per tail hang from the hair tie on springs and are followed by two bones.
 // a: the tie, m: the middle, e: the end, all as drawn (blender/hair_pony.py, hair_loops.py); n: away from the head; w: how stiff; cone: the furthest it turns
-import { T, clamp, smooth } from '@@J/core.js?v=12312334';
+import { T, clamp, smooth } from '@@J/core.js?v=01010834';
 const two = (a, m, e, o) => [-1, 1].map(s => ({ a: [a[0] * s, a[1], a[2]], m: [m[0] * s, m[1], m[2]], e: [e[0] * s, e[1], e[2]], n: [s * .92, 0, -.39], side: s, ...o }));
 export const SWING = {
   yponyhigh: [{ a: [0, 1.590, -.225], m: [.004, 1.465, -.373], e: [-.012, 1.185, -.355], n: [0, 0, -1], w: 10.5, cone: .75 }],
@@ -13496,7 +13508,7 @@ export function makeSwing(name, head, headAt, headIndex, bone, count, shape, pac
   return S;
 }
 
-//@@FILE beard.js?v=12312334
+//@@FILE beard.js?v=01010834
 // Made by tools/make_beard.py. A beard or a moustache for grown men in town. School rule: never for the student or any other student (js/figure.js, build).
 const D = {"beard": [["mPA83bIEUO883ccFO+483ekGse083ewHhu083dQIkO083a0Jm+083Y0Kp+083XYLs+083WgMwO083WYNw+083XkOw+083Z8Pwu083doQwe083SsSu+083Z0T/e083doUfO483eIVE+883doWuO883cwXY/A83cUYE/E83cUZyvE83c4ajPI83dkbYPM83dscO/Q83eYdIPU83fweEPY83SAgFfc83S8hSfg83bQhi/k83Qgiz/o83VsiFfw83a4iX/083QEjrf483VQjAAA83ZwjVQE83XUjpQI83TMj7QM83b8iLwU83U4ibQY83dwhpgc83WshwAg83ZEgxwk83ZsfxQo83bEezAs83fkdzgw83UMdzA083ZAcvw483c8bag883Zwa4g883TIZVBA83d0XwxA83aIWThE83Z8V1BE83aMUOhI83ZETYBI83U0ShRI83RsRpxI83foPyhI83ekOFRM83QMOGxM83fQM8BI83dQLyRI83ccKpRI83ckJrxI83e4IExM83UAIphE83d0GnBA83cAFaw883bMENfEU3lIDlfAU3hMEZe8U3g8FB+4U3jkGu+wU3n4H1OsU3roI0usU3qUJ0esU3pgKz+sU3pULzusU3p0MzesU3rINzOsU3tUOyusU3goQtusU3mERlOsU3t0Su+sU3i8UOuwU3joVvOwU3k0WQ+0U3mkX0O0U3o8YYu4U3sEZ++4U3gAbqe8U3jUccfAU3lgdTPEU3m8eNPIU3ocfT/MU3j8gbfQU3vogkvUU3rchwPYU3m4i/fcU3gEjS/kU3lkjm/oU3q8j7vsU3gYkRf0U3lwkoP4U3qckAAAU3tAkYAEU3q4kvgIU3nokGQQU3kYkcwUU3hAkzQYU3tkjJwgU3qAjWAkU3sgicQoU3sAhfwsU3sEghwwU3tIfmA0U3hEfpQ4U3lIeig8U3k8dXhAU3kEcOREU3lIb8BEU3jkaZRIU3tYY5RIU3psXdxMU3ogWBBQU3nwVjRQU3ncU7BQU3lQT8BQU3u8R9BQU3qAQ+BQU3mUP/xQU3jwO/hQU3h0N0hQU3vELqBQU3tcKgRQU3s0JXBQU3s8IyhMU3rIHohIU3nMGQBEU3kIFIhAU3kMExg8U3ooDpe/s3qwD/+7s3n4Edu3s3qYFsOvs3ggHTers3nAI6Ons3o8J5Ons3pEK4ens3pwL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iuZL4lQbQ+dL4qMcJuhL4swdFelL4vEeI+pL4vYfNOtL4v0gSuxL4ggiZu1L4hUjie5L4igks+9L4kAl9PBL4jomU/JL4vgmufNL4rAnJPVL4mkon/ZL4vooH/hL4ogpsflL4sApQ/tL4vMp1fxL4iUqaf5L4lcqAABL4ocqmAFL4n8qLgNL4k0qwARL4gkqTQZL4rIp2QdL4lspXglL4u4ozQpL4jQoNAxL4nQnlg1L4rcm8w5L4volShBL4jklghFL4j4ktBJL4kYj4RNL4lEiBxVL4lohIBZL4lcgIhdL4jwf8BdL4ugdthhL4pscdxlL4lYbMxpL4hca6hpL4t0YixtL4pgX3htL4h0WJBxL4qkUcxxL4koTpRxL4uQRqxxL4nIQsRxL4g8PwxxL4r8N0xxL4ngMYRxL4ggLRhtL4nEJ+BlL4uoH1xhL4pAGORhL4nAFAOcj450FH+Yj49YGGOUj4zMI5uMj47sJ6OIj41ALd+Ij48cMZ+Ij4yUOWOIj45APTOIj4woRYeIj44ASzuIj48sTP+Mj4x0Vs+Mj43UWK+Qj49cXqOQj40IZKeUj47oa0uUj4xocsuYj40sdmucj43sejegj46kfhukj49ogn+oj4+khvesj4/si4ewj4xAkDO4j4yolPu8j40smjfAj40AnB/Ij49EngvMj42Io//Qj4/MogPYj44MpBfgj4w4qm/kj400qM/sj44Aqy/wj47MqZP4j4+UqAAAj4w4rnQEj4wMrOAMj49Aq0AQj45wqaAYj42YqAQgj4zAqlQkj494pEAsj4y0pgAwj42ko6g0j46cnUA8j4+YmqxAj4xgm6hEj4xYlIxMj4xgkUBQj4xIjeRUj4w8ilBYj4wEhmxcj498fnhgj48IeiRkj448dUBoj4z4cBRsj4+gaoxsj44gZOBwj4ysYghwj46AWyhwj4yMVLh0j48gTfh0j42wShB0j4+4Qih0j44APpR0j4ysOvx0j494MXx0j42sLYBwj49MJEBsj4z8I7Rkj49kGWRkj47EFveX74+UF8+T74yYH6+P7448IuOL74yMKueH748YLR+H740sNNeH747cOJOH74zIQEuH7474Ra+H74xoT3eH7428UUeL748sVyuL74y8XRuP745wYxuP74xMaXOT744YbPeX747ocIeb74/MdDuf74yofBuj7418gA+n745khC+r749UiMOv74+4jXOz74wsln+374w0m+e774+gmWvD748En2fH741UoWfP74+co2/T743opYfb74woq7Pf745Uqhvn749kqI/v74w0rwPz740ErX/7743IrAAD745ErogH744crQQP741Mr3wT74x4rfAb74+gqGQj747AqsQn741YqOAv748IpvQz74y0pPw7745corQ/749InDRH74/YmTxL74+gliRP749gkvBT748wj6xX748QiCBf746ohFRj744MgHRn7418fHRr74zoe8Rr74+sclxv743kbOBz74xIa1Rz747MYJx374yIXcB37450V6B3740cUVx774/MSXR7742sRaB774/UPiB7745cOph7740INSR7748YLWx374yoKKBz745UIAxv74yMHbRr74+4FeuTT5C4Gx+PT5HUHv+LT5OoIl+HT5IcKo+DT5DEMPeDT5L0NOeDT5DAPNODT5LAQXuDT5CUSxeDT5IETKuHT5OgUkeHT5FgW/OHT5NEXa+LT5FYZ5OLT5OQawuPT5CAcp+TT5FsdkOXT5Joeg+bT5NgfgOfT5BQhgujT5FYijOnT5J4jsurT5MgkC+zT5KUlZu3T5IImxe7T5GAnKPDT5EAoq/HT5NgoMPPT5Gwpt/TT5AEqQvbT5I8q0vfT5BwrcfnT5GYrE/vT5JsrtfzT5M8rWv7T5PUrAADT5BQspwHT5AssSwPT5NYr7gTT5KErkAbT5GorMQjT5CwrzAnT5M8qWAvT5Dgq4QzT5KIpZw7T5Awp7Q/T5HUoYBHT5LUnrxLT5K0m7hPT5JglKBXT5IckXRbT5HgjfBfT5FQijhjT5CchkxnT5PQfkRrT5MAebRvT5HAdKRzT5AsczhzT5Jwabh3T5DUZyx3T5KUXKB7T5CQWoh7T5MUUGh/T5G0TNh/T5OcRSh/T5GwQah/T5AMPiR/T5KQNNB/T5CIMRh7T5HsKIh3T5OEIGRzT5GwHgRvT5CwGbeOr5WoG+OKr5awH+uGr5SYJ0uCr5csK3t+r5X4Md9+r5RMOct+r5Y8Pmt+r5QER2t+r5XESSOCr5dATsOCr5TsVGeGr5bAWheGr5TAY9uGr5bsZgeKr5UAbROOr5Z0cEeSr5fwd/+Sr5UIf9+Wr5Ycg+ear5cohCeir5QcjPemr5Rokdeqr5TElzuur5Rgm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AAC76hErngG76g4rOQO76uQq1AS76roqbwa76pAqDAi76mcqngm76gQqKQu76ocpuAy76h0pRw676q8o4g+76loobRG76tMn/RK76k8nmRS76tomQRa76mwm6Re76u4lTBm76vskghq76sojqRu76o8i0hy76l0hyx276vsfrB676osegh+76hsdTyC76q0bByG76jUamSG76qsYJyK76igXlyK76psVAyO76hUUGyO76m0STyO76uAQtyO76nMPvCO76uUNEyO76iUMGSK76mQKSSG76ssI+yC76mcHcd6S64gHLN6S6/AIX92S640KadyS61IMqNuS6yEOdtuS688PxtuS61ARNNyS68oSo9yS60kUFd2S688Vit2S610XA96S6/QYkN6S64kaVd+S6/sbKOCS62odAOGS698e3OGS61ogv+KS690h6+OS6xYjHOWS604kc+aS61kl8OeS6ysmlemS67QmVeuS6/smBu2S60knpe6S66onMvCS6ycowvGS65UoWPOS6+ko5fSS61UpcPaS68kp+feS61AqjvmS66gqKvuS68oqxvyS6+0qYv6S6xArAACS6y8rnwGS6ywrOwOS6wEr1wSS69cqcwaS660qDwiS63kqoQmS6xQqKwuS65EptgyS6xcpSQ6S67Yo6w+S63AofBGS6/UnCROS62cnpBSS6+8mTRaS64Am+ReS6wcmbBmS6ykluBqS6xMk3huS69AiCR2S65whAh6S6zYg5B6S68Mewh+S61YdkSCS6+UbSyGS62sa3iGS690YbSKS61cX8CKS69IVXSOS60kUeyOS658S1SOS6x8RPiSS664PRSSS6xoOoiOS61YMqSKS65AK2iGS6/EIlyGS64oH+t1q7KMHtN1q7BAJ6Nxq7LIK89tq7HsMMttq7E8OFNtq7PkPgNtq7HER79tq7O4SX9xq7HAU0txq7PkVSN1q7IoXyt1q7B4ZaN5q7KgaMd9q7BocBeBq7Isd3uBq7AEfu+Fq7H4gq+Jq7PQh2eNq7CwjDOVq7GQkaeZq7Ggl6+dq7DQmlulq7LImV+tq7PgmB+1q7EcnpO5q7KsnL/Bq7C4ovvFq7KEoU/Nq7Poo3/Rq7GopafZq7OUp8/dq7G4qiflq7MgqJ/tq7OsqxPxq7A0rYf5q7C4rAABq7E0roAFq7EkrPQNq7B4r2gRq7PQqdwZq7MgqEghq7IwqpQlq7CQqMAtq7KEpugxq7CQpTA5q7L0o6A9q7GkoeBFq7OwnFRNq7IEnxBRq7CsneRZq7MwmIhhq7Ecmmhlq7Gwl7Rpq7FskFhxq7BcjPx1q7NshOB5q7HAgHB9q7Pse/B9q7Iwd0iBq7B0cjyFq7KEaIyJq7BAZsyJq7IcXQCNq7AQWuCNq7H0U7SNq7NsSWiRq7F8RxSRq7OgPzSRq7E8OMiRq7IgMOSNq7LwKaiJq7BgJKCJq7KsHhN1C7b4HPd1C7S8JctxC7dYKfNtC7aQMw9pC7XoOztpC7RcQO9tC7ZIRqttC7RITG9xC7ZcUj9xC7SMWBt1C7bYXod1C7TwZQN5C7cgaDt9C7Tkc499C7asdvOBC7SMfoeFC7ZogmOJC7QoiyONC7UIjCuVC7WYkYeZC7XMlz+dC7V8meelC7eUmO+tC7S4n7uxC7Xsnj+5C7dwnHvBC7VkosfFC7cYoS/NC7RYp2vRC7X4pYvZC7QMq7fdC7Y0qhPlC7egqI/tC7QsrwfxC7S0rYP5C7UwrAABC7WsroQFC7WYrQANC7Twr3gRC7RIregZC7doqFghC7Z4qqQlC7TQqNAtC7bEpwQxC7TspVg5C7doo9A9C7YgohxFC7Q4oKBNC7acn2RRC7VInmBZC7QMnTxhC7Y8mvRlC7aAlFBtC7Y8kThxC7V0jdR1C7Roibx5C7asgVR9C7TMfNSBC7cEdEiFC7VQc0yFC7dcaaCJC7UMZ+iJC7bYXiCNC7TEWEiRC7bEUcSRC7SAT4CRC7Z8RRCVC7R8QQyVC7XwOoyRC7a8MoyNC7dwKziJC7TIJhiJC7cAHDd0a7tgHxtwa7k8J+9sa7voKBtsa7s0MfNoa7pYOiNoa7jYQ9toa7rMRZtsa7jYT19sa7r4UTNwa7k0W3dwa7tIXed0a7loZGN4a7uga6t4a7lccwN8a7ssdneAa7kIfi+Ea7rEghuIa7h8i2+Ma7iojUOUa7ggkwOYa7ukkG+ga7uclauka7v4mAesa7ponuewa7ugnYe4a7kQo+u8a7rUolvEa7hIpOfMa7k4pz/Qa7qcpW/Ya7iIq6Pca7qsqf/ka7ggrIPsa7isrv/wa7ksrX/4a7morAAAa7okrogEa7oQrQgMa7lkr4AQa7ikrfQYa7u0qGQga7rAqrQka7kUqPAsa7tAp0Qwa7m8pbA4a7hgpExAa7tYorhEa7mcoVhMa7gYoCxUa7rEnnxYa7g8n+hca7gkmUhka7gMlxRoa7iUkQhwa7k4jnh0a7kkinR4a7twghx8a7mUfbCAa7vMdTCEa7oYcFiIa7gwbpSIa7nAZMSMa7twXuSMa7lAWPyQa7ssUziQa7lATMiUa7sYRlCUa7kIQkyUa7pwO9iQa7swM9yMa7vYKIiMa7kgJ2iIa7tMHltzy7vMHT9zy7m4JhNvy7h4LuNry7ugMNdry7rEOQdry7lQQsNry7tURIdvy7loTk9vy7uUUGtzy7mwWs9zy7u8XUN3y7ngZ893y7gUbxt7y7nYcnd/y7usdhuDy7lgfduHy7sggpOLy7v0hNuTy7rgixeXy7msjPufy7jAklOjy7icl3Ony7jkmIOvy7mAnaOzy7pAoGO7y7uwovO/y7lMpZfHy7qApFfPy7sQptPTy7gwqSvby7mwq3vfy7t0qefny7i4rHPvy7kwrvfzy7mkrXv7y7ogrAADy7qcrowHy7qErRAPy7nYr4wTy7j0rgAby7gUrIQjy7tYquwny7oEqVAvy7icq8gzy7tkpmA7y7pcpTBDy7mgp8RHy7v8onxPy7p8o5RTy7mknJhby7j0meBfy7jklyhjy7jwkQRry7nIj1hvy7scidB3y7hgioh7y7uIgjB/y7mofcSDy7vgdUiHy7oocJyLy7hobtyLy7nwZQyPy7ugXyyPy7lsWYSTy7t4UCSXy7nATgSXy7uwR5CXy7mQQ5CXy7rsOSiXy7ukMSyTy7g8LdiPy7l8JOyPy7ugHINzK7w0I19vK744JKNvK7zoLcdrK7wEN7tnK780O+9nK73IQa9rK7/YR3NrK734TWtvK7wYV8NvK74YWitzK7wsYJ93K75YZz93K7yIbot7K75QchN/K7wIecODK724fjuHK764gCePK74chuOTK7xYiTObK77Qiu+fK73ojBenK73QkR+rK74ElievK75kmyOzK78gnEu7K7/koaO/K7ycqFfHK74Iq0vLK75wqfvTK79QqIvbK7xwrwffK73QrZvnK768rEPvK77YrtvzK78QrW/7K79krAADK7/YrpgHK7/IrSgPK78gr7QTK75wrkgbK73grOwjK72Er4AnK7yMrhQvK7+AqLw3K754q4g7K72oqmxDK7y8q8BHK7/woOBPK78gndRTK75YmtBXK73gl/hbK73gkRBjK73gjrhnK76wiRBvK7xEiAR3K75MheB7K77UgkR/K728fdiDK7/wdXiHK75UcOCLK7ygbyCLK74kZVCPK7/QX3yPK72cWhCTK7/IULCXK74IT0CXK7xISMybK74cQNCbK79oOniXK7wYNnyTK7ykLyyPK73UJpCPK7wAIqdui8CgIbNui8KoJ4Nqi8FALKdqi8BoNqNmi8OgOtdmi8JEQJtqi8BcSmtqi8KETL9ui8B8Vxtui8KAWYdyi8CcY/tyi8LMZqt2i8D8bhd6i8K4cbd+i8BcefOCi8GIf8+Gi8EIglOOi8OcgP+Wi8Gwhweai8BYiFuii8PUiT+mi8P8jj+qi8AQl2+ui8AAmH+2i8BQnae6i8DMou++i8FYpJvGi8FEqq/Ki8BorNvSi8OIr3vWi8EQsjPei8JAsPfmi8L4s8/qi8LUspPyi8LgsUv6i8McsAACi8OEsrwGi8N8sXAOi8LIsCQWi8JAsuQai8Hosbgii8HEsIAqi8D4sxwui8NYrTg2i8AMrzA6i8CwqQhCi8E4pkhGi8Cco2RKi8AUnHBSi8O4lZRWi8O8kqhai8PQj3xei8OQiLxmi8AAisRqi8Fkhahyi8OQgAh6i8DYgch+i8FEfeyCi8AEebiGi8KMcSSKi8DUb2iKi8JYZZiOi8AAYASSi8H0WpiSi8AYVTyWi8JQT+CWi8CUSgyai8KkQhCai8PkO8SWi8CMN8ySi8EMLKCSi8I0JDCSi8BcIRdt68T8IPNt68bcJrtp68V8L9tl68SsNc9l68f0Oftl68agQ7dl68TISd9p68bMTCdt68TQVndt68boWN9x68UMY1dx68dEZh9168Vsbbd568cIcat968Roe3eB68QIfgOJ68asfHuR68UYgruV68eIgAud68b4hMOh68c4iWel68e4jnOp68e8k++t68cMlU+168aomp+568aQn/e968a0oZ/F68Zgp5/J68VgqbPR68RYr+vV68c0rkPd68XosNPl68fks5Pp68Tstlvx68XUtSv568aYtAAB68c8ttwF68botagN68W8tGQV68RwtxAZ68cEsawh68V4sAgp68bkrigt68fIqCw168SoqhQ568WAp+Q968ZQoTRF68YknnxJ68Ywm9BN68aMlURV68c0klhZ68dQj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zSLB+vYTBiTB+ugSPyXB+s0RSybB+pEQGSfB+jMPmyfB+rYNdyfB+gcMKCfB+lgKTifB+tMIkNiZ+9oI4NiZ+1YKR9mZ+80LnNmZ+0oNB9qZ+8MOpNqZ+ykQdduZ+3YRbdyZ+6sSW92Z+98TDt6Z+zQVvt6Z+4wWGCGZ+3AWxSGZ+xgVeiKZ+8cTbyOZ+5gShiSZ+3QRhCWZ+zsQTyaZ++UO4CaZ+3UNBCeZ++QLISeZ+1YKeCeZ+9wIwNhx/F8KXdlx/MYLAdpx/CgNmNpx/IsOM9tx/OwP6dtx/D8Rptxx/I4SUt1x/OUT/d1x/D4V1iFx/CIVgyJx/MwTNSNx/HoSEiRx/D0R9CRx/PwPvCVx/KwOZyZx/EwN4yZx/NoLOydx/F0KONlJ/dEL9dlJ/SwNsNpJ/YIOV9tJ/dwP8dtJ/TsRldxJ/ZYSQd1J/e8TjSJJ/dITRCNJ/YISByRJ/TcRzCRJ/esPlCVJ/ZwOXyZJ/UkN+CZJ/eAL0dkg/jgNjNog/o8ORdsg/uQP39sg/kQRFiQg/j8R2yQg/vIPoyUg/qIObiYg/k4N", "AAABAEgAAABIAEcAAQACAEkAAQBJAEgAAgADAEoAAgBKAEkAAwAEAEsAAwBLAEoABAAFAEwABABMAEsABQAGAE0ABQBNAEwABgAHAE4ABgBOAE0ABwAIAE8ABwBPAE4ACAAJAFAACABQAE8ACQAKAFEACQBRAFAACgALAFIACgBSAFEACwAMAFMACwBTAFIADAANAFQADABUAFMADQAOAFUADQBVAFQADgAPAFYADgBWAFUADwAQAFcADwBXAFYAEAARAFgAEABYAFcAEQASAFkAEQBZAFgAEgATAFoAEgBaAFkAEwAUAFsAEwBbAFoAFAAVAFwAFABcAFsAFQAWAF0AFQBdAFwAFgAXAF4AFgBeAF0AFwAYAF8AFwBfAF4AGAAZAGAAGABgAF8AGQAaAGEAGQBhAGAAGgAbAGIAGgBiAGEAGwAcAGMAGwBjAGIAHAAdAGQAHABkAGMAHQAeAGUAHQBlAGQAHgAfAGYAHgBmAGUAHwAgAGcAHwBnAGYAIAAhAGgAIABoAGcAIQAiAGkAIQBpAGgAIgAjAGoAIgBqAGkAIwAkAGsAIwBrAGoAJAAlAGwAJABsAGsAJQAmAG0AJQBtAGwAJgAnAG4AJgBuAG0AJwAoAG8AJwBvAG4AKAApAHAAKABwAG8AKQAqAHEAKQBxAHAAKgArAHIAKgByAHEAKwAsAHMAKwBzAHIALAAtAHQALAB0AHMALQAuAHUALQB1AHQALgAvAHYALgB2AHUALwAwAHcALwB3AHYAMAAxAHgAMAB4AHcAMQAyAHkAMQB5AHgAMgAzAHoAMgB6AHkAMwA0AHsAMwB7AHoANAA1AHwANAB8AHsANQA2AH0ANQB9AHwANgA3AH4ANgB+AH0ANwA4AH8ANwB/AH4AOAA5AIAAOACAAH8AOQA6AIEAOQCBAIAAOgA7AIIAOgCCAIEAOwA8AIMAOwCDAIIAPAA9AIQAPACEAIMAPQA+AIUAPQCFAIQAPgA/AIYAPgCGAIUAPwBAAIcAPwCHAIYAQABBAIgAQACIAIcAQQBCAIkAQQCJAIgAQgBDAIoAQgCKAIkAQwBEAIsAQwCLAIoARQBGAI8ARQCPAI4ARgBHAJAARgCQAI8ARwBIAJEARwCRAJAASABJAJIASACSAJEASQBKAJMASQCTAJIASgBLAJQASgCUAJMASwBMAJUASwCVAJQATABNAJYATACWAJUATQBOAJcATQCXAJYATgBPAJgATgCYAJcATwBQAJkATwCZAJgAUABRAJoAUACaAJkAUQBSAJsAUQCbAJoAUgBTAJwAUgCcAJsAUwBUAJ0AUwCdAJwAVABVAJ4AVACeAJ0AVQBWAJ8AVQCfAJ4AVgBXAKAAVgCgAJ8AVwBYAKEAVwChAKAAWABZAKIAWACiAKEAWQBaAKMAWQCjAKIAWgBbAKQAWgCkAKMAWwBcAKUAWwClAKQAXABdAKYAXACmAKUAXQBeAKcAXQCnAKYAXgBfAKgAXgCoAKcAXwBgAKkAXwCpAKgAYABhAKoAYACqAKkAYQBiAKsAYQCrAKoAYgBjAKwAYgCsAKsAYwBkAK0AYwCtAKwAZABlAK4AZACuAK0AZQBmAK8AZQCvAK4AZgBnALAAZgCwAK8AZwBoALEAZwCxALAAaABpALIAaACyALEAaQBqALMAaQCzALIAagBrALQAagC0ALMAawBsALUAawC1ALQAbABtALYAbAC2ALUAbQBuALcAbQC3ALYAbgBvALgAbgC4ALcAbwBwALkAbwC5ALgAcABxALoAcAC6ALkAcQByALsAcQC7ALoAcgBzALwAcgC8ALsAcwB0AL0AcwC9ALwAdAB1AL4AdAC+AL0AdQB2AL8AdQC/AL4AdgB3AMAAdgDAAL8AdwB4AMEAdwDBAMAAeAB5AMIAeADCAMEAeQB6AMMAeQDDAMIAegB7AMQAegDEAMMAewB8AMUAewDFAMQAfAB9AMYAfADGAMUAfQB+AMcAfQDHAMYAfgB/AMgAfgDIAMcAfwCAAMkAfwDJAMgAgACBAMoAgADKAMkAgQCCAMsAgQDLAMoAggCDAMwAggDMAMsAgwCEAM0AgwDNAMwAhACFAM4AhADOAM0AhQCGAM8AhQDPAM4AhgCHANAAhgDQAM8AhwCIANEAhwDRANAAiACJANIAiADSANEAiQCKANMAiQDTANIAigCLANQAigDUANMAiwCMANUAiwDVANQAjACNANYAjADWANUAjgCPANgAjgDYANcAjwCQANkAjwDZANgAkACRANoAkADaANkAkQCSANsAkQDbANoAkgCTANwAkgDcANsAkwCUAN0AkwDdANwAlACVAN4AlADeAN0AlQCWAN8AlQDfAN4AlgCXAOAAlgDgAN8AlwCYAOEAlwDhAOAAmACZAOIAmADiAOEAmQCaAOMAmQDjAOIAmgCbAOQAmgDkAOMAmwCcAOUAmwDlAOQAnACdAOYAnADmAOUAnQCeAOcAnQDnAOYAngCfAOgAngDoAOcAnwCgAOkAnwDpAOgAoAChAOoAoADqAOkAoQCiAOsAoQDrAOoAogCjAOwAogDsAOsAowCkAO0AowDtAOwApAClAO4ApADuAO0ApQCmAO8ApQDvAO4ApgCnAPAApgDwAO8ApwCoAPEApwDxAPAAqACpAPIAqADyAPEAqQCqAPMAqQDzAPIAqgCrAPQAqgD0APMAqwCsAPUAqwD1APQArACtAPYArAD2APUArQCuAPcArQD3APYArgCvAPgArgD4APcArwCwAPkArwD5APgAsACxAPoAsAD6APkAsQCyAPsAsQD7APoAsgCzAPwAsgD8APsAswC0AP0AswD9APwAtAC1AP4AtAD+AP0AtQC2AP8AtQD/AP4AtgC3AAABtgAAAf8AtwC4AAEBtwABAQABuAC5AAIBuAACAQEBuQC6AAMBuQADAQIBugC7AAQBugAEAQMBuwC8AAUBuwAFAQQBvAC9AAYBvAAGAQUBvQC+AAcBvQAHAQYBvgC/AAgBvgAIAQcBvwDAAAkBvwAJAQgBwADBAAoBwAAKAQkBwQDCAAsBwQALAQoBwgDDAAwBwgAMAQsBwwDEAA0BwwANAQwBxADFAA4BxAAOAQ0BxQDGAA8BxQAPAQ4BxgDHABABxgAQAQ8BxwDIABEBxwARARAByADJABIByAASAREByQDKABMByQATARIBygDLABQBygAUARMBywDMABUBywAVARQBzADNABYBzAAWARUBzQDOABcBzQAXARYBzgDPABgBzgAYARcBzwDQABkBzwAZARgB0ADRABoB0AAaARkB0QDSABsB0QAbARoB0gDTABwB0gAcARsB0wDUAB0B0wAdARwB1ADVAB4B1AAeAR0B1QDWAB8B1QAfAR4B1wDYACEB1wAhASAB2ADZACIB2AAiASEB2QDaACMB2QAjASIB2gDbACQB2gAkASMB2wDcACUB2wAlASQB3ADdACYB3AAmASUB3QDeACcB3QAnASYB3gDfACgB3gAoAScB3wDgACkB3wApASgB4ADhACoB4AAqASkB4QDiACsB4QArASoB4gDjACwB4gAsASsB4wDkAC0B4wAtASwB5ADlAC4B5AAuAS0B5QDmAC8B5QAvAS4B5gDnADAB5gAwAS8B5wDoADEB5wAxATAB6ADpADIB6AAyATEB6QDqADMB6QAzATIB6gDrADQB6gA0ATMB6wDsADUB6wA1ATQB7ADtADYB7AA2ATUB7QDuADcB7QA3ATYB7gDvADgB7gA4ATcB7wDwADkB7wA5ATgB8ADxADoB8AA6ATkB8QDyADsB8QA7AToB8gDzADwB8gA8ATsB8wD0AD0B8wA9ATwB9AD1AD4B9AA+AT0B9QD2AD8B9QA/AT4B9gD3AEAB9gBAAT8B9wD4AEEB9wBBAUAB+AD5AEIB+ABCAUEB+QD6AEMB+QBDAUIB+gD7AEQB+gBEAUMB+wD8AEUB+wBFAUQB/AD9AEYB/ABGAUUB/QD+AEcB/QBHAUYB/gD/AEgB/gBIAUcB/wAAAUkB/wBJAUgBAAEBAUoBAAFKAUkBAQECAUsBAQFLAUoBAgEDAUwBAgFMAUsBAwEEAU0BAwFNAUwBBAEFAU4BBAFOAU0BBQEGAU8BBQFPAU4BBgEHAVABBgFQAU8BBwEIAVEBBwFRAVABCAEJAVIBCAFSAVEBCQEKAVMBCQFTAVIBCgELAVQBCgFUAVMBCwEMAVUBCwFVAVQBDAENAVYBDAFWAVUBDQEOAVcBDQFXAVYBDgEPAVgBDgFYAVcBDwEQAVkBDwFZAVgBEAERAVoBEAFaAVkBEQESAVsBEQFbAVoBEgETAVwBEgFcAVsBEwEUAV0BEwFdAVwBFAEVAV4BFAFeAV0BFQEWAV8BFQFfAV4BFgEXAWABFgFgAV8BFwEYAWEBFwFhAWABGAEZAWIBGAFiAWEBGQEaAWMBGQFjAWIBGgEbAWQBGgFkAWMBGwEcAWUBGwFlAWQBHAEdAWYBHAFmAWUBHQEeAWcBHQFnAWYBHgEfAWgBHgFoAWcBIAEhAWoBIAFqAWkBIQEiAWsBIQFrAWoBIgEjAWwBIgFsAWsBIwEkAW0BIwFtAWwBJAElAW4BJAFuAW0BJQEmAW8BJQFvAW4BJgEnAXABJgFwAW8BJwEoAXEBJwFxAXABKAEpAXIBKAFyAXEBKQEqAXMBKQFzAXIBKgErAXQBKgF0AXMBKwEsAXUBKwF1AXQBLAEtAXYBLAF2AXUBLQEuAXcBLQF3AXYBLgEvAXgBLgF4AXcBLwEwAXkBLwF5AXgBMAExAXoBMAF6AXkBMQEyAXsBMQF7AXoBMgEzAXwBMgF8AXsBMwE0AX0BMwF9AXwBNAE1AX4BNAF+AX0BNQE2AX8BNQF/AX4BNgE3AYABNgGAAX8BNwE4AYEBNwGBAYABOAE5AYIBOAGCAYEBOQE6AYMBOQGDAYIBOgE7AYQBOgGEAYMBOwE8AYUBOwGFAYQBPAE9AYYBPAGGAYUBPQE+AYcBPQGHAYYBPgE/AYgBPgGIAYcBPwFAAYkBPwGJAYgBQAFBAYoBQAGKAYkBQQFCAYsBQQGLAYoBQgFDAYwBQgGMAYsBQwFEAY0BQwGNAYwBRAFFAY4BRAGOAY0BRQFGAY8BRQGPAY4BRgFHAZABRgGQAY8BRwFIAZEBRwGRAZABSAFJAZIBSAGSAZEBSQFKAZMBSQGTAZIBSgFLAZQBSgGUAZMBSwFMAZUBSwGVAZQBTAFNAZYBTAGWAZUBTQFOAZcBTQGXAZYBTgFPAZgBTgGYAZcBTwFQAZkBTwGZAZgBUAFRAZoBUAGaAZkBUQFSAZsBUQGbAZoBUgFTAZwBUgGcAZsBUwFUAZ0BUwGdAZwBVAFVAZ4BVAGeAZ0BVQFWAZ8BVQGfAZ4BVgFXAaABVgGgAZ8BVwFYAaEBVwGhAaABWAFZAaIBWAGiAaEBWQFaAaMBWQGjAaIBWgFbAaQBWgGkAaMBWwFcAaUBWwGlAaQBXAFdAaYBXAGmAaUBXQFeAacBXQGnAaYBXgFfAagBXgGoAacBXwFgAakBXwGpAagBYAFhAaoBYAGqAakBYQFiAasBYQGrAaoBYgFjAawBYgGsAasBYwFkAa0BYwGtAawBZAFlAa4BZAGuAa0BZQFmAa8BZQGvAa4BZgFnAbABZgGwAa8BZwFoAbEBZwGxAbABaQFqAbMBaQGzAbIBagFrAbQBagG0AbMBawFsAbUBawG1AbQBbAFtAbYBbAG2AbUBbQFuAbcBbQG3AbYBbgFvAbgBbgG4AbcBbwFwAbkBbwG5AbgBcAFxAboBcAG6AbkBcQFyAbsBcQG7AboBcgFzAbwBcgG8AbsBcwF0Ab0BcwG9AbwBdAF1Ab4BdAG+Ab0BdQF2Ab8BdQG/Ab4BdgF3AcABdgHAAb8BdwF4AcEBdwHBAcABeAF5AcIBeAHCAcEBeQF6AcMBeQHDAcIBegF7AcQBegHEAcMBewF8AcUBewHFAcQBfAF9AcYBfAHGAcUBfQF+AccBfQHHAcYBfgF/AcgBfgHIAccBfwGAAckBfwHJAcgBgAGBAcoBgAHKAckBgQGCAcsBgQHLAcoBggGDAcwBggHMAcsBgwGEAc0BgwHNAcwBhAGFAc4BhAHOAc0BhQGGAc8BhQHPAc4BhgGHAdABhgHQAc8BhwGIAdEBhwHRAdABiAGJAdIBiAHSAdEBiQGKAdMBiQHTAdIBigGLAdQBigHUAdMBiwGMAdUBiwHVAdQBjAGNAdYBjAHWAdUBjQGOAdcBjQHXAdYBjgGPAdgBjgHYAdcBjwGQAdkBjwHZAdgBkAGRAdoBkAHaAdkBkQGSAdsBkQHbAdoBkgGTAdwBkgHcAdsBkwGUAd0BkwHdAdwBlAGVAd4BlAHeAd0BlQGWAd8BlQHfAd4BlgGXAeABlgHgAd8BlwGYAeEBlwHhAeABmAGZAeIBmAHiAeEBmQGaAeMBmQHjAeIBmgGbAeQBmgHkAeMBmwGcAeUBmwHlAeQBnAGdAeYBnAHmAeUBnQGeAecBnQHnAeYBngGfAegBngHoAecBnwGgAekBnwHpAegBoAGhAeoBoAHqAekBoQGiAesBoQHrAeoBogGjAewBogHsAesBowGkAe0BowHtAewBpAGlAe4BpAHuAe0BpQGmAe8BpQHvAe4BpgGnAfABpgHwAe8BpwGoAfEBpwHxAfABqAGpAfIBqAHyAfEBqQGqAfMBqQHzAfIBqgGrAfQBqgH0AfMBqwGsAfUBqwH1AfQBrAGtAfYBrAH2AfUBrQGuAfcBrQH3AfYBrgGvAfgBrgH4AfcBrwGwAfkBrwH5AfgBsAGxAfoBsAH6AfkBsgGzAfwBsgH8AfsBswG0Af0BswH9AfwBtAG1Af4BtAH+Af0BtQG2Af8BtQH/Af4BtgG3AQACtgEAAv8BtwG4AQECtwEBAgACuAG5AQICuAECAgECuQG6AQMCuQEDAgICugG7AQQCugEEAgMCuwG8AQUCuwEFAgQCvAG9AQYCvAEGAgUCvQG+AQcCvQEHAgYCvgG/AQgCvgEIAgcCvwHAAQkCvwEJAggCwAHBAQoCwAEKAgkCwQHCAQsCwQELAgoCwgHDAQwCwgEMAgsCwwHEAQ0CwwENAgwCxAHFAQ4CxAEOAg0CxQHGAQ8CxQEPAg4CxgHHARACxgEQAg8CxwHIARECxwERAhACyAHJARICyAESAhECyQHKARMCyQETAhICygHLARQCygEUAhMCywHMARUCywEVAhQCzAHNARYCzAEWAhUCzQHOARcCzQEXAhYCzgHPARgCzgEYAhcCzwHQARkCzwEZAhgC0AHRARoC0AEaAhkC0QHSARsC0QEbAhoC0gHTARwC0gEcAhsC0wHUAR0C0wEdAhwC1AHVAR4C1AEeAh0C1QHWAR8C1QEfAh4C1gHXASAC1gEgAh8C1wHYASEC1wEhAiAC2AHZASIC2AEiAiEC2QHaASMC2QEjAiIC2gHbASQC2gEkAiMC2wHcASUC2wElAiQC3AHdASYC3AEmAiUC3QHeAScC3QEnAiYC3gHfASgC3gEoAicC3wHgASkC3wEpAigC4AHhASoC4AEqAikC4QHiASsC4QErAioC4gHjASwC4gEsAisC4wHkAS0C4wEtAiwC5AHlAS4C5AEuAi0C5QHmAS8C5QEvAi4C5gHnATAC5gEwAi8C5wHoATEC5wExAjAC6AHpATIC6AEyAjEC6QHqATMC6QEzAjIC6gHrATQC6gE0AjMC6wHsATUC6wE1AjQC7AHtATYC7AE2AjUC7QHuATcC7QE3AjYC7gHvATgC7gE4AjcC7wHwATkC7wE5AjgC8AHxAToC8AE6AjkC8QHyATsC8QE7AjoC8gHzATwC8gE8AjsC8wH0AT0C8wE9AjwC9AH1AT4C9AE+Aj0C9QH2AT8C9QE/Aj4C9gH3AUAC9gFAAj8C9wH4AUEC9wFBAkAC+AH5AUIC+AFCAkEC+QH6AUMC+QFDAkIC+wH8AUUC+wFFAkQC/AH9AUYC/AFGAkUC/QH+AUcC/QFHAkYC/gH/AUgC/gFIAkcC/wEAAkkC/wFJAkgCAAIBAkoCAAJKAkkCAQICAksCAQJLAkoCAgIDAkwCAgJMAksCAwIEAk0CAwJNAkwCBAIFAk4CBAJOAk0CBQIGAk8CBQJPAk4CBgIHAlACBgJQAk8CBwIIAlECBwJRAlACCAIJAlICCAJSAlECCQIKAlMCCQJTAlICCgILAlQCCgJUAlMCCwIMAlUCCwJVAlQCDAINAlYCDAJWAlUCDQIOAlcCDQJXAlYCDgIPAlgCDgJYAlcCDwIQAlkCDwJZAlgCEAIRAloCEAJaAlkCEQISAlsCEQJbAloCEgITAlwCEgJcAlsCEwIUAl0CEwJdAlwCFAIVAl4CFAJeAl0CFQIWAl8CFQJfAl4CFgIXAmACFgJgAl8CFwIYAmECFwJhAmACGAIZAmICGAJiAmECGQIaAmMCGQJjAmICGgIbAmQCGgJkAmMCGwIcAmUCGwJlAmQCHAIdAmYCHAJmAmUCHQIeAmcCHQJnAmYCHgIfAmgCHgJoAmcCHwIgAmkCHwJpAmgCIAIhAmoCIAJqAmkCIQIiAmsCIQJrAmoCIgIjAmwCIgJsAmsCIwIkAm0CIwJtAmwCJAIlAm4CJAJuAm0CJQImAm8CJQJvAm4CJgInAnACJgJwAm8CJwIoAnECJwJxAnACKAIpAnICKAJyAnECKQIqAnMCKQJzAnICKgIrAnQCKgJ0AnMCKwIsAnUCKwJ1AnQCLAItAnYCLAJ2AnUCLQIuAncCLQJ3AnYCLgIvAngCLgJ4AncCLwIwAnkCLwJ5AngCMAIxAnoCMAJ6AnkCMQIyAnsCMQJ7AnoCMgIzAnwCMgJ8AnsCMwI0An0CMwJ9AnwCNAI1An4CNAJ+An0CNQI2An8CNQJ/An4CNgI3AoACNgKAAn8CNwI4AoECNwKBAoACOAI5AoICOAKCAoECOQI6AoMCOQKDAoICOgI7AoQCOgKEAoMCOwI8AoUCOwKFAoQCPAI9AoYCPAKGAoUCPQI+AocCPQKHAoYCPgI/AogCPgKIAocCPwJAAokCPwKJAogCQAJBAooCQAKKAokCQQJCAosCQQKLAooCQgJDAowCQgKMAosCRAJFAo4CRAKOAo0CRQJGAo8CRQKPAo4CRgJHApACRgKQAo8CRwJIApECRwKRApACSAJJApICSAKSApECSQJKApMCSQKTApICSgJLApQCSgKUApMCSwJMApUCSwKVApQCTAJNApYCTAKWApUCTQJOApcCTQKXApYCTgJPApgCTgKYApcCTwJQApkCTwKZApgCUAJRApoCUAKaApkCUQJSApsCUQKbApoCUgJTApwCUgKcApsCUwJUAp0CUwKdApwCVAJVAp4CVAKeAp0CVQJWAp8CVQKfAp4CVgJXAqACVgKgAp8CVwJYAqECVwKhAqACWAJZAqICWAKiAqECWQJaAqMCWQKjAqICWgJbAqQCWgKkAqMCWwJcAqUCWwKlAqQCXAJdAqYCXAKmAqUCXQJeAqcCXQKnAqYCXgJfAqgCXgKoAqcCXwJgAqkCXwKpAqgCYAJhAqoCYAKqAqkCYQJiAqsCYQKrAqoCYgJjAqwCYgKsAqsCYwJkAq0CYwKtAqwCZAJlAq4CZAKuAq0CZQJmAq8CZQKvAq4CZgJnArACZgKwAq8CZwJoArECZwKxArACaAJpArICaAKyArECaQJqArMCaQKzArICagJrArQCagK0ArMCawJsArUCawK1ArQCbAJtArYCbAK2ArUCbQJuArcCbQK3ArYCbgJvArgCbgK4ArcCbwJwArkCbwK5ArgCcAJxAroCcAK6ArkCcQJyArsCcQK7AroCcgJzArwCcgK8ArsCcwJ0Ar0CcwK9ArwCdAJ1Ar4CdAK+Ar0CdQJ2Ar8CdQK/Ar4CdgJ3AsACdgLAAr8CdwJ4AsECdwLBAsACeAJ5AsICeALCAsECeQJ6AsMCeQLDAsICegJ7AsQCegLEAsMCewJ8AsUCewLFAsQCfAJ9AsYCfALGAsUCfQJ+AscCfQLHAsYCfgJ/AsgCfgLIAscCfwKAAskCfwLJAsgCgAKBAsoCgALKAskCgQKCAssCgQLLAsoCggKDAswCggLMAssCgwKEAs0CgwLNAswChAKFAs4ChALOAs0ChQKGAs8ChQLPAs4ChgKHAtAChgLQAs8ChwKIAtEChwLRAtACiAKJAtICiALSAtECiQKKAtMCiQLTAtICigKLAtQCigLUAtMCiwKMAtUCiwLVAtQCjQKOAtcCjQLXAtYCjgKPAtgCjgLYAtcCjwKQAtkCjwLZAtgCkAKRAtoCkALaAtkCkQKSAtsCkQLbAtoCkgKTAtwCkgLcAtsCkwKUAt0CkwLdAtwClAKVAt4ClALeAt0ClQKWAt8ClQLfAt4ClgKXAuAClgLgAt8ClwKYAuEClwLhAuACmAKZAuICmALiAuECmQKaAuMCmQLjAuICmgKbAuQCmgLkAuMCmwKcAuUCmwLlAuQCnAKdAuYCnALmAuUCnQKeAucCnQLnAuYCngKfAugCngLoAucCnwKgAukCnwLpAugCoAKhAuoCoALqAukCoQKiAusCoQLrAuoCogKjAuwCogLsAusCowKkAu0CowLtAuwCpAKlAu4CpALuAu0CpQKmAu8CpQLvAu4CpgKnAvACpgLwAu8CpwKoAvECpwLxAvACqAKpAvICqALyAvECqQKqAvMCqQLzAvICqgKrAvQCqgL0AvMCqwKsAvUCqwL1AvQCrAKtAvYCrAL2AvUCrQKuAvcCrQL3AvYCrgKvAvgCrgL4AvcCrwKwAvkCrwL5AvgCsAKxAvoCsAL6AvkCsQKyAvsCsQL7AvoCsgKzAvwCsgL8AvsCswK0Av0CswL9AvwCtAK1Av4CtAL+Av0CtQK2Av8CtQL/Av4CtgK3AgADtgIAA/8CtwK4AgEDtwIBAwADuAK5AgIDuAICAwEDuQK6AgMDuQIDAwIDugK7AgQDugIEAwMDuwK8AgUDuwIFAwQDvAK9AgYDvAIGAwUDvQK+AgcDvQIHAwYDvgK/AggDvgIIAwcDvwLAAgkDvwIJAwgDwALBAgoDwAIKAwkDwQLCAgsDwQILAwoDwgLDAgwDwgIMAwsDwwLEAg0DwwINAwwDxALFAg4DxAIOAw0DxQLGAg8DxQIPAw4DxgLHAhADxgIQAw8DxwLIAhEDxwIRAxADyALJAhIDyAISAxEDyQLKAhMDyQITAxIDygLLAhQDygIUAxMDywLMAhUDywIVAxQDzALNAhYDzAIWAxUDzQLOAhcDzQIXAxYDzgLPAhgDzgIYAxcDzwLQAhkDzwIZAxgD0ALRAhoD0AIaAxkD0QLSAhsD0QIbAxoD0gLTAhwD0gIcAxsD0wLUAh0D0wIdAxwD1ALVAh4D1AIeAx0D1gLXAiAD1gIgAx8D1wLYAiED1wIhAyAD2ALZAiID2AIiAyED2QLaAiMD2QIjAyID2gLbAiQD2gIkAyMD2wLcAiUD2wIlAyQD3ALdAiYD3AImAyUD3QLeAicD3QInAyYD3gLfAigD3gIoAycD3wLgAikD3wIpAygD4ALhAioD4AIqAykD4QLiAisD4QIrAyoD4gLjAiwD4gIsAysD4wLkAi0D4wItAywD5ALlAi4D5AIuAy0D5QLmAi8D5QIvAy4D5gLnAjAD5gIwAy8D5wLoAjED5wIxAzAD6ALpAjID6AIyAzED6QLqAjMD6QIzAzID6gLrAjQD6gI0AzMD6wLsAjUD6wI1AzQD7ALtAjYD7AI2AzUD7QLuAjcD7QI3AzYD7gLvAjgD7gI4AzcD7wLwAjkD7wI5AzgD8ALxAjoD8AI6AzkD8QLyAjsD8QI7AzoD8gLzAjwD8gI8AzsD8wL0Aj0D8wI9AzwD9AL1Aj4D9AI+Az0D9QL2Aj8D9QI/Az4D9gL3AkAD9gJAAz8D9wL4AkED9wJBA0AD+AL5AkID+AJCA0ED+QL6AkMD+QJDA0ID+gL7AkQD+gJEA0MD+wL8AkUD+wJFA0QD/AL9AkYD/AJGA0UD/QL+AkcD/QJHA0YD/gL/AkgD/gJIA0cD/wIAA0kD/wJJA0gDAAMBA0oDAANKA0kDAQMCA0sDAQNLA0oDAgMDA0wDAgNMA0sDAwMEA00DAwNNA0wDBAMFA04DBANOA00DBQMGA08DBQNPA04DBgMHA1ADBgNQA08DBwMIA1EDBwNRA1ADCAMJA1IDCANSA1EDCQMKA1MDCQNTA1IDCgMLA1QDCgNUA1MDCwMMA1UDCwNVA1QDDAMNA1YDDANWA1UDDQMOA1cDDQNXA1YDDgMPA1gDDgNYA1cDDwMQA1kDDwNZA1gDEAMRA1oDEANaA1kDEQMSA1sDEQNbA1oDEgMTA1wDEgNcA1sDEwMUA10DEwNdA1wDFAMVA14DFANeA10DFQMWA18DFQNfA14DFgMXA2ADFgNgA18DFwMYA2EDFwNhA2ADGAMZA2IDGANiA2EDGQMaA2MDGQNjA2IDGgMbA2QDGgNkA2MDGwMcA2UDGwNlA2QDHAMdA2YDHANmA2UDHQMeA2cDHQNnA2YDHwMgA2kDHwNpA2gDIAMhA2oDIANqA2kDIQMiA2sDIQNrA2oDIgMjA2wDIgNsA2sDIwMkA20DIwNtA2wDJAMlA24DJANuA20DJQMmA28DJQNvA24DJgMnA3ADJgNwA28DJwMoA3EDJwNxA3ADKAMpA3IDKANyA3EDKQMqA3MDKQNzA3IDKgMrA3QDKgN0A3MDKwMsA3UDKwN1A3QDLAMtA3YDLAN2A3UDLQMuA3cDLQN3A3YDLgMvA3gDLgN4A3cDLwMwA3kDLwN5A3gDMAMxA3oDMAN6A3kDMQMyA3sDMQN7A3oDMgMzA3wDMgN8A3sDMwM0A30DMwN9A3wDNAM1A34DNAN+A30DNQM2A38DNQN/A34DNgM3A4ADNgOAA38DNwM4A4EDNwOBA4ADOAM5A4IDOAOCA4EDOQM6A4MDOQODA4IDOgM7A4QDOgOEA4MDOwM8A4UDOwOFA4QDPAM9A4YDPAOGA4UDPQM+A4cDPQOHA4YDPgM/A4gDPgOIA4cDPwNAA4kDPwOJA4gDQANBA4oDQAOKA4kDQQNCA4sDQQOLA4oDQgNDA4wDQgOMA4sDQwNEA40DQwONA4wDRANFA44DRAOOA40DRQNGA48DRQOPA44DRgNHA5ADRgOQA48DRwNIA5EDRwORA5ADSANJA5IDSAOSA5EDSQNKA5MDSQOTA5IDSgNLA5QDSgOUA5MDSwNMA5UDSwOVA5QDTANNA5YDTAOWA5UDTQNOA5cDTQOXA5YDTgNPA5gDTgOYA5cDTwNQA5kDTwOZA5gDUANRA5oDUAOaA5kDUQNSA5sDUQObA5oDUgNTA5wDUgOcA5sDUwNUA50DUwOdA5wDVANVA54DVAOeA50DVQNWA58DVQOfA54DVgNXA6ADVgOgA58DVwNYA6EDVwOhA6ADWANZA6IDWAOiA6EDWQNaA6MDWQOjA6IDWgNbA6QDWgOkA6MDWwNcA6UDWwOlA6QDXANdA6YDXAOmA6UDXQNeA6cDXQOnA6YDXgNfA6gDXgOoA6cDXwNgA6kDXwOpA6gDYANhA6oDYAOqA6kDYQNiA6sDYQOrA6oDYgNjA6wDYgOsA6sDYwNkA60DYwOtA6wDZANlA64DZAOuA60DZQNmA68DZQOvA64DZgNnA7ADZgOwA68DaANpA7IDaAOyA7EDaQNqA7MDaQOzA7IDagNrA7QDagO0A7MDawNsA7UDawO1A7QDbANtA7YDbAO2A7UDbQNuA7cDbQO3A7YDbgNvA7gDbgO4A7cDbwNwA7kDbwO5A7gDcANxA7oDcAO6A7kDcQNyA7sDcQO7A7oDcgNzA7wDcgO8A7sDcwN0A70DcwO9A7wDdAN1A74DdAO+A70DdQN2A78DdQO/A74DdgN3A8ADdgPAA78DdwN4A8EDdwPBA8ADeAN5A8IDeAPCA8EDeQN6A8MDeQPDA8IDegN7A8QDegPEA8MDewN8A8UDewPFA8QDfAN9A8YDfAPGA8UDfQN+A8cDfQPHA8YDfgN/A8gDfgPIA8cDfwOAA8kDfwPJA8gDgAOBA8oDgAPKA8kDgQOCA8sDgQPLA8oDggODA8wDggPMA8sDgwOEA80DgwPNA8wDhAOFA84DhAPOA80DhQOGA88DhQPPA84DhgOHA9ADhgPQA88DhwOIA9EDhwPRA9ADiAOJA9IDiAPSA9EDiQOKA9MDiQPTA9IDigOLA9QDigPUA9MDiwOMA9UDiwPVA9QDjAONA9YDjAPWA9UDjQOOA9cDjQPXA9YDjgOPA9gDjgPYA9cDjwOQA9kDjwPZA9gDkAORA9oDkAPaA9kDkQOSA9sDkQPbA9oDkgOTA9wDkgPcA9sDkwOUA90DkwPdA9wDlAOVA94DlAPeA90DlQOWA98DlQPfA94DlgOXA+ADlgPgA98DlwOYA+EDlwPhA+ADmAOZA+IDmAPiA+EDmQOaA+MDmQPjA+IDmgObA+QDmgPkA+MDmwOcA+UDmwPlA+QDnAOdA+YDnAPmA+UDnQOeA+cDnQPnA+YDngOfA+gDngPoA+cDnwOgA+kDnwPpA+gDoAOhA+oDoAPqA+kDoQOiA+sDoQPrA+oDogOjA+wDogPsA+sDowOkA+0DowPtA+wDpAOlA+4DpAPuA+0DpQOmA+8DpQPvA+4DpgOnA/ADpgPwA+8DpwOoA/EDpwPxA/ADqAOpA/IDqAPyA/EDqQOqA/MDqQPzA/IDqgOrA/QDqgP0A/MDqwOsA/UDqwP1A/QDrAOtA/YDrAP2A/UDrQOuA/cDrQP3A/YDrgOvA/gDrgP4A/cDrwOwA/kDrwP5A/gDsQOyA/sDsQP7A/oDsgOzA/wDsgP8A/sDswO0A/0DswP9A/wDtAO1A/4DtAP+A/0DtQO2A/8DtQP/A/4DtgO3AwAEtgMABP8DtwO4AwEEtwMBBAAEuAO5AwIEuAMCBAEEuQO6AwMEuQMDBAIEugO7AwQEugMEBAMEuwO8AwUEuwMFBAQEvAO9AwYEvAMGBAUEvQO+AwcEvQMHBAYEvgO/AwgEvgMIBAcEvwPAAwkEvwMJBAgEwAPBAwoEwAMKBAkEwQPCAwsEwQMLBAoEwgPDAwwEwgMMBAsEwwPEAw0EwwMNBAwExAPFAw4ExAMOBA0ExQPGAw8ExQMPBA4ExgPHAxAExgMQBA8ExwPIAxEExwMRBBAEyAPJAxIEyAMSBBEEyQPKAxMEyQMTBBIEygPLAxQEygMUBBMEywPMAxUEywMVBBQEzAPNAxYEzAMWBBUEzQPOAxcEzQMXBBYEzgPPAxgEzgMYBBcEzwPQAxkEzwMZBBgE0APRAxoE0AMaBBkE0QPSAxsE0QMbBBoE0gPTAxwE0gMcBBsE0wPUAx0E0wMdBBwE1APVAx4E1AMeBB0E1QPWAx8E1QMfBB4E1gPXAyAE1gMgBB8E1wPYAyEE1wMhBCAE2APZAyIE2AMiBCEE2QPaAyME2QMjBCIE2gPbAyQE2gMkBCME2wPcAyUE2wMlBCQE3APdAyYE3AMmBCUE3QPeAycE3QMnBCYE3gPfAygE3gMoBCcE3wPgAykE3wMpBCgE4APhAyoE4AMqBCkE4QPiAysE4QMrBCoE4gPjAywE4gMsBCsE4wPkAy0E4wMtBCwE5APlAy4E5AMuBC0E5QPmAy8E5QMvBC4E5gPnAzAE5gMwBC8E5wPoAzEE5wMxBDAE6APpAzIE6AMyBDEE6QPqAzME6QMzBDIE6gPrAzQE6gM0BDME6wPsAzUE6wM1BDQE7APtAzYE7AM2BDUE7QPuAzcE7QM3BDYE7gPvAzgE7gM4BDcE7wPwAzkE7wM5BDgE8APxAzoE8AM6BDkE8QPyAzsE8QM7BDoE8gPzAzwE8gM8BDsE8wP0Az0E8wM9BDwE9AP1Az4E9AM+BD0E9QP2Az8E9QM/BD4E9gP3A0AE9gNABD8E9wP4A0EE9wNBBEAE+AP5A0IE+ANCBEEE+gP7A0QE+gNEBEME+wP8A0UE+wNFBEQE/AP9A0YE/ANGBEUE/QP+A0cE/QNHBEYE/gP/A0gE/gNIBEcE/wMABEkE/wNJBEgEAAQBBEoEAARKBEkEAQQCBEsEAQRLBEoEAgQDBEwEAgRMBEsEAwQEBE0EAwRNBEwEBAQFBE4EBAROBE0EBQQGBE8EBQRPBE4EBgQHBFAEBgRQBE8EBwQIBFEEBwRRBFAECAQJBFIECARSBFEECQQKBFMECQRTBFIECgQLBFQECgRUBFMECwQMBFUECwRVBFQEDAQNBFYEDARWBFUEDQQOBFcEDQRXBFYEDgQPBFgEDgRYBFcEDwQQBFkEDwRZBFgEEAQRBFoEEARaBFkEEQQSBFsEEQRbBFoEEgQTBFwEEgRcBFsEEwQUBF0EEwRdBFwEFAQVBF4EFAReBF0EFQQWBF8EFQRfBF4EFgQXBGAEFgRgBF8EFwQYBGEEFwRhBGAEGAQZBGIEGARiBGEEGQQaBGMEGQRjBGIEGgQbBGQEGgRkBGMEGwQcBGUEGwRlBGQEHAQdBGYEHARmBGUEHQQeBGcEHQRnBGYEHgQfBGgEHgRoBGcEHwQgBGkEHwRpBGgEIAQhBGoEIARqBGkEIQQiBGsEIQRrBGoEIgQjBGwEIgRsBGsEIwQkBG0EIwRtBGwEJAQlBG4EJARuBG0EJQQmBG8EJQRvBG4EJgQnBHAEJgRwBG8EJwQoBHEEJwRxBHAEKAQpBHIEKARyBHEEKQQqBHMEKQRzBHIEKgQrBHQEKgR0BHMEKwQsBHUEKwR1BHQELAQtBHYELAR2BHUELQQuBHcELQR3BHYELgQvBHgELgR4BHcELwQwBHkELwR5BHgEMAQxBHoEMAR6BHkEMQQyBHsEMQR7BHoEMgQzBHwEMgR8BHsEMwQ0BH0EMwR9BHwENAQ1BH4ENAR+BH0ENQQ2BH8ENQR/BH4ENgQ3BIAENgSABH8ENwQ4BIEENwSBBIAEOAQ5BIIEOASCBIEEOQQ6BIMEOQSDBIIEOgQ7BIQEOgSEBIMEOwQ8BIUEOwSFBIQEPAQ9BIYEPASGBIUEPQQ+BIcEPQSHBIYEPgQ/BIgEPgSIBIcEPwRABIkEPwSJBIgEQARBBIoEQASKBIkEQQRCBIsEQQSLBIoEQwREBI0EQwSNBIwERARFBI4ERASOBI0ERQRGBI8ERQSPBI4ERgRHBJAERgSQBI8ERwRIBJEERwSRBJAESARJBJIESASSBJEESQRKBJMESQSTBJIESgRLBJQESgSUBJMESwRMBJUESwSVBJQETARNBJYETASWBJUETQROBJcETQSXBJYETgRPBJgETgSYBJcETwRQBJkETwSZBJgEUARRBJoEUASaBJkEUQRSBJsEUQSbBJoEUgRTBJwEUgScBJsEUwRUBJ0EUwSdBJwEVARVBJ4EVASeBJ0EVQRWBJ8EVQSfBJ4EVgRXBKAEVgSgBJ8EVwRYBKEEVwShBKAEWARZBKIEWASiBKEEWQRaBKMEWQSjBKIEWgRbBKQEWgSkBKMEWwRcBKUEWwSlBKQEXARdBKYEXASmBKUEXQReBKcEXQSnBKYEXgRfBKgEXgSoBKcEXwRgBKkEXwSpBKgEYARhBKoEYASqBKkEYQRiBKsEYQSrBKoEYgRjBKwEYgSsBKsEYwRkBK0EYwStBKwEZARlBK4EZASuBK0EZQRmBK8EZQSvBK4EZgRnBLAEZgSwBK8EZwRoBLEEZwSxBLAEaARpBLIEaASyBLEEaQRqBLMEaQSzBLIEagRrBLQEagS0BLMEawRsBLUEawS1BLQEbARtBLYEbAS2BLUEbQRuBLcEbQS3BLYEbgRvBLgEbgS4BLcEbwRwBLkEbwS5BLgEcARxBLoEcAS6BLkEcQRyBLsEcQS7BLoEcgRzBLwEcgS8BLsEcwR0BL0EcwS9BLwEdAR1BL4EdAS+BL0EdQR2BL8EdQS/BL4EdgR3BMAEdgTABL8EdwR4BMEEdwTBBMAEeAR5BMIEeATCBMEEeQR6BMMEeQTDBMIEegR7BMQEegTEBMMEewR8BMUEewTFBMQEfAR9BMYEfATGBMUEfQR+BMcEfQTHBMYEfgR/BMgEfgTIBMcEfwSABMkEfwTJBMgEgASBBMoEgATKBMkEgQSCBMsEgQTLBMoEggSDBMwEggTMBMsEgwSEBM0EgwTNBMwEhASFBM4EhATOBM0EhQSGBM8EhQTPBM4EhgSHBNAEhgTQBM8EhwSIBNEEhwTRBNAEiASJBNIEiATSBNEEiQSKBNMEiQTTBNIEigSLBNQEigTUBNMEjASNBNYEjATWBNUEjQSOBNcEjQTXBNYEjgSPBNgEjgTYBNcEjwSQBNkEjwTZBNgEkASRBNoEkATaBNkEkQSSBNsEkQTbBNoEkgSTBNwEkgTcBNsEkwSUBN0EkwTdBNwElASVBN4ElATeBN0ElQSWBN8ElQTfBN4ElgSXBOAElgTgBN8ElwSYBOEElwThBOAEmASZBOIEmATiBOEEmQSaBOMEmQTjBOIEmgSbBOQEmgTkBOMEmwScBOUEmwTlBOQEnASdBOYEnATmBOUEnQSeBOcEnQTnBOYEngSfBOgEngToBOcEnwSgBOkEnwTpBOgEoAShBOoEoATqBOkEoQSiBOsEoQTrBOoEogSjBOwEogTsBOsEowSkBO0EowTtBOwEpASlBO4EpATuBO0EpQSmBO8EpQTvBO4EpgSnBPAEpgTwBO8EpwSoBPEEpwTxBPAEqASpBPIEqATyBPEEqQSqBPMEqQTzBPIEqgSrBPQEqgT0BPMEqwSsBPUEqwT1BPQErAStBPYErAT2BPUErQSuBPcErQT3BPYErgSvBPgErgT4BPcErwSwBPkErwT5BPgEsASxBPoEsAT6BPkEsQSyBPsEsQT7BPoEsgSzBPwEsgT8BPsEswS0BP0EswT9BPwEtAS1BP4EtAT+BP0EtQS2BP8EtQT/BP4EtgS3BAAFtgQABf8EtwS4BAEFtwQBBQAFuAS5BAIFuAQCBQEFuQS6BAMFuQQDBQIFugS7BAQFugQEBQMFuwS8BAUFuwQFBQQFvAS9BAYFvAQGBQUFvQS+BAcFvQQHBQYFvgS/BAgFvgQIBQcFvwTABAkFvwQJBQgFwATBBAoFwAQKBQkFwQTCBAsFwQQLBQoFwgTDBAwFwgQMBQsFwwTEBA0FwwQNBQwFxATFBA4FxAQOBQ0FxQTGBA8FxQQPBQ4FxgTHBBAFxgQQBQ8FxwTIBBEFxwQRBRAFyATJBBIFyAQSBREFyQTKBBMFyQQTBRIFygTLBBQFygQUBRMFywTMBBUFywQVBRQFzATNBBYFzAQWBRUFzQTOBBcFzQQXBRYFzgTPBBgFzgQYBRcFzwTQBBkFzwQZBRgF0ATRBBoF0AQaBRkF0QTSBBsF0QQbBRoF0gTTBBwF0gQcBRsF0wTUBB0F0wQdBRwF1QTWBB8F1QQfBR4F1gTXBCAF1gQgBR8F1wTYBCEF1wQhBSAF2ATZBCIF2AQiBSEF2QTaBCMF2QQjBSIF2gTbBCQF2gQkBSMF2wTcBCUF2wQlBSQF3ATdBCYF3AQmBSUF3QTeBCcF3QQnBSYF3gTfBCgF3gQoBScF3wTgBCkF3wQpBSgF4AThBCoF4AQqBSkF4QTiBCsF4QQrBSoF4gTjBCwF4gQsBSsF4wTkBC0F4wQtBSwF5ATlBC4F5AQuBS0F5QTmBC8F5QQvBS4F5gTnBDAF5gQwBS8F5wToBDEF5wQxBTAF6ATpBDIF6AQyBTEF6QTqBDMF6QQzBTIF6gTrBDQF6gQ0BTMF6wTsBDUF6wQ1BTQF7ATtBDYF7AQ2BTUF7QTuBDcF7QQ3BTYF7gTvBDgF7gQ4BTcF7wTwBDkF7wQ5BTgF8ATxBDoF8AQ6BTkF8QTyBDsF8QQ7BToF8gTzBDwF8gQ8BTsF8wT0BD0F8wQ9BTwF9AT1BD4F9AQ+BT0F9QT2BD8F9QQ/BT4F9gT3BEAF9gRABT8F9wT4BEEF9wRBBUAF+AT5BEIF+ARCBUEF+QT6BEMF+QRDBUIF+gT7BEQF+gREBUMF+wT8BEUF+wRFBUQF/AT9BEYF/ARGBUUF/QT+BEcF/QRHBUYF/gT/BEgF/gRIBUcF/wQABUkF/wRJBUgFAAUBBUoFAAVKBUkFAQUCBUsFAQVLBUoFAgUDBUwFAgVMBUsFAwUEBU0FAwVNBUwFBAUFBU4FBAVOBU0FBQUGBU8FBQVPBU4FBgUHBVAFBgVQBU8FBwUIBVEFBwVRBVAFCAUJBVIFCAVSBVEFCQUKBVMFCQVTBVIFCgULBVQFCgVUBVMFCwUMBVUFCwVVBVQFDAUNBVYFDAVWBVUFDQUOBVcFDQVXBVYFDgUPBVgFDgVYBVcFDwUQBVkFDwVZBVgFEAURBVoFEAVaBVkFEQUSBVsFEQVbBVoFEgUTBVwFEgVcBVsFEwUUBV0FEwVdBVwFFAUVBV4FFAVeBV0FFQUWBV8FFQVfBV4FFgUXBWAFFgVgBV8FFwUYBWEFFwVhBWAFGAUZBWIFGAViBWEFGQUaBWMFGQVjBWIFGgUbBWQFGgVkBWMFGwUcBWUFGwVlBWQFHAUdBWYFHAVmBWUFHgUfBWgFHgVoBWcFHwUgBWkFHwVpBWgFIAUhBWoFIAVqBWkFIQUiBWsFIQVrBWoFIgUjBWwFIgVsBWsFIwUkBW0FIwVtBWwFJAUlBW4FJAVuBW0FJQUmBW8FJQVvBW4FJgUnBXAFJgVwBW8FJwUoBXEFJwVxBXAFKAUpBXIFKAVyBXEFKQUqBXMFKQVzBXIFKgUrBXQFKgV0BXMFKwUsBXUFKwV1BXQFLAUtBXYFLAV2BXUFLQUuBXcFLQV3BXYFLgUvBXgFLgV4BXcFLwUwBXkFLwV5BXgFMAUxBXoFMAV6BXkFMQUyBXsFMQV7BXoFMgUzBXwFMgV8BXsFMwU0BX0FMwV9BXwFNAU1BX4FNAV+BX0FNQU2BX8FNQV/BX4FNgU3BYAFNgWABX8FNwU4BYEFNwWBBYAFOAU5BYIFOAWCBYEFOQU6BYMFOQWDBYIFOgU7BYQFOgWEBYMFOwU8BYUFOwWFBYQFPAU9BYYFPAWGBYUFPQU+BYcFPQWHBYYFPgU/BYgFPgWIBYcFPwVABYkFPwWJBYgFQAVBBYoFQAWKBYkFQQVCBYsFQQWLBYoFQgVDBYwFQgWMBYsFQwVEBY0FQwWNBYwFRAVFBY4FRAWOBY0FRQVGBY8FRQWPBY4FRgVHBZAFRgWQBY8FRwVIBZEFRwWRBZAFSAVJBZIFSAWSBZEFSQVKBZMFSQWTBZIFSgVLBZQFSgWUBZMFSwVMBZUFSwWVBZQFTAVNBZYFTAWWBZUFTQVOBZcFTQWXBZYFTgVPBZgFTgWYBZcFTwVQBZkFTwWZBZgFUAVRBZoFUAWaBZkFUQVSBZsFUQWbBZoFUgVTBZwFUgWcBZsFUwVUBZ0FUwWdBZwFVAVVBZ4FVAWeBZ0FVQVWBZ8FVQWfBZ4FVgVXBaAFVgWgBZ8FVwVYBaEFVwWhBaAFWAVZBaIFWAWiBaEFWQVaBaMFWQWjBaIFWgVbBaQFWgWkBaMFWwVcBaUFWwWlBaQFXAVdBaYFXAWmBaUFXQVeBacFXQWnBaYFXgVfBagFXgWoBacFXwVgBakFXwWpBagFYAVhBaoFYAWqBakFYQViBasFYQWrBaoFYgVjBawFYgWsBasFYwVkBa0FYwWtBawFZAVlBa4FZAWuBa0FZQVmBa8FZQWvBa4FZwVoBbEFZwWxBbAFaAVpBbIFaAWyBbEFaQVqBbMFaQWzBbIFagVrBbQFagW0BbMFawVsBbUFawW1BbQFbAVtBbYFbAW2BbUFbQVuBbcFbQW3BbYFbgVvBbgFbgW4BbcFbwVwBbkFbwW5BbgFcAVxBboFcAW6BbkFcQVyBbsFcQW7BboFcgVzBbwFcgW8BbsFcwV0Bb0FcwW9BbwFdAV1Bb4FdAW+Bb0FdQV2Bb8FdQW/Bb4FdgV3BcAFdgXABb8FdwV4BcEFdwXBBcAFeAV5BcIFeAXCBcEFeQV6BcMFeQXDBcIFegV7BcQFegXEBcMFewV8BcUFewXFBcQFfAV9BcYFfAXGBcUFfQV+BccFfQXHBcYFfgV/BcgFfgXIBccFfwWABckFfwXJBcgFgAWBBcoFgAXKBckFgQWCBcsFgQXLBcoFggWDBcwFggXMBcsFgwWEBc0FgwXNBcwFhAWFBc4FhAXOBc0FhQWGBc8FhQXPBc4FhgWHBdAFhgXQBc8FhwWIBdEFhwXRBdAFiAWJBdIFiAXSBdEFiQWKBdMFiQXTBdIFigWLBdQFigXUBdMFiwWMBdUFiwXVBdQFjAWNBdYFjAXWBdUFjQWOBdcFjQXXBdYFjgWPBdgFjgXYBdcFjwWQBdkFjwXZBdgFkAWRBdoFkAXaBdkFkQWSBdsFkQXbBdoFkgWTBdwFkgXcBdsFkwWUBd0FkwXdBdwFlAWVBd4FlAXeBd0FlQWWBd8FlQXfBd4FlgWXBeAFlgXgBd8FlwWYBeEFlwXhBeAFmAWZBeIFmAXiBeEFmQWaBeMFmQXjBeIFmgWbBeQFmgXkBeMFmwWcBeUFmwXlBeQFnAWdBeYFnAXmBeUFnQWeBecFnQXnBeYFngWfBegFngXoBecFnwWgBekFnwXpBegFoAWhBeoFoAXqBekFoQWiBesFoQXrBeoFogWjBewFogXsBesFowWkBe0FowXtBewFpAWlBe4FpAXuBe0FpQWmBe8FpQXvBe4FpgWnBfAFpgXwBe8FpwWoBfEFpwXxBfAFqAWpBfIFqAXyBfEFqQWqBfMFqQXzBfIFqgWrBfQFqgX0BfMFqwWsBfUFqwX1BfQFrAWtBfYFrAX2BfUFrQWuBfcFrQX3BfYFrgWvBfgFrgX4BfcFsAWxBfoFsAX6BfkFsQWyBfsFsQX7BfoFsgWzBfwFsgX8BfsFswW0Bf0FswX9BfwFtAW1Bf4FtAX+Bf0FtQW2Bf8FtQX/Bf4FtgW3BQAGtgUABv8FtwW4BQEGtwUBBgAGuAW5BQIGuAUCBgEGuQW6BQMGuQUDBgIGugW7BQQGugUEBgMGuwW8BQUGuwUFBgQGvAW9BQYGvAUGBgUGvQW+BQcGvQUHBgYGvgW/BQgGvgUIBgcGvwXABQkGvwUJBggGwAXBBQoGwAUKBgkGwQXCBQsGwQULBgoGwgXDBQwGwgUMBgsGwwXEBQ0GwwUNBgwGxAXFBQ4GxAUOBg0GxQXGBQ8GxQUPBg4GxgXHBRAGxgUQBg8GxwXIBREGxwURBhAGyAXJBRIGyAUSBhEGyQXKBRMGyQUTBhIGygXLBRQGygUUBhMGywXMBRUGywUVBhQGzAXNBRYGzAUWBhUGzQXOBRcGzQUXBhYGzgXPBRgGzgUYBhcGzwXQBRkGzwUZBhgG0AXRBRoG0AUaBhkG0QXSBRsG0QUbBhoG0gXTBRwG0gUcBhsG0wXUBR0G0wUdBhwG1AXVBR4G1AUeBh0G1QXWBR8G1QUfBh4G1gXXBSAG1gUgBh8G1wXYBSEG1wUhBiAG2AXZBSIG2AUiBiEG2QXaBSMG2QUjBiIG2gXbBSQG2gUkBiMG2wXcBSUG2wUlBiQG3AXdBSYG3AUmBiUG3QXeBScG3QUnBiYG3gXfBSgG3gUoBicG3wXgBSkG3wUpBigG4AXhBSoG4AUqBikG4QXiBSsG4QUrBioG4gXjBSwG4gUsBisG4wXkBS0G4wUtBiwG5AXlBS4G5AUuBi0G5QXmBS8G5QUvBi4G5gXnBTAG5gUwBi8G5wXoBTEG5wUxBjAG6AXpBTIG6AUyBjEG6QXqBTMG6QUzBjIG6gXrBTQG6gU0BjMG6wXsBTUG6wU1BjQG7AXtBTYG7AU2BjUG7QXuBTcG7QU3BjYG7gXvBTgG7gU4BjcG7wXwBTkG7wU5BjgG8AXxBToG8AU6BjkG8QXyBTsG8QU7BjoG8gXzBTwG8gU8BjsG8wX0BT0G8wU9BjwG9AX1BT4G9AU+Bj0G9QX2BT8G9QU/Bj4G9gX3BUAG9gVABj8G9wX4BUEG9wVBBkAG+QX6BUMG+QVDBkIG+gX7BUQG+gVEBkMG+wX8BUUG+wVFBkQG/AX9BUYG/AVGBkUG/QX+BUcG/QVHBkYG/gX/BUgG/gVIBkcG/wUABkkG/wVJBkgGAAYBBkoGAAZKBkkGAQYCBksGAQZLBkoGAgYDBkwGAgZMBksGAwYEBk0GAwZNBkwGBAYFBk4GBAZOBk0GBQYGBk8GBQZPBk4GBgYHBlAGBgZQBk8GBwYIBlEGBwZRBlAGCAYJBlIGCAZSBlEGCQYKBlMGCQZTBlIGCgYLBlQGCgZUBlMGCwYMBlUGCwZVBlQGDAYNBlYGDAZWBlUGDQYOBlcGDQZXBlYGDgYPBlgGDgZYBlcGDwYQBlkGDwZZBlgGEAYRBloGEAZaBlkGEQYSBlsGEQZbBloGEgYTBlwGEgZcBlsGEwYUBl0GEwZdBlwGFAYVBl4GFAZeBl0GFQYWBl8GFQZfBl4GFgYXBmAGFgZgBl8GFwYYBmEGFwZhBmAGGAYZBmIGGAZiBmEGGQYaBmMGGQZjBmIGGgYbBmQGGgZkBmMGGwYcBmUGGwZlBmQGHAYdBmYGHAZmBmUGHQYeBmcGHQZnBmYGHgYfBmgGHgZoBmcGHwYgBmkGHwZpBmgGIAYhBmoGIAZqBmkGIQYiBmsGIQZrBmoGIgYjBmwGIgZsBmsGIwYkBm0GIwZtBmwGJAYlBm4GJAZuBm0GJQYmBm8GJQZvBm4GJgYnBnAGJgZwBm8GJwYoBnEGJwZxBnAGKAYpBnIGKAZyBnEGKQYqBnMGKQZzBnIGKgYrBnQGKgZ0BnMGKwYsBnUGKwZ1BnQGLAYtBnYGLAZ2BnUGLQYuBncGLQZ3BnYGLgYvBngGLgZ4BncGLwYwBnkGLwZ5BngGMAYxBnoGMAZ6BnkGMQYyBnsGMQZ7BnoGMgYzBnwGMgZ8BnsGMwY0Bn0GMwZ9BnwGNAY1Bn4GNAZ+Bn0GNQY2Bn8GNQZ/Bn4GNgY3BoAGNgaABn8GNwY4BoEGNwaBBoAGOAY5BoIGOAaCBoEGOQY6BoMGOQaDBoIGOgY7BoQGOgaEBoMGOwY8BoUGOwaFBoQGPAY9BoYGPAaGBoUGPQY+BocGPQaHBoYGPgY/BogGPgaIBocGPwZABokGPwaJBogGQAZBBooGQAaKBokGQgZDBowGQgaMBosGQwZEBo0GQwaNBowGRAZFBo4GRAaOBo0GRQZGBo8GRQaPBo4GRgZHBpAGRgaQBo8GRwZIBpEGRwaRBpAGSAZJBpIGSAaSBpEGSQZKBpMGSQaTBpIGSgZLBpQGSgaUBpMGSwZMBpUGSwaVBpQGTAZNBpYGTAaWBpUGTQZOBpcGTQaXBpYGTgZPBpgGTgaYBpcGTwZQBpkGTwaZBpgGUAZRBpoGUAaaBpkGUQZSBpsGUQabBpoGUgZTBpwGUgacBpsGUwZUBp0GUwadBpwGVAZVBp4GVAaeBp0GVQZWBp8GVQafBp4GVgZXBqAGVgagBp8GVwZYBqEGVwahBqAGWAZZBqIGWAaiBqEGWQZaBqMGWQajBqIGWgZbBqQGWgakBqMGWwZcBqUGWwalBqQGXAZdBqYGXAamBqUGXQZeBqcGXQanBqYGXgZfBqgGXgaoBqcGXwZgBqkGXwapBqgGYAZhBqoGYAaqBqkGYQZiBqsGYQarBqoGYgZjBqwGYgasBqsGYwZkBq0GYwatBqwGZAZlBq4GZAauBq0GZQZmBq8GZQavBq4GZgZnBrAGZgawBq8GZwZoBrEGZwaxBrAGaAZpBrIGaAayBrEGaQZqBrMGaQazBrIGagZrBrQGaga0BrMGawZsBrUGawa1BrQGbAZtBrYGbAa2BrUGbQZuBrcGbQa3BrYGbgZvBrgGbga4BrcGbwZwBrkGbwa5BrgGcAZxBroGcAa6BrkGcQZyBrsGcQa7BroGcgZzBrwGcga8BrsGcwZ0Br0Gcwa9BrwGdAZ1Br4GdAa+Br0GdQZ2Br8GdQa/Br4GdgZ3BsAGdgbABr8GdwZ4BsEGdwbBBsAGeAZ5BsIGeAbCBsEGeQZ6BsMGeQbDBsIGegZ7BsQGegbEBsMGewZ8BsUGewbFBsQGfAZ9BsYGfAbGBsUGfQZ+BscGfQbHBsYGfgZ/BsgGfgbIBscGfwaABskGfwbJBsgGgAaBBsoGgAbKBskGgQaCBssGgQbLBsoGggaDBswGggbMBssGgwaEBs0GgwbNBswGhAaFBs4GhAbOBs0GhQaGBs8GhQbPBs4GhgaHBtAGhgbQBs8GhwaIBtEGhwbRBtAGiAaJBtIGiAbSBtEGiQaKBtMGiQbTBtIGiwaMBtUGiwbVBtQGjAaNBtYGjAbWBtUGjQaOBtcGjQbXBtYGjgaPBtgGjgbYBtcGjwaQBtkGjwbZBtgGkAaRBtoGkAbaBtkGkQaSBtsGkQbbBtoGkgaTBtwGkgbcBtsGkwaUBt0GkwbdBtwGlAaVBt4GlAbeBt0GlQaWBt8GlQbfBt4GlgaXBuAGlgbgBt8GlwaYBuEGlwbhBuAGmAaZBuIGmAbiBuEGmQaaBuMGmQbjBuIGmgabBuQGmgbkBuMGmwacBuUGmwblBuQGnAadBuYGnAbmBuUGnQaeBucGnQbnBuYGngafBugGngboBucGnwagBukGnwbpBugGoAahBuoGoAbqBukGoQaiBusGoQbrBuoGogajBuwGogbsBusGowakBu0GowbtBuwGpAalBu4GpAbuBu0GpQamBu8GpQbvBu4GpganBvAGpgbwBu8GpwaoBvEGpwbxBvAGqAapBvIGqAbyBvEGqQaqBvMGqQbzBvIGqgarBvQGqgb0BvMGqwasBvUGqwb1BvQGrAatBvYGrAb2BvUGrQauBvcGrQb3BvYGrgavBvgGrgb4BvcGrwawBvkGrwb5BvgGsAaxBvoGsAb6BvkGsQayBvsGsQb7BvoGsgazBvwGsgb8BvsGswa0Bv0Gswb9BvwGtAa1Bv4GtAb+Bv0GtQa2Bv8GtQb/Bv4Gtga3BgAHtgYAB/8Gtwa4BgEHtwYBBwAHuAa5BgIHuAYCBwEHuQa6BgMHuQYDBwIHuga7BgQHugYEBwMHuwa8BgUHuwYFBwQHvAa9BgYHvAYGBwUHvQa+BgcHvQYHBwYHvga/BggHvgYIBwcHvwbABgkHvwYJBwgHwAbBBgoHwAYKBwkHwQbCBgsHwQYLBwoHwgbDBgwHwgYMBwsHwwbEBg0HwwYNBwwHxAbFBg4HxAYOBw0HxQbGBg8HxQYPBw4HxgbHBhAHxgYQBw8HxwbIBhEHxwYRBxAHyAbJBhIHyAYSBxEHyQbKBhMHyQYTBxIHygbLBhQHygYUBxMHywbMBhUHywYVBxQHzAbNBhYHzAYWBxUHzQbOBhcHzQYXBxYHzgbPBhgHzgYYBxcHzwbQBhkHzwYZBxgH0AbRBhoH0AYaBxkH0QbSBhsH0QYbBxoH0gbTBhwH0gYcBxsH1AbVBh4H1AYeBx0H1QbWBh8H1QYfBx4H1gbXBiAH1gYgBx8H1wbYBiEH1wYhByAH2AbZBiIH2AYiByEH2QbaBiMH2QYjByIH2gbbBiQH2gYkByMH2wbcBiUH2wYlByQH3AbdBiYH3AYmByUH3QbeBicH3QYnByYH3gbfBigH3gYoBycH3wbgBikH3wYpBygH4AbhBioH4AYqBykH4QbiBisH4QYrByoH4gbjBiwH4gYsBysH4wbkBi0H4wYtBywH5AblBi4H5AYuBy0H5QbmBi8H5QYvBy4H5gbnBjAH5gYwBy8H5wboBjEH5wYxBzAH6AbpBjIH6AYyBzEH6QbqBjMH6QYzBzIH6gbrBjQH6gY0BzMH6wbsBjUH6wY1BzQH7AbtBjYH7AY2BzUH7QbuBjcH7QY3BzYH7gbvBjgH7gY4BzcH7wbwBjkH7wY5BzgH8AbxBjoH8AY6BzkH8QbyBjsH8QY7BzoH8gbzBjwH8gY8BzsH8wb0Bj0H8wY9BzwH9Ab1Bj4H9AY+Bz0H9Qb2Bj8H9QY/Bz4H9gb3BkAH9gZABz8H9wb4BkEH9wZBB0AH+Ab5BkIH+AZCB0EH+Qb6BkMH+QZDB0IH+gb7BkQH+gZEB0MH+wb8BkUH+wZFB0QH/Ab9BkYH/AZGB0UH/Qb+BkcH/QZHB0YH/gb/BkgH/gZIB0cH/wYAB0kH/wZJB0gHAAcBB0oHAAdKB0kHAQcCB0sHAQdLB0oHAgcDB0wHAgdMB0sHAwcEB00HAwdNB0wHBAcFB04HBAdOB00HBQcGB08HBQdPB04HBgcHB1AHBgdQB08HBwcIB1EHBwdRB1AHCAcJB1IHCAdSB1EHCQcKB1MHCQdTB1IHCgcLB1QHCgdUB1MHCwcMB1UHCwdVB1QHDAcNB1YHDAdWB1UHDQcOB1cHDQdXB1YHDgcPB1gHDgdYB1cHDwcQB1kHDwdZB1gHEAcRB1oHEAdaB1kHEQcSB1sHEQdbB1oHEgcTB1wHEgdcB1sHEwcUB10HEwddB1wHFAcVB14HFAdeB10HFQcWB18HFQdfB14HFgcXB2AHFgdgB18HFwcYB2EHFwdhB2AHGAcZB2IHGAdiB2EHGQcaB2MHGQdjB2IHGgcbB2QHGgdkB2MHGwccB2UHGwdlB2QHHQceB2cHHQdnB2YHHgcfB2gHHgdoB2cHHwcgB2kHHwdpB2gHIAchB2oHIAdqB2kHIQciB2sHIQdrB2oHIgcjB2wHIgdsB2sHIwckB20HIwdtB2wHJAclB24HJAduB20HJQcmB28HJQdvB24HJgcnB3AHJgdwB28HJwcoB3EHJwdxB3AHKAcpB3IHKAdyB3EHKQcqB3MHKQdzB3IHKgcrB3QHKgd0B3MHKwcsB3UHKwd1B3QHLActB3YHLAd2B3UHLQcuB3cHLQd3B3YHLgcvB3gHLgd4B3cHLwcwB3kHLwd5B3gHNQc2B3sHNQd7B3oHNgc3B3wHNgd8B3sHNwc4B30HNwd9B3wHOAc5B34HOAd+B30HOQc6B38HOQd/B34HOgc7B4AHOgeAB38HOwc8B4EHOweBB4AHPAc9B4IHPAeCB4EHPQc+B4MHPQeDB4IHPgc/B4QHPgeEB4MHPwdAB4UHPweFB4QHQAdBB4YHQAeGB4UHQQdCB4cHQQeHB4YHQgdDB4gHQgeIB4cHQwdEB4kHQweJB4gHRAdFB4oHRAeKB4kHRQdGB4sHRQeLB4oHRgdHB4wHRgeMB4sHRwdIB40HRweNB4wHSAdJB44HSAeOB40HSQdKB48HSQePB44HSgdLB5AHSgeQB48HSwdMB5EHSweRB5AHTAdNB5IHTAeSB5EHUgdTB5QHUgeUB5MHUwdUB5UHUweVB5QHVAdVB5YHVAeWB5UHVQdWB5cHVQeXB5YHVgdXB5gHVgeYB5cHVwdYB5kHVweZB5gHWAdZB5oHWAeaB5kHWQdaB5sHWQebB5oHWgdbB5wHWgecB5sHWwdcB50HWwedB5wHXAddB54HXAeeB50HXQdeB58HXQefB54HXgdfB6AHXgegB58HXwdgB6EHXwehB6AHYAdhB6IHYAeiB6EHYQdiB6MHYQejB6IHYgdjB6QHYgekB6MHYwdkB6UHYwelB6QHZAdlB6YHZAemB6UHZgdnB6gHZgeoB6cHZwdoB6kHZwepB6gHaAdpB6oHaAeqB6kHaQdqB6sHaQerB6oHagdrB6wHagesB6sHawdsB60HawetB6wHbAdtB64HbAeuB60HbQduB68HbQevB64HbgdvB7AHbgewB68HbwdwB7EHbwexB7AHcAdxB7IHcAeyB7EHcQdyB7MHcQezB7IHcgdzB7QHcge0B7MHcwd0B7UHcwe1B7QHdAd1B7YHdAe2B7UHdQd2B7cHdQe3B7YHdgd3B7gHdge4B7cHfAd9B7oHfAe6B7kHfQd+B7sHfQe7B7oHfgd/B7wHfge8B7sHfweAB70Hfwe9B7wHgAeBB74HgAe+B70HgQeCB78HgQe/B74HggeDB8AHggfAB78HgweEB8EHgwfBB8AHhAeFB8IHhAfCB8EHhQeGB8MHhQfDB8IHhgeHB8QHhgfEB8MHhweIB8UHhwfFB8QHiAeJB8YHiAfGB8UHiQeKB8cHiQfHB8YHigeLB8gHigfIB8cHiweMB8kHiwfJB8gHjAeNB8oHjAfKB8kHjQeOB8sHjQfLB8oHjgePB8wHjgfMB8sHjweQB80HjwfNB8wHlQeWB88HlQfPB84HlgeXB9AHlgfQB88HlweYB9EHlwfRB9AHmAeZB9IHmAfSB9EHmQeaB9MHmQfTB9IHmgebB9QHmgfUB9MHmwecB9UHmwfVB9QHnAedB9YHnAfWB9UHnQeeB9cHnQfXB9YHngefB9gHngfYB9cHnwegB9kHnwfZB9gHoAehB9oHoAfaB9kHoQeiB9sHoQfbB9oHogejB9wHogfcB9sHowekB90HowfdB9wHpAelB94HpAfeB90HpQemB98HpQffB94HpweoB+EHpwfhB+AHqAepB+IHqAfiB+EHqQeqB+MHqQfjB+IHqgerB+QHqgfkB+MHqwesB+UHqwflB+QHrAetB+YHrAfmB+UHrQeuB+cHrQfnB+YHrgevB+gHrgfoB+cHrwewB+kHrwfpB+gHsAexB+oHsAfqB+kHsQeyB+sHsQfrB+oHsgezB+wHsgfsB+sHswe0B+0HswftB+wHtAe1B+4HtAfuB+0HtQe2B+8HtQfvB+4Htge3B/AHtgfwB+8HvQe+B/IHvQfyB/EHvge/B/MHvgfzB/IHvwfAB/QHvwf0B/MHwAfBB/UHwAf1B/QHwQfCB/YHwQf2B/UHwgfDB/cHwgf3B/YHwwfEB/gHwwf4B/cHxAfFB/kHxAf5B/gHxQfGB/oHxQf6B/kHxgfHB/sHxgf7B/oHxwfIB/wHxwf8B/sHyAfJB/0HyAf9B/wHzwfQB/8Hzwf/B/4H0AfRBwAI0AcACP8H0QfSBwEI0QcBCAAI0gfTBwII0gcCCAEI0wfUBwMI0wcDCAII1AfVBwQI1AcECAMI1QfWBwUI1QcFCAQI1gfXBwYI1gcGCAUI1wfYBwcI1wcHCAYI2AfZBwgI2AcICAcI2QfaBwkI2QcJCAgI2gfbBwoI2gcKCAkI2wfcBwsI2wcLCAoI3AfdBwwI3AcMCAsI3QfeBw0I3QcNCAwI3gffBw4I3gcOCA0I4AfhBxAI4AcQCA8I4QfiBxEI4QcRCBAI4gfjBxII4gcSCBEI4wfkBxMI4wcTCBII5AflBxQI5AcUCBMI5QfmBxUI5QcVCBQI5gfnBxYI5gcWCBUI5wfoBxcI5wcXCBYI6AfpBxgI6AcYCBcI6QfqBxkI6QcZCBgI6gfrBxoI6gcaCBkI6wfsBxsI6wcbCBoI7AftBxwI7AccCBsI7QfuBx0I7QcdCBwI7gfvBx4I7gceCB0I/wcACCAI/wcgCB8IAAgBCCEIAAghCCAIAQgCCCIIAQgiCCEIAggDCCMIAggjCCIIAwgECCQIAwgkCCMIBAgFCCUIBAglCCQIBQgGCCYIBQgmCCUIBggHCCcIBggnCCYIBwgICCgIBwgoCCcICAgJCCkICAgpCCgICQgKCCoICQgqCCkICggLCCsICggrCCoICwgMCCwICwgsCCsIDAgNCC0IDAgtCCwIDQgOCC4IDQguCC0IDwgQCDAIDwgwCC8IEAgRCDEIEAgxCDAIEQgSCDIIEQgyCDEIEggTCDMIEggzCDIIEwgUCDQIEwg0CDMIFAgVCDUIFAg1CDQIFQgWCDYIFQg2CDUIFggXCDcIFgg3CDYIFwgYCDgIFwg4CDcIGAgZCDkIGAg5CDgIGQgaCDoIGQg6CDkIGggbCDsIGgg7CDoIGwgcCDwIGwg8CDsIHAgdCD0IHAg9CDwIHQgeCD4IHQg+CD0IHwggCEAIHwhACD8IIAghCEEIIAhBCEAIIQgiCEIIIQhCCEEIIggjCEMIIghDCEIIIwgkCEQIIwhECEMIJAglCEUIJAhFCEQIJQgmCEYIJQhGCEUIJggnCEcIJghHCEYIJwgoCEgIJwhICEcIKAgpCEkIKAhJCEgIKQgqCEoIKQhKCEkIKggrCEsIKghLCEoIKwgsCEwIKwhMCEsILAgtCE0ILAhNCEwILQguCE4ILQhOCE0ILwgwCFAILwhQCE8IMAgxCFEIMAhRCFAIMQgyCFIIMQhSCFEIMggzCFMIMghTCFIIMwg0CFQIMwhUCFMINAg1CFUINAhVCFQINQg2CFYINQhWCFUINgg3CFcINghXCFYINwg4CFgINwhYCFcIOAg5CFkIOAhZCFgIOQg6CFoIOQhaCFkIOgg7CFsIOghbCFoIOwg8CFwIOwhcCFsIPAg9CF0IPAhdCFwIQAhBCF8IQAhfCF4IQQhCCGAIQQhgCF8IQghDCGEIQghhCGAIQwhECGIIQwhiCGEIRAhFCGMIRAhjCGIIRQhGCGQIRQhkCGMIRghHCGUIRghlCGQIRwhICGYIRwhmCGUISAhJCGcISAhnCGYISQhKCGgISQhoCGcISghLCGkISghpCGgISwhMCGoISwhqCGkITAhNCGsITAhrCGoITQhOCGwITQhsCGsITwhQCG4ITwhuCG0IUAhRCG8IUAhvCG4IUQhSCHAIUQhwCG8IUghTCHEIUghxCHAIUwhUCHIIUwhyCHEIVAhVCHMIVAhzCHIIVQhWCHQIVQh0CHMIVghXCHUIVgh1CHQIVwhYCHYIVwh2CHUIWAhZCHcIWAh3CHYIWQhaCHgIWQh4CHcIWghbCHkIWgh5CHgIWwhcCHoIWwh6CHkIXwhgCHwIXwh8CHsIYAhhCH0IYAh9CHwIYQhiCH4IYQh+CH0IYghjCH8IYgh/CH4IYwhkCIAIYwiACH8IZAhlCIEIZAiBCIAIZQhmCIIIZQiCCIEIZghnCIMIZgiDCIIIZwhoCIQIZwiECIMIaAhpCIUIaAiFCIQIaQhqCIYIaQiGCIUIaghrCIcIagiHCIYIawhsCIgIawiICIcIbQhuCIoIbQiKCIkIbghvCIsIbgiLCIoIbwhwCIwIbwiMCIsIcAhxCI0IcAiNCIwIcQhyCI4IcQiOCI0IcghzCI8IcgiPCI4Icwh0CJAIcwiQCI8IdAh1CJEIdAiRCJAIdQh2CJIIdQiSCJEIdgh3CJMIdgiTCJIIdwh4CJQIdwiUCJMIeAh5CJUIeAiVCJQIfAh9CJcIfAiXCJYIfQh+CJgIfQiYCJcIfgh/CJkIfgiZCJgIfwiACJoIfwiaCJkIgAiBCJsIgAibCJoIgQiCCJwIgQicCJsIggiDCJ0IggidCJwIgwiECJ4IgwieCJ0IhAiFCJ8IhAifCJ4IhQiGCKAIhQigCJ8IhgiHCKEIhgihCKAIhwiICKIIhwiiCKEIiQiKCKQIiQikCKMIigiLCKUIigilCKQIiwiMCKYIiwimCKUIjAiNCKcIjAinCKYIjQiOCKgIjQioCKcIjgiPCKkIjgipCKgIjwiQCKoIjwiqCKkIkAiRCKsIkAirCKoIkQiSCKwIkQisCKsIkgiTCK0IkgitCKwIkwiUCK4IkwiuCK0IlwiYCLAIlwiwCK8ImAiZCLEImAixCLAImQiaCLIImQiyCLEImgibCLMImgizCLIImwicCLQImwi0CLMInAidCLUInAi1CLQInQieCLYInQi2CLUIngifCLcIngi3CLYInwigCLgInwi4CLcIoAihCLkIoAi5CLgIoQiiCLoIoQi6CLkIowikCLwIowi8CLsIpAilCL0IpAi9CLwIpQimCL4IpQi+CL0IpginCL8Ipgi/CL4IpwioCMAIpwjACL8IqAipCMEIqAjBCMAIqQiqCMIIqQjCCMEIqgirCMMIqgjDCMIIqwisCMQIqwjECMMIrAitCMUIrAjFCMQIrQiuCMYIrQjGCMUIrwiwCMgIrwjICMcIsAixCMkIsAjJCMgIsQiyCMoIsQjKCMkIsgizCMsIsgjLCMoIswi0CMwIswjMCMsItAi1CM0ItAjNCMwItQi2CM4ItQjOCM0Itgi3CM8ItgjPCM4Itwi4CNAItwjQCM8IuAi5CNEIuAjRCNAIuQi6CNIIuQjSCNEIuwi8CNQIuwjUCNMIvAi9CNUIvAjVCNQIvQi+CNYIvQjWCNUIvgi/CNcIvgjXCNYIvwjACNgIvwjYCNcIwAjBCNkIwAjZCNgIwQjCCNoIwQjaCNkIwgjDCNsIwgjbCNoIwwjECNwIwwjcCNsIxAjFCN0IxAjdCNwIyAjJCN8IyAjfCN4IyQjKCOAIyQjgCN8IygjLCOEIygjhCOAIywjMCOIIywjiCOEIzAjNCOMIzAjjCOIIzQjOCOQIzQjkCOMIzgjPCOUIzgjlCOQIzwjQCOYIzwjmCOUI0AjRCOcI0AjnCOYI0QjSCOgI0QjoCOcI1AjVCOoI1AjqCOkI1QjWCOsI1QjrCOoI1gjXCOwI1gjsCOsI1wjYCO0I1wjtCOwI2AjZCO4I2AjuCO0I2QjaCO8I2QjvCO4I2gjbCPAI2gjwCO8I2wjcCPEI2wjxCPAI3wjgCPMI3wjzCPII4AjhCPQI4Aj0CPMI4QjiCPUI4Qj1CPQI4gjjCPYI4gj2CPUI4wjkCPcI4wj3CPYI5AjlCPgI5Aj4CPcI5QjmCPkI5Qj5CPgI5gjnCPoI5gj6CPkI6gjrCPwI6gj8CPsI6wjsCP0I6wj9CPwI7AjtCP4I7Aj+CP0I7QjuCP8I7Qj/CP4I7gjvCAAJ7ggACf8I7wjwCAEJ7wgBCQAJ8wj0CAMJ8wgDCQIJ9Aj1CAQJ9AgECQMJ9Qj2CAUJ9QgFCQQJ9gj3CAYJ9ggGCQUJ9wj4CAcJ9wgHCQYJ+Aj5CAgJ+AgICQcJ/Aj9CAoJ/AgKCQkJ/Qj+CAsJ/QgLCQoJ/gj/CAwJ/ggMCQsJBAkFCQ4JBAkOCQ0JBQkGCQ8JBQkPCQ4JBgkHCRAJBgkQCQ8J"], ["+u883TQFfe483ZoGsu083eQHiO083QAJle083RAKo+083S0Lsu083VcMwu083ZMNw+083fEOw+083WsQwe083QcSte083dcTLO483T0V1u483YAWoe883aoXdfA83d8YUfE83R8aOfI83W4bO/M83a4cS/Q83fkdavU83VUfmvY83cYgB/g83aIhlvk83QsiKPs83XIiv/w83dkiXP483UAjAAA83ZwjpgE83WkjRAM83fsi1wQ83W0iYgY83eAh5wc83VQhNwk83SEgdgo83fYeugs83QYe+gw83SQdNA483UYcPg883R8b1g883VYZYxA83bAX+BA83T4WohE83QIVNRI83b8TZBI83SwSkRI83bYQuxI83VgPCBM83SoOGBM83d8M5BI83X8LtRI83TkKmhI83REJFhM83ToIWhE83YoG/Q883TEFsQ483QYE9vA23mADFfA23lwEeu423rAFtOw23kYHh+s23tMIhOs23vwJgus23jMLgOs23noMfus23tQNfOs23kQPaOs23t4QP+s23q4Sees23kgUGOw23pgVvew23vMWae023l4YHu423tkZ3u423mkbte823vwcvPA23mQe7/E23pYfT/M23n0gt/Q23mYhJ/Y23lQirfc23hwjTfk23pEj8fo23v0jmvw23mkkSf423s4kAAA23gAltwE23tMkagM23pIkGwU23lAkygY23gwkdgg23rIj8Qk23qgiSAs23mQhkgw23i0g5w023jgfLA823jMeNBA23tQcRBE23qAbQhI23mUa0xI23qwYgRM23j0XNBQ23uoV4BQ23qEUMhU23hQTNhU23mAROxU23s0PRRU23lcOQhU23u8MCxU23oAL2BQ23ikKqRQ23ugIyxM23nYHRBI23u4FpRA23o8ECBA23pkDJ+8w38gD6e0w3/QE0Osw344G6ukw31MITOkw38kJSOkw3xMLQ+kw320MJekw3+gNAOkw34EP2Ogw3zsRsugw3xcTUOkw32wU8+kw38oVnOow3zMXTesw36kYBeww3zAax+ww38kblO0w33kdqe4w39oe7e8w3wEgVfEw3+8gxPIw3+AhO/Qw39QiwvUw37cjWPcw34QkA/kw3xclufow34gldPww3/glOf4w3zAmAAAw32UmyAEw3z0mjAMw3/olTQUw37UlCgcw310lwAgw3+kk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o+MA58Mem+QA56MgBuYA5wwihecA52Qj++gA59UkkOoA5yQmQewA51An/u0A528oxe8A544pufEA50EqvfMA58Iqw/UA5y8ryfcA554r2fkA58Mr6fsA58sr9f0A59grAAAA5/YrDAIA5+srFgQA58IrIgYA56MrNQgA55ErRAoA500rSAwA59QqSg4A50kqPxAA55YpDBIA54UowRMA51MndxUA5zEmKhcA5xAlohgA55wjDBoA5yQiVxsA55MggxwA5+0egh0A5ygdeh4A524bUh8A56gZ6x8A58EXjCAA5/IVKCEA5y0UbSEA50QSgyEA51YQlyEA53sONSEA54QM6B8A51wKkR4A518I8B0A57gGU+H65+MGquD655UIUN/6550KFd7658kMs93658kO6936550QNN7653gSwN765zwUUd/65wkW4t/65+YXcOD659sZO+H657IbSOL6514dS+P65yMfRuT65wkhwOX652giPOf6580jsuj650klTer655omBuz658Un3u3657co0O/6528p4fH658sp8fP65wsq9/X651Uq9ff657Mq+vn659YqAPz659IqAf765+AqAAD65/8qAAL65/Qq/gP658Qq/wX656YqBwj655oqDQr652UqDwz65w0qGQ7657kpLBD652YpIRL657Uo8hP657QnrxX655QmZhf653Al2hj65+0jShr653Uisxv65wAh9xz652sf+h36558d9h76594b7B/65yYahSD65zMYDyH650oWlCH6528U3CH654AS8iH654wQBiL656sO2iH658IMtSD6554KXh/655cIvB765+YGcOD06BYHxt/06NQIhd706N4KbN306AgNC9306BIPRN306O4Qmt306MwSKd706JgUvN706G0WVd/06FAY59/06Esaz+D06BMc4OH06MQd8+L06IIf9+P06GYheuX06MQi7+b06Dwkauj06LwlIer06OomE+z06KsnDu706EsoCPD06OEoFfL06DApHfT06HEpGPb06MwpCvj06EEqCPr06HYqB/z06IcqBP706KMqAAD06Mcq/QH06LQq9wP06HUq8AX06EEq7wf06B0q6Qn06M0p3Qv06Fwp3A306AUp7Q/06MUo7BH06D4o3xP06I8n0RX06NAmohf06NAlFRn06EMkhBr06MIi8Rv06Eoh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atia9xARHtma9/QSDNqa970Uddua9z0WUt2a92IXMt+a92oYtOCa96MZyOGa9zMbLB6a9ykbVB+a96oZySCa92YYpCKa91sXbySa9ywW2CWa964U8Caa9/sS5Cea9zIRJCia9yEPlSea99kMniaa95QKbiaa96AIGdmU+LsI5tiU+LYKZ9iU+NsM6NeU+B0PNNiU+CgRK9mU+O0SfdqU+IAUMtyU+MoVF96U+N0Ws9+U+AoYuOCU+KAZVh+U+KwZRCCU+AMYwyGU+MMWpCOU+LAVWSWU+GkUyiaU+OkS9SeU+DkRVCiU+DMPyyeU+OsM1SaU+KMKtCaU+LAI49iO+ccIu9iO+cIKUdiO+eIM/NeO+RUPvdiO+e0Q09mO+ZwSUNuO+QwUC92O+UYVqd6O+XoWrd+O+Q4YNiCO+fkXKCGO+VoWxyKO+SoVhCSO+fQTHyaO+ZUSbCeO+f4QXCiO+TYPASiO+f0MFieO+bUK+SaO+b8IuNiI+tEIm9iI+soKndiI+skM5diI+r0On9mI+osQvNqI+ioSMtyI+pETst2I+uAUw96I+mkWpN+I+hQYPCCI+v0XDiGI+kkWISKI+sUUoyOI+nkTNyWI+iQSiyaI+p0QfieI+uMO0SeI+u0MUCeI+sUKPyeI+s8Ik9iC+9kI8tiC+7MKYdmC+4oM09mC+2QOitqC+yYQlduC+8ER1NyC+zgT2t2C+8cUst6C+3QWIiGC+1cW+SGC+6wUASOC+yETXiSC+7oRnyWC+zgQkCaC+4kOHCeC+7IMDieC+7IKdSeC+9sI0th8/LsKstl8/G8Mctp8/CgOMtt8/N4PEtx8/IQR8tx8/CgTx918/NMUDCJ8/LgU4yJ8/BAT4CN8/H0R9iR8/O8P6SV8/EoOuiZ8/JIMJyd8/LkKjNl2/XwMddp2/ScOTtt2/dEPDdx2/YYR3tx2/TMT8yJ2/RkT4SN2/X0R1iR2/eEPzyV2/UAOzCZ2/ZgMTNpw/jYOMttw/t0P6CRw/ukP4SVw/kcO", "AAABADsAAAA7ADoAAQACADwAAQA8ADsAAgADAD0AAgA9ADwAAwAEAD4AAwA+AD0ABAAFAD8ABAA/AD4ABQAGAEAABQBAAD8ABgAHAEEABgBBAEAABwAIAEIABwBCAEEACAAJAEMACABDAEIACQAKAEQACQBEAEMACgALAEUACgBFAEQACwAMAEYACwBGAEUADAANAEcADABHAEYADQAOAEgADQBIAEcADgAPAEkADgBJAEgADwAQAEoADwBKAEkAEAARAEsAEABLAEoAEQASAEwAEQBMAEsAEgATAE0AEgBNAEwAEwAUAE4AEwBOAE0AFAAVAE8AFABPAE4AFQAWAFAAFQBQAE8AFgAXAFEAFgBRAFAAFwAYAFIAFwBSAFEAGAAZAFMAGABTAFIAGQAaAFQAGQBUAFMAGgAbAFUAGgBVAFQAGwAcAFYAGwBWAFUAHAAdAFcAHABXAFYAHQAeAFgAHQBYAFcAHgAfAFkAHgBZAFgAHwAgAFoAHwBaAFkAIAAhAFsAIABbAFoAIQAiAFwAIQBcAFsAIgAjAF0AIgBdAFwAIwAkAF4AIwBeAF0AJAAlAF8AJABfAF4AJQAmAGAAJQBgAF8AJgAnAGEAJgBhAGAAJwAoAGIAJwBiAGEAKAApAGMAKABjAGIAKQAqAGQAKQBkAGMAKgArAGUAKgBlAGQAKwAsAGYAKwBmAGUALAAtAGcALABnAGYALQAuAGgALQBoAGcALgAvAGkALgBpAGgALwAwAGoALwBqAGkAMAAxAGsAMABrAGoAMQAyAGwAMQBsAGsAMgAzAG0AMgBtAGwAMwA0AG4AMwBuAG0ANAA1AG8ANABvAG4ANQA2AHAANQBwAG8ANgA3AHEANgBxAHAAOAA5AHQAOAB0AHMAOQA6AHUAOQB1AHQAOgA7AHYAOgB2AHUAOwA8AHcAOwB3AHYAPAA9AHgAPAB4AHcAPQA+AHkAPQB5AHgAPgA/AHoAPgB6AHkAPwBAAHsAPwB7AHoAQABBAHwAQAB8AHsAQQBCAH0AQQB9AHwAQgBDAH4AQgB+AH0AQwBEAH8AQwB/AH4ARABFAIAARACAAH8ARQBGAIEARQCBAIAARgBHAIIARgCCAIEARwBIAIMARwCDAIIASABJAIQASACEAIMASQBKAIUASQCFAIQASgBLAIYASgCGAIUASwBMAIcASwCHAIYATABNAIgATACIAIcATQBOAIkATQCJAIgATgBPAIoATgCKAIkATwBQAIsATwCLAIoAUABRAIwAUACMAIsAUQBSAI0AUQCNAIwAUgBTAI4AUgCOAI0AUwBUAI8AUwCPAI4AVABVAJAAVACQAI8AVQBWAJEAVQCRAJAAVgBXAJIAVgCSAJEAVwBYAJMAVwCTAJIAWABZAJQAWACUAJMAWQBaAJUAWQCVAJQAWgBbAJYAWgCWAJUAWwBcAJcAWwCXAJYAXABdAJgAXACYAJcAXQBeAJkAXQCZAJgAXgBfAJoAXgCaAJkAXwBgAJsAXwCbAJoAYABhAJwAYACcAJsAYQBiAJ0AYQCdAJwAYgBjAJ4AYgCeAJ0AYwBkAJ8AYwCfAJ4AZABlAKAAZACgAJ8AZQBmAKEAZQChAKAAZgBnAKIAZgCiAKEAZwBoAKMAZwCjAKIAaABpAKQAaACkAKMAaQBqAKUAaQClAKQAagBrAKYAagCmAKUAawBsAKcAawCnAKYAbABtAKgAbACoAKcAbQBuAKkAbQCpAKgAbgBvAKoAbgCqAKkAbwBwAKsAbwCrAKoAcABxAKwAcACsAKsAcQByAK0AcQCtAKwAcwB0AK8AcwCvAK4AdAB1ALAAdACwAK8AdQB2ALEAdQCxALAAdgB3ALIAdgCyALEAdwB4ALMAdwCzALIAeAB5ALQAeAC0ALMAeQB6ALUAeQC1ALQAegB7ALYAegC2ALUAewB8ALcAewC3ALYAfAB9ALgAfAC4ALcAfQB+ALkAfQC5ALgAfgB/ALoAfgC6ALkAfwCAALsAfwC7ALoAgACBALwAgAC8ALsAgQCCAL0AgQC9ALwAggCDAL4AggC+AL0AgwCEAL8AgwC/AL4AhACFAMAAhADAAL8AhQCGAMEAhQDBAMAAhgCHAMIAhgDCAMEAhwCIAMMAhwDDAMIAiACJAMQAiADEAMMAiQCKAMUAiQDFAMQAigCLAMYAigDGAMUAiwCMAMcAiwDHAMYAjACNAMgAjADIAMcAjQCOAMkAjQDJAMgAjgCPAMoAjgDKAMkAjwCQAMsAjwDLAMoAkACRAMwAkADMAMsAkQCSAM0AkQDNAMwAkgCTAM4AkgDOAM0AkwCUAM8AkwDPAM4AlACVANAAlADQAM8AlQCWANEAlQDRANAAlgCXANIAlgDSANEAlwCYANMAlwDTANIAmACZANQAmADUANMAmQCaANUAmQDVANQAmgCbANYAmgDWANUAmwCcANcAmwDXANYAnACdANgAnADYANcAnQCeANkAnQDZANgAngCfANoAngDaANkAnwCgANsAnwDbANoAoAChANwAoADcANsAoQCiAN0AoQDdANwAogCjAN4AogDeAN0AowCkAN8AowDfAN4ApAClAOAApADgAN8ApQCmAOEApQDhAOAApgCnAOIApgDiAOEApwCoAOMApwDjAOIAqACpAOQAqADkAOMAqQCqAOUAqQDlAOQAqgCrAOYAqgDmAOUAqwCsAOcAqwDnAOYArACtAOgArADoAOcArgCvAOoArgDqAOkArwCwAOsArwDrAOoAsACxAOwAsADsAOsAsQCyAO0AsQDtAOwAsgCzAO4AsgDuAO0AswC0AO8AswDvAO4AtAC1APAAtADwAO8AtQC2APEAtQDxAPAAtgC3APIAtgDyAPEAtwC4APMAtwDzAPIAuAC5APQAuAD0APMAuQC6APUAuQD1APQAugC7APYAugD2APUAuwC8APcAuwD3APYAvAC9APgAvAD4APcAvQC+APkAvQD5APgAvgC/APoAvgD6APkAvwDAAPsAvwD7APoAwADBAPwAwAD8APsAwQDCAP0AwQD9APwAwgDDAP4AwgD+AP0AwwDEAP8AwwD/AP4AxADFAAABxAAAAf8AxQDGAAEBxQABAQABxgDHAAIBxgACAQEBxwDIAAMBxwADAQIByADJAAQByAAEAQMByQDKAAUByQAFAQQBygDLAAYBygAGAQUBywDMAAcBywAHAQYBzADNAAgBzAAIAQcBzQDOAAkBzQAJAQgBzgDPAAoBzgAKAQkBzwDQAAsBzwALAQoB0ADRAAwB0AAMAQsB0QDSAA0B0QANAQwB0gDTAA4B0gAOAQ0B0wDUAA8B0wAPAQ4B1ADVABAB1AAQAQ8B1QDWABEB1QARARAB1gDXABIB1gASAREB1wDYABMB1wATARIB2ADZABQB2AAUARMB2QDaABUB2QAVARQB2gDbABYB2gAWARUB2wDcABcB2wAXARYB3ADdABgB3AAYARcB3QDeABkB3QAZARgB3gDfABoB3gAaARkB3wDgABsB3wAbARoB4ADhABwB4AAcARsB4QDiAB0B4QAdARwB4gDjAB4B4gAeAR0B4wDkAB8B4wAfAR4B5ADlACAB5AAgAR8B5QDmACEB5QAhASAB5gDnACIB5gAiASEB5wDoACMB5wAjASIB6QDqACUB6QAlASQB6gDrACYB6gAmASUB6wDsACcB6wAnASYB7ADtACgB7AAoAScB7QDuACkB7QApASgB7gDvACoB7gAqASkB7wDwACsB7wArASoB8ADxACwB8AAsASsB8QDyAC0B8QAtASwB8gDzAC4B8gAuAS0B8wD0AC8B8wAvAS4B9AD1ADAB9AAwAS8B9QD2ADEB9QAxATAB9gD3ADIB9gAyATEB9wD4ADMB9wAzATIB+AD5ADQB+AA0ATMB+QD6ADUB+QA1ATQB+gD7ADYB+gA2ATUB+wD8ADcB+wA3ATYB/AD9ADgB/AA4ATcB/QD+ADkB/QA5ATgB/gD/ADoB/gA6ATkB/wAAATsB/wA7AToBAAEBATwBAAE8ATsBAQECAT0BAQE9ATwBAgEDAT4BAgE+AT0BAwEEAT8BAwE/AT4BBAEFAUABBAFAAT8BBQEGAUEBBQFBAUABBgEHAUIBBgFCAUEBBwEIAUMBBwFDAUIBCAEJAUQBCAFEAUMBCQEKAUUBCQFFAUQBCgELAUYBCgFGAUUBCwEMAUcBCwFHAUYBDAENAUgBDAFIAUcBDQEOAUkBDQFJAUgBDgEPAUoBDgFKAUkBDwEQAUsBDwFLAUoBEAERAUwBEAFMAUsBEQESAU0BEQFNAUwBEgETAU4BEgFOAU0BEwEUAU8BEwFPAU4BFAEVAVABFAFQAU8BFQEWAVEBFQFRAVABFgEXAVIBFgFSAVEBFwEYAVMBFwFTAVIBGAEZAVQBGAFUAVMBGQEaAVUBGQFVAVQBGgEbAVYBGgFWAVUBGwEcAVcBGwFXAVYBHAEdAVgBHAFYAVcBHQEeAVkBHQFZAVgBHgEfAVoBHgFaAVkBHwEgAVsBHwFbAVoBIAEhAVwBIAFcAVsBIQEiAV0BIQFdAVwBIgEjAV4BIgFeAV0BJAElAWABJAFgAV8BJQEmAWEBJQFhAWABJgEnAWIBJgFiAWEBJwEoAWMBJwFjAWIBKAEpAWQBKAFkAWMBKQEqAWUBKQFlAWQBKgErAWYBKgFmAWUBKwEsAWcBKwFnAWYBLAEtAWgBLAFoAWcBLQEuAWkBLQFpAWgBLgEvAWoBLgFqAWkBLwEwAWsBLwFrAWoBMAExAWwBMAFsAWsBMQEyAW0BMQFtAWwBMgEzAW4BMgFuAW0BMwE0AW8BMwFvAW4BNAE1AXABNAFwAW8BNQE2AXEBNQFxAXABNgE3AXIBNgFyAXEBNwE4AXMBNwFzAXIBOAE5AXQBOAF0AXMBOQE6AXUBOQF1AXQBOgE7AXYBOgF2AXUBOwE8AXcBOwF3AXYBPAE9AXgBPAF4AXcBPQE+AXkBPQF5AXgBPgE/AXoBPgF6AXkBPwFAAXsBPwF7AXoBQAFBAXwBQAF8AXsBQQFCAX0BQQF9AXwBQgFDAX4BQgF+AX0BQwFEAX8BQwF/AX4BRAFFAYABRAGAAX8BRQFGAYEBRQGBAYABRgFHAYIBRgGCAYEBRwFIAYMBRwGDAYIBSAFJAYQBSAGEAYMBSQFKAYUBSQGFAYQBSgFLAYYBSgGGAYUBSwFMAYcBSwGHAYYBTAFNAYgBTAGIAYcBTQFOAYkBTQGJAYgBTgFPAYoBTgGKAYkBTwFQAYsBTwGLAYoBUAFRAYwBUAGMAYsBUQFSAY0BUQGNAYwBUgFTAY4BUgGOAY0BUwFUAY8BUwGPAY4BVAFVAZABVAGQAY8BVQFWAZEBVQGRAZABVgFXAZIBVgGSAZEBVwFYAZMBVwGTAZIBWAFZAZQBWAGUAZMBWQFaAZUBWQGVAZQBWgFbAZYBWgGWAZUBWwFcAZcBWwGXAZYBXAFdAZgBXAGYAZcBXQFeAZkBXQGZAZgBXwFgAZsBXwGbAZoBYAFhAZwBYAGcAZsBYQFiAZ0BYQGdAZwBYgFjAZ4BYgGeAZ0BYwFkAZ8BYwGfAZ4BZAFlAaABZAGgAZ8BZQFmAaEBZQGhAaABZgFnAaIBZgGiAaEBZwFoAaMBZwGjAaIBaAFpAaQBaAGkAaMBaQFqAaUBaQGlAaQBagFrAaYBagGmAaUBawFsAacBawGnAaYBbAFtAagBbAGoAacBbQFuAakBbQGpAagBbgFvAaoBbgGqAakBbwFwAasBbwGrAaoBcAFxAawBcAGsAasBcQFyAa0BcQGtAawBcgFzAa4BcgGuAa0BcwF0Aa8BcwGvAa4BdAF1AbABdAGwAa8BdQF2AbEBdQGxAbABdgF3AbIBdgGyAbEBdwF4AbMBdwGzAbIBeAF5AbQBeAG0AbMBeQF6AbUBeQG1AbQBegF7AbYBegG2AbUBewF8AbcBewG3AbYBfAF9AbgBfAG4AbcBfQF+AbkBfQG5AbgBfgF/AboBfgG6AbkBfwGAAbsBfwG7AboBgAGBAbwBgAG8AbsBgQGCAb0BgQG9AbwBggGDAb4BggG+Ab0BgwGEAb8BgwG/Ab4BhAGFAcABhAHAAb8BhQGGAcEBhQHBAcABhgGHAcIBhgHCAcEBhwGIAcMBhwHDAcIBiAGJAcQBiAHEAcMBiQGKAcUBiQHFAcQBigGLAcYBigHGAcUBiwGMAccBiwHHAcYBjAGNAcgBjAHIAccBjQGOAckBjQHJAcgBjgGPAcoBjgHKAckBjwGQAcsBjwHLAcoBkAGRAcwBkAHMAcsBkQGSAc0BkQHNAcwBkgGTAc4BkgHOAc0BkwGUAc8BkwHPAc4BlAGVAdABlAHQAc8BlQGWAdEBlQHRAdABlgGXAdIBlgHSAdEBlwGYAdMBlwHTAdIBmAGZAdQBmAHUAdMBmgGbAdYBmgHWAdUBmwGcAdcBmwHXAdYBnAGdAdgBnAHYAdcBnQGeAdkBnQHZAdgBngGfAdoBngHaAdkBnwGgAdsBnwHbAdoBoAGhAdwBoAHcAdsBoQGiAd0BoQHdAdwBogGjAd4BogHeAd0BowGkAd8BowHfAd4BpAGlAeABpAHgAd8BpQGmAeEBpQHhAeABpgGnAeIBpgHiAeEBpwGoAeMBpwHjAeIBqAGpAeQBqAHkAeMBqQGqAeUBqQHlAeQBqgGrAeYBqgHmAeUBqwGsAecBqwHnAeYBrAGtAegBrAHoAecBrQGuAekBrQHpAegBrgGvAeoBrgHqAekBrwGwAesBrwHrAeoBsAGxAewBsAHsAesBsQGyAe0BsQHtAewBsgGzAe4BsgHuAe0BswG0Ae8BswHvAe4BtAG1AfABtAHwAe8BtQG2AfEBtQHxAfABtgG3AfIBtgHyAfEBtwG4AfMBtwHzAfIBuAG5AfQBuAH0AfMBuQG6AfUBuQH1AfQBugG7AfYBugH2AfUBuwG8AfcBuwH3AfYBvAG9AfgBvAH4AfcBvQG+AfkBvQH5AfgBvgG/AfoBvgH6AfkBvwHAAfsBvwH7AfoBwAHBAfwBwAH8AfsBwQHCAf0BwQH9AfwBwgHDAf4BwgH+Af0BwwHEAf8BwwH/Af4BxAHFAQACxAEAAv8BxQHGAQECxQEBAgACxgHHAQICxgECAgECxwHIAQMCxwEDAgICyAHJAQQCyAEEAgMCyQHKAQUCyQEFAgQCygHLAQYCygEGAgUCywHMAQcCywEHAgYCzAHNAQgCzAEIAgcCzQHOAQkCzQEJAggCzgHPAQoCzgEKAgkCzwHQAQsCzwELAgoC0AHRAQwC0AEMAgsC0QHSAQ0C0QENAgwC0gHTAQ4C0gEOAg0C0wHUAQ8C0wEPAg4C1QHWAREC1QERAhAC1gHXARIC1gESAhEC1wHYARMC1wETAhIC2AHZARQC2AEUAhMC2QHaARUC2QEVAhQC2gHbARYC2gEWAhUC2wHcARcC2wEXAhYC3AHdARgC3AEYAhcC3QHeARkC3QEZAhgC3gHfARoC3gEaAhkC3wHgARsC3wEbAhoC4AHhARwC4AEcAhsC4QHiAR0C4QEdAhwC4gHjAR4C4gEeAh0C4wHkAR8C4wEfAh4C5AHlASAC5AEgAh8C5QHmASEC5QEhAiAC5gHnASIC5gEiAiEC5wHoASMC5wEjAiIC6AHpASQC6AEkAiMC6QHqASUC6QElAiQC6gHrASYC6gEmAiUC6wHsAScC6wEnAiYC7AHtASgC7AEoAicC7QHuASkC7QEpAigC7gHvASoC7gEqAikC7wHwASsC7wErAioC8AHxASwC8AEsAisC8QHyAS0C8QEtAiwC8gHzAS4C8gEuAi0C8wH0AS8C8wEvAi4C9AH1ATAC9AEwAi8C9QH2ATEC9QExAjAC9gH3ATIC9gEyAjEC9wH4ATMC9wEzAjIC+AH5ATQC+AE0AjMC+QH6ATUC+QE1AjQC+gH7ATYC+gE2AjUC+wH8ATcC+wE3AjYC/AH9ATgC/AE4AjcC/QH+ATkC/QE5AjgC/gH/AToC/gE6AjkC/wEAAjsC/wE7AjoCAAIBAjwCAAI8AjsCAQICAj0CAQI9AjwCAgIDAj4CAgI+Aj0CAwIEAj8CAwI/Aj4CBAIFAkACBAJAAj8CBQIGAkECBQJBAkACBgIHAkICBgJCAkECBwIIAkMCBwJDAkICCAIJAkQCCAJEAkMCCQIKAkUCCQJFAkQCCgILAkYCCgJGAkUCCwIMAkcCCwJHAkYCDAINAkgCDAJIAkcCDQIOAkkCDQJJAkgCDgIPAkoCDgJKAkkCEAIRAkwCEAJMAksCEQISAk0CEQJNAkwCEgITAk4CEgJOAk0CEwIUAk8CEwJPAk4CFAIVAlACFAJQAk8CFQIWAlECFQJRAlACFgIXAlICFgJSAlECFwIYAlMCFwJTAlICGAIZAlQCGAJUAlMCGQIaAlUCGQJVAlQCGgIbAlYCGgJWAlUCGwIcAlcCGwJXAlYCHAIdAlgCHAJYAlcCHQIeAlkCHQJZAlgCHgIfAloCHgJaAlkCHwIgAlsCHwJbAloCIAIhAlwCIAJcAlsCIQIiAl0CIQJdAlwCIgIjAl4CIgJeAl0CIwIkAl8CIwJfAl4CJAIlAmACJAJgAl8CJQImAmECJQJhAmACJgInAmICJgJiAmECJwIoAmMCJwJjAmICKAIpAmQCKAJkAmMCKQIqAmUCKQJlAmQCKgIrAmYCKgJmAmUCKwIsAmcCKwJnAmYCLAItAmgCLAJoAmcCLQIuAmkCLQJpAmgCLgIvAmoCLgJqAmkCLwIwAmsCLwJrAmoCMAIxAmwCMAJsAmsCMQIyAm0CMQJtAmwCMgIzAm4CMgJuAm0CMwI0Am8CMwJvAm4CNAI1AnACNAJwAm8CNQI2AnECNQJxAnACNgI3AnICNgJyAnECNwI4AnMCNwJzAnICOAI5AnQCOAJ0AnMCOQI6AnUCOQJ1AnQCOgI7AnYCOgJ2AnUCOwI8AncCOwJ3AnYCPAI9AngCPAJ4AncCPQI+AnkCPQJ5AngCPgI/AnoCPgJ6AnkCPwJAAnsCPwJ7AnoCQAJBAnwCQAJ8AnsCQQJCAn0CQQJ9AnwCQgJDAn4CQgJ+An0CQwJEAn8CQwJ/An4CRAJFAoACRAKAAn8CRQJGAoECRQKBAoACRgJHAoICRgKCAoECRwJIAoMCRwKDAoICSAJJAoQCSAKEAoMCSQJKAoUCSQKFAoQCSwJMAocCSwKHAoYCTAJNAogCTAKIAocCTQJOAokCTQKJAogCTgJPAooCTgKKAokCTwJQAosCTwKLAooCUAJRAowCUAKMAosCUQJSAo0CUQKNAowCUgJTAo4CUgKOAo0CUwJUAo8CUwKPAo4CVAJVApACVAKQAo8CVQJWApECVQKRApACVgJXApICVgKSApECVwJYApMCVwKTApICWAJZApQCWAKUApMCWQJaApUCWQKVApQCWgJbApYCWgKWApUCWwJcApcCWwKXApYCXAJdApgCXAKYApcCXQJeApkCXQKZApgCXgJfApoCXgKaApkCXwJgApsCXwKbApoCYAJhApwCYAKcApsCYQJiAp0CYQKdApwCYgJjAp4CYgKeAp0CYwJkAp8CYwKfAp4CZAJlAqACZAKgAp8CZQJmAqECZQKhAqACZgJnAqICZgKiAqECZwJoAqMCZwKjAqICaAJpAqQCaAKkAqMCaQJqAqUCaQKlAqQCagJrAqYCagKmAqUCawJsAqcCawKnAqYCbAJtAqgCbAKoAqcCbQJuAqkCbQKpAqgCbgJvAqoCbgKqAqkCbwJwAqsCbwKrAqoCcAJxAqwCcAKsAqsCcQJyAq0CcQKtAqwCcgJzAq4CcgKuAq0CcwJ0Aq8CcwKvAq4CdAJ1ArACdAKwAq8CdQJ2ArECdQKxArACdgJ3ArICdgKyArECdwJ4ArMCdwKzArICeAJ5ArQCeAK0ArMCeQJ6ArUCeQK1ArQCegJ7ArYCegK2ArUCewJ8ArcCewK3ArYCfAJ9ArgCfAK4ArcCfQJ+ArkCfQK5ArgCfgJ/AroCfgK6ArkCfwKAArsCfwK7AroCgAKBArwCgAK8ArsCgQKCAr0CgQK9ArwCggKDAr4CggK+Ar0CgwKEAr8CgwK/Ar4ChAKFAsAChALAAr8ChgKHAsIChgLCAsEChwKIAsMChwLDAsICiAKJAsQCiALEAsMCiQKKAsUCiQLFAsQCigKLAsYCigLGAsUCiwKMAscCiwLHAsYCjAKNAsgCjALIAscCjQKOAskCjQLJAsgCjgKPAsoCjgLKAskCjwKQAssCjwLLAsoCkAKRAswCkALMAssCkQKSAs0CkQLNAswCkgKTAs4CkgLOAs0CkwKUAs8CkwLPAs4ClAKVAtAClALQAs8ClQKWAtEClQLRAtAClgKXAtIClgLSAtEClwKYAtMClwLTAtICmAKZAtQCmALUAtMCmQKaAtUCmQLVAtQCmgKbAtYCmgLWAtUCmwKcAtcCmwLXAtYCnAKdAtgCnALYAtcCnQKeAtkCnQLZAtgCngKfAtoCngLaAtkCnwKgAtsCnwLbAtoCoAKhAtwCoALcAtsCoQKiAt0CoQLdAtwCogKjAt4CogLeAt0CowKkAt8CowLfAt4CpAKlAuACpALgAt8CpQKmAuECpQLhAuACpgKnAuICpgLiAuECpwKoAuMCpwLjAuICqAKpAuQCqALkAuMCqQKqAuUCqQLlAuQCqgKrAuYCqgLmAuUCqwKsAucCqwLnAuYCrAKtAugCrALoAucCrQKuAukCrQLpAugCrgKvAuoCrgLqAukCrwKwAusCrwLrAuoCsAKxAuwCsALsAusCsQKyAu0CsQLtAuwCsgKzAu4CsgLuAu0CswK0Au8CswLvAu4CtAK1AvACtALwAu8CtQK2AvECtQLxAvACtgK3AvICtgLyAvECtwK4AvMCtwLzAvICuAK5AvQCuAL0AvMCuQK6AvUCuQL1AvQCugK7AvYCugL2AvUCuwK8AvcCuwL3AvYCvAK9AvgCvAL4AvcCvQK+AvkCvQL5AvgCvgK/AvoCvgL6AvkCvwLAAvsCvwL7AvoCwQLCAv0CwQL9AvwCwgLDAv4CwgL+Av0CwwLEAv8CwwL/Av4CxALFAgADxAIAA/8CxQLGAgEDxQIBAwADxgLHAgIDxgICAwEDxwLIAgMDxwIDAwIDyALJAgQDyAIEAwMDyQLKAgUDyQIFAwQDygLLAgYDygIGAwUDywLMAgcDywIHAwYDzALNAggDzAIIAwcDzQLOAgkDzQIJAwgDzgLPAgoDzgIKAwkDzwLQAgsDzwILAwoD0ALRAgwD0AIMAwsD0QLSAg0D0QINAwwD0gLTAg4D0gIOAw0D0wLUAg8D0wIPAw4D1ALVAhAD1AIQAw8D1QLWAhED1QIRAxAD1gLXAhID1gISAxED1wLYAhMD1wITAxID2ALZAhQD2AIUAxMD2QLaAhUD2QIVAxQD2gLbAhYD2gIWAxUD2wLcAhcD2wIXAxYD3ALdAhgD3AIYAxcD3QLeAhkD3QIZAxgD3gLfAhoD3gIaAxkD3wLgAhsD3wIbAxoD4ALhAhwD4AIcAxsD4QLiAh0D4QIdAxwD4gLjAh4D4gIeAx0D4wLkAh8D4wIfAx4D5ALlAiAD5AIgAx8D5QLmAiED5QIhAyAD5gLnAiID5gIiAyED5wLoAiMD5wIjAyID6ALpAiQD6AIkAyMD6QLqAiUD6QIlAyQD6gLrAiYD6gImAyUD6wLsAicD6wInAyYD7ALtAigD7AIoAycD7QLuAikD7QIpAygD7gLvAioD7gIqAykD7wLwAisD7wIrAyoD8ALxAiwD8AIsAysD8QLyAi0D8QItAywD8gLzAi4D8gIuAy0D8wL0Ai8D8wIvAy4D9AL1AjAD9AIwAy8D9QL2AjED9QIxAzAD9gL3AjID9gIyAzED9wL4AjMD9wIzAzID+AL5AjQD+AI0AzMD+QL6AjUD+QI1AzQD+gL7AjYD+gI2AzUD/AL9AjgD/AI4AzcD/QL+AjkD/QI5AzgD/gL/AjoD/gI6AzkD/wIAAzsD/wI7AzoDAAMBAzwDAAM8AzsDAQMCAz0DAQM9AzwDAgMDAz4DAgM+Az0DAwMEAz8DAwM/Az4DBAMFA0ADBANAAz8DBQMGA0EDBQNBA0ADBgMHA0IDBgNCA0EDBwMIA0MDBwNDA0IDCAMJA0QDCANEA0MDCQMKA0UDCQNFA0QDCgMLA0YDCgNGA0UDCwMMA0cDCwNHA0YDDAMNA0gDDANIA0cDDQMOA0kDDQNJA0gDDgMPA0oDDgNKA0kDDwMQA0sDDwNLA0oDEAMRA0wDEANMA0sDEQMSA00DEQNNA0wDEgMTA04DEgNOA00DEwMUA08DEwNPA04DFAMVA1ADFANQA08DFQMWA1EDFQNRA1ADFgMXA1IDFgNSA1EDFwMYA1MDFwNTA1IDGAMZA1QDGANUA1MDGQMaA1UDGQNVA1QDGgMbA1YDGgNWA1UDGwMcA1cDGwNXA1YDHAMdA1gDHANYA1cDHQMeA1kDHQNZA1gDHgMfA1oDHgNaA1kDHwMgA1sDHwNbA1oDIAMhA1wDIANcA1sDIQMiA10DIQNdA1wDIgMjA14DIgNeA10DIwMkA18DIwNfA14DJAMlA2ADJANgA18DJQMmA2EDJQNhA2ADJgMnA2IDJgNiA2EDJwMoA2MDJwNjA2IDKAMpA2QDKANkA2MDKQMqA2UDKQNlA2QDKgMrA2YDKgNmA2UDKwMsA2cDKwNnA2YDLAMtA2gDLANoA2cDLQMuA2kDLQNpA2gDLgMvA2oDLgNqA2kDLwMwA2sDLwNrA2oDMAMxA2wDMANsA2sDMQMyA20DMQNtA2wDMgMzA24DMgNuA20DMwM0A28DMwNvA24DNAM1A3ADNANwA28DNQM2A3EDNQNxA3ADNwM4A3MDNwNzA3IDOAM5A3QDOAN0A3MDOQM6A3UDOQN1A3QDOgM7A3YDOgN2A3UDOwM8A3cDOwN3A3YDPAM9A3gDPAN4A3cDPQM+A3kDPQN5A3gDPgM/A3oDPgN6A3kDPwNAA3sDPwN7A3oDQANBA3wDQAN8A3sDQQNCA30DQQN9A3wDQgNDA34DQgN+A30DQwNEA38DQwN/A34DRANFA4ADRAOAA38DRQNGA4EDRQOBA4ADRgNHA4IDRgOCA4EDRwNIA4MDRwODA4IDSANJA4QDSAOEA4MDSQNKA4UDSQOFA4QDSgNLA4YDSgOGA4UDSwNMA4cDSwOHA4YDTANNA4gDTAOIA4cDTQNOA4kDTQOJA4gDTgNPA4oDTgOKA4kDTwNQA4sDTwOLA4oDUANRA4wDUAOMA4sDUQNSA40DUQONA4wDUgNTA44DUgOOA40DUwNUA48DUwOPA44DVANVA5ADVAOQA48DVQNWA5EDVQORA5ADVgNXA5IDVgOSA5EDVwNYA5MDVwOTA5IDWANZA5QDWAOUA5MDWQNaA5UDWQOVA5QDWgNbA5YDWgOWA5UDWwNcA5cDWwOXA5YDXANdA5gDXAOYA5cDXQNeA5kDXQOZA5gDXgNfA5oDXgOaA5kDXwNgA5sDXwObA5oDYANhA5wDYAOcA5sDYQNiA50DYQOdA5wDYgNjA54DYgOeA50DYwNkA58DYwOfA54DZANlA6ADZAOgA58DZQNmA6EDZQOhA6ADZgNnA6IDZgOiA6EDZwNoA6MDZwOjA6IDaANpA6QDaAOkA6MDaQNqA6UDaQOlA6QDagNrA6YDagOmA6UDawNsA6cDawOnA6YDbANtA6gDbAOoA6cDbQNuA6kDbQOpA6gDbgNvA6oDbgOqA6kDbwNwA6sDbwOrA6oDcANxA6wDcAOsA6sDcgNzA64DcgOuA60DcwN0A68DcwOvA64DdAN1A7ADdAOwA68DdQN2A7EDdQOxA7ADdgN3A7IDdgOyA7EDdwN4A7MDdwOzA7IDeAN5A7QDeAO0A7MDeQN6A7UDeQO1A7QDegN7A7YDegO2A7UDewN8A7cDewO3A7YDfAN9A7gDfAO4A7cDfQN+A7kDfQO5A7gDfgN/A7oDfgO6A7kDfwOAA7sDfwO7A7oDgAOBA7wDgAO8A7sDgQOCA70DgQO9A7wDggODA74DggO+A70DgwOEA78DgwO/A74DhAOFA8ADhAPAA78DhQOGA8EDhQPBA8ADhgOHA8IDhgPCA8EDhwOIA8MDhwPDA8IDiAOJA8QDiAPEA8MDiQOKA8UDiQPFA8QDigOLA8YDigPGA8UDiwOMA8cDiwPHA8YDjAONA8gDjAPIA8cDjQOOA8kDjQPJA8gDjgOPA8oDjgPKA8kDjwOQA8sDjwPLA8oDkAORA8wDkAPMA8sDkQOSA80DkQPNA8wDkgOTA84DkgPOA80DkwOUA88DkwPPA84DlAOVA9ADlAPQA88DlQOWA9EDlQPRA9ADlgOXA9IDlgPSA9EDlwOYA9MDlwPTA9IDmAOZA9QDmAPUA9MDmQOaA9UDmQPVA9QDmgObA9YDmgPWA9UDmwOcA9cDmwPXA9YDnAOdA9gDnAPYA9cDnQOeA9kDnQPZA9gDngOfA9oDngPaA9kDnwOgA9sDnwPbA9oDoAOhA9wDoAPcA9sDoQOiA90DoQPdA9wDogOjA94DogPeA90DowOkA98DowPfA94DpAOlA+ADpAPgA98DpQOmA+EDpQPhA+ADpgOnA+IDpgPiA+EDpwOoA+MDpwPjA+IDqAOpA+QDqAPkA+MDqQOqA+UDqQPlA+QDqgOrA+YDqgPmA+UDqwOsA+cDqwPnA+YDrQOuA+kDrQPpA+gDrgOvA+oDrgPqA+kDrwOwA+sDrwPrA+oDsAOxA+wDsAPsA+sDsQOyA+0DsQPtA+wDsgOzA+4DsgPuA+0DswO0A+8DswPvA+4DtAO1A/ADtAPwA+8DtQO2A/EDtQPxA/ADtgO3A/IDtgPyA/EDtwO4A/MDtwPzA/IDuAO5A/QDuAP0A/MDuQO6A/UDuQP1A/QDugO7A/YDugP2A/UDuwO8A/cDuwP3A/YDvAO9A/gDvAP4A/cDvQO+A/kDvQP5A/gDvgO/A/oDvgP6A/kDvwPAA/sDvwP7A/oDwAPBA/wDwAP8A/sDwQPCA/0DwQP9A/wDwgPDA/4DwgP+A/0DwwPEA/8DwwP/A/4DxAPFAwAExAMABP8DxQPGAwEExQMBBAAExgPHAwIExgMCBAEExwPIAwMExwMDBAIEyAPJAwQEyAMEBAMEyQPKAwUEyQMFBAQEygPLAwYEygMGBAUEywPMAwcEywMHBAYEzAPNAwgEzAMIBAcEzQPOAwkEzQMJBAgEzgPPAwoEzgMKBAkEzwPQAwsEzwMLBAoE0APRAwwE0AMMBAsE0QPSAw0E0QMNBAwE0gPTAw4E0gMOBA0E0wPUAw8E0wMPBA4E1APVAxAE1AMQBA8E1QPWAxEE1QMRBBAE1gPXAxIE1gMSBBEE1wPYAxME1wMTBBIE2APZAxQE2AMUBBME2QPaAxUE2QMVBBQE2gPbAxYE2gMWBBUE2wPcAxcE2wMXBBYE3APdAxgE3AMYBBcE3QPeAxkE3QMZBBgE3gPfAxoE3gMaBBkE3wPgAxsE3wMbBBoE4APhAxwE4AMcBBsE4QPiAx0E4QMdBBwE4gPjAx4E4gMeBB0E4wPkAx8E4wMfBB4E5APlAyAE5AMgBB8E5QPmAyEE5QMhBCAE5gPnAyIE5gMiBCEE6APpAyQE6AMkBCME6QPqAyUE6QMlBCQE6gPrAyYE6gMmBCUE6wPsAycE6wMnBCYE7APtAygE7AMoBCcE7QPuAykE7QMpBCgE7gPvAyoE7gMqBCkE7wPwAysE7wMrBCoE8APxAywE8AMsBCsE8QPyAy0E8QMtBCwE8gPzAy4E8gMuBC0E8wP0Ay8E8wMvBC4E9AP1AzAE9AMwBC8E9QP2AzEE9QMxBDAE9gP3AzIE9gMyBDEE9wP4AzME9wMzBDIE+AP5AzQE+AM0BDME+QP6AzUE+QM1BDQE+gP7AzYE+gM2BDUE+wP8AzcE+wM3BDYE/AP9AzgE/AM4BDcE/QP+AzkE/QM5BDgE/gP/AzoE/gM6BDkE/wMABDsE/wM7BDoEAAQBBDwEAAQ8BDsEAQQCBD0EAQQ9BDwEAgQDBD4EAgQ+BD0EAwQEBD8EAwQ/BD4EBAQFBEAEBARABD8EBQQGBEEEBQRBBEAEBgQHBEIEBgRCBEEEBwQIBEMEBwRDBEIECAQJBEQECAREBEMECQQKBEUECQRFBEQECgQLBEYECgRGBEUECwQMBEcECwRHBEYEDAQNBEgEDARIBEcEDQQOBEkEDQRJBEgEDgQPBEoEDgRKBEkEDwQQBEsEDwRLBEoEEAQRBEwEEARMBEsEEQQSBE0EEQRNBEwEEgQTBE4EEgROBE0EEwQUBE8EEwRPBE4EFAQVBFAEFARQBE8EFQQWBFEEFQRRBFAEFgQXBFIEFgRSBFEEFwQYBFMEFwRTBFIEGAQZBFQEGARUBFMEGQQaBFUEGQRVBFQEGgQbBFYEGgRWBFUEGwQcBFcEGwRXBFYEHAQdBFgEHARYBFcEHQQeBFkEHQRZBFgEHgQfBFoEHgRaBFkEHwQgBFsEHwRbBFoEIAQhBFwEIARcBFsEIQQiBF0EIQRdBFwEIwQkBF8EIwRfBF4EJAQlBGAEJARgBF8EJQQmBGEEJQRhBGAEJgQnBGIEJgRiBGEEJwQoBGMEJwRjBGIEKAQpBGQEKARkBGMEKQQqBGUEKQRlBGQEKgQrBGYEKgRmBGUEKwQsBGcEKwRnBGYELAQtBGgELARoBGcELQQuBGkELQRpBGgELgQvBGoELgRqBGkELwQwBGsELwRrBGoEMAQxBGwEMARsBGsEMQQyBG0EMQRtBGwEMgQzBG4EMgRuBG0EMwQ0BG8EMwRvBG4ENAQ1BHAENARwBG8ENQQ2BHEENQRxBHAENgQ3BHIENgRyBHEENwQ4BHMENwRzBHIEOAQ5BHQEOAR0BHMEOQQ6BHUEOQR1BHQEOgQ7BHYEOgR2BHUEOwQ8BHcEOwR3BHYEPAQ9BHgEPAR4BHcEPQQ+BHkEPQR5BHgEPgQ/BHoEPgR6BHkEPwRABHsEPwR7BHoEQARBBHwEQAR8BHsEQQRCBH0EQQR9BHwEQgRDBH4EQgR+BH0EQwREBH8EQwR/BH4ERARFBIAERASABH8ERQRGBIEERQSBBIAERgRHBIIERgSCBIEERwRIBIMERwSDBIIESARJBIQESASEBIMESQRKBIUESQSFBIQESgRLBIYESgSGBIUESwRMBIcESwSHBIYETARNBIgETASIBIcETQROBIkETQSJBIgETgRPBIoETgSKBIkETwRQBIsETwSLBIoEUARRBIwEUASMBIsEUQRSBI0EUQSNBIwEUgRTBI4EUgSOBI0EUwRUBI8EUwSPBI4EVARVBJAEVASQBI8EVQRWBJEEVQSRBJAEVgRXBJIEVgSSBJEEVwRYBJMEVwSTBJIEWARZBJQEWASUBJMEWQRaBJUEWQSVBJQEWgRbBJYEWgSWBJUEWwRcBJcEWwSXBJYEXARdBJgEXASYBJcEXgRfBJoEXgSaBJkEXwRgBJsEXwSbBJoEYARhBJwEYAScBJsEYQRiBJ0EYQSdBJwEYgRjBJ4EYgSeBJ0EYwRkBJ8EYwSfBJ4EZARlBKAEZASgBJ8EZQRmBKEEZQShBKAEZgRnBKIEZgSiBKEEZwRoBKMEZwSjBKIEaARpBKQEaASkBKMEaQRqBKUEaQSlBKQEagRrBKYEagSmBKUEawRsBKcEawSnBKYEbARtBKgEbASoBKcEbQRuBKkEbQSpBKgEbgRvBKoEbgSqBKkEbwRwBKsEbwSrBKoEcARxBKwEcASsBKsEcQRyBK0EcQStBKwEcgRzBK4EcgSuBK0EcwR0BK8EcwSvBK4EdAR1BLAEdASwBK8EdQR2BLEEdQSxBLAEdgR3BLIEdgSyBLEEdwR4BLMEdwSzBLIEeAR5BLQEeAS0BLMEeQR6BLUEeQS1BLQEegR7BLYEegS2BLUEewR8BLcEewS3BLYEfAR9BLgEfAS4BLcEfQR+BLkEfQS5BLgEfgR/BLoEfgS6BLkEfwSABLsEfwS7BLoEgASBBLwEgAS8BLsEgQSCBL0EgQS9BLwEggSDBL4EggS+BL0EgwSEBL8EgwS/BL4EhASFBMAEhATABL8EhQSGBMEEhQTBBMAEhgSHBMIEhgTCBMEEhwSIBMMEhwTDBMIEiASJBMQEiATEBMMEiQSKBMUEiQTFBMQEigSLBMYEigTGBMUEiwSMBMcEiwTHBMYEjASNBMgEjATIBMcEjQSOBMkEjQTJBMgEjgSPBMoEjgTKBMkEjwSQBMsEjwTLBMoEkASRBMwEkATMBMsEkQSSBM0EkQTNBMwEkgSTBM4EkgTOBM0EkwSUBM8EkwTPBM4ElASVBNAElATQBM8ElQSWBNEElQTRBNAElgSXBNIElgTSBNEElwSYBNMElwTTBNIEmQSaBNUEmQTVBNQEmgSbBNYEmgTWBNUEmwScBNcEmwTXBNYEnASdBNgEnATYBNcEnQSeBNkEnQTZBNgEngSfBNoEngTaBNkEnwSgBNsEnwTbBNoEoAShBNwEoATcBNsEoQSiBN0EoQTdBNwEogSjBN4EogTeBN0EowSkBN8EowTfBN4EpASlBOAEpATgBN8EpQSmBOEEpQThBOAEpgSnBOIEpgTiBOEEpwSoBOMEpwTjBOIEqASpBOQEqATkBOMEqQSqBOUEqQTlBOQEqgSrBOYEqgTmBOUEqwSsBOcEqwTnBOYErAStBOgErAToBOcErQSuBOkErQTpBOgErgSvBOoErgTqBOkErwSwBOsErwTrBOoEsASxBOwEsATsBOsEsQSyBO0EsQTtBOwEsgSzBO4EsgTuBO0EswS0BO8EswTvBO4EtAS1BPAEtATwBO8EtQS2BPEEtQTxBPAEtgS3BPIEtgTyBPEEtwS4BPMEtwTzBPIEuAS5BPQEuAT0BPMEuQS6BPUEuQT1BPQEugS7BPYEugT2BPUEuwS8BPcEuwT3BPYEvAS9BPgEvAT4BPcEvQS+BPkEvQT5BPgEvgS/BPoEvgT6BPkEvwTABPsEvwT7BPoEwATBBPwEwAT8BPsEwQTCBP0EwQT9BPwEwgTDBP4EwgT+BP0EwwTEBP8EwwT/BP4ExATFBAAFxAQABf8ExQTGBAEFxQQBBQAFxgTHBAIFxgQCBQEFxwTIBAMFxwQDBQIFyATJBAQFyAQEBQMFyQTKBAUFyQQFBQQFygTLBAYFygQGBQUFywTMBAcFywQHBQYFzATNBAgFzAQIBQcFzQTOBAkFzQQJBQgFzgTPBAoFzgQKBQkFzwTQBAsFzwQLBQoF0ATRBAwF0AQMBQsF0QTSBA0F0QQNBQwF0gTTBA4F0gQOBQ0F1ATVBBAF1AQQBQ8F1QTWBBEF1QQRBRAF1gTXBBIF1gQSBREF1wTYBBMF1wQTBRIF2ATZBBQF2AQUBRMF2QTaBBUF2QQVBRQF2gTbBBYF2gQWBRUF2wTcBBcF2wQXBRYF3ATdBBgF3AQYBRcF3QTeBBkF3QQZBRgF3gTfBBoF3gQaBRkF3wTgBBsF3wQbBRoF4AThBBwF4AQcBRsF4QTiBB0F4QQdBRwF4gTjBB4F4gQeBR0F4wTkBB8F4wQfBR4F5ATlBCAF5AQgBR8F5QTmBCEF5QQhBSAF5gTnBCIF5gQiBSEF5wToBCMF5wQjBSIF6ATpBCQF6AQkBSMF6QTqBCUF6QQlBSQF6gTrBCYF6gQmBSUF6wTsBCcF6wQnBSYF7ATtBCgF7AQoBScF7QTuBCkF7QQpBSgF7gTvBCoF7gQqBSkF7wTwBCsF7wQrBSoF8ATxBCwF8AQsBSsF8QTyBC0F8QQtBSwF8gTzBC4F8gQuBS0F8wT0BC8F8wQvBS4F9AT1BDAF9AQwBS8F9QT2BDEF9QQxBTAF9gT3BDIF9gQyBTEF9wT4BDMF9wQzBTIF+AT5BDQF+AQ0BTMF+QT6BDUF+QQ1BTQF+gT7BDYF+gQ2BTUF+wT8BDcF+wQ3BTYF/AT9BDgF/AQ4BTcF/QT+BDkF/QQ5BTgF/gT/BDoF/gQ6BTkF/wQABTsF/wQ7BToFAAUBBTwFAAU8BTsFAQUCBT0FAQU9BTwFAgUDBT4FAgU+BT0FAwUEBT8FAwU/BT4FBAUFBUAFBAVABT8FBQUGBUEFBQVBBUAFBgUHBUIFBgVCBUEFBwUIBUMFBwVDBUIFCAUJBUQFCAVEBUMFCQUKBUUFCQVFBUQFCgULBUYFCgVGBUUFCwUMBUcFCwVHBUYFDAUNBUgFDAVIBUcFDQUOBUkFDQVJBUgFDwUQBUsFDwVLBUoFEAURBUwFEAVMBUsFEQUSBU0FEQVNBUwFEgUTBU4FEgVOBU0FEwUUBU8FEwVPBU4FFAUVBVAFFAVQBU8FFQUWBVEFFQVRBVAFFgUXBVIFFgVSBVEFFwUYBVMFFwVTBVIFGAUZBVQFGAVUBVMFGQUaBVUFGQVVBVQFGgUbBVYFGgVWBVUFGwUcBVcFGwVXBVYFHAUdBVgFHAVYBVcFIwUkBVoFIwVaBVkFJAUlBVsFJAVbBVoFJQUmBVwFJQVcBVsFJgUnBV0FJgVdBVwFJwUoBV4FJwVeBV0FKAUpBV8FKAVfBV4FKQUqBWAFKQVgBV8FKgUrBWEFKgVhBWAFKwUsBWIFKwViBWEFLAUtBWMFLAVjBWIFLQUuBWQFLQVkBWMFLgUvBWUFLgVlBWQFLwUwBWYFLwVmBWUFMAUxBWcFMAVnBWYFMQUyBWgFMQVoBWcFMgUzBWkFMgVpBWgFMwU0BWoFMwVqBWkFNAU1BWsFNAVrBWoFOwU8BW0FOwVtBWwFPAU9BW4FPAVuBW0FPQU+BW8FPQVvBW4FPgU/BXAFPgVwBW8FPwVABXEFPwVxBXAFQAVBBXIFQAVyBXEFQQVCBXMFQQVzBXIFQgVDBXQFQgV0BXMFQwVEBXUFQwV1BXQFRAVFBXYFRAV2BXUFRQVGBXcFRQV3BXYFRgVHBXgFRgV4BXcFRwVIBXkFRwV5BXgFSAVJBXoFSAV6BXkFSgVLBXwFSgV8BXsFSwVMBX0FSwV9BXwFTAVNBX4FTAV+BX0FTQVOBX8FTQV/BX4FTgVPBYAFTgWABX8FTwVQBYEFTwWBBYAFUAVRBYIFUAWCBYEFUQVSBYMFUQWDBYIFUgVTBYQFUgWEBYMFUwVUBYUFUwWFBYQFVAVVBYYFVAWGBYUFVQVWBYcFVQWHBYYFVgVXBYgFVgWIBYcFXAVdBYoFXAWKBYkFXQVeBYsFXQWLBYoFXgVfBYwFXgWMBYsFXwVgBY0FXwWNBYwFYAVhBY4FYAWOBY0FYQViBY8FYQWPBY4FYgVjBZAFYgWQBY8FYwVkBZEFYwWRBZAFZAVlBZIFZAWSBZEFZQVmBZMFZQWTBZIFZgVnBZQFZgWUBZMFZwVoBZUFZwWVBZQFbQVuBZcFbQWXBZYFbgVvBZgFbgWYBZcFbwVwBZkFbwWZBZgFcAVxBZoFcAWaBZkFcQVyBZsFcQWbBZoFcgVzBZwFcgWcBZsFcwV0BZ0FcwWdBZwFdAV1BZ4FdAWeBZ0FdQV2BZ8FdQWfBZ4FdgV3BaAFdgWgBZ8FdwV4BaEFdwWhBaAFeAV5BaIFeAWiBaEFeQV6BaMFeQWjBaIFewV8BaUFewWlBaQFfAV9BaYFfAWmBaUFfQV+BacFfQWnBaYFfgV/BagFfgWoBacFfwWABakFfwWpBagFgAWBBaoFgAWqBakFgQWCBasFgQWrBaoFggWDBawFggWsBasFgwWEBa0FgwWtBawFhAWFBa4FhAWuBa0FhQWGBa8FhQWvBa4FhgWHBbAFhgWwBa8FlwWYBbIFlwWyBbEFmAWZBbMFmAWzBbIFmQWaBbQFmQW0BbMFmgWbBbUFmgW1BbQFmwWcBbYFmwW2BbUFnAWdBbcFnAW3BbYFnQWeBbgFnQW4BbcFngWfBbkFngW5BbgFnwWgBboFnwW6BbkFoAWhBbsFoAW7BboFoQWiBbwFoQW8BbsFogWjBb0FogW9BbwFpAWlBb8FpAW/Bb4FpQWmBcAFpQXABb8FpgWnBcEFpgXBBcAFpwWoBcIFpwXCBcEFqAWpBcMFqAXDBcIFqQWqBcQFqQXEBcMFqgWrBcUFqgXFBcQFqwWsBcYFqwXGBcUFrAWtBccFrAXHBcYFrQWuBcgFrQXIBccFrgWvBckFrgXJBcgFrwWwBcoFrwXKBckFsQWyBcwFsQXMBcsFsgWzBc0FsgXNBcwFswW0Bc4FswXOBc0FtAW1Bc8FtAXPBc4FtQW2BdAFtQXQBc8FtgW3BdEFtgXRBdAFtwW4BdIFtwXSBdEFuAW5BdMFuAXTBdIFuQW6BdQFuQXUBdMFugW7BdUFugXVBdQFuwW8BdYFuwXWBdUFvAW9BdcFvAXXBdYFvgW/BdkFvgXZBdgFvwXABdoFvwXaBdkFwAXBBdsFwAXbBdoFwQXCBdwFwQXcBdsFwgXDBd0FwgXdBdwFwwXEBd4FwwXeBd0FxAXFBd8FxAXfBd4FxQXGBeAFxQXgBd8FxgXHBeEFxgXhBeAFxwXIBeIFxwXiBeEFyAXJBeMFyAXjBeIFzAXNBeUFzAXlBeQFzQXOBeYFzQXmBeUFzgXPBecFzgXnBeYFzwXQBegFzwXoBecF0AXRBekF0AXpBegF0QXSBeoF0QXqBekF0gXTBesF0gXrBeoF0wXUBewF0wXsBesF1AXVBe0F1AXtBewF1QXWBe4F1QXuBe0F1gXXBe8F1gXvBe4F2AXZBfEF2AXxBfAF2QXaBfIF2QXyBfEF2gXbBfMF2gXzBfIF2wXcBfQF2wX0BfMF3AXdBfUF3AX1BfQF3QXeBfYF3QX2BfUF3gXfBfcF3gX3BfYF3wXgBfgF3wX4BfcF4AXhBfkF4AX5BfgF4QXiBfoF4QX6BfkF5QXmBfwF5QX8BfsF5gXnBf0F5gX9BfwF5wXoBf4F5wX+Bf0F6AXpBf8F6AX/Bf4F6QXqBQAG6QUABv8F6gXrBQEG6gUBBgAG6wXsBQIG6wUCBgEG7AXtBQMG7AUDBgIG7QXuBQQG7QUEBgMG7gXvBQUG7gUFBgQG8AXxBQcG8AUHBgYG8QXyBQgG8QUIBgcG8gXzBQkG8gUJBggG8wX0BQoG8wUKBgkG9AX1BQsG9AULBgoG9QX2BQwG9QUMBgsG9gX3BQ0G9gUNBgwG9wX4BQ4G9wUOBg0G+AX5BQ8G+AUPBg4G/AX9BREG/AURBhAG/QX+BRIG/QUSBhEG/gX/BRMG/gUTBhIG/wUABhQG/wUUBhMGAAYBBhUGAAYVBhQGAQYCBhYGAQYWBhUGAgYDBhcGAgYXBhYGAwYEBhgGAwYYBhcGBAYFBhkGBAYZBhgGBgYHBhsGBgYbBhoGBwYIBhwGBwYcBhsGCAYJBh0GCAYdBhwGCQYKBh4GCQYeBh0GCgYLBh8GCgYfBh4GCwYMBiAGCwYgBh8GDAYNBiEGDAYhBiAGDQYOBiIGDQYiBiEGDgYPBiMGDgYjBiIGEAYRBiUGEAYlBiQGEQYSBiYGEQYmBiUGEgYTBicGEgYnBiYGEwYUBigGEwYoBicGFAYVBikGFAYpBigGFQYWBioGFQYqBikGFgYXBisGFgYrBioGFwYYBiwGFwYsBisGGAYZBi0GGAYtBiwGGgYbBi8GGgYvBi4GGwYcBjAGGwYwBi8GHAYdBjEGHAYxBjAGHQYeBjIGHQYyBjEGHgYfBjMGHgYzBjIGHwYgBjQGHwY0BjMGIAYhBjUGIAY1BjQGIQYiBjYGIQY2BjUGJQYmBjgGJQY4BjcGJgYnBjkGJgY5BjgGJwYoBjoGJwY6BjkGKAYpBjsGKAY7BjoGKQYqBjwGKQY8BjsGKgYrBj0GKgY9BjwGKwYsBj4GKwY+Bj0GLAYtBj8GLAY/Bj4GLwYwBkEGLwZBBkAGMAYxBkIGMAZCBkEGMQYyBkMGMQZDBkIGMgYzBkQGMgZEBkMGMwY0BkUGMwZFBkQGNAY1BkYGNAZGBkUGOAY5BkgGOAZIBkcGOQY6BkkGOQZJBkgGOgY7BkoGOgZKBkkGOwY8BksGOwZLBkoGPAY9BkwGPAZMBksGPQY+Bk0GPQZNBkwGQQZCBk8GQQZPBk4GQgZDBlAGQgZQBk8GQwZEBlEGQwZRBlAGRAZFBlIGRAZSBlEGSAZJBlQGSAZUBlMGSQZKBlUGSQZVBlQGSgZLBlYGSgZWBlUGSwZMBlcGSwZXBlYGTwZQBlkGTwZZBlgGVQZWBlsGVQZbBloG"], ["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3B3v7QwiCiDv7YAeCSLv7QIbZCPv7ToXqiTv7ZgTlCXv7ewPTSTv7akLySLv7c8HINzK7w0I3trK7+0L6dnK7yQQ89rK780TTNzK728Xz93K7yIb4t/K75MesuLK72khmObK79givunK7yIlyOzK78gnCvDK72cqKfTK78gqFPjK74grDvzK770rAADK7/Yr8gPK77Ur5QfK72Ur2gvK79Iq7g/K71EqOBPK78gnPBbK7xclYhnK79EiWx3K73ghGyDK75AeOCLK7ygbiyPK71QXCiXK78sTQybK7zYQBSXK7+QLpCPK7wAIM9ul8UMIXtql8RcMZtml8VsQktql8QEU9tul8acXgt2l8V8bBOCl8XIe4uOl8Q4gQ+el8e4hDeql8Z4kV+2l8aImkvCl8f4oKfSl8ccq7Pel8WUs7ful8SQtAACl8ZQtEwSl8SEtDwil8UcszQul8aIqWw+l8csomhKl8YEm3BWl8XgkpBil8cwhDByl8fsf1R+l8U4eXiKl8UYbxCOl8XkXVyWl8fQT6ial8X0QviWl8R8MiiSl8TQIoNqA82QIC9qA8zEMH9mA83kQYtqA8xsU49uA87QXf92A82IbWOGA8y8djeSA80sfzfCA82IofPSA854pOPiA88UqGfyA80IrAACA86sr6QOA81UrygeA89AqhwuA86cpNQ+A82YoaRuA80EfjR6A8xUddyKA81kbDiSA86oXoyWA8x0UOieA858QgiaA818McCWA82cIDdpb9YUIb9lb9WMM2Nhb9ZcQHtpb9T8U0Ntb9cAXp95b9XYaWuJb9TkcI/xb9dAqAABb9UIr4ANb9e4qmh1b9S4caSFb9YMaTSRb9dMX8SVb9UcUjydb9cMQBidb9YkM3iVb9YAIetk296YI09g295YMctg298MQ2tk292MUftw2904XGOA291IZ9R8291wZeyM290kXFiY291sU6ic29+oQbSc296oMUiY295oI/tgR+cEIZtgR+bgMStgR+dMQjtoR+QMU9d0R+VgWX+AR+RkZtB8R+SkZ3CER+TkWSSUR+e0T5icR+egQ1CcR+csM1iYR+bgIqdjs+tQI8Njs+owM4dns+icQNdzs+iETgt7s+vsVUCHs+t0VoiPs+gsTTybs+jwQeCfs+q4MWifs+tUImtnH/FUMMNvH/JkPwtzH/NYSFCPH/L8S/iTH/K0PxSbH/HQM", "AAABAB8AAAAfAB4AAQACACAAAQAgAB8AAgADACEAAgAhACAAAwAEACIAAwAiACEABAAFACMABAAjACIABQAGACQABQAkACMABgAHACUABgAlACQABwAIACYABwAmACUACAAJACcACAAnACYACQAKACgACQAoACcACgALACkACgApACgACwAMACoACwAqACkADAANACsADAArACoADQAOACwADQAsACsADgAPAC0ADgAtACwADwAQAC4ADwAuAC0AEAARAC8AEAAvAC4AEQASADAAEQAwAC8AEgATADEAEgAxADAAEwAUADIAEwAyADEAFAAVADMAFAAzADIAFQAWADQAFQA0ADMAFgAXADUAFgA1ADQAFwAYADYAFwA2ADUAGAAZADcAGAA3ADYAGQAaADgAGQA4ADcAGgAbADkAGgA5ADgAGwAcADoAGwA6ADkAHQAeAD0AHQA9ADwAHgAfAD4AHgA+AD0AHwAgAD8AHwA/AD4AIAAhAEAAIABAAD8AIQAiAEEAIQBBAEAAIgAjAEIAIgBCAEEAIwAkAEMAIwBDAEIAJAAlAEQAJABEAEMAJQAmAEUAJQBFAEQAJgAnAEYAJgBGAEUAJwAoAEcAJwBHAEYAKAApAEgAKABIAEcAKQAqAEkAKQBJAEgAKgArAEoAKgBKAEkAKwAsAEsAKwBLAEoALAAtAEwALABMAEsALQAuAE0ALQBNAEwALgAvAE4ALgBOAE0ALwAwAE8ALwBPAE4AMAAxAFAAMABQAE8AMQAyAFEAMQBRAFAAMgAzAFIAMgBSAFEAMwA0AFMAMwBTAFIANAA1AFQANABUAFMANQA2AFUANQBVAFQANgA3AFYANgBWAFUANwA4AFcANwBXAFYAOAA5AFgAOABYAFcAOQA6AFkAOQBZAFgAOgA7AFoAOgBaAFkAPAA9AFwAPABcAFsAPQA+AF0APQBdAFwAPgA/AF4APgBeAF0APwBAAF8APwBfAF4AQABBAGAAQABgAF8AQQBCAGEAQQBhAGAAQgBDAGIAQgBiAGEAQwBEAGMAQwBjAGIARABFAGQARABkAGMARQBGAGUARQBlAGQARgBHAGYARgBmAGUARwBIAGcARwBnAGYASABJAGgASABoAGcASQBKAGkASQBpAGgASgBLAGoASgBqAGkASwBMAGsASwBrAGoATABNAGwATABsAGsATQBOAG0ATQBtAGwATgBPAG4ATgBuAG0ATwBQAG8ATwBvAG4AUABRAHAAUABwAG8AUQBSAHEAUQBxAHAAUgBTAHIAUgByAHEAUwBUAHMAUwBzAHIAVABVAHQAVAB0AHMAVQBWAHUAVQB1AHQAVgBXAHYAVgB2AHUAVwBYAHcAVwB3AHYAWABZAHgAWAB4AHcAWQBaAHkAWQB5AHgAWwBcAHsAWwB7AHoAXABdAHwAXAB8AHsAXQBeAH0AXQB9AHwAXgBfAH4AXgB+AH0AXwBgAH8AXwB/AH4AYABhAIAAYACAAH8AYQBiAIEAYQCBAIAAYgBjAIIAYgCCAIEAYwBkAIMAYwCDAIIAZABlAIQAZACEAIMAZQBmAIUAZQCFAIQAZgBnAIYAZgCGAIUAZwBoAIcAZwCHAIYAaABpAIgAaACIAIcAaQBqAIkAaQCJAIgAagBrAIoAagCKAIkAawBsAIsAawCLAIoAbABtAIwAbACMAIsAbQBuAI0AbQCNAIwAbgBvAI4AbgCOAI0AbwBwAI8AbwCPAI4AcABxAJAAcACQAI8AcQByAJEAcQCRAJAAcgBzAJIAcgCSAJEAcwB0AJMAcwCTAJIAdAB1AJQAdACUAJMAdQB2AJUAdQCVAJQAdgB3AJYAdgCWAJUAdwB4AJcAdwCXAJYAeAB5AJgAeACYAJcAegB7AJoAegCaAJkAewB8AJsAewCbAJoAfAB9AJwAfACcAJsAfQB+AJ0AfQCdAJwAfgB/AJ4AfgCeAJ0AfwCAAJ8AfwCfAJ4AgACBAKAAgACgAJ8AgQCCAKEAgQChAKAAggCDAKIAggCiAKEAgwCEAKMAgwCjAKIAhACFAKQAhACkAKMAhQCGAKUAhQClAKQAhgCHAKYAhgCmAKUAhwCIAKcAhwCnAKYAiACJAKgAiACoAKcAiQCKAKkAiQCpAKgAigCLAKoAigCqAKkAiwCMAKsAiwCrAKoAjACNAKwAjACsAKsAjQCOAK0AjQCtAKwAjgCPAK4AjgCuAK0AjwCQAK8AjwCvAK4AkACRALAAkACwAK8AkQCSALEAkQCxALAAkgCTALIAkgCyALEAkwCUALMAkwCzALIAlACVALQAlAC0ALMAlQCWALUAlQC1ALQAlgCXALYAlgC2ALUAlwCYALcAlwC3ALYAmQCaALkAmQC5ALgAmgCbALoAmgC6ALkAmwCcALsAmwC7ALoAnACdALwAnAC8ALsAnQCeAL0AnQC9ALwAngCfAL4AngC+AL0AnwCgAL8AnwC/AL4AoAChAMAAoADAAL8AoQCiAMEAoQDBAMAAogCjAMIAogDCAMEAowCkAMMAowDDAMIApAClAMQApADEAMMApQCmAMUApQDFAMQApgCnAMYApgDGAMUApwCoAMcApwDHAMYAqACpAMgAqADIAMcAqQCqAMkAqQDJAMgAqgCrAMoAqgDKAMkAqwCsAMsAqwDLAMoArACtAMwArADMAMsArQCuAM0ArQDNAMwArgCvAM4ArgDOAM0ArwCwAM8ArwDPAM4AsACxANAAsADQAM8AsQCyANEAsQDRANAAsgCzANIAsgDSANEAswC0ANMAswDTANIAtAC1ANQAtADUANMAtQC2ANUAtQDVANQAtgC3ANYAtgDWANUAuAC5ANgAuADYANcAuQC6ANkAuQDZANgAugC7ANoAugDaANkAuwC8ANsAuwDbANoAvAC9ANwAvADcANsAvQC+AN0AvQDdANwAvgC/AN4AvgDeAN0AvwDAAN8AvwDfAN4AwADBAOAAwADgAN8AwQDCAOEAwQDhAOAAwgDDAOIAwgDiAOEAwwDEAOMAwwDjAOIAxADFAOQAxADkAOMAxQDGAOUAxQDlAOQAxgDHAOYAxgDmAOUAxwDIAOcAxwDnAOYAyADJAOgAyADoAOcAyQDKAOkAyQDpAOgAygDLAOoAygDqAOkAywDMAOsAywDrAOoAzADNAOwAzADsAOsAzQDOAO0AzQDtAOwAzgDPAO4AzgDuAO0AzwDQAO8AzwDvAO4A0ADRAPAA0ADwAO8A0QDSAPEA0QDxAPAA0gDTAPIA0gDyAPEA0wDUAPMA0wDzAPIA1ADVAPQA1AD0APMA1QDWAPUA1QD1APQA1wDYAPcA1wD3APYA2ADZAPgA2AD4APcA2QDaAPkA2QD5APgA2gDbAPoA2gD6APkA2wDcAPsA2wD7APoA3ADdAPwA3AD8APsA3QDeAP0A3QD9APwA3gDfAP4A3gD+AP0A3wDgAP8A3wD/AP4A4ADhAAAB4AAAAf8A4QDiAAEB4QABAQAB4gDjAAIB4gACAQEB4wDkAAMB4wADAQIB5ADlAAQB5AAEAQMB5QDmAAUB5QAFAQQB5gDnAAYB5gAGAQUB5wDoAAcB5wAHAQYB6ADpAAgB6AAIAQcB6QDqAAkB6QAJAQgB6gDrAAoB6gAKAQkB6wDsAAsB6wALAQoB7ADtAAwB7AAMAQsB7QDuAA0B7QANAQwB7gDvAA4B7gAOAQ0B7wDwAA8B7wAPAQ4B8ADxABAB8AAQAQ8B8QDyABEB8QARARAB8gDzABIB8gASAREB8wD0ABMB8wATARIB9AD1ABQB9AAUARMB9gD3ABYB9gAWARUB9wD4ABcB9wAXARYB+AD5ABgB+AAYARcB+QD6ABkB+QAZARgB+gD7ABoB+gAaARkB+wD8ABsB+wAbARoB/AD9ABwB/AAcARsB/QD+AB0B/QAdARwB/gD/AB4B/gAeAR0B/wAAAR8B/wAfAR4BAAEBASABAAEgAR8BAQECASEBAQEhASABAgEDASIBAgEiASEBAwEEASMBAwEjASIBBAEFASQBBAEkASMBBQEGASUBBQElASQBBgEHASYBBgEmASUBBwEIAScBBwEnASYBCAEJASgBCAEoAScBCQEKASkBCQEpASgBCgELASoBCgEqASkBCwEMASsBCwErASoBDAENASwBDAEsASsBDQEOAS0BDQEtASwBDgEPAS4BDgEuAS0BDwEQAS8BDwEvAS4BEAERATABEAEwAS8BEQESATEBEQExATABEgETATIBEgEyATEBEwEUATMBEwEzATIBFQEWATUBFQE1ATQBFgEXATYBFgE2ATUBFwEYATcBFwE3ATYBGAEZATgBGAE4ATcBGQEaATkBGQE5ATgBGgEbAToBGgE6ATkBGwEcATsBGwE7AToBHAEdATwBHAE8ATsBHQEeAT0BHQE9ATwBHgEfAT4BHgE+AT0BHwEgAT8BHwE/AT4BIAEhAUABIAFAAT8BIQEiAUEBIQFBAUABIgEjAUIBIgFCAUEBIwEkAUMBIwFDAUIBJAElAUQBJAFEAUMBJQEmAUUBJQFFAUQBJgEnAUYBJgFGAUUBJwEoAUcBJwFHAUYBKAEpAUgBKAFIAUcBKQEqAUkBKQFJAUgBKgErAUoBKgFKAUkBKwEsAUsBKwFLAUoBLAEtAUwBLAFMAUsBLQEuAU0BLQFNAUwBLgEvAU4BLgFOAU0BLwEwAU8BLwFPAU4BMAExAVABMAFQAU8BMQEyAVEBMQFRAVABMgEzAVIBMgFSAVEBNAE1AVQBNAFUAVMBNQE2AVUBNQFVAVQBNgE3AVYBNgFWAVUBNwE4AVcBNwFXAVYBOAE5AVgBOAFYAVcBOQE6AVkBOQFZAVgBOgE7AVoBOgFaAVkBOwE8AVsBOwFbAVoBPAE9AVwBPAFcAVsBPQE+AV0BPQFdAVwBPgE/AV4BPgFeAV0BPwFAAV8BPwFfAV4BQAFBAWABQAFgAV8BQQFCAWEBQQFhAWABQgFDAWIBQgFiAWEBQwFEAWMBQwFjAWIBRAFFAWQBRAFkAWMBRQFGAWUBRQFlAWQBRgFHAWYBRgFmAWUBRwFIAWcBRwFnAWYBSAFJAWgBSAFoAWcBSQFKAWkBSQFpAWgBSgFLAWoBSgFqAWkBSwFMAWsBSwFrAWoBTAFNAWwBTAFsAWsBTQFOAW0BTQFtAWwBTgFPAW4BTgFuAW0BTwFQAW8BTwFvAW4BUAFRAXABUAFwAW8BUQFSAXEBUQFxAXABUwFUAXMBUwFzAXIBVAFVAXQBVAF0AXMBVQFWAXUBVQF1AXQBVgFXAXYBVgF2AXUBVwFYAXcBVwF3AXYBWAFZAXgBWAF4AXcBWQFaAXkBWQF5AXgBXgFfAXsBXgF7AXoBXwFgAXwBXwF8AXsBYAFhAX0BYAF9AXwBYQFiAX4BYQF+AX0BYgFjAX8BYgF/AX4BYwFkAYABYwGAAX8BZAFlAYEBZAGBAYABZQFmAYIBZQGCAYEBagFrAYQBagGEAYMBawFsAYUBawGFAYQBbAFtAYYBbAGGAYUBbQFuAYcBbQGHAYYBbgFvAYgBbgGIAYcBbwFwAYkBbwGJAYgBcAFxAYoBcAGKAYkBcgFzAYwBcgGMAYsBcwF0AY0BcwGNAYwBdAF1AY4BdAGOAY0BdQF2AY8BdQGPAY4BdgF3AZABdgGQAY8BdwF4AZEBdwGRAZABfQF+AZMBfQGTAZIBfgF/AZQBfgGUAZMBhAGFAZYBhAGWAZUBhQGGAZcBhQGXAZYBhgGHAZgBhgGYAZcBhwGIAZkBhwGZAZgBiAGJAZoBiAGaAZkBiQGKAZsBiQGbAZoBiwGMAZ0BiwGdAZwBjAGNAZ4BjAGeAZ0BjQGOAZ8BjQGfAZ4BjgGPAaABjgGgAZ8BjwGQAaEBjwGhAaABlgGXAaMBlgGjAaIBlwGYAaQBlwGkAaMBmAGZAaUBmAGlAaQBmQGaAaYBmQGmAaUBmgGbAacBmgGnAaYBnAGdAakBnAGpAagBnQGeAaoBnQGqAakBngGfAasBngGrAaoBnwGgAawBnwGsAasBoAGhAa0BoAGtAawBogGjAa8BogGvAa4BowGkAbABowGwAa8BpAGlAbEBpAGxAbABpQGmAbIBpQGyAbEBpgGnAbMBpgGzAbIBqAGpAbUBqAG1AbQBqQGqAbYBqQG2AbUBqgGrAbcBqgG3AbYBqwGsAbgBqwG4AbcBrwGwAboBrwG6AbkBsAGxAbsBsAG7AboBsQGyAbwBsQG8AbsBsgGzAb0BsgG9AbwBtQG2Ab8BtQG/Ab4BtgG3AcABtgHAAb8BugG7AcIBugHCAcEBuwG8AcMBuwHDAcIB"]], "stache": [["uOuq7B8lvOyq7LklwO2q7FMmxe6q7O8my++q7I0n0/Cq7C4o8/Gq7JUoGPOq7OsoPfSq7EAp0Quq7HEp9Ayq7BEpFw6q7LIoOA+q7EsoTxCq7M4nVhGq7CsnWhKq7IomXhOq7OolYBSq7Esls+ss7Sklt+ws7cMlu+0s7V0mwO4s7fkmx+8s7Zgnz/As7Tko7/Es7aEoFPMs7fcoOfQs7U0pXvUs7aUpgPYs7Qoqpfcs7XAqy/gs7dYqAPos7e8qM/ss7QkrZvws7SIrmf0s7TorzP4s7VErAAAs7WgrNQEs7W4raQIs7U8rmwMs7S8rzgQs7RArAAYs7eoqMQcs7b4qYggs7ZEqiwks7TwqsAos7dsp1Ass7Xsp9wws7RspGg4s7booOQ8s7U8oUBAs7c8nVxEs7S0nWxIs7YwmXhMs7ewlYBQs7U0lruuu7TIlsuyu7cwltu2u7Wcmu+6u7QQnwu+u7aQny/Cu7UQo6vGu7a0oEPOu7QMpNvSu7VkpWfWu7bcpfPau7Rwqofeu7YIqyPiu7ekq/fmu7QIrMfuu7RwrZPyu7TUrmP2u7Uwry/6u7WMrAACu7XorNQGu7YAragKu7WArnQOu7UEr0ASu7SIrAQau7fUqMweu7ckqZAiu7ZwqjQmu7UYqswqu7eUp1wuu7YQp+gyu7SQpGw6u7b4oOg+u7VIoURCu7dEnVxGu7S4nXBKu7Y0mXxOu7e0lYRSu7U4lqesw7jwlreww7tYlpO0w7o0mrO4w7icnt+8w7r0nxPAw7lgo5fEw7r0oDPMw7hApMvQw7mUpVfUw7skpePYw7i4qnfcw7pUqxfgw7vwq+vkw7hYrL/sw7i8rY/ww7kcrl/0w7l4ry/4w7nUrAAAw7owrNgEw7pIrawIw7nIrngMw7lMr0QQw7i4rAwYw7gArNAcw7tQqZggw7qcqjwkw7lAqtQow7u8p2Qsw7o4p/Qww7i4pHg4w7sQoPg8w7l0oVxAw7uEnYxEw7kgnahIw7qsmYBMw7u8lYhQw7lAlo+uy7kUlqOyy7uAlrO2y7nwmm+6y7k4ng++y7j0omPCy7swowPGy7iYp7/Ky7m4pGfSy7rwpQfWy7hcqaPay7nMqkfey7tIqu/iy7jQr8/my7korKfuy7l8rX/yy7nMrlP2y7ogryv6y7p4rAACy7rUrNwGy7rsrbQKy7pwrogOy7n4r1gSy7lUrCQay7iwrPQey7gQrcQiy7t0qnQmy7owqxwqy7jQq8Auy7t4pGA2y7oMpPw6y7iUpZw+y7skoiBCy7lgocBGy7mUnXRKy7pAmYROy7vAlYxSy7lElo+w07+olp+0074cmre407yUnl+807wwoX/A072Epf/E07+IptfI07yYq5fM073UqE/U078sqQfY07yMrb/c0734rn/g079sr3Pk07+4rF/s07/8rUvw07xAsjP007yMsxf407zgsAAA0704sOwE071QsdQI07zcsrwM07xYs5wQ07+4rHwY078grVwc076QrkQg074Erwwk07zQr8wo07+AqIgw0744qTw007zIqfQ4079gpnQ8071YpcBA07x0oWRE07zMnXhI075ImYRM07/Ilou2275EmqO627zAnsO+279Anm/C278QogvG279opd/K27+kqp/O2704r2/S276UrD/a27/4rRPe271osevi277csvfm278os//q279osQPy27+ssf/227/4sv/627xItAAC27ygtQQG27y4tggK27xEtwAO27+os/gS278IsPAa275wsewe273gsuwi271Ys8wm27wcsKAu277IrXAy271grig227+wqdw6278cpXg+277EoUxC279cnWhG27zUnXxK275Mmo+448Dsnq+848NsntfA48H4oufE48DwpsPI48DUqqvM48EQrtvQ48Dgs4/U48MQsHPc48CQtWPg48IUtoPk48Jwt5/o48K4tLvw48MAtdP048NQtuf448OktAAA48AAuRwE48AUujQI48OMt0gM48LgtFQU48I8tWQY48GYtnQc48D8t4gg48BktHQo48MQsSws48DwsVQw48EArTQ048CkqPg448CEpQQ848GMoVBA48NknWxE48DYnp++68OYnsfC68Igo0fG68PYo3/K68KAp3fO68I8q4fS68I0r8/W68HwsFfe68EktRvi68PAtjfm68CAu2Pq68DcuIvy68E0ubP268GQutf668HsuAAC68JIuSwG68JYulQK68Gwu3QO68D4uJAW68BEuaga68OQtrQe68KMt5wi68DYtCwq68HMsHAu68IMrHQy68HwqGQ268IYpIg668NIoQg+68GUoVRC68Nsnou888fEnrfA88ZMozPE88QUp8PI88WopBfQ88QQqD/U88dsqHPY88cYrNPc88aosWvg88XYtl/k88d4t2vo88SYuIfw88Vkuav088X0utf488ZouAAA88bMuTAE88bMulgI88X8u3QM88UMuIQU88fktYAY88ZstmAc88SMtxwg88ZAs4Ak88bUr6wo88cIq8gs88eMpAw088UEpIw488dUoQw888WkoVRA88dwnqfC+8Z8oxvG+8RYp6/K+8XgpEvS+8dUpMvW+8U8qSPa+8QMrYPe+8c0rgPi+8ZQstPm+8Q0t7vq+8XEtLvy+8cAtcf2+8f4tuP6+8S0uAAC+8U4uSQG+8U0ukAK+8RQu0wO+8cotEQW+8WctSAa+8fEseAe+8WgsoQi+8dErtwm+8f8qyQq+8Tsq4wu+8bEpBA2+8UQpJA6+8dgoRA++8WwozfFA8gMp8/JA8mApGfRA8r4pQPVA8hsqZvZA8oAqhfdA8hIrpfhA8rgr1PlA8iUsCPtA8ogsQfxA8t4sff1A8iMtvv5A8lctAABA8nstQwFA8nsthAJA8jstwANA8uss+ARA8ossKwZA8h0sWAdA8qcrgwhA8jYroAlA8pcqwgpA8iIq5AtA8rUpBQ1A8kgpJg5A8tso+vLC8kkpIPTC8qYpRvXC8gMqbfbC8mEqlffC8r4qvvjC8iQr7/nC8mcrIPvC8rMrVPzC8vsriv3C8jssxP7C8m0sAADC8pQsPQHC8pMsdwLC8lYsrgPC8gws4QTC8rkrEQbC8mMrPwfC8hYrcgjC8uEqmQnC8nwqvwrC8hcq5AvC8rQpBg3C8kspTPVE8+wpcvZE80kqmvdE86MqxfhE8/sq+vlE8xYrLvtE8zQrYfxE810rlP1E84kryf5E87ErAABE89orOAFE89srbgJE86groQNE83Er0wRE8z0rBgZE8xQrOQdE8/AqbAhE88UqkwlE82AquApE8/spePbG8zEqoPfG84gqyvjG898q/vnG8/oqMvvG8xQrZfzG8y4rmP3G80kry/7G82crAADG840rNgHG85AragLG82srnQPG80Ur0ATG8yArAgbG8/sqNQfG89QqZwjG86gqjQnG80MqzvhI9MQqAvpI9N4qNftI9PgqZ/xI9BIrmf1I9CwrzP5I9FArAABI9HUrNQFI9HcraQJI9FErmwNI9CwrzQRI9Acr/wVI9OIqMAdI9Lkq", "AAABABMAAAATABIAAQACABQAAQAUABMAAgADABUAAgAVABQAAwAEABYAAwAWABUABAAFABcABAAXABYABQAGABgABQAYABcABgAHABkABgAZABgABwAIABoABwAaABkACQAKAC8ACQAvAC4ACgALADAACgAwAC8ACwAMADEACwAxADAADAANADIADAAyADEADQAOADMADQAzADIADgAPADQADgA0ADMADwAQADUADwA1ADQAEAARADYAEAA2ADUAEgATADgAEgA4ADcAEwAUADkAEwA5ADgAFAAVADoAFAA6ADkAFQAWADsAFQA7ADoAFgAXADwAFgA8ADsAFwAYAD0AFwA9ADwAGAAZAD4AGAA+AD0AGQAaAD8AGQA/AD4AGgAbAEAAGgBAAD8AGwAcAEEAGwBBAEAAHAAdAEIAHABCAEEAHQAeAEMAHQBDAEIAHgAfAEQAHgBEAEMAHwAgAEUAHwBFAEQAIAAhAEYAIABGAEUAIQAiAEcAIQBHAEYAIgAjAEgAIgBIAEcAIwAkAEkAIwBJAEgAJAAlAEoAJABKAEkAJQAmAEsAJQBLAEoAJgAnAEwAJgBMAEsAJwAoAE0AJwBNAEwAKAApAE4AKABOAE0AKQAqAE8AKQBPAE4AKgArAFAAKgBQAE8AKwAsAFEAKwBRAFAALAAtAFIALABSAFEALQAuAFMALQBTAFIALgAvAFQALgBUAFMALwAwAFUALwBVAFQAMAAxAFYAMABWAFUAMQAyAFcAMQBXAFYAMgAzAFgAMgBYAFcAMwA0AFkAMwBZAFgANAA1AFoANABaAFkANQA2AFsANQBbAFoANwA4AF0ANwBdAFwAOAA5AF4AOABeAF0AOQA6AF8AOQBfAF4AOgA7AGAAOgBgAF8AOwA8AGEAOwBhAGAAPAA9AGIAPABiAGEAPQA+AGMAPQBjAGIAPgA/AGQAPgBkAGMAPwBAAGUAPwBlAGQAQABBAGYAQABmAGUAQQBCAGcAQQBnAGYAQgBDAGgAQgBoAGcAQwBEAGkAQwBpAGgARABFAGoARABqAGkARQBGAGsARQBrAGoARgBHAGwARgBsAGsARwBIAG0ARwBtAGwASABJAG4ASABuAG0ASQBKAG8ASQBvAG4ASgBLAHAASgBwAG8ASwBMAHEASwBxAHAATABNAHIATAByAHEATQBOAHMATQBzAHIATgBPAHQATgB0AHMATwBQAHUATwB1AHQAUABRAHYAUAB2AHUAUQBSAHcAUQB3AHYAUgBTAHgAUgB4AHcAUwBUAHkAUwB5AHgAVABVAHoAVAB6AHkAVQBWAHsAVQB7AHoAVgBXAHwAVgB8AHsAVwBYAH0AVwB9AHwAWABZAH4AWAB+AH0AWQBaAH8AWQB/AH4AWgBbAIAAWgCAAH8AXABdAIIAXACCAIEAXQBeAIMAXQCDAIIAXgBfAIQAXgCEAIMAXwBgAIUAXwCFAIQAYABhAIYAYACGAIUAYQBiAIcAYQCHAIYAYgBjAIgAYgCIAIcAYwBkAIkAYwCJAIgAZABlAIoAZACKAIkAZQBmAIsAZQCLAIoAZgBnAIwAZgCMAIsAZwBoAI0AZwCNAIwAaABpAI4AaACOAI0AaQBqAI8AaQCPAI4AagBrAJAAagCQAI8AawBsAJEAawCRAJAAbABtAJIAbACSAJEAbQBuAJMAbQCTAJIAbgBvAJQAbgCUAJMAbwBwAJUAbwCVAJQAcABxAJYAcACWAJUAcQByAJcAcQCXAJYAcgBzAJgAcgCYAJcAcwB0AJkAcwCZAJgAdAB1AJoAdACaAJkAdQB2AJsAdQCbAJoAdgB3AJwAdgCcAJsAdwB4AJ0AdwCdAJwAeAB5AJ4AeACeAJ0AeQB6AJ8AeQCfAJ4AegB7AKAAegCgAJ8AewB8AKEAewChAKAAfAB9AKIAfACiAKEAfQB+AKMAfQCjAKIAfgB/AKQAfgCkAKMAfwCAAKUAfwClAKQAggCDAKcAggCnAKYAgwCEAKgAgwCoAKcAhACFAKkAhACpAKgAhQCGAKoAhQCqAKkAhgCHAKsAhgCrAKoAhwCIAKwAhwCsAKsAiACJAK0AiACtAKwAiQCKAK4AiQCuAK0AigCLAK8AigCvAK4AiwCMALAAiwCwAK8AjACNALEAjACxALAAjQCOALIAjQCyALEAjgCPALMAjgCzALIAjwCQALQAjwC0ALMAkACRALUAkAC1ALQAkQCSALYAkQC2ALUAkgCTALcAkgC3ALYAkwCUALgAkwC4ALcAlACVALkAlAC5ALgAlQCWALoAlQC6ALkAlgCXALsAlgC7ALoAlwCYALwAlwC8ALsAmACZAL0AmAC9ALwAmQCaAL4AmQC+AL0AmgCbAL8AmgC/AL4AmwCcAMAAmwDAAL8AnACdAMEAnADBAMAAnQCeAMIAnQDCAMEAngCfAMMAngDDAMIAnwCgAMQAnwDEAMMAoAChAMUAoADFAMQAoQCiAMYAoQDGAMUAogCjAMcAogDHAMYAowCkAMgAowDIAMcApwCoAMoApwDKAMkAqACpAMsAqADLAMoAqQCqAMwAqQDMAMsAqgCrAM0AqgDNAMwAqwCsAM4AqwDOAM0ArACtAM8ArADPAM4ArQCuANAArQDQAM8ArgCvANEArgDRANAArwCwANIArwDSANEAsACxANMAsADTANIAsQCyANQAsQDUANMAsgCzANUAsgDVANQAswC0ANYAswDWANUAtAC1ANcAtADXANYAtQC2ANgAtQDYANcAtgC3ANkAtgDZANgAtwC4ANoAtwDaANkAuAC5ANsAuADbANoAuQC6ANwAuQDcANsAugC7AN0AugDdANwAuwC8AN4AuwDeAN0AvAC9AN8AvADfAN4AvQC+AOAAvQDgAN8AvgC/AOEAvgDhAOAAvwDAAOIAvwDiAOEAwADBAOMAwADjAOIAwQDCAOQAwQDkAOMAwgDDAOUAwgDlAOQAwwDEAOYAwwDmAOUAxADFAOcAxADnAOYAxQDGAOgAxQDoAOcAxgDHAOkAxgDpAOgAygDLAOsAygDrAOoAywDMAOwAywDsAOsAzADNAO0AzADtAOwAzQDOAO4AzQDuAO0AzgDPAO8AzgDvAO4AzwDQAPAAzwDwAO8A0ADRAPEA0ADxAPAA0QDSAPIA0QDyAPEA0gDTAPMA0gDzAPIA0wDUAPQA0wD0APMA1ADVAPUA1AD1APQA1QDWAPYA1QD2APUA1gDXAPcA1gD3APYA1wDYAPgA1wD4APcA2ADZAPkA2AD5APgA2QDaAPoA2QD6APkA2gDbAPsA2gD7APoA2wDcAPwA2wD8APsA3ADdAP0A3AD9APwA3QDeAP4A3QD+AP0A3gDfAP8A3gD/AP4A3wDgAAAB3wAAAf8A4ADhAAEB4AABAQAB4QDiAAIB4QACAQEB4gDjAAMB4gADAQIB4wDkAAQB4wAEAQMB5ADlAAUB5AAFAQQB5QDmAAYB5QAGAQUB5gDnAAcB5gAHAQYB5wDoAAgB5wAIAQcB6wDsAAoB6wAKAQkB7ADtAAsB7AALAQoB7QDuAAwB7QAMAQsB7gDvAA0B7gANAQwB7wDwAA4B7wAOAQ0B8ADxAA8B8AAPAQ4B8QDyABAB8QAQAQ8B8gDzABEB8gARARAB8wD0ABIB8wASAREB9AD1ABMB9AATARIB9QD2ABQB9QAUARMB9gD3ABUB9gAVARQB9wD4ABYB9wAWARUB+AD5ABcB+AAXARYB+QD6ABgB+QAYARcB+gD7ABkB+gAZARgB+wD8ABoB+wAaARkB/AD9ABsB/AAbARoB/QD+ABwB/QAcARsB/gD/AB0B/gAdARwB/wAAAR4B/wAeAR0BAAEBAR8BAAEfAR4BAQECASABAQEgAR8BAgEDASEBAgEhASABAwEEASIBAwEiASEBBAEFASMBBAEjASIBBQEGASQBBQEkASMBBgEHASUBBgElASQBCQEKAScBCQEnASYBCgELASgBCgEoAScBCwEMASkBCwEpASgBDAENASoBDAEqASkBDQEOASsBDQErASoBDgEPASwBDgEsASsBDwEQAS0BDwEtASwBEAERAS4BEAEuAS0BEQESAS8BEQEvAS4BEgETATABEgEwAS8BEwEUATEBEwExATABFAEVATIBFAEyATEBFQEWATMBFQEzATIBFgEXATQBFgE0ATMBFwEYATUBFwE1ATQBGAEZATYBGAE2ATUBGQEaATcBGQE3ATYBGgEbATgBGgE4ATcBGwEcATkBGwE5ATgBHAEdAToBHAE6ATkBHQEeATsBHQE7AToBHgEfATwBHgE8ATsBHwEgAT0BHwE9ATwBIAEhAT4BIAE+AT0BIQEiAT8BIQE/AT4BIgEjAUABIgFAAT8BIwEkAUEBIwFBAUABJAElAUIBJAFCAUEBJwEoAUQBJwFEAUMBKAEpAUUBKAFFAUQBKQEqAUYBKQFGAUUBKgErAUcBKgFHAUYBKwEsAUgBKwFIAUcBLAEtAUkBLAFJAUgBLQEuAUoBLQFKAUkBLgEvAUsBLgFLAUoBLwEwAUwBLwFMAUsBMAExAU0BMAFNAUwBMQEyAU4BMQFOAU0BMgEzAU8BMgFPAU4BMwE0AVABMwFQAU8BNAE1AVEBNAFRAVABNQE2AVIBNQFSAVEBNgE3AVMBNgFTAVIBNwE4AVQBNwFUAVMBOAE5AVUBOAFVAVQBOQE6AVYBOQFWAVUBOgE7AVcBOgFXAVYBOwE8AVgBOwFYAVcBPAE9AVkBPAFZAVgBPQE+AVoBPQFaAVkBPgE/AVsBPgFbAVoBPwFAAVwBPwFcAVsBQAFBAV0BQAFdAVwBRAFFAV8BRAFfAV4BRQFGAWABRQFgAV8BRgFHAWEBRgFhAWABRwFIAWIBRwFiAWEBSAFJAWMBSAFjAWIBSQFKAWQBSQFkAWMBSgFLAWUBSgFlAWQBSwFMAWYBSwFmAWUBTAFNAWcBTAFnAWYBTQFOAWgBTQFoAWcBTgFPAWkBTgFpAWgBTwFQAWoBTwFqAWkBUAFRAWsBUAFrAWoBUQFSAWwBUQFsAWsBUgFTAW0BUgFtAWwBUwFUAW4BUwFuAW0BVAFVAW8BVAFvAW4BVQFWAXABVQFwAW8BVgFXAXEBVgFxAXABVwFYAXIBVwFyAXEBWAFZAXMBWAFzAXIBWQFaAXQBWQF0AXMBWgFbAXUBWgF1AXQBWwFcAXYBWwF2AXUBXwFgAXgBXwF4AXcBYAFhAXkBYAF5AXgBYQFiAXoBYQF6AXkBYgFjAXsBYgF7AXoBYwFkAXwBYwF8AXsBZAFlAX0BZAF9AXwBZQFmAX4BZQF+AX0BZgFnAX8BZgF/AX4BZwFoAYABZwGAAX8BaAFpAYEBaAGBAYABaQFqAYIBaQGCAYEBagFrAYMBagGDAYIBawFsAYQBawGEAYMBbAFtAYUBbAGFAYQBbQFuAYYBbQGGAYUBbgFvAYcBbgGHAYYBbwFwAYgBbwGIAYcBcAFxAYkBcAGJAYgBcQFyAYoBcQGKAYkBcgFzAYsBcgGLAYoBcwF0AYwBcwGMAYsBdAF1AY0BdAGNAYwBeQF6AY8BeQGPAY4BegF7AZABegGQAY8BewF8AZEBewGRAZABfAF9AZIBfAGSAZEBfQF+AZMBfQGTAZIBfgF/AZQBfgGUAZMBfwGAAZUBfwGVAZQBgAGBAZYBgAGWAZUBgQGCAZcBgQGXAZYBggGDAZgBggGYAZcBgwGEAZkBgwGZAZgBhAGFAZoBhAGaAZkBhQGGAZsBhQGbAZoBhgGHAZwBhgGcAZsBhwGIAZ0BhwGdAZwBiAGJAZ4BiAGeAZ0BiQGKAZ8BiQGfAZ4BigGLAaABigGgAZ8BjwGQAaIBjwGiAaEBkAGRAaMBkAGjAaIBkQGSAaQBkQGkAaMBkgGTAaUBkgGlAaQBkwGUAaYBkwGmAaUBlAGVAacBlAGnAaYBlQGWAagBlQGoAacBlgGXAakBlgGpAagBlwGYAaoBlwGqAakBmAGZAasBmAGrAaoBmQGaAawBmQGsAasBmgGbAa0BmgGtAawBmwGcAa4BmwGuAa0BnAGdAa8BnAGvAa4BnQGeAbABnQGwAa8BngGfAbEBngGxAbABowGkAbMBowGzAbIBpAGlAbQBpAG0AbMBpQGmAbUBpQG1AbQBpgGnAbYBpgG2AbUBpwGoAbcBpwG3AbYBqAGpAbgBqAG4AbcBqQGqAbkBqQG5AbgBqgGrAboBqgG6AbkBqwGsAbsBqwG7AboBrAGtAbwBrAG8AbsBrQGuAb0BrQG9AbwBrgGvAb4BrgG+Ab0B"], ["uOuq7B8lBu2q7OUlVe6q7Kwmpu+q7Hcn+fCq7EUocPKq7Loo6fOq7CgpJAyq7FYpmg2q7NsoDw+q7FsodRCq7LYnxhGq7OYmFBOq7BgmYBSq7EslsutM7SslAO1M7fElT+5M7bkmoO9M7YQn9PBM7VMoa/JM7cko5fNM7TcpXfVM7akp0/ZM7SwqTPhM7a8q0/lM7fAqXvtM7REr6fxM7TIrdP5M7U8rAABM7WwrjQFM7WorGANM7UErowRM7RkrLAZM7ecqtAdM7a0qOAlM7VsqsQpM7d4pKAxM7WIpng1M7eYoEA9M7V8odhBM7bgnxxFM7egmFRNM7RomYRRM7U0lq+vv7Tcl+Ozv7QAmSO7v7ccmmu/v7ZIn7/Dv7WEoZvLv7dgo4PPv7UYpV/Xv7cApzvbv7UIqSPjv7cYqz/nv7QgrXPvv7Skr5/zv7Ugrc/7v7WUrAADv7YMrjgHv7YArGgPv7VcrpQTv7S4rLgbv7fUqtgfv7bsqOgnv7WcqtArv7eopKwzv7W4poQ3v7e0oEg/v7WModxDv7bonyBHv7esmFxPv7R8mYhTv7U8lpeuR7kMl8+yR7gomN+6R7u0mbO+R7gAozfCR7rsoTvKR7iEpz/OR7oEpSfWR7vcpw/aR7nEqQPiR7u8qyvmR7i4rWPuR7kwr5fyR7mcrcv6R7oMrAACR7qArjwGR7p0rHAOR7nUrqASR7kYrMgaR7hArvAeR7tsqQgmR7osqvwqR7hYqPAyR7qUptQ2R7iwpLw+R7rIonxCR7h0o1BGR7gUnFxOR7h4mYxSR7lEl7ew07xYmPe407+Emee807+InfPA075UpBPI07/8pjvM0710qE/U078sql/Y07z0rHfg077Mrr/k07+srRPs07wIs2Pw07xgsbP407zIsAAA0704slQE070wsKQM07yYsugQ07/QrSwY078Mr3gc075UrbAk070wr8wo07+AqeAw073Mq/A007/4pfQ8074MpjhA07/InyRE07+4mGBM07x8mNu7W7+8mie/W77wnxfDW79Ao+fHW7yEqQPPW72krzfTW79orXPbW704s6/fW78Ysh/nW7wAtJ/vW7xUtxfzW7ystYv7W70UtAADW72EtnwHW714tPAPW7zIt1wTW7/4scgbW780sDgjW758spQnW71MsNQvW7+UrwgzW720rAw7W7xYqMA/W77QoeRDW78AnyhHW7/Amg+958Mon2vB58JooO/J58FspfPN58J0qyvR58OgrNfZ58P8sw/d58KctZfl58OktDft58AIus/x58B0uWf558DkuAAB58FYuqAF58FEuTQN58Bsu7wR58OMtkgZ58K0tNQh58HctyQl58PksNQt58OQrgAx58I8qvg158EQpGA958HMoehB58MInfe8c8dgn1PAc8agoS/Ic8SspsvMc8eQpBPUc8QUrYfYc8Tgs0/cc8UwtZPkc8fEtB/sc8UAurfwc8XEuVv4c8ZIuAAAc8bAuqwEc8aYuUgMc8Wcu9QQc8RkukgYc8awtIwgc8RMtnAkc8Scs9woc8e8qRQwc8cUpqA0c8QIpGg8c8XcoexAc8cQnz/C+8bYoQ/K+8UEpvvO+8bspMvW+8U8ql/a+8TwrA/i+8UEsh/m+8f4sG/u+8X0tuPy+8d0tWv6+8SEuAAC+8U4upwG+8T4uSQO+8ewt5AS+8XYtdAa+8d4s+Ae+8SgsaQm+8TwryQq+8TsqNgy+8ZIpqQ2+8QYpGw++8XsoTfJh8iUpx/Nh8p0pQfVh8hUqvPZh8pIqMPhh8kYrsPlh8uErO/th8lsszPxh8sIsZP5h8g4tAABh8kEtnQFh8jAtNQNh8tUsxgRh8mAsTgZh8tgr0Qdh8kwrSwlh8rIqwgph8iMqNwxh8pYpqg1h8gspz/MD84ApSfUD8/gpxPYD83AqQvgD8+Mqy/kD8ycrVPsD820r3/wD87grbv4D8/krAAAD8y4slAED8x4sIgMD888rrQQD83YrNAYD8yIrvwcD8+wqQgkD84sqvAoD8wkqNAwD84kpy/al81AqSfil88Eq0fml8/0qXful8x8r6Pyl80Erc/6l82MrAACl85QrjgGl84wrGgOl81wrpQSl8ywrLwal8/wquQel88kqOgml82cqT/hI9J4q1vlI9NoqYftI9Pwq6vxI9B0rdP5I9EUrAABI9HUrjQFI9GwrGANI9DwroQRI9AwrKgZI9N0qswdI9Kcq", "AAABAA8AAAAPAA4AAQACABAAAQAQAA8AAgADABEAAgARABAAAwAEABIAAwASABEABAAFABMABAATABIABQAGABQABQAUABMABwAIACUABwAlACQACAAJACYACAAmACUACQAKACcACQAnACYACgALACgACgAoACcACwAMACkACwApACgADAANACoADAAqACkADgAPACwADgAsACsADwAQAC0ADwAtACwAEAARAC4AEAAuAC0AEQASAC8AEQAvAC4AEgATADAAEgAwAC8AEwAUADEAEwAxADAAFAAVADIAFAAyADEAFQAWADMAFQAzADIAFgAXADQAFgA0ADMAFwAYADUAFwA1ADQAGAAZADYAGAA2ADUAGQAaADcAGQA3ADYAGgAbADgAGgA4ADcAGwAcADkAGwA5ADgAHAAdADoAHAA6ADkAHQAeADsAHQA7ADoAHgAfADwAHgA8ADsAHwAgAD0AHwA9ADwAIAAhAD4AIAA+AD0AIQAiAD8AIQA/AD4AIgAjAEAAIgBAAD8AIwAkAEEAIwBBAEAAJAAlAEIAJABCAEEAJQAmAEMAJQBDAEIAJgAnAEQAJgBEAEMAJwAoAEUAJwBFAEQAKAApAEYAKABGAEUAKQAqAEcAKQBHAEYAKwAsAEkAKwBJAEgALAAtAEoALABKAEkALQAuAEsALQBLAEoALgAvAEwALgBMAEsALwAwAE0ALwBNAEwAMAAxAE4AMABOAE0AMQAyAE8AMQBPAE4AMgAzAFAAMgBQAE8AMwA0AFEAMwBRAFAANAA1AFIANABSAFEANQA2AFMANQBTAFIANgA3AFQANgBUAFMANwA4AFUANwBVAFQAOAA5AFYAOABWAFUAOQA6AFcAOQBXAFYAOgA7AFgAOgBYAFcAOwA8AFkAOwBZAFgAPAA9AFoAPABaAFkAPQA+AFsAPQBbAFoAPgA/AFwAPgBcAFsAPwBAAF0APwBdAFwAQABBAF4AQABeAF0AQQBCAF8AQQBfAF4AQgBDAGAAQgBgAF8AQwBEAGEAQwBhAGAARABFAGIARABiAGEARQBGAGMARQBjAGIARgBHAGQARgBkAGMASQBKAGYASQBmAGUASgBLAGcASgBnAGYASwBMAGgASwBoAGcATABNAGkATABpAGgATQBOAGoATQBqAGkATgBPAGsATgBrAGoATwBQAGwATwBsAGsAUABRAG0AUABtAGwAUQBSAG4AUQBuAG0AUgBTAG8AUgBvAG4AUwBUAHAAUwBwAG8AVABVAHEAVABxAHAAVQBWAHIAVQByAHEAVgBXAHMAVgBzAHIAVwBYAHQAVwB0AHMAWABZAHUAWAB1AHQAWQBaAHYAWQB2AHUAWgBbAHcAWgB3AHYAWwBcAHgAWwB4AHcAXABdAHkAXAB5AHgAXQBeAHoAXQB6AHkAXgBfAHsAXgB7AHoAXwBgAHwAXwB8AHsAYABhAH0AYAB9AHwAYQBiAH4AYQB+AH0AYgBjAH8AYgB/AH4AZgBnAIEAZgCBAIAAZwBoAIIAZwCCAIEAaABpAIMAaACDAIIAaQBqAIQAaQCEAIMAagBrAIUAagCFAIQAawBsAIYAawCGAIUAbABtAIcAbACHAIYAbQBuAIgAbQCIAIcAbgBvAIkAbgCJAIgAbwBwAIoAbwCKAIkAcABxAIsAcACLAIoAcQByAIwAcQCMAIsAcgBzAI0AcgCNAIwAcwB0AI4AcwCOAI0AdAB1AI8AdACPAI4AdQB2AJAAdQCQAI8AdgB3AJEAdgCRAJAAdwB4AJIAdwCSAJEAeAB5AJMAeACTAJIAeQB6AJQAeQCUAJMAegB7AJUAegCVAJQAewB8AJYAewCWAJUAfAB9AJcAfACXAJYAfQB+AJgAfQCYAJcAgQCCAJoAgQCaAJkAggCDAJsAggCbAJoAgwCEAJwAgwCcAJsAhACFAJ0AhACdAJwAhQCGAJ4AhQCeAJ0AhgCHAJ8AhgCfAJ4AhwCIAKAAhwCgAJ8AiACJAKEAiAChAKAAiQCKAKIAiQCiAKEAigCLAKMAigCjAKIAiwCMAKQAiwCkAKMAjACNAKUAjAClAKQAjQCOAKYAjQCmAKUAjgCPAKcAjgCnAKYAjwCQAKgAjwCoAKcAkACRAKkAkACpAKgAkQCSAKoAkQCqAKkAkgCTAKsAkgCrAKoAkwCUAKwAkwCsAKsAlACVAK0AlACtAKwAlQCWAK4AlQCuAK0AlgCXAK8AlgCvAK4AmQCaALEAmQCxALAAmgCbALIAmgCyALEAmwCcALMAmwCzALIAnACdALQAnAC0ALMAnQCeALUAnQC1ALQAngCfALYAngC2ALUAnwCgALcAnwC3ALYAoAChALgAoAC4ALcAoQCiALkAoQC5ALgAogCjALoAogC6ALkAowCkALsAowC7ALoApAClALwApAC8ALsApQCmAL0ApQC9ALwApgCnAL4ApgC+AL0ApwCoAL8ApwC/AL4AqACpAMAAqADAAL8AqQCqAMEAqQDBAMAAqgCrAMIAqgDCAMEAqwCsAMMAqwDDAMIArACtAMQArADEAMMArQCuAMUArQDFAMQArgCvAMYArgDGAMUAsQCyAMgAsQDIAMcAsgCzAMkAsgDJAMgAswC0AMoAswDKAMkAtAC1AMsAtADLAMoAtQC2AMwAtQDMAMsAtgC3AM0AtgDNAMwAtwC4AM4AtwDOAM0AuAC5AM8AuADPAM4AuQC6ANAAuQDQAM8AugC7ANEAugDRANAAuwC8ANIAuwDSANEAvAC9ANMAvADTANIAvQC+ANQAvQDUANMAvgC/ANUAvgDVANQAvwDAANYAvwDWANUAwADBANcAwADXANYAwQDCANgAwQDYANcAwgDDANkAwgDZANgAwwDEANoAwwDaANkAxADFANsAxADbANoAyADJAN0AyADdANwAyQDKAN4AyQDeAN0AygDLAN8AygDfAN4AywDMAOAAywDgAN8AzADNAOEAzADhAOAAzQDOAOIAzQDiAOEAzgDPAOMAzgDjAOIAzwDQAOQAzwDkAOMA0ADRAOUA0ADlAOQA0QDSAOYA0QDmAOUA0gDTAOcA0gDnAOYA0wDUAOgA0wDoAOcA1ADVAOkA1ADpAOgA1QDWAOoA1QDqAOkA1gDXAOsA1gDrAOoA1wDYAOwA1wDsAOsA2ADZAO0A2ADtAOwA2QDaAO4A2QDuAO0A3QDeAPAA3QDwAO8A3gDfAPEA3gDxAPAA3wDgAPIA3wDyAPEA4ADhAPMA4ADzAPIA4QDiAPQA4QD0APMA4gDjAPUA4gD1APQA4wDkAPYA4wD2APUA5ADlAPcA5AD3APYA5QDmAPgA5QD4APcA5gDnAPkA5gD5APgA5wDoAPoA5wD6APkA6ADpAPsA6AD7APoA6QDqAPwA6QD8APsA6gDrAP0A6gD9APwA6wDsAP4A6wD+AP0A7ADtAP8A7AD/AP4A8QDyAAEB8QABAQAB8gDzAAIB8gACAQEB8wD0AAMB8wADAQIB9AD1AAQB9AAEAQMB9QD2AAUB9QAFAQQB9gD3AAYB9gAGAQUB9wD4AAcB9wAHAQYB+AD5AAgB+AAIAQcB+QD6AAkB+QAJAQgB+gD7AAoB+gAKAQkB+wD8AAsB+wALAQoB/AD9AAwB/AAMAQsBAQECAQ4BAQEOAQ0BAgEDAQ8BAgEPAQ4BAwEEARABAwEQAQ8BBAEFAREBBAERARABBQEGARIBBQESAREBBgEHARMBBgETARIBBwEIARQBBwEUARMBCAEJARUBCAEVARQBCQEKARYBCQEWARUBCgELARcBCgEXARYB"], ["s+ss7Skl/O0s7YQmSvAs7ekny/Is7eEoXvUs7aUp7vcs7Yoqmfos7fwqTP0s7TQrAAAs7WgrtQIs7UcrZwUs7QErFggs7ZwqsAos7dspQA0s7QMpyA8s7RkoGhIs7bQmYBQs7U0lqesw7jwl4+0w7rkmPfAw7goow/Iw7vsoVfUw7skp5/cw7q4qlPow7iIrSv0w7lgrAAAw7owruAIw7moragUw7hcrGggw7rIqtQow7u8pRQ0w7hMpzw8w7iooKxIw7tgmYhQw7lAl6O00764m/O80768oaPI07xUqE/U078squ/c075Urevo07/crPf007x4sAAA0704sxAI07y8sgwU079srQwg074or8wo07+Aqmw007xsqChA0778oHRI077om3u048MQmMPA48Cwoc/I48PIptvQ48Dgsa/c48DwtRPo48KUtIv048M8tAAA48AAu3gI48NgttwU48HotkAg48CItSws48DwsiQ048OQp0A848CsoHxI48L0mJ/A88UIop/I88VApD/U88dsqfPc88eAsOPo88QUuGP088XUuAAA88bMu6AI88XEuwQU88c0tfAg88bgs6wo88cIqSw088SYp0Q888S4oqfJA8kkpQPVA8hsqzPdA8jsrbvpA8lgsLv1A8hMtAABA8nst0wJA8iktkgVA8lUsOAhA8lErwgpA8iIqTQ1A8i0pTPVE8+wp5fdE87kqlPpE8yMrR/1E834rAABE89oruwJE85srbAVE8ycrHwhE89AquApE8/sp7/dI9IIqm/pI9OsqTf1I9CYrAABI9HUrtQJI9EgrZgVI9PUqFQhI9Jkq", "AAABABIAAAASABEAAQACABMAAQATABIAAgADABQAAgAUABMAAwAEABUAAwAVABQABAAFABYABAAWABUABQAGABcABQAXABYABgAHABgABgAYABcABwAIABkABwAZABgACAAJABoACAAaABkACQAKABsACQAbABoACgALABwACgAcABsACwAMAB0ACwAdABwADAANAB4ADAAeAB0ADQAOAB8ADQAfAB4ADgAPACAADgAgAB8ADwAQACEADwAhACAAEgATACMAEgAjACIAEwAUACQAEwAkACMAFAAVACUAFAAlACQAFQAWACYAFQAmACUAFgAXACcAFgAnACYAFwAYACgAFwAoACcAGAAZACkAGAApACgAGQAaACoAGQAqACkAGgAbACsAGgArACoAGwAcACwAGwAsACsAHAAdAC0AHAAtACwAHQAeAC4AHQAuAC0AHgAfAC8AHgAvAC4AHwAgADAAHwAwAC8AIgAjADIAIgAyADEAIwAkADMAIwAzADIAJAAlADQAJAA0ADMAJQAmADUAJQA1ADQAJgAnADYAJgA2ADUAJwAoADcAJwA3ADYAKAApADgAKAA4ADcAKQAqADkAKQA5ADgAKgArADoAKgA6ADkAKwAsADsAKwA7ADoALAAtADwALAA8ADsALQAuAD0ALQA9ADwALgAvAD4ALgA+AD0ALwAwAD8ALwA/AD4AMgAzAEEAMgBBAEAAMwA0AEIAMwBCAEEANAA1AEMANABDAEIANQA2AEQANQBEAEMANgA3AEUANgBFAEQANwA4AEYANwBGAEUAOAA5AEcAOABHAEYAOQA6AEgAOQBIAEcAOgA7AEkAOgBJAEgAOwA8AEoAOwBKAEkAPAA9AEsAPABLAEoAPQA+AEwAPQBMAEsAQQBCAE4AQQBOAE0AQgBDAE8AQgBPAE4AQwBEAFAAQwBQAE8ARABFAFEARABRAFAARQBGAFIARQBSAFEARgBHAFMARgBTAFIARwBIAFQARwBUAFMASABJAFUASABVAFQASQBKAFYASQBWAFUASgBLAFcASgBXAFYATgBPAFkATgBZAFgATwBQAFoATwBaAFkAUABRAFsAUABbAFoAUQBSAFwAUQBcAFsAUgBTAF0AUgBdAFwAUwBUAF4AUwBeAF0AVABVAF8AVABfAF4AVQBWAGAAVQBgAF8AWQBaAGIAWQBiAGEAWgBbAGMAWgBjAGIAWwBcAGQAWwBkAGMAXABdAGUAXABlAGQAXQBeAGYAXQBmAGUAXgBfAGcAXgBnAGYA"]]};
 const raw = (s, A) => new A(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer);
@@ -13505,12 +13517,12 @@ export function beards(bones, headY) { const out = {}, hd = bones.indexOf('head'
   for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2], X = P[c] - P[a], Y = P[c + 1] - P[a + 1], Z = P[c + 2] - P[a + 2], nx = y * Z - z * Y, ny = z * X - x * Z, nz = x * Y - y * X; for (const v of [a, b, c]) { N[v] += nx; N[v + 1] += ny; N[v + 2] += nz; } }
   for (let v = 0; v < n * 3; v += 3) { const l = Math.hypot(N[v], N[v + 1], N[v + 2]) || 1; N[v] /= l; N[v + 1] /= l; N[v + 2] /= l; } return { P, N, C, J, W, I, n }; }); out[k] = L; } return out; }
 
-//@@FILE farstage_water.js?v=12312334
+//@@FILE farstage_water.js?v=01010834
 // 水从哪里来: two places on the Singapore map that are not topics. 滨海堤坝 (barrage) and 麦里芝蓄水池 (macritchie), on stages of js/farstage.js.
 // place: 1 means no topic, no painted board. Spots are the things to look at; their words and pictures are in data/farstage.json and draw() below.
 // Every exhibit is our own drawing. Facts: docs/20261227_本地社区活动_真实例子.md, part 四.
-import { T, U, G, Paint, MAT, lerp } from '@@J/core.js?v=12312334';
-import { FLORA } from '@@J/flora.js?v=12312334';
+import { T, U, G, Paint, MAT, lerp } from '@@J/core.js?v=01010834';
+import { FLORA } from '@@J/flora.js?v=01010834';
 const { PI, sin, cos, abs, hypot } = Math, BOX = new T.BoxGeometry(1, 1, 1).toNonIndexed(), flat = { grad: [1, 1] };
 const GLASS = '#a9cdd8', FRAME = '#e9eceb';
 // a tower in the distance: slabs of glass and pale floor lines
