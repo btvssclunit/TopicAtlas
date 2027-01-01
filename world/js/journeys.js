@@ -2,14 +2,14 @@
 // Land route to 新山, ferry to 民丹岛, and the same steps in front of the flights in travel.js and abroad.js.
 // The flight itself (seat, crew, captain, window) is in js/cabin.js. Before every trip the student picks a picture: how to go, or 任意门 (js/door.js), which is always free.
 // Every hall, ride and place is built on arrival and thrown away on leaving. All text is in data/journeys.json. See docs/journeys_integration.md.
-import { want } from './heard.js?v=01011538';
-import { T, U, G, Paint, MAT, soft, clamp, smooth, lerp } from './core.js?v=01011538';
-import { PAL } from './people.js?v=01011538';
-import { buildCabin, cabinShow, pickSeat } from './cabin.js?v=01011538';
-import { makeDoor, WAY } from './door.js?v=01011538';
-import { makeMarker } from './marker.js?v=01011538';
-import { shell, door, driverIn, seatPose, paneMat, TOWN, RIDE } from './carkit.js?v=01011538';
-import * as Ports from './ports.js?v=01011538';
+import { want } from './heard.js?v=01011644';
+import { T, U, G, Paint, MAT, soft, clamp, smooth, lerp } from './core.js?v=01011644';
+import { PAL } from './people.js?v=01011644';
+import { buildCabin, cabinShow, pickSeat } from './cabin.js?v=01011644';
+import { makeDoor, WAY } from './door.js?v=01011644';
+import { makeMarker } from './marker.js?v=01011644';
+import { shell, door, driverIn, seatPose, paneMat, TOWN, RIDE } from './carkit.js?v=01011644';
+import * as Ports from './ports.js?v=01011644';
 
 const KEY = 'topicatlas3d.journeys.v1', OX = -900, OZ = -640, FY = 1, { PI, sin, cos, hypot, abs, max, min, floor } = Math;
 const CUT = Symbol('left'), SKIP = Symbol('skipped'), FONT = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif', W = 11, LX = [-6.4, 0, 6.4], LW = [1.4, 1.4, 2.3];
@@ -201,7 +201,7 @@ export function initJourneys(ctx) {
   const me = () => travel?.me?.(), store = { v: 1, stamps: {}, words: {}, seals: {}, done: {}, full: {}, last: {}, mode: 'ask', fl: 0 }, FLY = {}; try { const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; if (/^(full|door)$/.test(o.mode)) store.mode = o.mode; if (o.fl > 0) store.fl = floor(o.fl) || 0; for (const k of ['stamps', 'seals', 'done', 'full', 'last']) if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) for (const i in o[k]) if (o[k][i]) store[k][i] = o[k][i] === true ? 1 : o[k][i]; for (const id in PLACE) if (Array.isArray(o.words?.[id])) store.words[id] = [...new Set(o.words[id].filter(n => Number.isInteger(n) && n >= 0 && n < 3))]; } catch { }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { } }, hcl = () => S.stream === 'HCL', chair = () => /^chair$/.test(ctx.ride?.() || ''), $ = (t, c) => { const e = document.createElement('div'); e.id = t; e.hidden = true; e.innerHTML = c || ''; document.body.append(e); return e; };
   const bar = $('jn-bar', '<button class="go"></button><button class="sk"></button><button class="ju"></button><button class="ps"></button><ol class="jn-strip"></ol>'), nx = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'jn-next', hidden: true })), ph = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'jn-phone', hidden: true })), card = $('jn-card'), cap = $('jn-cap'), veil = $('jn-veil', '<b></b><span></span>'), B = c => bar.querySelector(c); card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite'); cap.setAttribute('role', 'status');
-  const get = f => fetch(f).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), ready = Promise.all([get('data/journeys.json?v=01011538'), get('data/cabin.json?v=01011538')]).then(([j, j2]) => { D2 = j2; D = j; const u = D.ui; setTimeout(() => ['plane', 'bus', 'train', 'ferry', 'car', 'door', 'skip'].forEach(k => { new Image().src = `art/st-${k}.webp`; }), 3000); B('.go').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; B('.go').setAttribute('aria-label', u.leave); B('.sk').innerHTML = `<img src="art/st-skip.webp" alt="">${esc(u.skip)}`; B('.sk').setAttribute('aria-label', u.skip); B('.ps').innerHTML = `<img src="art/st-passport.webp" alt="">${esc(u.pass)}`; }).catch(e => { dead = true; console.warn('journeys.json', e); });
+  const get = f => fetch(f).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), ready = Promise.all([get('data/journeys.json?v=01011644'), get('data/cabin.json?v=01011644')]).then(([j, j2]) => { D2 = j2; D = j; const u = D.ui; setTimeout(() => ['plane', 'bus', 'train', 'ferry', 'car', 'door', 'skip'].forEach(k => { new Image().src = `art/st-${k}.webp`; }), 3000); B('.go').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; B('.go').setAttribute('aria-label', u.leave); B('.sk').innerHTML = `<img src="art/st-skip.webp" alt="">${esc(u.skip)}`; B('.sk').setAttribute('aria-label', u.skip); B('.ps').innerHTML = `<img src="art/st-passport.webp" alt="">${esc(u.pass)}`; }).catch(e => { dead = true; console.warn('journeys.json', e); });
   const hasVoice = () => ctx.canSpeak ? ctx.canSpeak() : (window.speechSynthesis?.getVoices() || []).some(v => /^(zh|cmn)/i.test(v.lang)), quiet = () => ctx.hush?.(), fill = (t, o = {}) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? trip?.[k] ?? '');
 
   /* ---------- waiting on the frame clock, so that leaving or skipping can always stop it ---------- */

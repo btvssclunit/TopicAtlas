@@ -1,9 +1,9 @@
 // The two lifts of the road bridge (行人天桥): glass shafts, sliding doors, a car that the student walks into, and the ride.
 // Everything about them is here. Other files only call: buildBridgeLifts (singapore.js), and initBridgeLift().step / view / near (main.js, rides.js).
 // One mesh holds all steel, one all glass, one all signs and lamps; cars and doors are moved in the shader, so both lifts cost 3 draws and 1 shadow draw.
-import { T, G, Paint, U, soft, clamp, smooth, lerp } from './core.js?v=01011538';
-import { WALKS, groundAt } from './world.js?v=01011538';
-import { circles, movers } from './props.js?v=01011538';
+import { T, G, Paint, U, soft, clamp, smooth, lerp } from './core.js?v=01011644';
+import { WALKS, groundAt } from './world.js?v=01011644';
+import { circles, movers } from './props.js?v=01011644';
 
 const PI = Math.PI, hypot = Math.hypot, abs = Math.abs, max = Math.max, min = Math.min;
 const DECK = 5.98, X0 = 39.8, X1 = 42, XD = 43.15, HZ = 1.25, HD = .66, SLIDE = .59, LW = 1, SPOT = 40.86; // back and front of the shaft, edge of the bridge deck, half widths of shaft, door leaf pair and landing, where a rider stands

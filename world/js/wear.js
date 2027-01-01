@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=01011538';
+import { T, lerp, clamp } from './core.js?v=01011644';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -44,7 +44,7 @@ const LONG = .30, SHORT = .13, BODY = {
   qipao: (A, c, a, k) => { const t = trim(c); A('qipao', c, { pat: 15, c2: mix(c, .62, '#ffe0a8') }); A('stand', c, { pat: 24, c2: t }); A('qdapipe', t); A('qdaknots', t); k.arm = .10; k.legTop = .27; },
   dance: (A, c, a, k) => { const t = lum(c) > .4 ? mix(c, .62, '#fffaf2') : mix(c, .7, CREAM), s = lum(c) > .4 ? mix(c, .35, '#a8304a') : trim(c); A('choli', t, { pat: 16, c2: s }); A('flare', c, { pat: 17, c2: mix(c, .8, '#fffaf2') }); A('sash', s); A('sashtail', s); k.arm = .19; k.legTop = .19; },
   chef: (A, c, a, k) => { A('chefj', c, { pat: 27, c2: mix(c, .16) }); A('stand', mix(c, .03)); A('chefb', '#3b4358'); A('apron', '#3f5f8a', { pat: 28, c2: '#dfe9f2' }); A('aptie', '#34507a'); k.arm = LONG; },
-  garden: (A, c) => { A('shirt', c, { pat: 21, c2: mix(c, .7, CREAM) }); A('collar', mix(c, .14)); A('bib', '#4f8a58'); A('bibpocket', '#437a4c'); }, nurse: (A, c) => { A('shirt', c, { pat: 29, c2: '#fffaf2' }); A('collar', '#fffaf2'); A('pockets3', mix(c, .09)); A('nametag', '#fffaf2'); },
+  garden: (A, c) => { A('shirt', c, { pat: 21, c2: mix(c, .7, CREAM) }); A('collar', mix(c, .14)); A('bib', '#4f8a58'); A('bibpocket', '#437a4c'); }, nurse: (A, c) => { A('shirt', c, { pat: 29, c2: '#fffaf2' }); A('collar', '#fffaf2'); A('nametag', '#fffaf2'); },
   engineer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .06)); A('vest', '#f3892f', { pat: 20, c2: '#f4f3dc' }); A('vpockets', '#d9731f'); A('vflaps', '#c4641a'); },
   explorer: (A, c) => { A('shirt', c); A('pcollar', mix(c, .05)); A('vest', '#b08d57', { pat: 30, c2: '#8a6a3c' }); A('vpockets', '#a27f4b'); A('vflaps', '#8f6d3e'); },
   // work clothes: c is the garment, the shirt under it is cream (30 Dec 2026)
@@ -163,7 +163,7 @@ export function feet(A, a, c, cover, low) {
   if (id === 'boot') { A('boot', c.shoe, long ? { below: .125 } : {}); A('bootsole', mix(c.shoe, .45)); cover.legLow = .20; cover.slim = .265; return; }
   if (kit && !long && low !== 'jogger' && low !== 'long') { A('lsock', c.sock, { pat: 32, c2: c.top }); cover.legLow = .27; } else if (a.socks !== 'none') A('sock', long && dark ? mix(c.shoe, .2) : c.sock, long ? { below: .105 } : {}); else cover.legLow = .12;
   A('upper', c.shoe, long ? { below: .125 } : {}); A('sole', mix(c.shoe, .06, '#d8d2c6')); A('tongue', mix(c.shoe, .06));
-  if (id === 'sneaker') { A('laces', dark ? '#fffaf0' : mix(c.shoe, .12, '#6a7480')); const k = lum(c.shoe) > .7 ? '#7d8fa3' : mix(c.shoe, .75, '#ffffff'); A('swoosh', k); A('heeltab', k); } else A('straps', mix(c.shoe, .03, '#ffffff'));
+  if (id === 'sneaker') { A('laces', dark ? '#fffaf0' : mix(c.shoe, .12, '#6a7480')); const k = lum(c.shoe) > .7 ? '#7d8fa3' : mix(c.shoe, .75, '#ffffff'); A('swoosh', k); if (!long) A('heeltab', k); } else A('straps', mix(c.shoe, .03, '#ffffff'));
 }
 export function low(A, a, c, cover) {
   const l = lowOf(a), f = a.outfit, add0 = A; if (f !== 'pilot' && f !== 'uniform') A = (n, col, o = {}) => add0(n, col, { ...o, under: 1 }); // the waistband goes under the top
