@@ -1,6 +1,6 @@
 // Clothes, shoes, bags and small things for the sculpted figure. Each file in models/wear/ is fetched only when somebody wears it; made with blender/wear.py.
 // This file says which shapes make up each choice, in which colours, how much skin they cover, and draws the woven, dyed and stitched patterns.
-import { T, lerp, clamp } from './core.js?v=01010834';
+import { T, lerp, clamp } from './core.js?v=01011538';
 
 /* ---------- which file holds which shape ---------- */
 export const FILES = { kurta: 'kurta kplacket kbuttons', stand: 'stand', baju: 'baju', lskirt: 'lskirt', melayu: 'melayu mplacket mbuttons mpockets', samping: 'samping', kebaya: 'kebayat kerong', sarong: 'sarong', tang: 'tangj tangknots tpockets', hoodie: 'hoodie kpocket strings', hood: 'hood', chef: 'chefj chefb apron aptie', rain: 'rain studs rflap rpock', coat: 'coat', scarf: 'scarf fringe', qipao: 'qipao qdapipe qdaknots', dress: 'dress sbelt', choli: 'choli', saree: 'sareeskirt pallu', flare: 'flare sash sashtail', sshorts: 'sshorts', pcollar: 'pcollar', school: 'bvshirt bvband bvplacket bvpocket', berm: 'bermudas bermpock bermbtn', culotte: 'culottes cuflap', tank: 'tank',
@@ -161,7 +161,7 @@ export function feet(A, a, c, cover, low) {
   const long = low === 'trousers', dark = new T.Color(c.shoe).getHSL({}).l < .5, id = a.shoes, kit = a.outfit === 'football';
   if (id === 'sandal') { A('sandsole', mix(c.shoe, .25)); A('sandals', c.shoe); cover.legLow = -1; return; }
   if (id === 'boot') { A('boot', c.shoe, long ? { below: .125 } : {}); A('bootsole', mix(c.shoe, .45)); cover.legLow = .20; cover.slim = .265; return; }
-  if (kit && !long) { A('lsock', c.sock, { pat: 32, c2: c.top }); cover.legLow = .27; } else if (a.socks !== 'none') A('sock', long && dark ? mix(c.shoe, .2) : c.sock, long ? { below: .105 } : {}); else cover.legLow = .12;
+  if (kit && !long && low !== 'jogger' && low !== 'long') { A('lsock', c.sock, { pat: 32, c2: c.top }); cover.legLow = .27; } else if (a.socks !== 'none') A('sock', long && dark ? mix(c.shoe, .2) : c.sock, long ? { below: .105 } : {}); else cover.legLow = .12;
   A('upper', c.shoe, long ? { below: .125 } : {}); A('sole', mix(c.shoe, .06, '#d8d2c6')); A('tongue', mix(c.shoe, .06));
   if (id === 'sneaker') { A('laces', dark ? '#fffaf0' : mix(c.shoe, .12, '#6a7480')); const k = lum(c.shoe) > .7 ? '#7d8fa3' : mix(c.shoe, .75, '#ffffff'); A('swoosh', k); A('heeltab', k); } else A('straps', mix(c.shoe, .03, '#ffffff'));
 }
